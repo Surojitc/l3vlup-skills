@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-28T15:47:38.567Z",
-  "count": 3466,
+  "generatedAt": "2026-11-28T22:42:17.559Z",
+  "count": 3515,
   "opportunities": [
     {
       "id": "greenhouse-stripe-8194287",
@@ -108,27 +108,6 @@
       "firstSeen": "2026-09-24"
     },
     {
-      "id": "greenhouse-stripe-8333074",
-      "firm": "Stripe",
-      "role": "Master's Machine Learning Engineer, Intern",
-      "vertical": "AI Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Fintech",
-      "location": "San Francisco, New York City, Seattle",
-      "region": "US",
-      "level": "Internship",
-      "openingDate": "2026-10-30",
-      "status": "Open",
-      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8333074",
-      "recommendedPrepSlug": "ai-engineer-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "stripe-master-s-machine-learning-engineer-intern",
-      "firstSeen": "2026-10-31"
-    },
-    {
       "id": "greenhouse-stripe-8333122",
       "firm": "Stripe",
       "role": "Master's Machine Learning Engineer, Intern",
@@ -147,6 +126,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "stripe-master-s-machine-learning-engineer-intern-us",
+      "firstSeen": "2026-10-31"
+    },
+    {
+      "id": "greenhouse-stripe-8333074",
+      "firm": "Stripe",
+      "role": "Master's Machine Learning Engineer, Intern",
+      "vertical": "AI Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Fintech",
+      "location": "San Francisco, New York City, Seattle",
+      "region": "US",
+      "level": "Internship",
+      "openingDate": "2026-10-30",
+      "status": "Open",
+      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8333074",
+      "recommendedPrepSlug": "ai-engineer-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "stripe-master-s-machine-learning-engineer-intern",
       "firstSeen": "2026-10-31"
     },
     {
@@ -213,27 +213,6 @@
       "firstSeen": "2026-10-02"
     },
     {
-      "id": "greenhouse-stripe-8328664",
-      "firm": "Stripe",
-      "role": "PhD Machine Learning Engineer, Intern",
-      "vertical": "AI Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Fintech",
-      "location": "Toronto",
-      "region": "Canada",
-      "level": "Internship",
-      "openingDate": "2026-10-30",
-      "status": "Open",
-      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8328664",
-      "recommendedPrepSlug": "ai-engineer-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "stripe-phd-machine-learning-engineer-intern-us",
-      "firstSeen": "2026-10-31"
-    },
-    {
       "id": "greenhouse-stripe-8328662",
       "firm": "Stripe",
       "role": "PhD Machine Learning Engineer, Intern",
@@ -255,24 +234,25 @@
       "firstSeen": "2026-10-31"
     },
     {
-      "id": "greenhouse-stripe-8332683",
+      "id": "greenhouse-stripe-8328664",
       "firm": "Stripe",
-      "role": "Product Design Intern",
-      "vertical": "Other",
+      "role": "PhD Machine Learning Engineer, Intern",
+      "vertical": "AI Engineering",
       "programmeType": "Summer Internship",
       "tier": "Fintech",
       "location": "Toronto",
       "region": "Canada",
       "level": "Internship",
-      "openingDate": "2026-11-05",
+      "openingDate": "2026-10-30",
       "status": "Open",
-      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8332683",
+      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8328664",
+      "recommendedPrepSlug": "ai-engineer-interview-prep",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "stripe-product-design-intern-us",
-      "firstSeen": "2026-11-06"
+      "slug": "stripe-phd-machine-learning-engineer-intern-us",
+      "firstSeen": "2026-10-31"
     },
     {
       "id": "greenhouse-stripe-8332681",
@@ -292,6 +272,26 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "stripe-product-design-intern",
+      "firstSeen": "2026-11-06"
+    },
+    {
+      "id": "greenhouse-stripe-8332683",
+      "firm": "Stripe",
+      "role": "Product Design Intern",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Fintech",
+      "location": "Toronto",
+      "region": "Canada",
+      "level": "Internship",
+      "openingDate": "2026-11-05",
+      "status": "Open",
+      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8332683",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "stripe-product-design-intern-us",
       "firstSeen": "2026-11-06"
     },
     {
@@ -358,27 +358,6 @@
       "firstSeen": "2026-09-18"
     },
     {
-      "id": "greenhouse-stripe-8130883",
-      "firm": "Stripe",
-      "role": "Software Engineer, Intern",
-      "vertical": "Software Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Fintech",
-      "location": "Singapore",
-      "region": "Asia",
-      "level": "Internship",
-      "openingDate": "2026-09-07",
-      "status": "Open",
-      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8130883",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "stripe-software-engineer-intern-asia",
-      "firstSeen": "2026-09-18"
-    },
-    {
       "id": "greenhouse-stripe-8130867",
       "firm": "Stripe",
       "role": "Software Engineer, Intern",
@@ -398,6 +377,27 @@
       "lastConfirmedAt": "2026-11-28",
       "slug": "stripe-software-engineer-intern-uk",
       "firstSeen": "2026-09-01"
+    },
+    {
+      "id": "greenhouse-stripe-8130883",
+      "firm": "Stripe",
+      "role": "Software Engineer, Intern",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Fintech",
+      "location": "Singapore",
+      "region": "Asia",
+      "level": "Internship",
+      "openingDate": "2026-09-07",
+      "status": "Open",
+      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8130883",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "stripe-software-engineer-intern-asia",
+      "firstSeen": "2026-09-18"
     },
     {
       "id": "greenhouse-stripe-8130807",
@@ -484,69 +484,6 @@
       "firstSeen": "2026-08-19"
     },
     {
-      "id": "greenhouse-stripe-8130930",
-      "firm": "Stripe",
-      "role": "Software Engineer, New Grad",
-      "vertical": "Software Engineering",
-      "programmeType": "Graduate Programme",
-      "tier": "Fintech",
-      "location": "London",
-      "region": "UK",
-      "level": "Graduate",
-      "openingDate": "2026-08-31",
-      "status": "Open",
-      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8130930",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "stripe-software-engineer-new-grad-uk",
-      "firstSeen": "2026-09-01"
-    },
-    {
-      "id": "greenhouse-stripe-8202299",
-      "firm": "Stripe",
-      "role": "Software Engineer, New Grad",
-      "vertical": "Software Engineering",
-      "programmeType": "Graduate Programme",
-      "tier": "Fintech",
-      "location": "Taiwan",
-      "region": "Asia",
-      "level": "Graduate",
-      "openingDate": "2026-10-23",
-      "status": "Open",
-      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8202299",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "stripe-software-engineer-new-grad-3",
-      "firstSeen": "2026-10-23"
-    },
-    {
-      "id": "greenhouse-stripe-8130922",
-      "firm": "Stripe",
-      "role": "Software Engineer, New Grad",
-      "vertical": "Software Engineering",
-      "programmeType": "Graduate Programme",
-      "tier": "Fintech",
-      "location": "Bucharest",
-      "region": "Europe",
-      "level": "Graduate",
-      "openingDate": "2026-08-31",
-      "status": "Open",
-      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8130922",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "stripe-software-engineer-new-grad-us",
-      "firstSeen": "2026-09-01"
-    },
-    {
       "id": "greenhouse-stripe-8128744",
       "firm": "Stripe",
       "role": "Software Engineer, New Grad",
@@ -589,6 +526,48 @@
       "firstSeen": "2026-09-01"
     },
     {
+      "id": "greenhouse-stripe-8130922",
+      "firm": "Stripe",
+      "role": "Software Engineer, New Grad",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Fintech",
+      "location": "Bucharest",
+      "region": "Europe",
+      "level": "Graduate",
+      "openingDate": "2026-08-31",
+      "status": "Open",
+      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8130922",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "stripe-software-engineer-new-grad-us",
+      "firstSeen": "2026-09-01"
+    },
+    {
+      "id": "greenhouse-stripe-8130930",
+      "firm": "Stripe",
+      "role": "Software Engineer, New Grad",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Fintech",
+      "location": "London",
+      "region": "UK",
+      "level": "Graduate",
+      "openingDate": "2026-08-31",
+      "status": "Open",
+      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8130930",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "stripe-software-engineer-new-grad-uk",
+      "firstSeen": "2026-09-01"
+    },
+    {
       "id": "greenhouse-stripe-8157838",
       "firm": "Stripe",
       "role": "Software Engineer, New Grad",
@@ -608,6 +587,27 @@
       "lastConfirmedAt": "2026-11-28",
       "slug": "stripe-software-engineer-new-grad-2",
       "firstSeen": "2026-09-01"
+    },
+    {
+      "id": "greenhouse-stripe-8202299",
+      "firm": "Stripe",
+      "role": "Software Engineer, New Grad",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Fintech",
+      "location": "Taiwan",
+      "region": "Asia",
+      "level": "Graduate",
+      "openingDate": "2026-10-23",
+      "status": "Open",
+      "applicationUrl": "https://stripe.com/jobs/search?gh_jid=8202299",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "stripe-software-engineer-new-grad-3",
+      "firstSeen": "2026-10-23"
     },
     {
       "id": "greenhouse-stripe-8130927",
@@ -2663,27 +2663,6 @@
       "firstSeen": "2026-11-22"
     },
     {
-      "id": "greenhouse-datadog-8114186",
-      "firm": "Datadog",
-      "role": "Software Engineering Intern",
-      "vertical": "Software Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Enterprise Tech",
-      "location": "Paris, France",
-      "region": "Europe",
-      "level": "Internship",
-      "openingDate": "2026-09-08",
-      "status": "Open",
-      "applicationUrl": "https://careers.datadoghq.com/detail/8114186/?gh_jid=8114186",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "datadog-software-engineering-intern-europe",
-      "firstSeen": "2026-09-18"
-    },
-    {
       "id": "greenhouse-datadog-8114161",
       "firm": "Datadog",
       "role": "Software Engineering Intern",
@@ -2705,24 +2684,25 @@
       "firstSeen": "2026-09-18"
     },
     {
-      "id": "greenhouse-samsara-8103119",
-      "firm": "Samsara",
-      "role": "Account Development Representative Intern - Atlanta",
-      "vertical": "FinTech Sales",
+      "id": "greenhouse-datadog-8114186",
+      "firm": "Datadog",
+      "role": "Software Engineering Intern",
+      "vertical": "Software Engineering",
       "programmeType": "Summer Internship",
       "tier": "Enterprise Tech",
-      "location": "Atlanta, Georgia, United States",
-      "region": "US",
+      "location": "Paris, France",
+      "region": "Europe",
       "level": "Internship",
-      "openingDate": "2026-08-21",
+      "openingDate": "2026-09-08",
       "status": "Open",
-      "applicationUrl": "https://www.samsara.com/company/careers/roles/8103119?gh_jid=8103119",
+      "applicationUrl": "https://careers.datadoghq.com/detail/8114186/?gh_jid=8114186",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "samsara-account-development-representative-intern-atlanta",
-      "firstSeen": "2026-09-01"
+      "slug": "datadog-software-engineering-intern-europe",
+      "firstSeen": "2026-09-18"
     },
     {
       "id": "greenhouse-samsara-8325373",
@@ -2743,6 +2723,26 @@
       "lastConfirmedAt": "2026-11-28",
       "slug": "samsara-account-development-representative-intern-atlanta-2",
       "firstSeen": "2026-10-27"
+    },
+    {
+      "id": "greenhouse-samsara-8103119",
+      "firm": "Samsara",
+      "role": "Account Development Representative Intern - Atlanta",
+      "vertical": "FinTech Sales",
+      "programmeType": "Summer Internship",
+      "tier": "Enterprise Tech",
+      "location": "Atlanta, Georgia, United States",
+      "region": "US",
+      "level": "Internship",
+      "openingDate": "2026-08-21",
+      "status": "Open",
+      "applicationUrl": "https://www.samsara.com/company/careers/roles/8103119?gh_jid=8103119",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "samsara-account-development-representative-intern-atlanta",
+      "firstSeen": "2026-09-01"
     },
     {
       "id": "greenhouse-samsara-8325057",
@@ -2785,7 +2785,7 @@
       "firstSeen": "2026-10-24"
     },
     {
-      "id": "greenhouse-samsara-8325056",
+      "id": "greenhouse-samsara-8099799",
       "firm": "Samsara",
       "role": "Account Development Representative Intern - Phoenix",
       "vertical": "FinTech Sales",
@@ -2794,15 +2794,15 @@
       "location": "Phoenix, Arizona, United States",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-10-26",
+      "openingDate": "2026-08-21",
       "status": "Open",
-      "applicationUrl": "https://www.samsara.com/company/careers/roles/8325056?gh_jid=8325056",
+      "applicationUrl": "https://www.samsara.com/company/careers/roles/8099799?gh_jid=8099799",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "samsara-account-development-representative-intern-phoenix-2",
-      "firstSeen": "2026-10-27"
+      "slug": "samsara-account-development-representative-intern-phoenix",
+      "firstSeen": "2026-09-01"
     },
     {
       "id": "greenhouse-samsara-8325371",
@@ -2825,7 +2825,7 @@
       "firstSeen": "2026-10-27"
     },
     {
-      "id": "greenhouse-samsara-8099799",
+      "id": "greenhouse-samsara-8325056",
       "firm": "Samsara",
       "role": "Account Development Representative Intern - Phoenix",
       "vertical": "FinTech Sales",
@@ -2834,15 +2834,15 @@
       "location": "Phoenix, Arizona, United States",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-08-21",
+      "openingDate": "2026-10-26",
       "status": "Open",
-      "applicationUrl": "https://www.samsara.com/company/careers/roles/8099799?gh_jid=8099799",
+      "applicationUrl": "https://www.samsara.com/company/careers/roles/8325056?gh_jid=8325056",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "samsara-account-development-representative-intern-phoenix",
-      "firstSeen": "2026-09-01"
+      "slug": "samsara-account-development-representative-intern-phoenix-2",
+      "firstSeen": "2026-10-27"
     },
     {
       "id": "greenhouse-samsara-8226608",
@@ -2866,7 +2866,7 @@
       "firstSeen": "2026-11-11"
     },
     {
-      "id": "greenhouse-samsara-8094373",
+      "id": "greenhouse-samsara-8325360",
       "firm": "Samsara",
       "role": "(New Grad) Account Development Representative II - Atlanta",
       "vertical": "FinTech Sales",
@@ -2875,15 +2875,15 @@
       "location": "Atlanta, Georgia, United States",
       "region": "US",
       "level": "Graduate",
-      "openingDate": "2026-08-21",
+      "openingDate": "2026-10-26",
       "status": "Open",
-      "applicationUrl": "https://www.samsara.com/company/careers/roles/8094373?gh_jid=8094373",
+      "applicationUrl": "https://www.samsara.com/company/careers/roles/8325360?gh_jid=8325360",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "samsara-new-grad-account-development-representative-ii-atlanta",
-      "firstSeen": "2026-09-01"
+      "slug": "samsara-new-grad-account-development-representative-ii-atlanta-2",
+      "firstSeen": "2026-10-27"
     },
     {
       "id": "greenhouse-samsara-8325055",
@@ -2906,7 +2906,7 @@
       "firstSeen": "2026-10-27"
     },
     {
-      "id": "greenhouse-samsara-8325360",
+      "id": "greenhouse-samsara-8094373",
       "firm": "Samsara",
       "role": "(New Grad) Account Development Representative II - Atlanta",
       "vertical": "FinTech Sales",
@@ -2915,18 +2915,18 @@
       "location": "Atlanta, Georgia, United States",
       "region": "US",
       "level": "Graduate",
-      "openingDate": "2026-10-26",
+      "openingDate": "2026-08-21",
       "status": "Open",
-      "applicationUrl": "https://www.samsara.com/company/careers/roles/8325360?gh_jid=8325360",
+      "applicationUrl": "https://www.samsara.com/company/careers/roles/8094373?gh_jid=8094373",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "samsara-new-grad-account-development-representative-ii-atlanta-2",
-      "firstSeen": "2026-10-27"
+      "slug": "samsara-new-grad-account-development-representative-ii-atlanta",
+      "firstSeen": "2026-09-01"
     },
     {
-      "id": "greenhouse-samsara-8325054",
+      "id": "greenhouse-samsara-8094371",
       "firm": "Samsara",
       "role": "(New Grad) Account Development Representative II - Phoenix",
       "vertical": "FinTech Sales",
@@ -2935,15 +2935,15 @@
       "location": "Phoenix, Arizona, United States",
       "region": "US",
       "level": "Graduate",
-      "openingDate": "2026-10-26",
+      "openingDate": "2026-08-21",
       "status": "Open",
-      "applicationUrl": "https://www.samsara.com/company/careers/roles/8325054?gh_jid=8325054",
+      "applicationUrl": "https://www.samsara.com/company/careers/roles/8094371?gh_jid=8094371",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "samsara-new-grad-account-development-representative-ii-phoenix-us",
-      "firstSeen": "2026-10-27"
+      "slug": "samsara-new-grad-account-development-representative-ii-phoenix",
+      "firstSeen": "2026-09-01"
     },
     {
       "id": "greenhouse-samsara-8325356",
@@ -2966,7 +2966,7 @@
       "firstSeen": "2026-10-27"
     },
     {
-      "id": "greenhouse-samsara-8094371",
+      "id": "greenhouse-samsara-8325054",
       "firm": "Samsara",
       "role": "(New Grad) Account Development Representative II - Phoenix",
       "vertical": "FinTech Sales",
@@ -2975,15 +2975,15 @@
       "location": "Phoenix, Arizona, United States",
       "region": "US",
       "level": "Graduate",
-      "openingDate": "2026-08-21",
+      "openingDate": "2026-10-26",
       "status": "Open",
-      "applicationUrl": "https://www.samsara.com/company/careers/roles/8094371?gh_jid=8094371",
+      "applicationUrl": "https://www.samsara.com/company/careers/roles/8325054?gh_jid=8325054",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "samsara-new-grad-account-development-representative-ii-phoenix",
-      "firstSeen": "2026-09-01"
+      "slug": "samsara-new-grad-account-development-representative-ii-phoenix-us",
+      "firstSeen": "2026-10-27"
     },
     {
       "id": "greenhouse-samsara-8214590",
@@ -3069,24 +3069,24 @@
       "firstSeen": "2026-09-01"
     },
     {
-      "id": "greenhouse-flexport-8224715",
+      "id": "greenhouse-flexport-8353044",
       "firm": "Flexport",
       "role": "Rotational Development Program",
       "vertical": "Other",
       "programmeType": "Graduate Programme",
       "tier": "Enterprise Tech",
-      "location": "Los Angeles, California, United States; New York City, New York, United States",
+      "location": "Atlanta, Georgia, United States; Dallas, Texas, United States",
       "region": "US",
       "level": "Graduate",
-      "openingDate": "2026-09-22",
+      "openingDate": "2026-11-04",
       "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/flexport/jobs/8224715",
+      "applicationUrl": "https://job-boards.greenhouse.io/flexport/jobs/8353044",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "flexport-rotational-development-program-us",
-      "firstSeen": "2026-09-24"
+      "slug": "flexport-rotational-development-program-2",
+      "firstSeen": "2026-11-05"
     },
     {
       "id": "greenhouse-flexport-8172300",
@@ -3109,24 +3109,24 @@
       "firstSeen": "2026-09-18"
     },
     {
-      "id": "greenhouse-flexport-8353044",
+      "id": "greenhouse-flexport-8224715",
       "firm": "Flexport",
       "role": "Rotational Development Program",
       "vertical": "Other",
       "programmeType": "Graduate Programme",
       "tier": "Enterprise Tech",
-      "location": "Atlanta, Georgia, United States; Dallas, Texas, United States",
+      "location": "Los Angeles, California, United States; New York City, New York, United States",
       "region": "US",
       "level": "Graduate",
-      "openingDate": "2026-11-04",
+      "openingDate": "2026-09-22",
       "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/flexport/jobs/8353044",
+      "applicationUrl": "https://job-boards.greenhouse.io/flexport/jobs/8224715",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "flexport-rotational-development-program-2",
-      "firstSeen": "2026-11-05"
+      "slug": "flexport-rotational-development-program-us",
+      "firstSeen": "2026-09-24"
     },
     {
       "id": "greenhouse-flexport-8084127",
@@ -3592,27 +3592,6 @@
       "firstSeen": "2026-09-18"
     },
     {
-      "id": "greenhouse-lyft-8767723002",
-      "firm": "Lyft",
-      "role": "Data Science Intern, Algorithms (Summer 2027 - SF/NYC)",
-      "vertical": "Data & ML",
-      "programmeType": "Summer Internship",
-      "tier": "Big Tech",
-      "location": "San Francisco, CA",
-      "region": "US",
-      "level": "Internship",
-      "openingDate": "2026-09-11",
-      "status": "Open",
-      "applicationUrl": "https://app.careerpuck.com/job-board/lyft/job/8767723002?gh_jid=8767723002",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "lyft-data-science-intern-algorithms-summer-2027-sf-nyc",
-      "firstSeen": "2026-09-18"
-    },
-    {
       "id": "greenhouse-lyft-8796124002",
       "firm": "Lyft",
       "role": "Data Science Intern, Algorithms (Summer 2027 - SF/NYC)",
@@ -3631,6 +3610,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "lyft-data-science-intern-algorithms-summer-2027-sf-nyc-us",
+      "firstSeen": "2026-09-18"
+    },
+    {
+      "id": "greenhouse-lyft-8767723002",
+      "firm": "Lyft",
+      "role": "Data Science Intern, Algorithms (Summer 2027 - SF/NYC)",
+      "vertical": "Data & ML",
+      "programmeType": "Summer Internship",
+      "tier": "Big Tech",
+      "location": "San Francisco, CA",
+      "region": "US",
+      "level": "Internship",
+      "openingDate": "2026-09-11",
+      "status": "Open",
+      "applicationUrl": "https://app.careerpuck.com/job-board/lyft/job/8767723002?gh_jid=8767723002",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "lyft-data-science-intern-algorithms-summer-2027-sf-nyc",
       "firstSeen": "2026-09-18"
     },
     {
@@ -6968,26 +6968,6 @@
       "firstSeen": "2026-08-01"
     },
     {
-      "id": "greenhouse-jumptrading-8027900",
-      "firm": "Jump Trading",
-      "role": "Campus Quantitative Researcher (Intern)",
-      "vertical": "Quant",
-      "programmeType": "Summer Internship",
-      "tier": "Trading Tech",
-      "location": "Hong Kong; Shanghai",
-      "region": "Asia",
-      "level": "Internship",
-      "openingDate": "2026-08-24",
-      "status": "Open",
-      "applicationUrl": "https://www.jumptrading.com/hr/job?gh_jid=8027900",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "jump-trading-campus-quantitative-researcher-intern-asia",
-      "firstSeen": "2026-08-03"
-    },
-    {
       "id": "greenhouse-jumptrading-8010307",
       "firm": "Jump Trading",
       "role": "Campus Quantitative Researcher (Intern)",
@@ -7026,6 +7006,26 @@
       "lastConfirmedAt": "2026-11-28",
       "slug": "jump-trading-campus-quantitative-researcher-intern-2",
       "firstSeen": "2026-09-01"
+    },
+    {
+      "id": "greenhouse-jumptrading-8027900",
+      "firm": "Jump Trading",
+      "role": "Campus Quantitative Researcher (Intern)",
+      "vertical": "Quant",
+      "programmeType": "Summer Internship",
+      "tier": "Trading Tech",
+      "location": "Hong Kong; Shanghai",
+      "region": "Asia",
+      "level": "Internship",
+      "openingDate": "2026-08-24",
+      "status": "Open",
+      "applicationUrl": "https://www.jumptrading.com/hr/job?gh_jid=8027900",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "jump-trading-campus-quantitative-researcher-intern-asia",
+      "firstSeen": "2026-08-03"
     },
     {
       "id": "greenhouse-jumptrading-8059384",
@@ -7148,26 +7148,6 @@
       "firstSeen": "2026-08-01"
     },
     {
-      "id": "greenhouse-jumptrading-8027941",
-      "firm": "Jump Trading",
-      "role": "Campus Quantitative Trader (Intern)",
-      "vertical": "Quant",
-      "programmeType": "Summer Internship",
-      "tier": "Trading Tech",
-      "location": "Singapore",
-      "region": "Asia",
-      "level": "Internship",
-      "openingDate": "2026-08-03",
-      "status": "Open",
-      "applicationUrl": "https://www.jumptrading.com/hr/job?gh_jid=8027941",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "jump-trading-campus-quantitative-trader-intern-2",
-      "firstSeen": "2026-09-01"
-    },
-    {
       "id": "greenhouse-jumptrading-7848371",
       "firm": "Jump Trading",
       "role": "Campus Quantitative Trader (Intern)",
@@ -7188,23 +7168,23 @@
       "firstSeen": "2026-08-01"
     },
     {
-      "id": "greenhouse-jumptrading-8027922",
+      "id": "greenhouse-jumptrading-8027941",
       "firm": "Jump Trading",
       "role": "Campus Quantitative Trader (Intern)",
       "vertical": "Quant",
       "programmeType": "Summer Internship",
       "tier": "Trading Tech",
-      "location": "Hong Kong; Shanghai",
+      "location": "Singapore",
       "region": "Asia",
       "level": "Internship",
-      "openingDate": "2026-08-24",
+      "openingDate": "2026-08-03",
       "status": "Open",
-      "applicationUrl": "https://www.jumptrading.com/hr/job?gh_jid=8027922",
+      "applicationUrl": "https://www.jumptrading.com/hr/job?gh_jid=8027941",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "jump-trading-campus-quantitative-trader-intern-asia",
+      "slug": "jump-trading-campus-quantitative-trader-intern-2",
       "firstSeen": "2026-09-01"
     },
     {
@@ -7228,24 +7208,23 @@
       "firstSeen": "2026-09-18"
     },
     {
-      "id": "greenhouse-jumptrading-8008306",
+      "id": "greenhouse-jumptrading-8027922",
       "firm": "Jump Trading",
-      "role": "Campus Systems Engineer (Full-Time)",
-      "vertical": "Software Engineering",
-      "programmeType": "Graduate Programme",
+      "role": "Campus Quantitative Trader (Intern)",
+      "vertical": "Quant",
+      "programmeType": "Summer Internship",
       "tier": "Trading Tech",
-      "location": "Amsterdam",
-      "region": "Europe",
-      "level": "Graduate",
-      "openingDate": "2026-07-13",
+      "location": "Hong Kong; Shanghai",
+      "region": "Asia",
+      "level": "Internship",
+      "openingDate": "2026-08-24",
       "status": "Open",
-      "applicationUrl": "https://www.jumptrading.com/hr/job?gh_jid=8008306",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "applicationUrl": "https://www.jumptrading.com/hr/job?gh_jid=8027922",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "jump-trading-campus-systems-engineer-full-time-europe",
+      "slug": "jump-trading-campus-quantitative-trader-intern-asia",
       "firstSeen": "2026-09-01"
     },
     {
@@ -7291,6 +7270,27 @@
       "firstSeen": "2026-09-01"
     },
     {
+      "id": "greenhouse-jumptrading-8008306",
+      "firm": "Jump Trading",
+      "role": "Campus Systems Engineer (Full-Time)",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Trading Tech",
+      "location": "Amsterdam",
+      "region": "Europe",
+      "level": "Graduate",
+      "openingDate": "2026-07-13",
+      "status": "Open",
+      "applicationUrl": "https://www.jumptrading.com/hr/job?gh_jid=8008306",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "jump-trading-campus-systems-engineer-full-time-europe",
+      "firstSeen": "2026-09-01"
+    },
+    {
       "id": "greenhouse-jumptrading-8027952",
       "firm": "Jump Trading",
       "role": "Campus Systems Engineer (Intern)",
@@ -7312,27 +7312,6 @@
       "firstSeen": "2026-09-01"
     },
     {
-      "id": "greenhouse-jumptrading-8000323",
-      "firm": "Jump Trading",
-      "role": "Campus Systems Engineer (Intern)",
-      "vertical": "Software Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Trading Tech",
-      "location": "London; Amsterdam",
-      "region": "Europe",
-      "level": "Internship",
-      "openingDate": "2026-07-13",
-      "status": "Open",
-      "applicationUrl": "https://www.jumptrading.com/hr/job?gh_jid=8000323",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "jump-trading-campus-systems-engineer-intern",
-      "firstSeen": "2026-09-01"
-    },
-    {
       "id": "greenhouse-jumptrading-8007788",
       "firm": "Jump Trading",
       "role": "Campus Systems Engineer (Intern)",
@@ -7351,6 +7330,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "jump-trading-campus-systems-engineer-intern-us",
+      "firstSeen": "2026-09-01"
+    },
+    {
+      "id": "greenhouse-jumptrading-8000323",
+      "firm": "Jump Trading",
+      "role": "Campus Systems Engineer (Intern)",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Trading Tech",
+      "location": "London; Amsterdam",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-07-13",
+      "status": "Open",
+      "applicationUrl": "https://www.jumptrading.com/hr/job?gh_jid=8000323",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "jump-trading-campus-systems-engineer-intern",
       "firstSeen": "2026-09-01"
     },
     {
@@ -8648,7 +8648,6 @@
       "location": "China, Beijing",
       "region": "Asia",
       "level": "Internship",
-      "openingDate": "2026-10-12",
       "status": "Open",
       "applicationUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/China-Beijing/Business-Development-Management-Intern---2027_JR2026580",
       "tags": [
@@ -8751,7 +8750,6 @@
       "location": "Taiwan, Hsinchu",
       "region": "Asia",
       "level": "Internship",
-      "openingDate": "2026-09-15",
       "status": "Open",
       "applicationUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Taiwan-Hsinchu/Physical-Design-Engineer--RDSS-Intern-_JR2025027",
       "recommendedPrepSlug": "software-engineering-interview-prep",
@@ -8792,7 +8790,6 @@
       "location": "Taiwan, Taipei",
       "region": "Asia",
       "level": "Internship",
-      "openingDate": "2026-09-16",
       "status": "Open",
       "applicationUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Taiwan-Taipei/Firmware-Application-Engineer--RDSS-Intern-_JR2024884",
       "recommendedPrepSlug": "software-engineering-interview-prep",
@@ -8813,7 +8810,6 @@
       "location": "Taiwan, Taipei",
       "region": "Asia",
       "level": "Internship",
-      "openingDate": "2026-10-08",
       "status": "Open",
       "applicationUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Taiwan-Taipei/Silicon-Validation-Engineer--RDSS-Intern-_JR2026767",
       "recommendedPrepSlug": "software-engineering-interview-prep",
@@ -8834,7 +8830,6 @@
       "location": "Taiwan, Taipei",
       "region": "Asia",
       "level": "Internship",
-      "openingDate": "2026-10-22",
       "status": "Open",
       "applicationUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Taiwan-Taipei/System-Software-Engineer---Base-OS--RDSS-Intern-_JR2025948",
       "recommendedPrepSlug": "software-engineering-interview-prep",
@@ -15998,27 +15993,6 @@
       "firstSeen": "2026-10-05"
     },
     {
-      "id": "workday-mastercard-R-287595-1",
-      "firm": "Mastercard",
-      "role": "Summer internship 2027 - Sales Analyst Intern– Riyadh, Saudi Arabia",
-      "vertical": "FinTech Sales",
-      "programmeType": "Summer Internship",
-      "tier": "Fintech",
-      "location": "Riyadh, Saudi Arabia",
-      "region": "Middle East",
-      "level": "Internship",
-      "closingDate": "2026-11-29",
-      "deadlineSource": "ledger",
-      "status": "Open",
-      "applicationUrl": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Riyadh-Saudi-Arabia/Product-Management-Intern--Summer-2027---Saudi-Arabia_R-287595-1",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "mastercard-summer-internship-2027-sales-analyst-intern-riyadh-saudi-arabia",
-      "firstSeen": "2026-10-28"
-    },
-    {
       "id": "workday-barclays-JR-0000124539",
       "firm": "Barclays",
       "role": "Banking Off Cycle Internship Programme 2027 Milan",
@@ -16450,7 +16424,6 @@
       "location": "Canary Wharf, 1 Churchill Place",
       "region": "UK",
       "level": "Internship",
-      "openingDate": "2026-10-16",
       "status": "Open",
       "applicationUrl": "https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays/job/Canary-Wharf-1-Churchill-Place/Client-Data-and-Engineering-Group-Summer-Internship-Programme-2027-London_JR-0000135782",
       "recommendedPrepSlug": "software-engineering-interview-prep",
@@ -17337,7 +17310,7 @@
       "region": "US",
       "level": "Experienced",
       "closingDate": "2026-12-04",
-      "deadlineSource": "workday-detail",
+      "deadlineSource": "ledger",
       "openingDate": "2026-11-23",
       "status": "Open",
       "applicationUrl": "https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays/job/New-York-745-7th-Avenue/Equity-Research-TMT-and-Media--AVP_JR-0000137813",
@@ -30845,27 +30818,6 @@
       "firstSeen": "2026-09-30"
     },
     {
-      "id": "greenhouse-schonfeld-8346891",
-      "firm": "Schonfeld",
-      "role": "2027 Software Engineering Intern",
-      "vertical": "Software Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Multi-Manager",
-      "location": "Hong Kong, Hong Kong",
-      "region": "Asia",
-      "level": "Internship",
-      "openingDate": "2026-11-11",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/schonfeld/jobs/8346891",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "schonfeld-2027-software-engineering-intern-asia",
-      "firstSeen": "2026-11-12"
-    },
-    {
       "id": "greenhouse-schonfeld-8356747",
       "firm": "Schonfeld",
       "role": "2027 Software Engineering Intern",
@@ -30884,6 +30836,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "schonfeld-2027-software-engineering-intern-2",
+      "firstSeen": "2026-11-12"
+    },
+    {
+      "id": "greenhouse-schonfeld-8346891",
+      "firm": "Schonfeld",
+      "role": "2027 Software Engineering Intern",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Multi-Manager",
+      "location": "Hong Kong, Hong Kong",
+      "region": "Asia",
+      "level": "Internship",
+      "openingDate": "2026-11-11",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/schonfeld/jobs/8346891",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "schonfeld-2027-software-engineering-intern-asia",
       "firstSeen": "2026-11-12"
     },
     {
@@ -35136,7 +35109,6 @@
       "location": "Poland, Gdansk",
       "region": "Europe",
       "level": "Internship",
-      "openingDate": "2026-10-07",
       "status": "Open",
       "applicationUrl": "https://intel.wd1.myworkdayjobs.com/External/job/Poland-Gdansk/Intern-C---Developer---Graphics-Compute-Driver--AI--HPC-_JR0287886",
       "recommendedPrepSlug": "ai-engineer-interview-prep",
@@ -35782,7 +35754,6 @@
       "location": "US, Oregon, Hillsboro",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-10-08",
       "status": "Open",
       "applicationUrl": "https://intel.wd1.myworkdayjobs.com/External/job/US-Oregon-Hillsboro/Software-Research-Engineering----PhD-Intern-_JR0287019",
       "recommendedPrepSlug": "ml-research-interview-prep",
@@ -37742,110 +37713,827 @@
       "firstSeen": "2026-11-23"
     },
     {
-      "id": "workday-accenture-R00375344",
+      "id": "workday-accenture-R00358147",
       "firm": "Accenture",
-      "role": "Accenture Spring Internship 2027, Digital Core",
+      "role": "Accenture Spring Internship 2027",
       "vertical": "Other",
       "programmeType": "Summer Internship",
       "tier": "Consulting",
-      "location": "Helsinki, Porkkalankatu 5, Finland",
+      "location": "Stockholm, Alstromergatan 12, Sweden",
       "region": "Europe",
       "level": "Internship",
-      "closingDate": "2026-12-11",
+      "closingDate": "2026-11-29",
       "deadlineSource": "ledger",
-      "openingDate": "2026-11-27",
+      "openingDate": "2026-09-25",
       "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Helsinki/Accenture-Spring-Internship-2027--Digital-Core_R00375344",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Stockholm/Accenture-Spring-Internship-2027_R00358147",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-accenture-spring-internship-2027-digital-core",
-      "firstSeen": "2026-11-27"
+      "slug": "accenture-accenture-spring-internship-2027",
+      "firstSeen": "2026-09-24"
     },
     {
-      "id": "workday-accenture-R00374229",
+      "id": "workday-accenture-R00354466",
       "firm": "Accenture",
-      "role": "Accenture Spring Internship 2027, Industry & Enterprise",
-      "vertical": "Other",
+      "role": "Digital transformation intern",
+      "vertical": "Consulting",
       "programmeType": "Summer Internship",
       "tier": "Consulting",
-      "location": "Helsinki, Porkkalankatu 5, Finland",
+      "location": "Milano, Via (Privata) Nino Bonnet 10, Italy",
       "region": "Europe",
       "level": "Internship",
-      "closingDate": "2026-12-11",
-      "deadlineSource": "ledger",
-      "openingDate": "2026-11-27",
+      "openingDate": "2026-09-04",
       "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Helsinki/Accenture-Spring-Internship-2027--Industry---Enterprise_R00374229",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Milano/Digital-transformation-intern_R00354466",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-accenture-spring-internship-2027-industry-and-enterprise",
-      "firstSeen": "2026-11-27"
+      "slug": "accenture-digital-transformation-intern",
+      "firstSeen": "2026-09-20"
     },
     {
-      "id": "workday-accenture-R00374838",
+      "id": "workday-accenture-R00369515",
       "firm": "Accenture",
-      "role": "Accenture Spring Internship 2027, Song",
-      "vertical": "Other",
+      "role": "Industrial Engineering Intern",
+      "vertical": "Software Engineering",
       "programmeType": "Summer Internship",
       "tier": "Consulting",
-      "location": "Helsinki, A46, Finland",
-      "region": "Europe",
+      "location": "Belen, La Ribera, Costa Rica",
+      "region": "Latin America",
       "level": "Internship",
-      "closingDate": "2026-12-11",
-      "deadlineSource": "ledger",
-      "openingDate": "2026-11-27",
+      "openingDate": "2026-11-17",
       "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Helsinki/Accenture-Spring-Internship-2027--Song_R00374838",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Belen/Software-Engineer-Intern_R00369515",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-accenture-spring-internship-2027-song",
-      "firstSeen": "2026-11-27"
+      "slug": "accenture-software-engineer-intern-us",
+      "firstSeen": "2026-11-07"
     },
     {
-      "id": "workday-accenture-R00368172",
+      "id": "workday-accenture-R00279783",
       "firm": "Accenture",
-      "role": "Manufacturing Execution Systems (MES) Manager | Apprentice.io",
+      "role": "Financial Services - Intern",
       "vertical": "Other",
-      "programmeType": "Graduate Programme",
+      "programmeType": "Summer Internship",
       "tier": "Consulting",
-      "location": "Boston, 888 Boylston, Corp, United States",
-      "region": "US",
-      "level": "Graduate",
+      "location": "Assago, Via del Mulino 11a, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-11-05",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Assago/Banking-and-Financial-Regulation-Intern_R00279783",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-financial-services-intern",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00279776",
+      "firm": "Accenture",
+      "role": "Business Analyst - Intern",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Milano, Via (Privata) Nino Bonnet 10, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-11-05",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Milano/Stage-in-area-Consulting_R00279776",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-business-analyst-intern",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00356463",
+      "firm": "Accenture",
+      "role": "Talent Transformation Analyst - Intern",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Milano, Via (Privata) Nino Bonnet 10, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-09-14",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Assago-Via-del-Mulino-11a/Talent-Transformation-Analyst---Intern_R00356463",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-talent-transformation-analyst-intern",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00356849",
+      "firm": "Accenture",
+      "role": "Finance Transformation Analyst - Intern",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Torino, Via Nizza 262 int. 57/59, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-09-15",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Assago-Via-del-Mulino-11a/Finance-Transformation-Analyst---Intern_R00356849",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-finance-transformation-analyst-intern",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00369378",
+      "firm": "Accenture",
+      "role": "Finance Transformation Analyst - Intern",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Milano, Via (Privata) Nino Bonnet 10, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-11-10",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Milano/Finance-Transformation-Analyst---Intern_R00369378",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-finance-transformation-analyst-intern-us",
+      "firstSeen": "2026-11-10"
+    },
+    {
+      "id": "workday-accenture-R00370248",
+      "firm": "Accenture",
+      "role": "Talent & Organization Analyst - Intern",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Milano, Via (Privata) Nino Bonnet 10, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-11-10",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Milano/Talent---Organization-Analyst---Intern_R00370248",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-talent-and-organization-analyst-intern",
+      "firstSeen": "2026-11-11"
+    },
+    {
+      "id": "workday-accenture-R00278795",
+      "firm": "Accenture",
+      "role": "Analista Junior Tecnico/Funzionale - Intern",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Assago, Via del Mulino 11a, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-11-19",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Assago/Analista-Junior-Tecnico-Funzionale---Ambito-Financial-Services_R00278795",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-analista-junior-tecnico-funzionale-intern",
+      "firstSeen": "2026-10-13"
+    },
+    {
+      "id": "workday-accenture-R00279819",
+      "firm": "Accenture",
+      "role": "Enterprise Performance Management Analyst - Intern",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Milano, Via (Privata) Nino Bonnet 10, Italy",
+      "region": "Europe",
+      "level": "Internship",
       "openingDate": "2026-11-11",
       "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Boston-888-Boylston-Corp/Manufacturing-Execution-Systems--MES--Manager---Apprenticeio_R00368172",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Milano/Stage-Digital-Finance-Transformation---Intelligent-Consulting-Hub_R00279819",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-manufacturing-execution-systems-mes-manager-apprentice-io",
-      "firstSeen": "2026-11-12"
+      "slug": "accenture-enterprise-performance-management-analyst-intern",
+      "firstSeen": "2026-11-13"
     },
     {
-      "id": "workday-accenture-R00367570",
+      "id": "workday-accenture-R00366533-1",
       "firm": "Accenture",
-      "role": "Apprentice.io MES Consultant",
+      "role": "Song Service - Advisory intern February 2027",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Amsterdam, Gustav Mahlerplein 90, Netherlands",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-10-27",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Amsterdam/Song-Service---Advisory-intern-February-2026_R00366533-1",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-song-service-advisory-intern-february-2027",
+      "firstSeen": "2026-10-28"
+    },
+    {
+      "id": "workday-accenture-14835658",
+      "firm": "Accenture",
+      "role": "Intern Human Resources Partner (HRP) – Mérida",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Merida, City 32, Mexico",
+      "region": "Latin America",
+      "level": "Internship",
+      "openingDate": "2026-11-03",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Merida/Intern-Human-Resources-Partner--HRP----Mrida_14835658",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-intern-human-resources-partner-hrp-m-rida",
+      "firstSeen": "2026-10-28"
+    },
+    {
+      "id": "workday-accenture-R00315414",
+      "firm": "Accenture",
+      "role": "Accenture Internship Opportunities (Human Resources Internship)",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Kuala Lumpur, Exchange 106, Malaysia",
+      "region": "Asia",
+      "level": "Internship",
+      "closingDate": "2027-01-29",
+      "deadlineSource": "ledger",
+      "openingDate": "2026-11-04",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Kuala-Lumpur/Accenture-Internship-Opportunities--Human-Resources-Internship-_R00315414",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-accenture-internship-opportunities-human-resources-internship",
+      "firstSeen": "2026-11-04"
+    },
+    {
+      "id": "workday-accenture-R00333132",
+      "firm": "Accenture",
+      "role": "Intellera Public Service Local - Digital Transformation Intern",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Milano, Via Gaetano de Castillia 23, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-11-05",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Milano-Via-Gaetano-de-Castillia-23/Intellera---Candidatura-Assessment-Day_R00333132",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-intellera-public-service-local-digital-transformation-intern",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00357681",
+      "firm": "Accenture",
+      "role": "Internship - Management Consulting Intern -Song Services - As of February 2027",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Brussels, Picard 11, Belgium",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-11-26",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Brussels/Internship---Management-Consulting-Intern--Song-Services---As-of-February-2027_R00357681",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-internship-management-consulting-intern-song-services-as-of-february-2027",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00355938",
+      "firm": "Accenture",
+      "role": "Internship – Technology Strategy and Transformation Intern – as of February 2027",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Brussels, Picard 11, Belgium",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-10-26",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Brussels/Internship---Technology-Strategy-and-Transformation-Intern---as-of-February-2027_R00355938",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-internship-technology-strategy-and-transformation-intern-as-of-february-2027",
+      "firstSeen": "2026-10-27"
+    },
+    {
+      "id": "workday-accenture-R00373532",
+      "firm": "Accenture",
+      "role": "Practica Comunicación Interna y Marca - ChangeMakers Internship Program - Ing comercial/Publicidad/comunicaciones",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Santiago, Andes, Chile",
+      "region": "Latin America",
+      "level": "Internship",
+      "openingDate": "2026-11-18",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Santiago/Practica-Comunicacin-Interna-y-Marca---ChangeMakers-Internship-Program---Ing-comercial-Publicidad-comunicaciones_R00373532",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-practica-comunicaci-n-interna-y-marca-changemakers-internship-program-ing-comercial-publicidad-comunicaciones",
+      "firstSeen": "2026-11-19"
+    },
+    {
+      "id": "workday-accenture-R00327505",
+      "firm": "Accenture",
+      "role": "Digital Engineering Internship",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Amsterdam, Gustav Mahlerplein 90, Netherlands",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-09-10",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Amsterdam/Supply-Chain---Engineering-Internship_R00327505",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-digital-engineering-internship",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00343384",
+      "firm": "Accenture",
+      "role": "Industrial Design Internship",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Eindhoven, Innovation Powerhouse, Netherlands",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-11-10",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Eindhoven/Internship---Industrial-Design-IX_R00343384",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-industrial-design-internship",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00350278-1",
+      "firm": "Accenture",
+      "role": "Technology Consulting Internship",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Prague, Visionary Bldg, Czechia",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-08-10",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Prague/Technology-Consulting-Internship_R00350278-1",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-technology-consulting-internship",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00355331",
+      "firm": "Accenture",
+      "role": "Cloud Transformation Internship",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Assago, Via del Mulino 11a, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-11-24",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Assago-Via-del-Mulino-11a/Cloud-Transformation-Internship_R00355331",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-cloud-transformation-internship",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00359291",
+      "firm": "Accenture",
+      "role": "Thesis Internship - Talent",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Amsterdam, Gustav Mahlerplein 90, Netherlands",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-10-27",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Amsterdam/Consulting-Intern_R00359291",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-consulting-intern",
+      "firstSeen": "2026-10-11"
+    },
+    {
+      "id": "workday-accenture-R00367736",
+      "firm": "Accenture",
+      "role": "Products Working Internship",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Amsterdam, Gustav Mahlerplein 90, Netherlands",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-11-24",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Amsterdam/Products-Working-Internship_R00367736",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-products-working-internship",
+      "firstSeen": "2026-10-28"
+    },
+    {
+      "id": "workday-accenture-R00290978-1",
+      "firm": "Accenture",
+      "role": "Capital Projects Internship",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Assago, Via del Mulino 11a, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-09-08",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Assago-Via-del-Mulino-11a/Industry-X---Capital-Projects-Internship_R00290978-1",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-capital-projects-internship",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00292740",
+      "firm": "Accenture",
+      "role": "Salesforce Analyst - Internship",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Roma, Via Sciangai 53, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-09-24",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Roma/Salesforce-Academy_R00292740",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-salesforce-analyst-internship",
+      "firstSeen": "2026-09-24"
+    },
+    {
+      "id": "workday-accenture-13727121-1",
+      "firm": "Accenture",
+      "role": "Innovation Analyst Internship",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Assago, Via del Mulino 11a, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-07-02",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Milano/Industry-X---Innovation-Analyst-Internship_13727121-1",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-innovation-analyst-internship",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00336967",
+      "firm": "Accenture",
+      "role": "Finance Transformation - Working Internship",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Amsterdam, Gustav Mahlerplein 90, Netherlands",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-06-19",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Amsterdam/Finance-Transformation---Working-Internship_R00336967",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-finance-transformation-working-internship",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00342490",
+      "firm": "Accenture",
+      "role": "Maritime Business Analyst Internship",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Assago, Via del Mulino 11a, Italy",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-07-10",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Assago-Via-del-Mulino-11a/Maritime-Internship_R00342490",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-maritime-business-analyst-internship",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00362744",
+      "firm": "Accenture",
+      "role": "Technology Resources Thesis Internship",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Amsterdam, Gustav Mahlerplein 90, Netherlands",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-10-16",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Amsterdam/Technology-Resources-Thesis-Internship_R00362744",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-technology-resources-thesis-internship",
+      "firstSeen": "2026-10-17"
+    },
+    {
+      "id": "workday-accenture-R00366491",
+      "firm": "Accenture",
+      "role": "Internship – Digital Product Strategy",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Amsterdam, Gustav Mahlerplein 90, Netherlands",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-10-27",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Amsterdam/Internship---Digital-Product-Strategy_R00366491",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-internship-digital-product-strategy",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "id": "workday-accenture-R00337268",
+      "firm": "Accenture",
+      "role": "Technology Graduate Programme - Lisbon",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Lisbon, Exeo Lumnia, Portugal",
+      "region": "Europe",
+      "level": "Graduate",
+      "closingDate": "2027-08-31",
+      "deadlineSource": "workday-detail",
+      "openingDate": "2026-06-19",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Lisbon/Technology-Graduate-Programme---Lisbon_R00337268",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-technology-graduate-programme-lisbon",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00337274",
+      "firm": "Accenture",
+      "role": "Technology Graduate Programme - Coimbra",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Coimbra, IPN, Portugal",
+      "region": "Europe",
+      "level": "Graduate",
+      "closingDate": "2027-08-31",
+      "deadlineSource": "workday-detail",
+      "openingDate": "2026-06-18",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Coimbra/Technology-Graduate-Programme---Coimbra_R00337274",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-technology-graduate-programme-coimbra",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00337269",
+      "firm": "Accenture",
+      "role": "Technology Graduate Programme - Braga",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Braga, Polo de Negocios de Braga, Portugal",
+      "region": "Europe",
+      "level": "Graduate",
+      "closingDate": "2027-08-31",
+      "deadlineSource": "workday-detail",
+      "openingDate": "2026-06-19",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Braga/Technology-Graduate-Programme---Braga_R00337269",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-technology-graduate-programme-braga",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00358073",
+      "firm": "Accenture",
+      "role": "Graduate & Junior Consulting Professionals",
       "vertical": "Consulting",
       "programmeType": "Graduate Programme",
       "tier": "Consulting",
-      "location": "Boston, 888 Boylston, Corp, United States",
-      "region": "US",
+      "location": "Stockholm, Alstromergatan 12, Sweden",
+      "region": "Europe",
       "level": "Graduate",
-      "openingDate": "2026-10-29",
+      "openingDate": "2026-09-24",
       "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Boston-888-Boylston-Corp/Apprenticeio-MES-Consultant_R00367570",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Stockholm/Graduate---Junior-Consulting-Professionals---Industry---Process-Consulting_R00358073",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-apprentice-io-mes-consultant",
-      "firstSeen": "2026-10-30"
+      "slug": "accenture-graduate-and-junior-consulting-professionals",
+      "firstSeen": "2026-09-24"
+    },
+    {
+      "id": "workday-accenture-R00358096-1",
+      "firm": "Accenture",
+      "role": "Graduate & Junior Strategy Professionals",
+      "vertical": "Consulting",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Stockholm, Radmansgatan 42, Sweden",
+      "region": "Europe",
+      "level": "Graduate",
+      "openingDate": "2026-10-02",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Stockholm/Graduate---Junior-Strategy-Professionals---Industry---Process-Strategy_R00358096-1",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-graduate-and-junior-strategy-professionals",
+      "firstSeen": "2026-09-24"
+    },
+    {
+      "id": "workday-accenture-R00336202",
+      "firm": "Accenture",
+      "role": "Graduate Analyst - Talent Advancement Program",
+      "vertical": "Other",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Jakarta, Wisma 46, Indonesia",
+      "region": "Asia",
+      "level": "Graduate",
+      "closingDate": "2027-08-31",
+      "deadlineSource": "workday-detail",
+      "openingDate": "2026-09-11",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Jakarta/Graduate-Analyst---Talent-Advancement-Program_R00336202",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-graduate-analyst-talent-advancement-program-us",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00341607",
+      "firm": "Accenture",
+      "role": "Technology Graduate Programme - French Speaker",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Coimbra, IPN, Portugal",
+      "region": "Europe",
+      "level": "Graduate",
+      "closingDate": "2027-01-31",
+      "deadlineSource": "workday-detail",
+      "openingDate": "2026-11-16",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Coimbra-IPN/Technology-Graduate-Programme---French-Speaker_R00341607",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-technology-graduate-programme-french-speaker",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00358899",
+      "firm": "Accenture",
+      "role": "Graduate & Junior AI & Data Professionals",
+      "vertical": "AI Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Stockholm, Alstromergatan 12, Sweden",
+      "region": "Europe",
+      "level": "Graduate",
+      "openingDate": "2026-09-24",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Stockholm/Graduate---Junior-AI---Data-Professionals_R00358899",
+      "recommendedPrepSlug": "ai-engineer-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-graduate-and-junior-ai-and-data-professionals",
+      "firstSeen": "2026-09-24"
+    },
+    {
+      "id": "workday-accenture-R00369211",
+      "firm": "Accenture",
+      "role": "Data & AI Graduate Programme '27",
+      "vertical": "AI Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Lisbon, Santos 37, Portugal",
+      "region": "Europe",
+      "level": "Graduate",
+      "openingDate": "2026-11-06",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Lisbon/Data---AI-Graduate-Programme--27_R00369211",
+      "recommendedPrepSlug": "ai-engineer-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-data-and-ai-graduate-programme-27",
+      "firstSeen": "2026-11-07"
     },
     {
       "id": "workday-accenture-R00372105",
@@ -37867,6 +38555,26 @@
       "lastConfirmedAt": "2026-11-28",
       "slug": "accenture-graduate-2027-supply-chain-and-engineering",
       "firstSeen": "2026-11-13"
+    },
+    {
+      "id": "workday-accenture-R00235221",
+      "firm": "Accenture",
+      "role": "Graduate Analyst - Talent Advancement Program",
+      "vertical": "Other",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Singapore, Raffles City Tower",
+      "region": "Asia",
+      "level": "Graduate",
+      "openingDate": "2026-07-22",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Singapore/Graduate-Technology-Analyst---Talent-Advancement-Program-2025_R00235221",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-graduate-analyst-talent-advancement-program",
+      "firstSeen": "2026-09-20"
     },
     {
       "id": "workday-accenture-R00349345",
@@ -37891,26 +38599,6 @@
       "firstSeen": "2026-09-20"
     },
     {
-      "id": "workday-accenture-R00375083",
-      "firm": "Accenture",
-      "role": "Trust & Safety New Associate (Bahasa Melayu Speaker) | Fresh Graduates Welcome",
-      "vertical": "Other",
-      "programmeType": "Graduate Programme",
-      "tier": "Consulting",
-      "location": "Kuala Lumpur, Vertical Corp. Tower B, Malaysia",
-      "region": "Asia",
-      "level": "Graduate",
-      "openingDate": "2026-11-27",
-      "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Kuala-Lumpur-Vertical-Corp-Tower-B/Trust---Safety-New-Associate--Bahasa-Melayu-Speaker----Fresh-Graduates-Welcome_R00375083",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-trust-and-safety-new-associate-bahasa-melayu-speaker-fresh-graduates-welcome",
-      "firstSeen": "2026-11-27"
-    },
-    {
       "id": "workday-accenture-R00372802",
       "firm": "Accenture",
       "role": "Graduate Sales Analyst - Sales Development Program",
@@ -37933,24 +38621,339 @@
       "firstSeen": "2026-11-18"
     },
     {
-      "id": "workday-accenture-R00349987",
+      "id": "workday-accenture-R00236260",
       "firm": "Accenture",
-      "role": "Bli med på vårt Summer Internship 2027 i Design!",
-      "vertical": "Other",
-      "programmeType": "Summer Internship",
+      "role": "Strategy & Consulting - Fresh Graduates",
+      "vertical": "Consulting",
+      "programmeType": "Graduate Programme",
       "tier": "Consulting",
-      "location": "Oslo, Radhusgata 27, Norway",
-      "region": "Europe",
-      "level": "Internship",
-      "openingDate": "2026-11-23",
+      "location": "Kuala Lumpur, Exchange 106, Malaysia",
+      "region": "Asia",
+      "level": "Graduate",
+      "openingDate": "2026-09-08",
       "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Oslo/Bli-med-p-vrt-Summer-Internship-2027-i-Design-_R00349987",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Kuala-Lumpur/S-C-Global-Network-Fresh-Graduates_R00236260",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-bli-med-p-v-rt-summer-internship-2027-i-design",
-      "firstSeen": "2026-11-28"
+      "slug": "accenture-strategy-and-consulting-fresh-graduates",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00332478",
+      "firm": "Accenture",
+      "role": "Junior .NET Developer - Fresh Graduates",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Ebene, Nex Tower, Mauritius",
+      "region": "US",
+      "level": "Graduate",
+      "openingDate": "2026-11-17",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Ebene/Junior-NET-Developer---Fresh-Graduates_R00332478",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-junior-net-developer-fresh-graduates",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00337282",
+      "firm": "Accenture",
+      "role": "Technology Graduate Programme - All engineering degrees (Coimbra)",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Coimbra, IPN, Portugal",
+      "region": "Europe",
+      "level": "Graduate",
+      "closingDate": "2027-08-31",
+      "deadlineSource": "workday-detail",
+      "openingDate": "2026-06-18",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Coimbra/Technology-Graduate-Programme---All-engineering-degrees--Coimbra-_R00337282",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-technology-graduate-programme-all-engineering-degrees-coimbra",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00337277",
+      "firm": "Accenture",
+      "role": "Technology Graduate Programme - All engineering degrees (Braga)",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Braga, Polo de Negocios de Braga, Portugal",
+      "region": "Europe",
+      "level": "Graduate",
+      "closingDate": "2027-08-31",
+      "deadlineSource": "workday-detail",
+      "openingDate": "2026-06-18",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Braga/Technology-Graduate-Programme---All-engineering-degrees--Braga-_R00337277",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-technology-graduate-programme-all-engineering-degrees-braga",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00337270",
+      "firm": "Accenture",
+      "role": "Technology Graduate Programme - All engineering degrees (Lisboa)",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Lisbon, Exeo Lumnia, Portugal",
+      "region": "Europe",
+      "level": "Graduate",
+      "closingDate": "2027-08-31",
+      "deadlineSource": "workday-detail",
+      "openingDate": "2026-06-19",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Lisbon/Technology-Graduate-Programme---All-engineering-degrees--Lisboa-_R00337270",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-technology-graduate-programme-all-engineering-degrees-lisboa",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00366631-1",
+      "firm": "Accenture",
+      "role": "Junior Strategy Consultant Banking (Graduate, all genders)",
+      "vertical": "Consulting",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Kronberg, Campus Kronberg 1, Germany",
+      "region": "Europe",
+      "level": "Graduate",
+      "openingDate": "2026-10-28",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Kronberg-Campus-Kronberg-1/Junior-Strategy-Consultant-Banking--Graduate--all-genders-_R00366631-1",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-junior-strategy-consultant-banking-graduate-all-genders",
+      "firstSeen": "2026-10-29"
+    },
+    {
+      "id": "workday-accenture-R00356187-1",
+      "firm": "Accenture",
+      "role": "Customer Service - Korean speaking (Fresh Graduates Welcome)",
+      "vertical": "Other",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Bangkok, Sathorn Prime Tower, Thailand",
+      "region": "Asia",
+      "level": "Graduate",
+      "openingDate": "2026-09-11",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Bangkok-Sathorn-Prime-Tower/Customer-Service---Korean-speaking--Welcome-fresh-grad-_R00356187-1",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-customer-service-korean-speaking-fresh-graduates-welcome",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00356184",
+      "firm": "Accenture",
+      "role": "Customer Service Associate - Japanese Speaking (Fresh Graduates Welcome)",
+      "vertical": "Other",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Bangkok, Sathorn Prime Tower, Thailand",
+      "region": "Asia",
+      "level": "Graduate",
+      "openingDate": "2026-09-11",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Bangkok/Customer-Service-Associate---Japanese-Speaking--Fresh-Graduates-Welcome-_R00356184",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-customer-service-associate-japanese-speaking-fresh-graduates-welcome",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00144534",
+      "firm": "Accenture",
+      "role": "Software Engineering New Associate (Fresh Diploma Graduate Program)",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Singapore, Raffles City Tower",
+      "region": "Asia",
+      "level": "Graduate",
+      "openingDate": "2025-03-11",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Singapore/Software-Engineering-New-Associate--Fresh-Diploma-Graduate-Program-_R00144534",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-software-engineering-new-associate-fresh-diploma-graduate-program",
+      "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00235738",
+      "firm": "Accenture",
+      "role": "Software Engineering New Associate (Fresh Diploma Graduate Program)",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Singapore, Raffles City Tower",
+      "region": "Asia",
+      "level": "Graduate",
+      "closingDate": "2027-12-31",
+      "deadlineSource": "workday-detail",
+      "openingDate": "2026-10-12",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Singapore/Software-Engineering-New-Associate--Fresh-Diploma-Graduate-Program-_R00235738",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-software-engineering-new-associate-fresh-diploma-graduate-program-2",
+      "firstSeen": "2026-10-12"
+    },
+    {
+      "id": "workday-accenture-R00375083",
+      "firm": "Accenture",
+      "role": "Trust & Safety New Associate (Bahasa Melayu Speaker) | Fresh Graduates Welcome",
+      "vertical": "Other",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Kuala Lumpur, Vertical Corp. Tower B, Malaysia",
+      "region": "Asia",
+      "level": "Graduate",
+      "openingDate": "2026-11-27",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Kuala-Lumpur-Vertical-Corp-Tower-B/Trust---Safety-New-Associate--Bahasa-Melayu-Speaker----Fresh-Graduates-Welcome_R00375083",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-trust-and-safety-new-associate-bahasa-melayu-speaker-fresh-graduates-welcome",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "id": "workday-accenture-R00369724",
+      "firm": "Accenture",
+      "role": "Capital Market Operation Analyst (Japanese & Mandarin Speaking) - Open to Fresh Graduates",
+      "vertical": "Other",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Subang Jaya, The Pinnacle, Malaysia",
+      "region": "Asia",
+      "level": "Graduate",
+      "openingDate": "2026-11-06",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Subang-Jaya-The-Pinnacle/Capital-Market-Operation-Analyst--Japanese---Mandarin-Speaking----Open-to-Fresh-Graduates_R00369724",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-capital-market-operation-analyst-japanese-and-mandarin-speaking-open-to-fresh-graduates",
+      "firstSeen": "2026-11-06"
+    },
+    {
+      "id": "workday-accenture-R00369722",
+      "firm": "Accenture",
+      "role": "Digital Content Reviewer (Mandarin with Hakka Dialect Support) | Fresh Graduates Welcome",
+      "vertical": "Other",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Kuala Lumpur, Vertical Corp. Tower B, Malaysia",
+      "region": "Asia",
+      "level": "Graduate",
+      "openingDate": "2026-11-06",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Kuala-Lumpur/Digital-Content-Reviewer--Mandarin-with-Hakka-Dialect-Support----Fresh-Graduates-Welcome_R00369722",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-digital-content-reviewer-mandarin-with-hakka-dialect-support-fresh-graduates-welcome",
+      "firstSeen": "2026-11-06"
+    },
+    {
+      "id": "workday-accenture-R00343169",
+      "firm": "Accenture",
+      "role": "Entry Level Technology - for MANILA Recruitment Hub applications only",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Taguig, Uptown Bonifacio Tower 2, Philippines",
+      "region": "Asia",
+      "level": "Graduate",
+      "openingDate": "2026-10-06",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Manila/Entry-Level-Technology---for-MANILA-Recruitment-Hub-applications-only_R00343169",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-entry-level-technology-for-manila-recruitment-hub-applications-only",
+      "firstSeen": "2026-10-13"
+    },
+    {
+      "id": "workday-accenture-R00357960",
+      "firm": "Accenture",
+      "role": "Client Financial Management Summer Analyst - Morristown- NAELFY27",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Morristown, 1 Speedwell Ave, Corp, United States",
+      "region": "US",
+      "level": "Internship",
+      "openingDate": "2026-10-21",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Morristown-1-Speedwell-Ave-Corp/Client-Financial-Management-Summer-Analyst---Morristown--NAELFY27_R00357960",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-client-financial-management-summer-analyst-morristown-naelfy27",
+      "firstSeen": "2026-10-22"
+    },
+    {
+      "id": "workday-accenture-R00357966",
+      "firm": "Accenture",
+      "role": "Client Transaction Services Summer Analyst - Dallas - NAELFY27",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Dallas, 5205 N OConnor Las Colinas, Corp, United States",
+      "region": "US",
+      "level": "Internship",
+      "openingDate": "2026-11-12",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Dallas-5205-N-OConnor-Las-Colinas-Corp/Client-Transaction-Services-Summer-Analyst---Dallas---NAELFY27_R00357966",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-client-transaction-services-summer-analyst-dallas-naelfy27",
+      "firstSeen": "2026-11-12"
     },
     {
       "id": "workday-accenture-R00362198",
@@ -37994,26 +38997,6 @@
       "lastConfirmedAt": "2026-11-28",
       "slug": "accenture-entry-level-technology-summer-analyst-various-locations-naelfy27",
       "firstSeen": "2026-09-20"
-    },
-    {
-      "id": "workday-accenture-R00357966",
-      "firm": "Accenture",
-      "role": "Client Transaction Services Summer Analyst - Dallas - NAELFY27",
-      "vertical": "Other",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "Dallas, 5205 N OConnor Las Colinas, Corp, United States",
-      "region": "US",
-      "level": "Internship",
-      "openingDate": "2026-11-12",
-      "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Dallas-5205-N-OConnor-Las-Colinas-Corp/Client-Transaction-Services-Summer-Analyst---Dallas---NAELFY27_R00357966",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-client-transaction-services-summer-analyst-dallas-naelfy27",
-      "firstSeen": "2026-11-12"
     },
     {
       "id": "workday-accenture-R00371377",
@@ -38101,26 +39084,6 @@
       "firstSeen": "2026-10-29"
     },
     {
-      "id": "workday-accenture-R00357960",
-      "firm": "Accenture",
-      "role": "Client Financial Management Summer Analyst - Morristown- NAELFY27",
-      "vertical": "Other",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "Morristown, 1 Speedwell Ave, Corp, United States",
-      "region": "US",
-      "level": "Internship",
-      "openingDate": "2026-10-21",
-      "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Morristown-1-Speedwell-Ave-Corp/Client-Financial-Management-Summer-Analyst---Morristown--NAELFY27_R00357960",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-client-financial-management-summer-analyst-morristown-naelfy27",
-      "firstSeen": "2026-10-22"
-    },
-    {
       "id": "workday-accenture-R00356105",
       "firm": "Accenture",
       "role": "Entry Level Supply Chain and Engineering - Joshua Tree Group Process Excellence Summer Analyst - Houston - NAELFY27",
@@ -38140,6 +39103,66 @@
       "lastConfirmedAt": "2026-11-28",
       "slug": "accenture-entry-level-supply-chain-and-engineering-joshua-tree-group-process-excellence-summer-analyst-houston-naelfy27",
       "firstSeen": "2026-09-20"
+    },
+    {
+      "id": "workday-accenture-R00361148",
+      "firm": "Accenture",
+      "role": "Strategy Summer Consultant - MBA Internship - NAELFY27",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "New York, One Manhattan West, Corp, United States",
+      "region": "US",
+      "level": "Internship",
+      "openingDate": "2026-10-05",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/NY---New-York/Strategy-Summer-Consultant---MBA-Internship---NAELFY27_R00361148",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-strategy-summer-consultant-mba-internship-naelfy27",
+      "firstSeen": "2026-10-03"
+    },
+    {
+      "id": "workday-accenture-R00367570",
+      "firm": "Accenture",
+      "role": "Apprentice.io MES Consultant",
+      "vertical": "Consulting",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Boston, 888 Boylston, Corp, United States",
+      "region": "US",
+      "level": "Graduate",
+      "openingDate": "2026-10-29",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Boston-888-Boylston-Corp/Apprenticeio-MES-Consultant_R00367570",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-apprentice-io-mes-consultant",
+      "firstSeen": "2026-10-30"
+    },
+    {
+      "id": "workday-accenture-R00370494",
+      "firm": "Accenture",
+      "role": "Song Apprenticeship Program NAELFY27",
+      "vertical": "Other",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Toronto, 40 King St W., Corp, Canada",
+      "region": "Canada",
+      "level": "Graduate",
+      "openingDate": "2026-11-11",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Toronto-40-King-St-W-Corp/Song-Apprenticeship-Program-NAELFY27_R00370494",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-song-apprenticeship-program-naelfy27",
+      "firstSeen": "2026-11-11"
     },
     {
       "id": "workday-accenture-R00362767",
@@ -38163,44 +39186,24 @@
       "firstSeen": "2026-10-13"
     },
     {
-      "id": "workday-accenture-R00372583",
+      "id": "workday-accenture-R00368172",
       "firm": "Accenture",
-      "role": "Internship in Corporate Citizenship & Inclusion & Diversity",
-      "vertical": "Other",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "Brussels, Picard 11, Belgium",
-      "region": "Europe",
-      "level": "Internship",
-      "openingDate": "2026-11-16",
-      "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Brussels/Internship-in-Corporate-Citizenship---Inclusion---Diversity_R00372583",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-internship-in-corporate-citizenship-and-inclusion-and-diversity",
-      "firstSeen": "2026-11-16"
-    },
-    {
-      "id": "workday-accenture-R00370494",
-      "firm": "Accenture",
-      "role": "Song Apprenticeship Program NAELFY27",
+      "role": "Manufacturing Execution Systems (MES) Manager | Apprentice.io",
       "vertical": "Other",
       "programmeType": "Graduate Programme",
       "tier": "Consulting",
-      "location": "Toronto, 40 King St W., Corp, Canada",
-      "region": "Canada",
+      "location": "Boston, 888 Boylston, Corp, United States",
+      "region": "US",
       "level": "Graduate",
       "openingDate": "2026-11-11",
       "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Toronto-40-King-St-W-Corp/Song-Apprenticeship-Program-NAELFY27_R00370494",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Boston-888-Boylston-Corp/Manufacturing-Execution-Systems--MES--Manager---Apprenticeio_R00368172",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-song-apprenticeship-program-naelfy27",
-      "firstSeen": "2026-11-11"
+      "slug": "accenture-manufacturing-execution-systems-mes-manager-apprentice-io",
+      "firstSeen": "2026-11-12"
     },
     {
       "id": "workday-accenture-R00364621",
@@ -38224,6 +39227,26 @@
       "firstSeen": "2026-10-16"
     },
     {
+      "id": "workday-accenture-R00353462",
+      "firm": "Accenture",
+      "role": "Apprenticeship as IT Specialist EFZ, Application Development (all genders)",
+      "vertical": "Other",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Zurich, Sihlstrasse 34, Switzerland",
+      "region": "Europe",
+      "level": "Graduate",
+      "openingDate": "2026-08-31",
+      "status": "Open",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Zurich-Sihlstrasse-34/Apprenticeship-as-IT-Specialist-EFZ--Application-Development--all-genders-_R00353462",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "accenture-apprenticeship-as-it-specialist-efz-application-development-all-genders",
+      "firstSeen": "2026-09-20"
+    },
+    {
       "id": "workday-accenture-R00362259",
       "firm": "Accenture",
       "role": "Accenture Apprenticeship Program | HR, IT & Finance (UAE Nationals Only) | Dubai Office",
@@ -38244,24 +39267,24 @@
       "firstSeen": "2026-10-11"
     },
     {
-      "id": "workday-accenture-R00353462",
+      "id": "workday-accenture-R00372583",
       "firm": "Accenture",
-      "role": "Apprenticeship as IT Specialist EFZ, Application Development (all genders)",
+      "role": "Internship in Corporate Citizenship & Inclusion & Diversity",
       "vertical": "Other",
-      "programmeType": "Graduate Programme",
+      "programmeType": "Summer Internship",
       "tier": "Consulting",
-      "location": "Zurich, Sihlstrasse 34, Switzerland",
+      "location": "Brussels, Picard 11, Belgium",
       "region": "Europe",
-      "level": "Graduate",
-      "openingDate": "2026-08-31",
+      "level": "Internship",
+      "openingDate": "2026-11-16",
       "status": "Open",
-      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Zurich-Sihlstrasse-34/Apprenticeship-as-IT-Specialist-EFZ--Application-Development--all-genders-_R00353462",
+      "applicationUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Brussels/Internship-in-Corporate-Citizenship---Inclusion---Diversity_R00372583",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "accenture-apprenticeship-as-it-specialist-efz-application-development-all-genders",
-      "firstSeen": "2026-09-20"
+      "slug": "accenture-internship-in-corporate-citizenship-and-inclusion-and-diversity",
+      "firstSeen": "2026-11-16"
     },
     {
       "id": "workday-guidehouse-43498",
@@ -38323,26 +39346,6 @@
       "firstSeen": "2026-11-16"
     },
     {
-      "id": "greenhouse-addepar1-8756273002",
-      "firm": "Addepar",
-      "role": "AddeGrad Program (2027) - Client Solutions Analyst",
-      "vertical": "Other",
-      "programmeType": "Graduate Programme",
-      "tier": "Fintech",
-      "location": "Edinburgh, UK",
-      "region": "UK",
-      "level": "Graduate",
-      "openingDate": "2026-10-01",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/addepar1/jobs/8756273002",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "addepar-addegrad-program-2027-client-solutions-analyst",
-      "firstSeen": "2026-10-23"
-    },
-    {
       "id": "greenhouse-addepar1-8815241002",
       "firm": "Addepar",
       "role": "AddeGrad Program (2027) - Client Solutions Analyst",
@@ -38360,6 +39363,26 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "addepar-addegrad-program-2027-client-solutions-analyst-us",
+      "firstSeen": "2026-10-23"
+    },
+    {
+      "id": "greenhouse-addepar1-8756273002",
+      "firm": "Addepar",
+      "role": "AddeGrad Program (2027) - Client Solutions Analyst",
+      "vertical": "Other",
+      "programmeType": "Graduate Programme",
+      "tier": "Fintech",
+      "location": "Edinburgh, UK",
+      "region": "UK",
+      "level": "Graduate",
+      "openingDate": "2026-10-01",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/addepar1/jobs/8756273002",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "addepar-addegrad-program-2027-client-solutions-analyst",
       "firstSeen": "2026-10-23"
     },
     {
@@ -38905,26 +39928,6 @@
       "firstSeen": "2026-10-23"
     },
     {
-      "id": "greenhouse-drweng-7957756",
-      "firm": "DRW",
-      "role": "Quantitative Research Intern",
-      "vertical": "Quant",
-      "programmeType": "Summer Internship",
-      "tier": "Trading Tech",
-      "location": "London",
-      "region": "UK",
-      "level": "Internship",
-      "openingDate": "2026-07-13",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/drweng/jobs/7957756",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "drw-quantitative-research-intern-uk",
-      "firstSeen": "2026-10-23"
-    },
-    {
       "id": "greenhouse-drweng-7818540",
       "firm": "DRW",
       "role": "Quantitative Research Intern",
@@ -38942,6 +39945,26 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "drw-quantitative-research-intern",
+      "firstSeen": "2026-10-23"
+    },
+    {
+      "id": "greenhouse-drweng-7957756",
+      "firm": "DRW",
+      "role": "Quantitative Research Intern",
+      "vertical": "Quant",
+      "programmeType": "Summer Internship",
+      "tier": "Trading Tech",
+      "location": "London",
+      "region": "UK",
+      "level": "Internship",
+      "openingDate": "2026-07-13",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/drweng/jobs/7957756",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "drw-quantitative-research-intern-uk",
       "firstSeen": "2026-10-23"
     },
     {
@@ -38965,26 +39988,6 @@
       "firstSeen": "2026-10-23"
     },
     {
-      "id": "greenhouse-drweng-7668776",
-      "firm": "DRW",
-      "role": "Quantitative Trading Analyst Intern",
-      "vertical": "Quant",
-      "programmeType": "Summer Internship",
-      "tier": "Trading Tech",
-      "location": "Chicago, Illinois",
-      "region": "US",
-      "level": "Internship",
-      "openingDate": "2026-07-13",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/drweng/jobs/7668776",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "drw-quantitative-trading-analyst-intern",
-      "firstSeen": "2026-10-23"
-    },
-    {
       "id": "greenhouse-drweng-7957243",
       "firm": "DRW",
       "role": "Quantitative Trading Analyst Intern",
@@ -39005,24 +40008,23 @@
       "firstSeen": "2026-10-23"
     },
     {
-      "id": "greenhouse-drweng-7942281",
+      "id": "greenhouse-drweng-7668776",
       "firm": "DRW",
-      "role": "Software Developer Intern",
-      "vertical": "Software Engineering",
+      "role": "Quantitative Trading Analyst Intern",
+      "vertical": "Quant",
       "programmeType": "Summer Internship",
       "tier": "Trading Tech",
-      "location": "London",
-      "region": "UK",
+      "location": "Chicago, Illinois",
+      "region": "US",
       "level": "Internship",
       "openingDate": "2026-07-13",
       "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/drweng/jobs/7942281",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "applicationUrl": "https://job-boards.greenhouse.io/drweng/jobs/7668776",
       "tags": [
         "Auto-sourced"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "drw-software-developer-intern",
+      "slug": "drw-quantitative-trading-analyst-intern",
       "firstSeen": "2026-10-23"
     },
     {
@@ -39044,6 +40046,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "drw-software-developer-intern-europe",
+      "firstSeen": "2026-10-23"
+    },
+    {
+      "id": "greenhouse-drweng-7942281",
+      "firm": "DRW",
+      "role": "Software Developer Intern",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Trading Tech",
+      "location": "London",
+      "region": "UK",
+      "level": "Internship",
+      "openingDate": "2026-07-13",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/drweng/jobs/7942281",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "drw-software-developer-intern",
       "firstSeen": "2026-10-23"
     },
     {
@@ -40411,26 +41434,6 @@
       "firstSeen": "2026-10-23"
     },
     {
-      "id": "greenhouse-wehrtyou-8212181",
-      "firm": "Hudson River Trading",
-      "role": "Campus Recruiter",
-      "vertical": "Other",
-      "programmeType": "Graduate Programme",
-      "tier": "Trading Tech",
-      "location": "Austin, TX, United States; Chicago, Illinois, United States; New York, NY, United States",
-      "region": "US",
-      "level": "Graduate",
-      "openingDate": "2026-09-17",
-      "status": "Open",
-      "applicationUrl": "https://www.hudsonrivertrading.com/careers/job/?gh_jid=8212181",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "hudson-river-trading-campus-recruiter-us",
-      "firstSeen": "2026-10-23"
-    },
-    {
       "id": "greenhouse-wehrtyou-8179032",
       "firm": "Hudson River Trading",
       "role": "Campus Recruiter",
@@ -40448,6 +41451,26 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "hudson-river-trading-campus-recruiter-uk",
+      "firstSeen": "2026-10-23"
+    },
+    {
+      "id": "greenhouse-wehrtyou-8212181",
+      "firm": "Hudson River Trading",
+      "role": "Campus Recruiter",
+      "vertical": "Other",
+      "programmeType": "Graduate Programme",
+      "tier": "Trading Tech",
+      "location": "Austin, TX, United States; Chicago, Illinois, United States; New York, NY, United States",
+      "region": "US",
+      "level": "Graduate",
+      "openingDate": "2026-09-17",
+      "status": "Open",
+      "applicationUrl": "https://www.hudsonrivertrading.com/careers/job/?gh_jid=8212181",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "hudson-river-trading-campus-recruiter-us",
       "firstSeen": "2026-10-23"
     },
     {
@@ -41313,7 +42336,6 @@
       "location": "London",
       "region": "UK",
       "level": "Internship",
-      "openingDate": "2026-08-26",
       "status": "Open",
       "applicationUrl": "https://mufgub.wd3.myworkdayjobs.com/MUFG-Careers/job/London/XMLNAME-2027-MUFG-Insight-Event---Breaking-Barriers--Social-Mobility-Insight-Day--in-person-_10078593-WD-1",
       "tags": [
@@ -42282,26 +43304,6 @@
       "firstSeen": "2026-10-23"
     },
     {
-      "id": "greenhouse-optiverus-8451763002",
-      "firm": "Optiver",
-      "role": "Graduate Quantitative Researcher, PhD (2027 Start)",
-      "vertical": "Quant",
-      "programmeType": "Graduate Programme",
-      "tier": "Trading Tech",
-      "location": "Austin, Texas, United States",
-      "region": "US",
-      "level": "Graduate",
-      "openingDate": "2026-07-01",
-      "status": "Open",
-      "applicationUrl": "https://www.optiver.com/join-us/jobs/8451763002/?gh_jid=8451763002",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "optiver-graduate-quantitative-researcher-phd-2027-start-us",
-      "firstSeen": "2026-10-23"
-    },
-    {
       "id": "greenhouse-optiverus-8451762002",
       "firm": "Optiver",
       "role": "Graduate Quantitative Researcher, PhD (2027 Start)",
@@ -42319,6 +43321,26 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "optiver-graduate-quantitative-researcher-phd-2027-start",
+      "firstSeen": "2026-10-23"
+    },
+    {
+      "id": "greenhouse-optiverus-8451763002",
+      "firm": "Optiver",
+      "role": "Graduate Quantitative Researcher, PhD (2027 Start)",
+      "vertical": "Quant",
+      "programmeType": "Graduate Programme",
+      "tier": "Trading Tech",
+      "location": "Austin, Texas, United States",
+      "region": "US",
+      "level": "Graduate",
+      "openingDate": "2026-07-01",
+      "status": "Open",
+      "applicationUrl": "https://www.optiver.com/join-us/jobs/8451763002/?gh_jid=8451763002",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "optiver-graduate-quantitative-researcher-phd-2027-start-us",
       "firstSeen": "2026-10-23"
     },
     {
@@ -42462,27 +43484,6 @@
       "firstSeen": "2026-10-23"
     },
     {
-      "id": "greenhouse-optiverus-8713409002",
-      "firm": "Optiver",
-      "role": "Software Engineer Internship (2027 Start)",
-      "vertical": "Software Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Trading Tech",
-      "location": "Amsterdam, North Holland, Netherlands",
-      "region": "Europe",
-      "level": "Internship",
-      "openingDate": "2026-08-17",
-      "status": "Open",
-      "applicationUrl": "https://www.optiver.com/join-us/jobs/8713409002/?gh_jid=8713409002",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "optiver-software-engineer-internship-2027-start",
-      "firstSeen": "2026-10-23"
-    },
-    {
       "id": "greenhouse-optiverus-8713435002",
       "firm": "Optiver",
       "role": "Software Engineer Internship (2027 Start)",
@@ -42501,6 +43502,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "optiver-software-engineer-internship-2027-start-uk",
+      "firstSeen": "2026-10-23"
+    },
+    {
+      "id": "greenhouse-optiverus-8713409002",
+      "firm": "Optiver",
+      "role": "Software Engineer Internship (2027 Start)",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Trading Tech",
+      "location": "Amsterdam, North Holland, Netherlands",
+      "region": "Europe",
+      "level": "Internship",
+      "openingDate": "2026-08-17",
+      "status": "Open",
+      "applicationUrl": "https://www.optiver.com/join-us/jobs/8713409002/?gh_jid=8713409002",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "optiver-software-engineer-internship-2027-start",
       "firstSeen": "2026-10-23"
     },
     {
@@ -44164,7 +45186,6 @@
       "location": "Luxembourg City, Luxembourg",
       "region": "Europe",
       "level": "Internship",
-      "openingDate": "2026-03-24",
       "status": "Open",
       "applicationUrl": "https://pru.wd5.myworkdayjobs.com/Careers/job/Luxembourg-City-Luxembourg/PGIM---Intern--Fund-Legal-and-Governance--f-m-d--Based-in-Luxembourg_R-124041-1",
       "tags": [
@@ -44666,7 +45687,7 @@
       "region": "Asia",
       "level": "Graduate",
       "closingDate": "2026-12-03",
-      "deadlineSource": "workday-detail",
+      "deadlineSource": "ledger",
       "openingDate": "2026-11-28",
       "status": "Open",
       "applicationUrl": "https://spgi.wd5.myworkdayjobs.com/SPGI_Careers/job/Gurugram-Haryana/Apprentice--Client-Support_332888-1",
@@ -44720,27 +45741,6 @@
       "firstSeen": "2026-10-23"
     },
     {
-      "id": "greenhouse-scaleai-4730834005",
-      "firm": "Scale AI",
-      "role": "Software Engineering Intern (Summer 2027)",
-      "vertical": "Software Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "AI Lab",
-      "location": "Doha, Qatar",
-      "region": "Middle East",
-      "level": "Internship",
-      "openingDate": "2026-09-14",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4730834005",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "scale-ai-software-engineering-intern-summer-2027",
-      "firstSeen": "2026-10-23"
-    },
-    {
       "id": "greenhouse-scaleai-4730845005",
       "firm": "Scale AI",
       "role": "Software Engineering Intern (Summer 2027)",
@@ -44759,6 +45759,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "scale-ai-software-engineering-intern-summer-2027-us",
+      "firstSeen": "2026-10-23"
+    },
+    {
+      "id": "greenhouse-scaleai-4730834005",
+      "firm": "Scale AI",
+      "role": "Software Engineering Intern (Summer 2027)",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "AI Lab",
+      "location": "Doha, Qatar",
+      "region": "Middle East",
+      "level": "Internship",
+      "openingDate": "2026-09-14",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4730834005",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "scale-ai-software-engineering-intern-summer-2027",
       "firstSeen": "2026-10-23"
     },
     {
@@ -44783,27 +45804,6 @@
       "firstSeen": "2026-10-23"
     },
     {
-      "id": "greenhouse-scaleai-4730851005",
-      "firm": "Scale AI",
-      "role": "Software Engineer - New Grad",
-      "vertical": "Software Engineering",
-      "programmeType": "Graduate Programme",
-      "tier": "AI Lab",
-      "location": "Doha, Qatar",
-      "region": "Middle East",
-      "level": "Graduate",
-      "openingDate": "2026-09-14",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "scale-ai-software-engineer-new-grad-middle-east",
-      "firstSeen": "2026-10-23"
-    },
-    {
       "id": "greenhouse-scaleai-4730836005",
       "firm": "Scale AI",
       "role": "Software Engineer - New Grad",
@@ -44822,6 +45822,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "scale-ai-software-engineer-new-grad",
+      "firstSeen": "2026-10-23"
+    },
+    {
+      "id": "greenhouse-scaleai-4730851005",
+      "firm": "Scale AI",
+      "role": "Software Engineer - New Grad",
+      "vertical": "Software Engineering",
+      "programmeType": "Graduate Programme",
+      "tier": "AI Lab",
+      "location": "Doha, Qatar",
+      "region": "Middle East",
+      "level": "Graduate",
+      "openingDate": "2026-09-14",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "scale-ai-software-engineer-new-grad-middle-east",
       "firstSeen": "2026-10-23"
     },
     {
@@ -45697,7 +46718,7 @@
       "region": "US",
       "level": "Internship",
       "closingDate": "2026-12-04",
-      "deadlineSource": "workday-detail",
+      "deadlineSource": "ledger",
       "openingDate": "2026-11-18",
       "status": "Open",
       "applicationUrl": "https://statestreet.wd1.myworkdayjobs.com/Global/job/Austin-Texas/AI-Security---Cybersecurity--Technology-Intern---Full-time-Internship--Jan--June-2027-_R-801284",
@@ -48482,7 +49503,6 @@
       "location": "TN - Franklin",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-10-26",
       "status": "Open",
       "applicationUrl": "https://travelers.wd5.myworkdayjobs.com/External/job/TN---Franklin/Claim-Professional-Development-Program--CPDP--Internship_R-52986",
       "tags": [
@@ -48636,27 +49656,6 @@
       "firstSeen": "2026-10-23"
     },
     {
-      "id": "greenhouse-virtu-8624410002",
-      "firm": "Virtu Financial",
-      "role": "2027 Internship - Software Engineer",
-      "vertical": "Software Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Trading Tech",
-      "location": "Austin, TX; New York",
-      "region": "US",
-      "level": "Internship",
-      "openingDate": "2026-07-21",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/virtu/jobs/8624410002",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "virtu-financial-2027-internship-software-engineer-us",
-      "firstSeen": "2026-10-23"
-    },
-    {
       "id": "greenhouse-virtu-8551566002",
       "firm": "Virtu Financial",
       "role": "2027 Internship - Software Engineer",
@@ -48675,6 +49674,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "virtu-financial-2027-internship-software-engineer-europe",
+      "firstSeen": "2026-10-23"
+    },
+    {
+      "id": "greenhouse-virtu-8624410002",
+      "firm": "Virtu Financial",
+      "role": "2027 Internship - Software Engineer",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Trading Tech",
+      "location": "Austin, TX; New York",
+      "region": "US",
+      "level": "Internship",
+      "openingDate": "2026-07-21",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/virtu/jobs/8624410002",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "virtu-financial-2027-internship-software-engineer-us",
       "firstSeen": "2026-10-23"
     },
     {
@@ -53663,26 +54683,6 @@
       "firstSeen": "2026-11-26"
     },
     {
-      "id": "greenhouse-alixpartners-6254480003",
-      "firm": "AlixPartners",
-      "role": "Risk Advisory Intern",
-      "vertical": "Consulting",
-      "programmeType": "Summer Internship",
-      "tier": "Independent Advisory",
-      "location": "Shanghai",
-      "region": "Asia",
-      "level": "Internship",
-      "openingDate": "2024-10-30",
-      "status": "Open",
-      "applicationUrl": "https://www.alixpartners.com/careers/6254480003?gh_jid=6254480003",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "alixpartners-risk-advisory-intern",
-      "firstSeen": "2026-10-24"
-    },
-    {
       "id": "greenhouse-alixpartners-6574165003",
       "firm": "AlixPartners",
       "role": "Risk Advisory Intern",
@@ -53700,6 +54700,26 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "alixpartners-risk-advisory-intern-asia",
+      "firstSeen": "2026-10-24"
+    },
+    {
+      "id": "greenhouse-alixpartners-6254480003",
+      "firm": "AlixPartners",
+      "role": "Risk Advisory Intern",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Independent Advisory",
+      "location": "Shanghai",
+      "region": "Asia",
+      "level": "Internship",
+      "openingDate": "2024-10-30",
+      "status": "Open",
+      "applicationUrl": "https://www.alixpartners.com/careers/6254480003?gh_jid=6254480003",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "alixpartners-risk-advisory-intern",
       "firstSeen": "2026-10-24"
     },
     {
@@ -54172,27 +55192,6 @@
       "firstSeen": "2026-10-24"
     },
     {
-      "id": "greenhouse-charlesriverassociates-7894191",
-      "firm": "Charles River Associates",
-      "role": "(2027 Bachelor's/Master's graduates) Economics Consulting Analyst/Associate",
-      "vertical": "Consulting",
-      "programmeType": "Graduate Programme",
-      "tier": "Consulting",
-      "location": "Boston, MA, United States; Oakland, CA, United States; Tallahassee, FL, United States; Washington, DC, United States",
-      "region": "US",
-      "level": "Graduate",
-      "openingDate": "2026-05-22",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/charlesriverassociates/jobs/7894191",
-      "tags": [
-        "Auto-sourced",
-        "Rolling"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "charles-river-associates-2027-bachelor-s-master-s-graduates-economics-consulting-analyst-associate",
-      "firstSeen": "2026-10-24"
-    },
-    {
       "id": "greenhouse-charlesriverassociates-8064555",
       "firm": "Charles River Associates",
       "role": "(2027 Bachelor's/Master's graduates) Economics Consulting Analyst/Associate",
@@ -54212,6 +55211,27 @@
       "lastConfirmedAt": "2026-11-28",
       "slug": "charles-river-associates-2027-bachelor-s-master-s-graduates-economics-consulting-analyst-associate-us",
       "firstSeen": "2026-11-25"
+    },
+    {
+      "id": "greenhouse-charlesriverassociates-7894191",
+      "firm": "Charles River Associates",
+      "role": "(2027 Bachelor's/Master's graduates) Economics Consulting Analyst/Associate",
+      "vertical": "Consulting",
+      "programmeType": "Graduate Programme",
+      "tier": "Consulting",
+      "location": "Boston, MA, United States; Oakland, CA, United States; Tallahassee, FL, United States; Washington, DC, United States",
+      "region": "US",
+      "level": "Graduate",
+      "openingDate": "2026-05-22",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/charlesriverassociates/jobs/7894191",
+      "tags": [
+        "Auto-sourced",
+        "Rolling"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "charles-river-associates-2027-bachelor-s-master-s-graduates-economics-consulting-analyst-associate",
+      "firstSeen": "2026-10-24"
     },
     {
       "id": "greenhouse-charlesriverassociates-8053996",
@@ -54319,26 +55339,6 @@
       "firstSeen": "2026-10-24"
     },
     {
-      "id": "greenhouse-charlesriverassociates-8413002",
-      "firm": "Charles River Associates",
-      "role": "(2028 Bachelor's/Master's graduates) Economics Consulting Analyst/Associate Intern (Summer 2027)",
-      "vertical": "Consulting",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "Toronto, ON, Canada",
-      "region": "Canada",
-      "level": "Internship",
-      "openingDate": "2026-11-24",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/charlesriverassociates/jobs/8413002",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "charles-river-associates-2028-bachelor-s-master-s-graduates-economics-consulting-analyst-associate-intern-summer-2027-us",
-      "firstSeen": "2026-11-25"
-    },
-    {
       "id": "greenhouse-charlesriverassociates-8120300",
       "firm": "Charles River Associates",
       "role": "(2028 Bachelor's/Master's graduates) Economics Consulting Analyst/Associate Intern (Summer 2027)",
@@ -54358,6 +55358,26 @@
       "lastConfirmedAt": "2026-11-28",
       "slug": "charles-river-associates-2028-bachelor-s-master-s-graduates-economics-consulting-analyst-associate-intern-summer-2027",
       "firstSeen": "2026-10-24"
+    },
+    {
+      "id": "greenhouse-charlesriverassociates-8413002",
+      "firm": "Charles River Associates",
+      "role": "(2028 Bachelor's/Master's graduates) Economics Consulting Analyst/Associate Intern (Summer 2027)",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Toronto, ON, Canada",
+      "region": "Canada",
+      "level": "Internship",
+      "openingDate": "2026-11-24",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/charlesriverassociates/jobs/8413002",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "charles-river-associates-2028-bachelor-s-master-s-graduates-economics-consulting-analyst-associate-intern-summer-2027-us",
+      "firstSeen": "2026-11-25"
     },
     {
       "id": "greenhouse-charlesriverassociates-8186451",
@@ -55063,27 +56083,6 @@
       "firstSeen": "2026-10-24"
     },
     {
-      "id": "greenhouse-dvtrading-4719125005",
-      "firm": "DV Trading",
-      "role": "Software Engineer Intern - Summer 2027 (DV Commodities)",
-      "vertical": "Software Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Trading Tech",
-      "location": "London",
-      "region": "UK",
-      "level": "Internship",
-      "openingDate": "2026-08-10",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/dvtrading/jobs/4719125005",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "dv-trading-software-engineer-intern-summer-2027-dv-commodities-uk",
-      "firstSeen": "2026-10-24"
-    },
-    {
       "id": "greenhouse-dvtrading-4719119005",
       "firm": "DV Trading",
       "role": "Software Engineer Intern - Summer 2027 (DV Commodities)",
@@ -55102,6 +56101,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "dv-trading-software-engineer-intern-summer-2027-dv-commodities",
+      "firstSeen": "2026-10-24"
+    },
+    {
+      "id": "greenhouse-dvtrading-4719125005",
+      "firm": "DV Trading",
+      "role": "Software Engineer Intern - Summer 2027 (DV Commodities)",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Trading Tech",
+      "location": "London",
+      "region": "UK",
+      "level": "Internship",
+      "openingDate": "2026-08-10",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/dvtrading/jobs/4719125005",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "dv-trading-software-engineer-intern-summer-2027-dv-commodities-uk",
       "firstSeen": "2026-10-24"
     },
     {
@@ -57387,7 +58407,6 @@
       "location": "London",
       "region": "UK",
       "level": "Graduate",
-      "openingDate": "2026-09-01",
       "status": "Open",
       "applicationUrl": "https://nb.wd1.myworkdayjobs.com/NBCareers/job/London/Junior-Quantitative-Researcher--Commodities-and-Cross-Asset_R0012569",
       "tags": [
@@ -61834,28 +62853,6 @@
       "firstSeen": "2026-11-16"
     },
     {
-      "id": "workday-prudential-26110409",
-      "firm": "Prudential plc",
-      "role": "Talent Acquisition & Employer Branding Intern",
-      "vertical": "Other",
-      "programmeType": "Summer Internship",
-      "tier": "Other",
-      "location": "Jakarta (Prudential Syariah)",
-      "region": "Asia",
-      "level": "Internship",
-      "closingDate": "2026-11-29",
-      "deadlineSource": "ledger",
-      "openingDate": "2026-11-27",
-      "status": "Open",
-      "applicationUrl": "https://prudential.wd3.myworkdayjobs.com/prudential/job/Jakarta-Prudential-Syariah/Talent-Acquisition---Employer-Branding-Intern_26110409",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "prudential-plc-talent-acquisition-and-employer-branding-intern",
-      "firstSeen": "2026-11-27"
-    },
-    {
       "id": "workday-prudential-26080458",
       "firm": "Prudential plc",
       "role": "PBTB | Intern Product Marketing and Management",
@@ -63757,7 +64754,6 @@
       "location": "Metairie, LA",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-10-27",
       "status": "Open",
       "applicationUrl": "https://hubinternational.wd1.myworkdayjobs.com/HUBInternational/job/Metairie-LA/HUB-International-Internship-Program-Summer-2027_R0039149",
       "tags": [
@@ -63777,7 +64773,6 @@
       "location": "Winter Park, FL",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-10-22",
       "status": "Open",
       "applicationUrl": "https://hubinternational.wd1.myworkdayjobs.com/HUBInternational/job/Winter-Park-FL/HUB-International-Internship-Program-Summer-2027_R0039148",
       "tags": [
@@ -63816,7 +64811,6 @@
       "location": "Hato Rey, PR",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-10-21",
       "status": "Open",
       "applicationUrl": "https://hubinternational.wd1.myworkdayjobs.com/HUBInternational/job/Hato-Rey-PR/HUB-International-Internship-Program-Summer-2027_R0039137",
       "tags": [
@@ -63836,7 +64830,6 @@
       "location": "Omaha, NE",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-10-20",
       "status": "Open",
       "applicationUrl": "https://hubinternational.wd1.myworkdayjobs.com/HUBInternational/job/Omaha-NE/Summer-Intern---HUB-International-Internship-Program-Summer-2027_R0039061-1",
       "tags": [
@@ -63856,7 +64849,6 @@
       "location": "Charlotte, NC",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-10-20",
       "status": "Open",
       "applicationUrl": "https://hubinternational.wd1.myworkdayjobs.com/HUBInternational/job/Charlotte-NC/HUB-International-Internship-Program-Summer-2027_R0039068",
       "tags": [
@@ -63876,7 +64868,6 @@
       "location": "Coral Gables, FL",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-10-20",
       "status": "Open",
       "applicationUrl": "https://hubinternational.wd1.myworkdayjobs.com/HUBInternational/job/Coral-Gables-FL/HUB-International-Internship-Program-Summer-2027_R0039066",
       "tags": [
@@ -63896,7 +64887,6 @@
       "location": "Ft. Lauderdale - FL - 1000 Corporate Drive",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-10-20",
       "status": "Open",
       "applicationUrl": "https://hubinternational.wd1.myworkdayjobs.com/HUBInternational/job/Ft-Lauderdale---FL---1000-Corporate-Drive/HUB-International-Internship-Program-Summer-2027_R0038717",
       "tags": [
@@ -64075,10 +65065,9 @@
       "vertical": "Operations",
       "programmeType": "Summer Internship",
       "tier": "Other",
-      "location": "Georgia Virtual, United States",
+      "location": "2 Locations",
       "region": "US",
       "level": "Internship",
-      "openingDate": "2026-10-14",
       "status": "Open",
       "applicationUrl": "https://assurant.wd1.myworkdayjobs.com/Assurant_Careers/job/Georgia-Virtual/Summer-2027-Intern--Assurant-Claims-Operations-Intern_R-115960",
       "recommendedPrepSlug": "bizops-strategy-operations-interview-prep",
@@ -64238,7 +65227,6 @@
       "location": "Colorado Springs Campus",
       "region": "US",
       "level": "Graduate",
-      "openingDate": "2026-10-01",
       "status": "Open",
       "applicationUrl": "https://usaa.wd1.myworkdayjobs.com/USAAJOBSWD/job/Colorado-Springs-Campus/Insurance-Sales---Service-Representatives---Licensed-and-Entry-Level-Opportunities-Available----Up-to--2-000-Signing-Bonus-for-Qualified-Licensed-Candidates_R0121456",
       "tags": [
@@ -64471,7 +65459,6 @@
       "location": "New York, NY",
       "region": "US",
       "level": "Experienced",
-      "openingDate": "2026-11-24",
       "status": "Open",
       "applicationUrl": "https://aresmgmt.wd1.myworkdayjobs.com/External/job/New-York-NY/Vice-President--Special-Situations--US-Direct-Lending-PMG_R8806",
       "tags": [
@@ -64773,27 +65760,6 @@
       "firstSeen": "2026-11-22"
     },
     {
-      "id": "greenhouse-worldquant-4705539006",
-      "firm": "WorldQuant",
-      "role": "Junior Execution Trader",
-      "vertical": "Sales & Trading",
-      "programmeType": "Graduate Programme",
-      "tier": "Systematic",
-      "location": "New York",
-      "region": "US",
-      "level": "Graduate",
-      "openingDate": "2026-08-14",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/worldquant/jobs/4705539006",
-      "recommendedPrepSlug": "sales-and-trading-interview-prep",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "worldquant-junior-execution-trader-us",
-      "firstSeen": "2026-11-22"
-    },
-    {
       "id": "greenhouse-worldquant-4408547006",
       "firm": "WorldQuant",
       "role": "Junior Execution Trader",
@@ -64812,6 +65778,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "worldquant-junior-execution-trader",
+      "firstSeen": "2026-11-22"
+    },
+    {
+      "id": "greenhouse-worldquant-4705539006",
+      "firm": "WorldQuant",
+      "role": "Junior Execution Trader",
+      "vertical": "Sales & Trading",
+      "programmeType": "Graduate Programme",
+      "tier": "Systematic",
+      "location": "New York",
+      "region": "US",
+      "level": "Graduate",
+      "openingDate": "2026-08-14",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/worldquant/jobs/4705539006",
+      "recommendedPrepSlug": "sales-and-trading-interview-prep",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "worldquant-junior-execution-trader-us",
       "firstSeen": "2026-11-22"
     },
     {
@@ -68539,6 +69526,26 @@
       "firstSeen": "2026-11-27"
     },
     {
+      "id": "greenhouse-thebrattlegroup-4735791005",
+      "firm": "The Brattle Group",
+      "role": "Research Analyst Intern (Economics & Finance) - Summer 2027",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "New York, New York, United States",
+      "region": "US",
+      "level": "Internship",
+      "openingDate": "2026-09-18",
+      "status": "Open",
+      "applicationUrl": "https://job-boards.greenhouse.io/thebrattlegroup/jobs/4735791005",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "the-brattle-group-research-analyst-intern-economics-and-finance-summer-2027-us",
+      "firstSeen": "2026-11-27"
+    },
+    {
       "id": "greenhouse-thebrattlegroup-4735792005",
       "firm": "The Brattle Group",
       "role": "Research Analyst Intern (Economics & Finance) - Summer 2027",
@@ -68576,26 +69583,6 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "the-brattle-group-research-analyst-intern-economics-and-finance-summer-2027",
-      "firstSeen": "2026-11-27"
-    },
-    {
-      "id": "greenhouse-thebrattlegroup-4735791005",
-      "firm": "The Brattle Group",
-      "role": "Research Analyst Intern (Economics & Finance) - Summer 2027",
-      "vertical": "Consulting",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "New York, New York, United States",
-      "region": "US",
-      "level": "Internship",
-      "openingDate": "2026-09-18",
-      "status": "Open",
-      "applicationUrl": "https://job-boards.greenhouse.io/thebrattlegroup/jobs/4735791005",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "the-brattle-group-research-analyst-intern-economics-and-finance-summer-2027-us",
       "firstSeen": "2026-11-27"
     },
     {
@@ -69706,6 +70693,28 @@
       "firstSeen": "2026-11-27"
     },
     {
+      "id": "avature-apply-deloitte-com-376510",
+      "firm": "Deloitte",
+      "role": "Internal Services - Associate Analyst - Cybersecurity Architecture - Summer/Fall 2027",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "United States",
+      "region": "US",
+      "level": "Internship",
+      "closingDate": "2026-12-01",
+      "deadlineSource": "ledger",
+      "status": "Open",
+      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Internal-Services-Associate-Analyst-Cybersecurity-Architecture-Summer-Fall-2027/376510",
+      "tags": [
+        "Auto-sourced",
+        "Deloitte Services LP"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "deloitte-internal-services-associate-analyst-cybersecurity-architecture-summer-fall-2027",
+      "firstSeen": "2026-11-27"
+    },
+    {
       "id": "avature-apply-deloitte-com-367722",
       "firm": "Deloitte",
       "role": "Internal Services - Summer Associate - Internal Strategy - Summer 2027",
@@ -69728,93 +70737,25 @@
       "firstSeen": "2026-11-27"
     },
     {
-      "id": "avature-apply-deloitte-com-374057",
+      "id": "avature-apply-deloitte-com-376514",
       "firm": "Deloitte",
-      "role": "Tax - Tax Consultant - Legal Business Services - Summer 2027, Winter 2028",
-      "vertical": "Compliance & Legal",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "United States",
-      "region": "US",
-      "level": "Internship",
-      "closingDate": "2026-11-30",
-      "deadlineSource": "ledger",
-      "status": "Open",
-      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Tax-Tax-Consultant-Legal-Business-Services-Summer-2027-Winter-2028/374057",
-      "tags": [
-        "Auto-sourced",
-        "Deloitte Tax LLP"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "deloitte-tax-tax-consultant-legal-business-services-summer-2027-winter-2028",
-      "firstSeen": "2026-11-27"
-    },
-    {
-      "id": "avature-apply-deloitte-com-376521",
-      "firm": "Deloitte",
-      "role": "Internal Services - Associate Analyst - CTS Project Management - Summer/Fall 2027",
+      "role": "Internal Services - Associate Analyst - Technical Project Management - Summer/Fall 2027",
       "vertical": "Other",
       "programmeType": "Summer Internship",
       "tier": "Consulting",
-      "location": "Dallas, Texas, United States",
+      "location": "United States",
       "region": "US",
       "level": "Internship",
       "closingDate": "2026-12-01",
       "deadlineSource": "ledger",
       "status": "Open",
-      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Internal-Services-Associate-Analyst-CTS-Project-Management-Summer-Fall-2027/376521",
+      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Internal-Services-Associate-Analyst-Technical-Project-Management-Summer-Fall-2027/376514",
       "tags": [
         "Auto-sourced",
         "Deloitte Services LP"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "deloitte-internal-services-associate-analyst-cts-project-management-summer-fall-2027",
-      "firstSeen": "2026-11-27"
-    },
-    {
-      "id": "avature-apply-deloitte-com-374101",
-      "firm": "Deloitte",
-      "role": "Tax - Tax Technology Services Consultant - Summer 2027, Winter 2028",
-      "vertical": "Software Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "United States",
-      "region": "US",
-      "level": "Internship",
-      "closingDate": "2026-11-30",
-      "deadlineSource": "ledger",
-      "status": "Open",
-      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Tax-Tax-Technology-Services-Consultant-Summer-2027-Winter-2028/374101",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced",
-        "Deloitte Tax LLP"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "deloitte-tax-tax-technology-services-consultant-summer-2027-winter-2028",
-      "firstSeen": "2026-11-27"
-    },
-    {
-      "id": "avature-apply-deloitte-com-376085",
-      "firm": "Deloitte",
-      "role": "Audit & Assurance – Analyst – Technology Controls Advisory (Japanese Services Group) – Summer/Fall 2027, Winter 2028",
-      "vertical": "Software Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "United States",
-      "region": "US",
-      "level": "Internship",
-      "closingDate": "2026-11-30",
-      "deadlineSource": "ledger",
-      "status": "Open",
-      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Analyst-Technology-Controls-Advisory-Japanese-Services-Group-Summer-Fall-2027-Winter-2028/376085",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced",
-        "Deloitte & Touche LLP"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "deloitte-audit-and-assurance-analyst-technology-controls-advisory-japanese-services-group-summer-fall-2027-winter-2028",
+      "slug": "deloitte-internal-services-associate-analyst-technical-project-management-summer-fall-2027",
       "firstSeen": "2026-11-27"
     },
     {
@@ -69841,48 +70782,69 @@
       "firstSeen": "2026-11-27"
     },
     {
-      "id": "avature-apply-deloitte-com-376510",
+      "id": "avature-apply-deloitte-com-374057",
       "firm": "Deloitte",
-      "role": "Internal Services - Associate Analyst - Cybersecurity Architecture - Summer/Fall 2027",
-      "vertical": "Other",
+      "role": "Tax - Tax Consultant - Legal Business Services - Summer 2027, Winter 2028",
+      "vertical": "Compliance & Legal",
       "programmeType": "Summer Internship",
       "tier": "Consulting",
       "location": "United States",
       "region": "US",
       "level": "Internship",
-      "closingDate": "2026-12-01",
+      "closingDate": "2026-11-30",
       "deadlineSource": "ledger",
       "status": "Open",
-      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Internal-Services-Associate-Analyst-Cybersecurity-Architecture-Summer-Fall-2027/376510",
+      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Tax-Tax-Consultant-Legal-Business-Services-Summer-2027-Winter-2028/374057",
       "tags": [
         "Auto-sourced",
-        "Deloitte Services LP"
+        "Deloitte Tax LLP"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "deloitte-internal-services-associate-analyst-cybersecurity-architecture-summer-fall-2027",
+      "slug": "deloitte-tax-tax-consultant-legal-business-services-summer-2027-winter-2028",
       "firstSeen": "2026-11-27"
     },
     {
-      "id": "avature-apply-deloitte-com-376511",
+      "id": "avature-apply-deloitte-com-361864",
       "firm": "Deloitte",
-      "role": "Internal Services - Associate - Infrastructure Engineering - Summer/Fall 2027",
-      "vertical": "Software Engineering",
+      "role": "Audit & Assurance – Intern – Financial Statement Audit (Japanese Services Group) – Summer 2027",
+      "vertical": "Finance & Accounting",
       "programmeType": "Summer Internship",
       "tier": "Consulting",
       "location": "United States",
       "region": "US",
       "level": "Internship",
+      "closingDate": "2026-11-30",
+      "deadlineSource": "ledger",
+      "status": "Open",
+      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Intern-Financial-Statement-Audit-Japanese-Services-Group-Summer-2027/361864",
+      "tags": [
+        "Auto-sourced",
+        "Deloitte & Touche LLP"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "deloitte-audit-and-assurance-intern-financial-statement-audit-japanese-services-group-summer-2027",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "id": "avature-apply-deloitte-com-376521",
+      "firm": "Deloitte",
+      "role": "Internal Services - Associate Analyst - CTS Project Management - Summer/Fall 2027",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "Dallas, Texas, United States",
+      "region": "US",
+      "level": "Internship",
       "closingDate": "2026-12-01",
       "deadlineSource": "ledger",
       "status": "Open",
-      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Internal-Services-Associate-Infrastructure-Engineering-Summer-Fall-2027/376511",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Internal-Services-Associate-Analyst-CTS-Project-Management-Summer-Fall-2027/376521",
       "tags": [
         "Auto-sourced",
         "Deloitte Services LP"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "deloitte-internal-services-associate-infrastructure-engineering-summer-fall-2027",
+      "slug": "deloitte-internal-services-associate-analyst-cts-project-management-summer-fall-2027",
       "firstSeen": "2026-11-27"
     },
     {
@@ -69909,10 +70871,10 @@
       "firstSeen": "2026-11-27"
     },
     {
-      "id": "avature-apply-deloitte-com-361864",
+      "id": "avature-apply-deloitte-com-374600",
       "firm": "Deloitte",
-      "role": "Audit & Assurance – Intern – Financial Statement Audit (Japanese Services Group) – Summer 2027",
-      "vertical": "Finance & Accounting",
+      "role": "Audit & Assurance – Intern – Technology Controls Advisory (Japanese Services Group) – Summer 2027",
+      "vertical": "Software Engineering",
       "programmeType": "Summer Internship",
       "tier": "Consulting",
       "location": "United States",
@@ -69921,13 +70883,37 @@
       "closingDate": "2026-11-30",
       "deadlineSource": "ledger",
       "status": "Open",
-      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Intern-Financial-Statement-Audit-Japanese-Services-Group-Summer-2027/361864",
+      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Intern-Technology-Controls-Advisory-Japanese-Services-Group-Summer-2027/374600",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
       "tags": [
         "Auto-sourced",
         "Deloitte & Touche LLP"
       ],
       "lastConfirmedAt": "2026-11-28",
-      "slug": "deloitte-audit-and-assurance-intern-financial-statement-audit-japanese-services-group-summer-2027",
+      "slug": "deloitte-audit-and-assurance-intern-technology-controls-advisory-japanese-services-group-summer-2027",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "id": "avature-apply-deloitte-com-374101",
+      "firm": "Deloitte",
+      "role": "Tax - Tax Technology Services Consultant - Summer 2027, Winter 2028",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "United States",
+      "region": "US",
+      "level": "Internship",
+      "closingDate": "2026-11-30",
+      "deadlineSource": "ledger",
+      "status": "Open",
+      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Tax-Tax-Technology-Services-Consultant-Summer-2027-Winter-2028/374101",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced",
+        "Deloitte Tax LLP"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "deloitte-tax-tax-technology-services-consultant-summer-2027-winter-2028",
       "firstSeen": "2026-11-27"
     },
     {
@@ -69953,73 +70939,6 @@
       "firstSeen": "2026-11-27"
     },
     {
-      "id": "avature-apply-deloitte-com-365926",
-      "firm": "Deloitte",
-      "role": "Audit & Assurance – Assistant – Financial Statement Audit (Japanese Services Group) – Summer/Fall 2027, Winter 2028",
-      "vertical": "Finance & Accounting",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "United States",
-      "region": "US",
-      "level": "Internship",
-      "closingDate": "2026-11-30",
-      "deadlineSource": "ledger",
-      "status": "Open",
-      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Assistant-Financial-Statement-Audit-Japanese-Services-Group-Summer-Fall-2027-Winter-2028/365926",
-      "tags": [
-        "Auto-sourced",
-        "Deloitte & Touche LLP"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "deloitte-audit-and-assurance-assistant-financial-statement-audit-japanese-services-group-summer-fall-2027-winter-2028",
-      "firstSeen": "2026-11-27"
-    },
-    {
-      "id": "avature-apply-deloitte-com-376514",
-      "firm": "Deloitte",
-      "role": "Internal Services - Associate Analyst - Technical Project Management - Summer/Fall 2027",
-      "vertical": "Other",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "United States",
-      "region": "US",
-      "level": "Internship",
-      "closingDate": "2026-12-01",
-      "deadlineSource": "ledger",
-      "status": "Open",
-      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Internal-Services-Associate-Analyst-Technical-Project-Management-Summer-Fall-2027/376514",
-      "tags": [
-        "Auto-sourced",
-        "Deloitte Services LP"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "deloitte-internal-services-associate-analyst-technical-project-management-summer-fall-2027",
-      "firstSeen": "2026-11-27"
-    },
-    {
-      "id": "avature-apply-deloitte-com-374600",
-      "firm": "Deloitte",
-      "role": "Audit & Assurance – Intern – Technology Controls Advisory (Japanese Services Group) – Summer 2027",
-      "vertical": "Software Engineering",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "United States",
-      "region": "US",
-      "level": "Internship",
-      "closingDate": "2026-11-30",
-      "deadlineSource": "ledger",
-      "status": "Open",
-      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Intern-Technology-Controls-Advisory-Japanese-Services-Group-Summer-2027/374600",
-      "recommendedPrepSlug": "software-engineering-interview-prep",
-      "tags": [
-        "Auto-sourced",
-        "Deloitte & Touche LLP"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "deloitte-audit-and-assurance-intern-technology-controls-advisory-japanese-services-group-summer-2027",
-      "firstSeen": "2026-11-27"
-    },
-    {
       "id": "avature-apply-deloitte-com-371100",
       "firm": "Deloitte",
       "role": "Tax - Tax Intern - Japanese Services Group - Summer 2027, Winter 2028",
@@ -70039,6 +70958,74 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "deloitte-tax-tax-intern-japanese-services-group-summer-2027-winter-2028",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "id": "avature-apply-deloitte-com-376085",
+      "firm": "Deloitte",
+      "role": "Audit & Assurance – Analyst – Technology Controls Advisory (Japanese Services Group) – Summer/Fall 2027, Winter 2028",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "United States",
+      "region": "US",
+      "level": "Internship",
+      "closingDate": "2026-11-30",
+      "deadlineSource": "ledger",
+      "status": "Open",
+      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Analyst-Technology-Controls-Advisory-Japanese-Services-Group-Summer-Fall-2027-Winter-2028/376085",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced",
+        "Deloitte & Touche LLP"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "deloitte-audit-and-assurance-analyst-technology-controls-advisory-japanese-services-group-summer-fall-2027-winter-2028",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "id": "avature-apply-deloitte-com-376511",
+      "firm": "Deloitte",
+      "role": "Internal Services - Associate - Infrastructure Engineering - Summer/Fall 2027",
+      "vertical": "Software Engineering",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "United States",
+      "region": "US",
+      "level": "Internship",
+      "closingDate": "2026-12-01",
+      "deadlineSource": "ledger",
+      "status": "Open",
+      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Internal-Services-Associate-Infrastructure-Engineering-Summer-Fall-2027/376511",
+      "recommendedPrepSlug": "software-engineering-interview-prep",
+      "tags": [
+        "Auto-sourced",
+        "Deloitte Services LP"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "deloitte-internal-services-associate-infrastructure-engineering-summer-fall-2027",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "id": "avature-apply-deloitte-com-365926",
+      "firm": "Deloitte",
+      "role": "Audit & Assurance – Assistant – Financial Statement Audit (Japanese Services Group) – Summer/Fall 2027, Winter 2028",
+      "vertical": "Finance & Accounting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "United States",
+      "region": "US",
+      "level": "Internship",
+      "closingDate": "2026-11-30",
+      "deadlineSource": "ledger",
+      "status": "Open",
+      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Audit-Assurance-Assistant-Financial-Statement-Audit-Japanese-Services-Group-Summer-Fall-2027-Winter-2028/365926",
+      "tags": [
+        "Auto-sourced",
+        "Deloitte & Touche LLP"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "deloitte-audit-and-assurance-assistant-financial-statement-audit-japanese-services-group-summer-fall-2027-winter-2028",
       "firstSeen": "2026-11-27"
     },
     {
@@ -70086,28 +71073,6 @@
       "firstSeen": "2026-11-27"
     },
     {
-      "id": "avature-apply-deloitte-com-366968",
-      "firm": "Deloitte",
-      "role": "Consultative Offerings - Summer Associate - Healthcare",
-      "vertical": "Consulting",
-      "programmeType": "Summer Internship",
-      "tier": "Consulting",
-      "location": "United States",
-      "region": "US",
-      "level": "Internship",
-      "closingDate": "2027-01-31",
-      "deadlineSource": "ledger",
-      "status": "Open",
-      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Consultative-Offerings-Summer-Associate-Healthcare/366968",
-      "tags": [
-        "Auto-sourced",
-        "Deloitte Consulting LLP"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "deloitte-consultative-offerings-summer-associate-healthcare",
-      "firstSeen": "2026-11-27"
-    },
-    {
       "id": "avature-apply-deloitte-com-364072",
       "firm": "Deloitte",
       "role": "Consultative Offerings - Investment Banking Summer Analyst - Corporate Finance",
@@ -70128,6 +71093,28 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "deloitte-consultative-offerings-investment-banking-summer-analyst-corporate-finance",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "id": "avature-apply-deloitte-com-366968",
+      "firm": "Deloitte",
+      "role": "Consultative Offerings - Summer Associate - Healthcare",
+      "vertical": "Consulting",
+      "programmeType": "Summer Internship",
+      "tier": "Consulting",
+      "location": "United States",
+      "region": "US",
+      "level": "Internship",
+      "closingDate": "2027-01-31",
+      "deadlineSource": "ledger",
+      "status": "Open",
+      "applicationUrl": "https://apply.deloitte.com/en_US/careers/JobDetail/Consultative-Offerings-Summer-Associate-Healthcare/366968",
+      "tags": [
+        "Auto-sourced",
+        "Deloitte Consulting LLP"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "deloitte-consultative-offerings-summer-associate-healthcare",
       "firstSeen": "2026-11-27"
     },
     {
@@ -70216,6 +71203,25 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "deloitte-consultative-offerings-summer-associate-enterprise-tech-strategy",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "id": "avature-bloomberg-avature-net-45847",
+      "firm": "Bloomberg",
+      "role": "2027 Summer News Internship",
+      "vertical": "Other",
+      "programmeType": "Summer Internship",
+      "tier": "Research & Ratings",
+      "location": "Warsaw, Poland",
+      "region": "Europe",
+      "level": "Internship",
+      "status": "Open",
+      "applicationUrl": "https://bloomberg.avature.net/careers/JobDetail/2027-Summer-News-Internship/45847",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "bloomberg-2027-summer-news-internship-2",
       "firstSeen": "2026-11-27"
     },
     {
@@ -70316,25 +71322,6 @@
       "firstSeen": "2026-11-27"
     },
     {
-      "id": "avature-bloomberg-avature-net-45847",
-      "firm": "Bloomberg",
-      "role": "2027 Summer News Internship",
-      "vertical": "Other",
-      "programmeType": "Summer Internship",
-      "tier": "Research & Ratings",
-      "location": "Warsaw, Poland",
-      "region": "Europe",
-      "level": "Internship",
-      "status": "Open",
-      "applicationUrl": "https://bloomberg.avature.net/careers/JobDetail/2027-Summer-News-Internship/45847",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "bloomberg-2027-summer-news-internship-2",
-      "firstSeen": "2026-11-27"
-    },
-    {
       "id": "avature-bloomberg-avature-net-45845",
       "firm": "Bloomberg",
       "role": "2027 Summer News Internship",
@@ -70354,25 +71341,6 @@
       "firstSeen": "2026-11-27"
     },
     {
-      "id": "avature-bloomberg-avature-net-45027",
-      "firm": "Bloomberg",
-      "role": "2027 Analytics & Sales Graduate Programme (Bahasa Indonesia speaker), Singapore",
-      "vertical": "FinTech Sales",
-      "programmeType": "Graduate Programme",
-      "tier": "Research & Ratings",
-      "location": "Singapore, Singapore",
-      "region": "Asia",
-      "level": "Graduate",
-      "status": "Open",
-      "applicationUrl": "https://bloomberg.avature.net/careers/JobDetail/2027-Analytics-Sales-Graduate-Programme-Bahasa-Indonesia-speaker-Singapore/45027",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "bloomberg-2027-analytics-and-sales-graduate-programme-bahasa-indonesia-speaker-singapore",
-      "firstSeen": "2026-11-27"
-    },
-    {
       "id": "avature-bloomberg-avature-net-45094",
       "firm": "Bloomberg",
       "role": "2027 Analytics & Sales Graduate Programme (Vietnamese speaker), Singapore",
@@ -70389,6 +71357,25 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "bloomberg-2027-analytics-and-sales-graduate-programme-vietnamese-speaker-singapore",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "id": "avature-bloomberg-avature-net-45027",
+      "firm": "Bloomberg",
+      "role": "2027 Analytics & Sales Graduate Programme (Bahasa Indonesia speaker), Singapore",
+      "vertical": "FinTech Sales",
+      "programmeType": "Graduate Programme",
+      "tier": "Research & Ratings",
+      "location": "Singapore, Singapore",
+      "region": "Asia",
+      "level": "Graduate",
+      "status": "Open",
+      "applicationUrl": "https://bloomberg.avature.net/careers/JobDetail/2027-Analytics-Sales-Graduate-Programme-Bahasa-Indonesia-speaker-Singapore/45027",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "bloomberg-2027-analytics-and-sales-graduate-programme-bahasa-indonesia-speaker-singapore",
       "firstSeen": "2026-11-27"
     },
     {
@@ -71712,27 +72699,6 @@
       "firstSeen": "2026-11-27"
     },
     {
-      "id": "successfactors-careers-fitch-group-1453093633",
-      "firm": "Fitch Ratings",
-      "role": "Associate Analyst Program, Fitch Ratings, Chicago - 2027",
-      "vertical": "Research & Ratings",
-      "programmeType": "Graduate Programme",
-      "tier": "Research & Ratings",
-      "location": "Chicago, Israel",
-      "region": "Middle East",
-      "level": "Graduate",
-      "closingDate": "2027-01-29",
-      "deadlineSource": "ledger",
-      "status": "Open",
-      "applicationUrl": "https://careers.fitch.group/job/Chicago-Associate-Analyst-Program%2C-Fitch-Ratings%2C-Chicago-2027-IL-60290/1453093633/",
-      "tags": [
-        "Auto-sourced"
-      ],
-      "lastConfirmedAt": "2026-11-28",
-      "slug": "fitch-ratings-associate-analyst-program-fitch-ratings-chicago-2027",
-      "firstSeen": "2026-11-27"
-    },
-    {
       "id": "successfactors-careers-fitch-group-1453092533",
       "firm": "Fitch Ratings",
       "role": "Associate Analyst Program, Fitch Ratings, New York - 2027",
@@ -71751,6 +72717,27 @@
       ],
       "lastConfirmedAt": "2026-11-28",
       "slug": "fitch-ratings-associate-analyst-program-fitch-ratings-new-york-2027",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "id": "successfactors-careers-fitch-group-1453093633",
+      "firm": "Fitch Ratings",
+      "role": "Associate Analyst Program, Fitch Ratings, Chicago - 2027",
+      "vertical": "Research & Ratings",
+      "programmeType": "Graduate Programme",
+      "tier": "Research & Ratings",
+      "location": "Chicago, Israel",
+      "region": "Middle East",
+      "level": "Graduate",
+      "closingDate": "2027-01-29",
+      "deadlineSource": "ledger",
+      "status": "Open",
+      "applicationUrl": "https://careers.fitch.group/job/Chicago-Associate-Analyst-Program%2C-Fitch-Ratings%2C-Chicago-2027-IL-60290/1453093633/",
+      "tags": [
+        "Auto-sourced"
+      ],
+      "lastConfirmedAt": "2026-11-28",
+      "slug": "fitch-ratings-associate-analyst-program-fitch-ratings-chicago-2027",
       "firstSeen": "2026-11-27"
     }
   ]
