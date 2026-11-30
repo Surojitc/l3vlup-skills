@@ -74,6 +74,12 @@ FALLBACK: dict[str, list[str]] = {
     "dAndA": ["UtilitiesOperatingExpenseDepreciationAndAmortization", "DepreciationAndAmortizationExcludingNuclearFuel"],
 }
 
+#: the D&A concepts that are the whole line, in the order they are read; the
+#: rest of the dAndA list (Depreciation) is a part of it (Filings._da_to)
+DA_WHOLE = [t for t in CONCEPTS["dAndA"][2] if t != "Depreciation"] + FALLBACK["dAndA"]
+#: what Depreciation leaves out, added for the same twelve months where tagged
+DA_PARTS = ["AmortizationOfIntangibleAssets", "DepletionOfOilAndGasProperties"]
+
 #: the impairment share of EBITDA above which EV / EBITDA is not a multiple of
 #: the business's earnings, the threshold the site's precedent rule applies
 IMPAIRMENT_SHARE = 0.10
@@ -845,6 +851,11 @@ def needs_premium_reread(row: dict) -> bool:
 # ── XBRL company facts ───────────────────────────────────────────────────────
 
 
+def _within_week(a: str, b: str) -> bool:
+    """Two period ends within a week of each other: one period, whatever weekday a 52-53 week year ends on."""
+    return abs((date.fromisoformat(a) - date.fromisoformat(b)).days) <= 7
+
+
 @dataclass
 class Fact:
     """One tagged figure with the filing it came from, or the rule it was built by."""
@@ -1051,21 +1062,96 @@ class Filings:
         self._cache[ck] = out
         return out
 
-    def ebitda(self) -> Fact | None:
-        """LTM operating income plus LTM depreciation and amortisation."""
-        ebit = self.ltm("ebit")
-        da = self.ltm("dAndA")
-        if not ebit or not da:
+    def upto(self, end: str) -> "Filings":
+        """
+        The same company facts read as they stood at an earlier `end`, with
+        no second request: the twelve months to a period end before the latest.
+        """
+        if self.asof and end >= self.asof:
+            return self
+        view = object.__new__(type(self))
+        view.cik, view.asof, view.facts, view.name, view._cache = self.cik, end, self.facts, self.name, {}
+        return view
+
+    def _da_to(self, end: str) -> Fact | None:
+        """
+        D&A for the twelve months to `end`, within the week, as the whole line.
+
+        A concept that is the whole line is read first, in the order of the
+        list, each on its own (WGL tags utility D&A to the quarter, total D&A
+        only to the year). Depreciation alone is a part of it: by the
+        taxonomy's definition it leaves out the amortisation of intangible
+        assets and the depletion of oil and gas properties, so where it is the
+        only D&A filed for the period, the same twelve months of those two are
+        added where the filer tags them. Snap One tagged Depreciation of $11.5m
+        for 2023 beside AmortizationOfIntangibleAssets of $49.6m, and its cost
+        of sales line states D&A of $61.1m, the sum; Jagged Peak, $1.9m beside
+        depletion of $220.3m. Until November 2026 the reader took whichever
+        concept reached the latest period, and 324 of 1,818 EBITDA figures on
+        file were operating income plus depreciation alone.
+
+        A D&A that reads negative is no D&A: a sign or scale slip in the
+        filing (Greystone tagged its $174,289 as negative; Belo its $30,103
+        thousand as $30,103), and the twelve months built from it are passed
+        over.
+        """
+        for t in DA_WHOLE:
+            f = self.ltm("dAndA", [t])
+            if f and _within_week(f.end, end) and f.value >= 0:
+                return f
+        dep = self.ltm("dAndA", ["Depreciation"])
+        if not (dep and _within_week(dep.end, end) and dep.value >= 0):
             return None
-        # Both pieces must describe the same twelve months, to the week: one
-        # period per multiple, never operating income of one year added to
-        # depreciation of another. Where the D&A concept read first ends
-        # elsewhere, another D&A concept the filer tags for the same twelve
-        # months is used (WGL tags utility D&A to the quarter, total D&A only
-        # to the year).
-        same = lambda f: abs((date.fromisoformat(ebit.end) - date.fromisoformat(f.end)).days) <= 7  # noqa: E731
-        if not same(da):
-            da = next((f for f in (self.ltm("dAndA", [t]) for t in CONCEPTS["dAndA"][2] + FALLBACK["dAndA"]) if f and same(f)), None)
+        parts = [f for f in (self.ltm("dAndA", [t]) for t in DA_PARTS) if f and _within_week(f.end, end) and f.value > 0]
+        if not parts:
+            return dep
+        tag = "+".join([dep.tag] + [f.tag.split(":")[1] for f in parts])
+        return Fact(**{**asdict(dep), "value": dep.value + sum(f.value for f in parts), "tag": tag})
+
+    def ebitda(self) -> Fact | None:
+        """
+        LTM operating income plus LTM depreciation and amortisation, both for
+        the same twelve months, to the week: one period per multiple, never
+        operating income of one year added to depreciation of another.
+
+        The twelve months are the latest that both pieces are filed for. Most
+        filers tag both to the latest quarter, and that is the period. Where
+        they do not, the pieces are read again as they stood at the earlier of
+        the two ends, rather than giving up:
+
+          operating income ends first   New Senior (2021) and American
+                                        Independence (2016) tagged operating
+                                        income in the 10-K but not the next
+                                        10-Q, while D&A ran a quarter later: the
+                                        EBITDA is the fiscal year's, operating
+                                        income and D&A both to 31 December
+          the first D&A concept has     Ortho Clinical Diagnostics (2021) tagged
+          no year                       quarterly D&A as DepreciationDepletion-
+                                        AndAmortization but the year, in its first
+                                        10-K, as DepreciationAndAmortization: no
+                                        LTM under the first, $332.9m under the
+                                        second, to the same 3 October 2021
+          D&A ends first                operating income is read to D&A's end
+
+        Until November 2026 the first case and the second gave no EBITDA at
+        all: the reader asked only whether each concept's latest twelve months
+        matched operating income's, and stopped when the first concept had no
+        year. The October 2026 reading had added the pieces across periods
+        instead; FINANCIALS_READER 3 withdrew that, and these three lost their
+        EBITDA multiple with it.
+        """
+        ebit = self.ltm("ebit")
+        if not ebit:
+            return None
+        da = self._da_to(ebit.end) or self.upto(ebit.end)._da_to(ebit.end)
+        if not da:
+            # D&A filed only to an earlier period: operating income to that end.
+            ends = sorted({f.end for f in (self.ltm("dAndA", [t]) for t in CONCEPTS["dAndA"][2] + FALLBACK["dAndA"]) if f and f.end < ebit.end}, reverse=True)
+            for end in ends[:1]:
+                earlier = self.upto(end)
+                e2 = earlier.ltm("ebit")
+                if e2 and _within_week(e2.end, end):
+                    ebit, da = e2, earlier._da_to(end)
             if not da:
                 return None
         basis = f"operating income + D&A ({ebit.tag.split(':')[1]} + {da.tag.split(':')[1]})"
@@ -1098,6 +1184,55 @@ def _shares_at(fl: Filings, asof: str, floor: str) -> tuple[float | None, dict |
     if f and f.end >= floor:
         return f.value / 1e6, {"tag": f.tag, "end": f.end, "form": f.form, "accession": f.accession}
     return None, None
+
+
+#: a tagged count at least this large (millions) is checked against the count
+#: the transaction statement states: no target on file has had more than 4.9
+#: billion shares (Hutchison Telecommunications International, 2010)
+SCALE_FLOOR = 10_000.0
+#: the band around 1,000 within which a tagged count over the stated count is
+#: the same count with three zeros too many
+SCALE_BAND = (975.0, 1025.0)
+
+
+def _thousandfold(row: dict) -> bool:
+    """Whether the row's company facts count is the count the statement states, a thousand times over (scale_by_stated)."""
+    shares, stated = row.get("sharesOut"), row.get("statedShares")
+    tag = (row.get("sharesBasis") or {}).get("tag")
+    return bool(shares and stated and tag not in (None, STATED) and shares >= SCALE_FLOOR and stated >= 1.0 and SCALE_BAND[0] <= shares / stated <= SCALE_BAND[1])
+
+
+def scale_by_stated(row: dict) -> None:
+    """
+    A company facts count of ten billion shares or more that is 1,000 times
+    the count the transaction statement states, written out in full, is the
+    same count tagged with three zeros too many, and is read in thousands
+    (sharesBasis.scaled says so; equity value follows). Three rows of the
+    file of 7 November 2026, each priced above any company on earth:
+
+      Platinum Underwriters  24,827,245,000 on the cover and the balance
+      (2014)                 sheet; the proxy states 24,836,879 issued and
+                             outstanding, the 10-Q's weighted average 25,731,000
+      Sun Healthcare (2012)  25,272,379,000 on the cover; 25,535,462 stated,
+                             25,272,000 on the balance sheet
+      HUGHES Telematics      105,895,928,000 on the cover and the balance
+      (2012)                 sheet; 105,895,928 stated
+
+    The tagged count must be the large one and the stated count written out
+    in full (a million or more): Antero Midstream's proxy states "186,170
+    shares of AMGP outstanding" from a table in thousands, beside a tagged
+    186,209,000 that is right. The weighted average is no referee: Enzo
+    Biochem, Safeguard Scientifics, Cadista and PSS World Medical each tag it
+    in thousands' place (52,000 beside a cover of 52,402,804).
+
+    It reads only the row, so a row is put right when its reader version is
+    stamped, with no request.
+    """
+    if not _thousandfold(row):
+        return
+    shares, stated = row["sharesOut"], row["statedShares"]
+    row["sharesBasis"] = {**row["sharesBasis"], "scaled": f"the tagged count, {shares * 1e6:,.0f}, is {shares / stated:,.1f} times the {stated * 1e6:,.0f} the transaction statement states: read in thousands"}
+    row["sharesOut"] = round(shares / 1000, 3)
 
 
 def _millions(value: float) -> float:
@@ -1138,7 +1273,11 @@ def financials_at(cik: str, asof: str) -> dict:
         # The impairment charged inside the same twelve months, as tagged, so
         # a reader can see an EBITDA that a write-down has depressed.
         imp = fl.ltm("impairment")
-        if imp and abs((date.fromisoformat(imp.end) - date.fromisoformat(ebitda.end)).days) <= 7 and imp.value > 0:
+        if imp and not _within_week(imp.end, ebitda.end):
+            # An EBITDA for an earlier twelve months than the latest (see
+            # Filings.ebitda) is read beside that period's impairment.
+            imp = fl.upto(ebitda.end).ltm("impairment")
+        if imp and _within_week(imp.end, ebitda.end) and imp.value > 0:
             out["ltmImpairment"] = round(imp.value / 1e6, 1)
             out["impairmentTag"] = imp.tag
     # Operating income on its own twelve months, whether or not EBITDA was
@@ -1186,12 +1325,53 @@ FINANCIAL_FIELDS = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitE
 #: state the target's share classes, the count is the sum of the classes that
 #: receive the consideration on the same terms, or none (parse.stated_shares),
 #: and a count naming another company is passed over; read again the same way.
-#: The budget spreads it over a run or two.
-FINANCIALS_READER = 5
-#: the version at which the company-facts reading last changed: a row read at
-#: it or later is not asked for its company facts again when only the share
-#: count's reading moves on
+#: The budget spreads it over a run or two. 6: an EBITDA whose operating
+#: income and D&A the filer tagged to different latest periods is built for the
+#: latest twelve months both are filed for, instead of none (Filings.ebitda);
+#: D&A is the whole line, depreciation alone only with the amortisation and
+#: depletion beside it, and never negative (Filings._da_to); and a cover count
+#: tagged a thousand times too large is read in thousands
+#: (scale_by_stated). Only the rows the first can change are asked for their
+#: company facts again (facts_changed_at_6); the rest are stamped, and the
+#: second needs nothing but the row.
+FINANCIALS_READER = 6
+#: the version at which the company-facts reading last changed for every row:
+#: a row read at it or later is not asked for its company facts again when
+#: only the share count's reading moves on, or when a later change cannot
+#: touch it (FACTS_CHANGES)
 FACTS_CONCEPTS = 3
+#: the version at which the stated share count's reading last changed: a row
+#: read at it or later has its documents read again only when that moves
+SHARES_READER = 5
+
+
+def facts_changed_at_6(row: dict) -> bool:
+    """
+    Whether FINANCIALS_READER 6 can change what the company facts give this
+    row, judged from the row alone (a count in thousands' place needs no
+    request at all: scale_by_stated reads the row):
+
+      operating income and no EBITDA   the pieces may meet at an earlier
+                                       twelve months (Filings.ebitda)
+      EBITDA on Depreciation alone     the amortisation and depletion beside
+                                       it are added (Filings._da_to)
+      EBITDA below operating income    a negative D&A, now passed over
+
+    Measured on the published file of 7 November 2026: 137, 324 and 4 of the
+    2,849 priced rows read at version 5, 465 in all.
+    """
+    ebit, ebitda = row.get("ltmEbit"), row.get("ltmEbitda")
+    if ebit is not None and ebitda is None:
+        return True
+    if ebitda is None:
+        return False
+    if (row.get("ebitdaBasis") or "").endswith("+ Depreciation)"):
+        return True
+    return ebit is not None and ebitda < ebit and row.get("ltmEbitEnd") == row.get("ltmEbitdaEnd")
+
+
+#: reader version -> the rows whose company facts reading that version changed
+FACTS_CHANGES = {6: facts_changed_at_6}
 
 #: days before a target whose company facts were not found (EDGAR answers 404:
 #: it filed before XBRL, or not as itself) is asked again, rather than every month
@@ -1209,7 +1389,13 @@ def _facts_due(row: dict, today: date | None = None) -> bool:
             return ((today or date.today()) - date.fromisoformat(missing[:10])).days >= FACTS_404_RETRY_DAYS
         except ValueError:
             return True
-    return (row.get("financialsReader") or 1) < FACTS_CONCEPTS
+    reader = row.get("financialsReader") or 1
+    return reader < FACTS_CONCEPTS or any(reader < v and changed(row) for v, changed in FACTS_CHANGES.items())
+
+
+def _shares_due(row: dict) -> bool:
+    """Whether the stated share count is to be read again from the row's documents: read before its reading last changed, and stale."""
+    return (row.get("financialsReader") or 1) < SHARES_READER and stated_shares_stale(row)
 
 
 def needs_financials_reread(row: dict, today: date | None = None) -> bool:
@@ -1302,6 +1488,7 @@ def set_stated_shares(row: dict, reading: dict | None) -> None:
 
 def _stated_fallback(row: dict) -> None:
     """The share count the transaction statement gives, where the company facts carry none; a stated count withdrawn takes sharesOut with it. A sum of classes says which, on sharesBasis."""
+    scale_by_stated(row)
     if (row.get("sharesBasis") or {}).get("tag") == STATED and row.get("sharesOut") != row.get("statedShares"):
         row["sharesOut"] = None
         row["sharesBasis"] = None
@@ -1324,8 +1511,9 @@ def _stated_fallback(row: dict) -> None:
 def reread_financials(row: dict, *, cap: int | None = None) -> dict:
     """A stored row's financials at announcement read again; nothing else on the row changes."""
     # The share count first: a document that cannot be fetched leaves the row
-    # as it was, at the reader it was read with, for the next run.
-    if not reread_stated_shares(row, cap=cap):
+    # as it was, at the reader it was read with, for the next run. A row read
+    # at SHARES_READER or later read its count as the reader reads it now.
+    if (row.get("financialsReader") or 1) < SHARES_READER and not reread_stated_shares(row, cap=cap):
         return row
     if not _facts_due(row):
         # Only the share count's reading moved since this row's company facts
@@ -1377,7 +1565,7 @@ def reread_stale_financials(rows: dict[str, dict], ids: list[str], write, *, min
     # or no EBITDA first among them; a row whose only change is the version is
     # stamped without one, and the file is written every ten requests, not
     # every ten rows.
-    asks = lambda i: _facts_due(rows[i]) or stated_shares_stale(rows[i])  # noqa: E731
+    asks = lambda i: _facts_due(rows[i]) or _shares_due(rows[i])  # noqa: E731
     todo = recent_first(due, rows, key=lambda i: (not asks(i), rows[i].get("ltmRevenue") is not None and rows[i].get("ltmEbitda") is not None, rows[i].get("filed") or ""))
     n_ask = sum(1 for i in due if asks(i))
     print(f"{len(todo)} priced rows read under an earlier financials reader, {n_ask} needing a request (company facts, or a stated share count read again from the documents); reading them for up to {budget / 60:.0f} minutes", file=sys.stderr, flush=True)

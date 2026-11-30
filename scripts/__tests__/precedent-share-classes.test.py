@@ -386,7 +386,7 @@ eq("the perimeter tool never changes a row", (rows["CHNG"]["sharesOut"], rows["C
 eq("the counts read, row by row (each excerpt gave the same reading as its whole document when it was cut)", {k: r.get("statedShares") for k, r in rows.items()},
    {"UGRO": 0.611, "NEFF": 23.849, "EDR": 307.864, "PFX": 54.474, "FSIC3": 291.127, "PLUR": 122.729, "SWLL": 55.359,
     "GOMO": 190.039, "PWRD": 248.938, "BBX16": 16.679, "BBX14": None, "QVC16": None, "CHNG": 115.903, "JAXB": 5.801, "CVC": 276.72, "LNY": 16.235})
-eq("every row read is at the financials reader's version, 5", ({k: r["financialsReader"] for k, r in rows.items()}, filings.FINANCIALS_READER), ({k: 5 for k in rows}, 5))
+eq("every row read is at the financials reader's version (5 for share classes, 6 since)", ({k: r["financialsReader"] for k, r in rows.items()}, filings.FINANCIALS_READER >= 5), ({k: filings.FINANCIALS_READER for k in rows}, True))
 eq("a row read at version 4 is due again", filings.needs_financials_reread({**FIX["SWLL"]["stored"], "financialsReader": 4}), True)
 
 # ── the guard ────────────────────────────────────────────────────────────────
@@ -395,9 +395,9 @@ base = {k: {**FIX[k]["stored"]} for k in ("GOMO", "BBX14")}
 cur = {k: copy.deepcopy(rows[k]) for k in ("GOMO", "BBX14")}
 guard.protect(base, cur)
 rev = [(r["from"], r["to"], r["cause"]) for r in cur["GOMO"].get("revisions") or [] if r["field"] == "sharesOut"]
-eq("guard: Sungy's count moving from 80.653m to 190.039m is recorded, caused by the financials reader", rev, [(80.653, 190.039, "financialsReader 4 to 5")])
+eq("guard: Sungy's count moving from 80.653m to 190.039m is recorded, caused by the financials reader", rev, [(80.653, 190.039, f"financialsReader 4 to {filings.FINANCIALS_READER}")])
 rev = [(r["from"], r["to"], r["cause"]) for r in cur["BBX14"].get("revisions") or [] if r["field"] == "sharesOut"]
-eq("guard: BBX's one-class count withdrawn under the reader's version stands, and is recorded", (cur["BBX14"].get("sharesOut"), rev), (None, [(0.195, None, "financialsReader 4 to 5")]))
+eq("guard: BBX's one-class count withdrawn under the reader's version stands, and is recorded", (cur["BBX14"].get("sharesOut"), rev), (None, [(0.195, None, f"financialsReader 4 to {filings.FINANCIALS_READER}")]))
 lost = {"BBX14": {**FIX["BBX14"]["stored"]}}
 now = {"BBX14": {**copy.deepcopy(rows["BBX14"]), "financialsReader": 4}}
 guard.protect(lost, now)

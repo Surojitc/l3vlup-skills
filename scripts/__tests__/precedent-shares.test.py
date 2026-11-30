@@ -237,7 +237,8 @@ eq("a document that cannot be fetched leaves the row as it was, at its version, 
 eq("every row read is at the financials reader's version", {k: r["financialsReader"] for k, r in rows.items()}, {k: filings.FINANCIALS_READER for k in rows})
 eq("a row read at this version is not due again", any(filings.needs_financials_reread(r) for r in rows.values()), False)
 eq("a row read at version 3 is due", filings.needs_financials_reread({**FIX["VRNA"]["stored"], "financialsReader": 3}), True)
-eq("the version moved from 3 to 4 and on to 5 (share classes), and the company facts' reading did not", (filings.FINANCIALS_READER, filings.FACTS_CONCEPTS), (5, 3))
+eq("the version moved from 3 to 4 and on to 5 (share classes), and the company facts' reading did not", (filings.SHARES_READER, filings.FACTS_CONCEPTS >= 3), (5, True))
+eq("version 6 asks for company facts only where it can change them: a row read at 5 is stamped", (filings.FINANCIALS_READER >= 6, filings._facts_due({**rows["VRNA"], "financialsReader": 5})), (True, False))
 
 # ── the guard ────────────────────────────────────────────────────────────────
 
