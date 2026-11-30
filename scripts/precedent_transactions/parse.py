@@ -1540,6 +1540,11 @@ def _basis(clause: str) -> tuple[str, str | None]:
         peak = r"52[\s-]*week|fifty[\s-]two[\s-]week|highest|\bhigh\b(?!\s+end)"
         if re.search(r"\bhigh\s+end\b|average", w) and not re.search(peak, w):
             return "other", None
+        # From premiumReader 7: an average over the 52 weeks is an average,
+        # not the high ("a 129% premium over the average trading price
+        # ($3.28) of the Units ... during the 52-week period": NTS Realty).
+        if re.search(r"\baverage\b", w) and not re.search(r"highest|\bhigh\b(?!\s+end)", w):
+            return "other", None
         return "high", None
     if re.search(r"average", w):
         return "other", None
@@ -1783,6 +1788,15 @@ def premium_statements(text: str, offer: float | None = None, announced: str | N
             # premium of 28.7% to the ... 30 trading days prior to" it), read
             # over the whole lead, which the excerpt cuts (premium_eligible).
             "proposalReference": bool(_BEFORE_PROPOSAL.search(_sentence_lead(text, at, 900) + clause)),
+            # The only proposal word is the filing's own preliminary proxy
+            # ("the date prior to the filing of the preliminary proxy
+            # statement": Leafly's cash-out price), not a bid.
+            "proposalDocument": bool(_PROPOSAL.search(lead)) and not _PROPOSAL.search(_PRELIMINARY_FILING.sub(" ", lead)),
+            # The reference price the statement gives, plus its premium, is the
+            # agreed offer: Trean's "80.1% premium based on the 30-day
+            # volume-weighted average price ... of $3.42" is $6.15, the price
+            # agreed, though the sentence calls it Altaris's proposal.
+            "fitsOffer": bool(price and targets and any(abs((t / price - 1) - v) <= PREMIUM_FIT for t in targets)),
             # The statement names the agreed offer itself ("The $2.06 per share
             # proposal represented ..."): the deal's own, among the background's.
             "namesOffer": names_offer,
@@ -1878,14 +1892,20 @@ def _stated_price_on(text: str, when: str, offer) -> tuple[float | None, str | N
 _BEFORE_PROPOSAL = re.compile(r"\b(?:prior\s+to|before|preceding|ahead\s+of|up\s+to)\b(?:[^.;%]|\.(?=\S)|(?<=\bM[rs])\.){0,140}?\b(?:proposal|indication\s+of\s+interest|bid)\b", re.I)
 
 
+#: the filing's own preliminary document, which the proposal words also match
+_PRELIMINARY_FILING = re.compile(r"\bpreliminary\s+(?:proxy|information)\s+statement|\bpreliminary\s+(?:prospectus|proxy\s+materials)", re.I)
+
+
 def premium_eligible(s: dict) -> bool:
     """
     Whether a kept statement can be the deal's premium: not a proposal's; or
-    one naming the agreed offer, measured to the unaffected price, or whose
-    proposal is only the day it is measured before (a going-private
-    proposal's receipt, the day the reference ends).
+    one naming the agreed offer, or whose stated reference price and premium
+    make the agreed offer (fitsOffer), or measured to the unaffected price,
+    or whose proposal is only the day it is measured before (a going-private
+    proposal's receipt, the day the reference ends), or whose only proposal
+    word is the filing's preliminary proxy (proposalDocument).
     """
-    return not s.get("proposal") or bool(s.get("namesOffer")) or bool(s.get("unaffected")) or bool(s.get("proposalReference")) or bool(_BEFORE_PROPOSAL.search(s.get("excerpt") or ""))
+    return not s.get("proposal") or any(s.get(k) for k in ("namesOffer", "fitsOffer", "unaffected", "proposalReference", "proposalDocument")) or bool(_BEFORE_PROPOSAL.search(s.get("excerpt") or ""))
 
 
 def choose_premiums(statements: list[dict], offer: float | None, cash_only: bool, texts: list[str] | None = None, ties: list[tuple[float, str]] | None = None) -> dict:

@@ -384,8 +384,11 @@ def reread_stale_securities(rows: dict[str, dict], ids: list[str], write, *, min
 #: proposal's; an unaffected close the clause also calls the 52-week high is
 #: a close (Exact Sciences' 51%, which a proposal's 66% had displaced); and a
 #: proposal named only as the day a reference ends ("the 30 trading days
-#: prior to its receipt of the going-private proposal") is no proposal's
-#: premium. Only the rows read under 6 whose
+#: prior to its receipt of the going-private proposal"), one whose stated
+#: reference price makes the agreed offer (Trean's 80.1% over $3.42 is $6.15)
+#: and one whose only proposal word is the filing's preliminary proxy
+#: (Leafly) are the deal's own. An average over 52 weeks is not the 52-week
+#: high (NTS Realty's 129%). Only the rows read under 6 whose
 #: stored premiums show it are read again (premium_symptoms).
 PREMIUM_READER = 7
 
@@ -595,7 +598,7 @@ def apply_premiums(row: dict, statements: list[dict], aside: list[dict], texts: 
             row["premiumTie"] = "tied to the whole offer"
     for k in ("premium1Day", "premium30DayVwap", "premium52WeekHigh", "unaffectedPriceStated", "unaffectedPricePer", "unaffectedDate", "unaffectedPriceBasis", "premiumBasis", "premiumPreAnnouncement", "premiumPreAnnouncementDate"):
         row[k] = chosen[k]
-    keep = ("basis", "window", "premium", "price", "date", "unaffected", "proposal", "proposalReference", "namesOffer", "sharesReference", "excerpt", "document")
+    keep = ("basis", "window", "premium", "price", "date", "unaffected", "proposal", "proposalReference", "proposalDocument", "fitsOffer", "namesOffer", "sharesReference", "excerpt", "document")
     row["premiumStatements"] = [{**{k: s.get(k) for k in keep}, **({"untied": s["untied"]} if s.get("untied") else {})} for s in statements][:12]
     row["premiumsSetAside"] = [{k: s.get(k) for k in ("reason", "excerpt", "document")} for s in aside][:8]
     row["premiumReader"] = PREMIUM_READER
