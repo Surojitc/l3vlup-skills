@@ -69,8 +69,20 @@ def fixture_fetch(url, accept="text/html", tries=3, cap=None):
     return DOCS[url]
 
 
-def no_facts(url):
-    raise AssertionError(f"company facts asked for: {url}")
+#: Each target's company facts as EDGAR serves them, cut to the concepts the
+#: reader reads (fixtures/precedent-shares-facts.json). From FINANCIALS_READER
+#: 6 every priced row has its company facts read again, so a re-read here asks
+#: for them as a run does; a target with a 404 marker is never asked.
+FACTS = json.loads((ROOT / "scripts" / "__tests__" / "fixtures" / "precedent-shares-facts.json").read_text())
+facts_asked: list[str] = []
+
+
+def company_facts(url):
+    cik = url.split("CIK")[1].split(".json")[0]
+    facts_asked.append(cik)
+    if cik not in FACTS:
+        raise AssertionError(f"company facts asked for a target with no fixture: {url}")
+    return FACTS[cik]
 
 
 def stored(key: str) -> dict:
@@ -85,7 +97,7 @@ def reread(key: str) -> dict:
     """The stored row's financials read again at this version, from the fixture's documents and never the company facts."""
     row = stored(key)
     real = filings.fetch, filings.to_text, filings.fetch_json
-    filings.fetch, filings.to_text, filings.fetch_json = fixture_fetch, (lambda raw: raw), no_facts
+    filings.fetch, filings.to_text, filings.fetch_json = fixture_fetch, (lambda raw: raw), company_facts
     try:
         filings.reread_financials(row)
     finally:
@@ -207,17 +219,21 @@ v = rows["VRNA"]
 sv = FIX["VRNA"]["stored"]
 # Verona's share count is the company facts' cover count; its stated count,
 # "31,859,296 Company Shares (represented by 3,982,412 Company ADSs) were
-# outstanding", still passes. Nothing to fetch and nothing changes but the
-# version.
+# outstanding", still passes. At version 6 its company facts are read again,
+# as every priced row's are, but no document is fetched (its stated count was
+# read at version 3 and needs nothing new), and the count is the cover count
+# it had.
 asked.clear()
+del facts_asked[:]
 again = stored("VRNA")
 real = filings.fetch, filings.fetch_json
-filings.fetch, filings.fetch_json = (lambda *a, **k: (_ for _ in ()).throw(AssertionError("fetched"))), no_facts
+filings.fetch, filings.fetch_json = (lambda *a, **k: (_ for _ in ()).throw(AssertionError("fetched"))), company_facts
 try:
     filings.reread_financials(again)
 finally:
     filings.fetch, filings.fetch_json = real
-eq("Verona: priced on the company facts' count, its row is stamped without a request", (again["financialsReader"], again["sharesOut"], again["sharesBasis"]), (filings.FINANCIALS_READER, sv["sharesOut"], sv["sharesBasis"]))
+eq("Verona: one company facts request, no document", (facts_asked, asked), (["0001657312"], []))
+eq("Verona: priced on the company facts' cover count, as before", (again["financialsReader"], again["sharesOut"], again["sharesBasis"]), (filings.FINANCIALS_READER, sv["sharesOut"], sv["sharesBasis"]))
 eq("Verona: and its stated count stands", (again["statedShares"], again["statedSharesBasis"]), (sv["statedShares"], sv["statedSharesBasis"]))
 eq("Verona: the equity value is the one the row had", v["equityValue"], round(sv["offerPrice"] * sv["sharesOut"], 1))
 
@@ -238,7 +254,9 @@ eq("every row read is at the financials reader's version", {k: r["financialsRead
 eq("a row read at this version is not due again", any(filings.needs_financials_reread(r) for r in rows.values()), False)
 eq("a row read at version 3 is due", filings.needs_financials_reread({**FIX["VRNA"]["stored"], "financialsReader": 3}), True)
 eq("the version moved from 3 to 4 and on to 5 (share classes), and the company facts' reading did not", (filings.SHARES_READER, filings.FACTS_CONCEPTS >= 3), (5, True))
-eq("version 6 asks for company facts only where it can change them: a row read at 5 is stamped", (filings.FINANCIALS_READER >= 6, filings._facts_due({**rows["VRNA"], "financialsReader": 5})), (True, False))
+eq("at version 6 a row read at 5 is asked for its company facts again", filings._facts_due({**rows["VRNA"], "financialsReader": 5}), True)
+eq("but one with a fresh 404 marker is not, and is stamped (SKY-MOBI)", filings._facts_due({**rows["MOBI"], "financialsReader": 5}), False)
+eq("and a row read at 5 has no document read again for its stated count", filings._shares_due({**FIX["TEDU"]["stored"], "financialsReader": 5}), False)
 
 # ── the guard ────────────────────────────────────────────────────────────────
 

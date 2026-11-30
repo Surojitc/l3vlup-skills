@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 EBITDA for the latest twelve months both of its pieces are filed for, D&A as
-the whole line, and a share count tagged a thousand times too large.
+the whole line, the prior-year months on the fiscal year's basis, a share
+count tagged a thousand times too large, and a check of the debt read.
 
     python3 scripts/__tests__/precedent-ebitda-periods.test.py
 
@@ -23,8 +24,12 @@ to the reader, and the file of 7 November still lacked two of them:
 
 and a sweep of that file found 324 EBITDA figures built on Depreciation alone,
 which leaves out amortisation and depletion (Instructure: $2.7m, so 1,675x),
-four built on a D&A that read negative, and three share counts tagged with
-three zeros too many (Platinum Underwriters valued at $892.8bn).
+four built on a D&A that read negative, three share counts tagged with
+three zeros too many (Platinum Underwriters valued at $892.8bn), and LTM
+figures that subtracted prior-year months first filed on a basis the fiscal
+year had since restated (CAI: revenue $269.8m, below its own EBITDA), and net debt read from a
+part of the debt the facts tag (New Senior: $116.7m read beside $1,485.0m of
+notes payable).
 
 The fixtures are each target's own company facts as EDGAR serves them, cut to
 the concepts the reader reads and the four years before the deal. Every figure
@@ -154,23 +159,106 @@ r = {**base, "sharesOut": 24827.245, "statedShares": 20.0}
 filings.scale_by_stated(r)
 eq("a ratio off 1,000 (1,241x) is not three zeros", r["sharesOut"], 24827.245)
 
+# ── the prior-year months on the fiscal year's basis ───────────────────────
+
+# CAI International moved its rail business to discontinued operations in its
+# 10-K for 2020 (0001388430-21-000004), which states the year's revenue at
+# $294,013 thousand and the first quarter of 2020 at $69,113 thousand on that
+# basis. Its 10-Q for the first quarter of 2021 (0001388430-21-000007): $80,800
+# thousand. LTM $294.013m + $80.800m - $69.113m = $305.7m. The 10-Q of May 2020
+# had stated the quarter at $105,022 thousand with rail, and subtracting it gave
+# $269.8m, below the EBITDA of $294.1m read the same way.
+f = fin("CAI")
+eq("CAI: revenue $294.013m + $80.800m - $69.113m = $305.7m", (f["ltmRevenue"], f["ltmRevenueEnd"]), (305.7, "2021-03-31"))
+# Operating income: $149,291 + $48,763 - $32,388 (the 10-K's first quarter,
+# not the $16,032 first filed) = $165.666m. Depreciation: the 10-K tags no
+# quarters, so the 10-Q's own comparative, $27,259 (not $27,314 first filed):
+# $110,650 + $28,766 - $27,259 = $112.157m. EBITDA $277.8m, below revenue.
+eq("CAI: operating income $165.7m", f["ltmEbit"], 165.7)
+eq("CAI: EBITDA $165.666m + $112.157m = $277.8m, not $294.1m", ebitda(f), (277.8, "2021-03-31"))
+c = database.finalize({**copy.deepcopy(FIX["CAI"]["stored"]), **{k: v for k, v in f.items() if k in filings.FINANCIAL_FIELDS and k != "sharesOut"}})
+eq("CAI: no longer flagged for an EBITDA above its revenue", any("exceeds LTM revenue" in x for x in c["flags"]), False)
+
+# American Independence restated its first quarter of 2015 in the 10-Q for the
+# first quarter of 2016 ($39,435 thousand), after its 10-K for 2015 had stated
+# it at $43,557 thousand, the basis of that year's $183,266 thousand. The year
+# less its own first quarter, plus the new quarter's $29,402 thousand:
+# $183.266m - $43.557m + $29.402m = $169.1m. The 10-Q's comparative would put
+# the year and the subtraction on two bases ($173.2m).
+f = fin("AMIC")
+eq("AMIC: revenue $169.1m, the first quarter subtracted on the year's own basis", (f["ltmRevenue"], f["ltmRevenueEnd"]), (169.1, "2016-03-31"))
+
+# L3's 10-K for 2017 (0001140361-18-009565) tags its four quarters of
+# operating income: $236m, $292m, $229m and $263m of the year's $1,020m. Its
+# 10-Q of October 2018 restates the nine months of 2017 to $763m; the 10-Q of
+# October 2017 had filed $628m. On the year's basis the nine months are $1,020m
+# - $263m = $757m, and LTM to September 2018 is $1,020m + $844m - $757m.
+f = fin("L3")
+eq("L3: operating income $1,020m + $844m - $757m = $1,107m, not $1,236m", (f["ltmEbit"], f["ltmEbitEnd"]), (1107.0, "2018-09-28"))
+
+# Steel Connect's 10-K for fiscal 2021 (0001628280-21-020879) states revenue of
+# $613,766 thousand with IWCO in it; its 10-Q of June 2022 restates the nine
+# months to April 2021 without IWCO ($178,552 thousand) and a later 10-K
+# restates the year. The year was filed before the restatement, so the months
+# subtracted are as filed with it, $477,766 thousand (10-Q of June 2021):
+# $613.766m + $150.223m - $477.766m = $286.2m (the comparative would give $585.4m).
+f = fin("STEEL CONNECT")
+eq("Steel Connect: a year restated later is read against the months as filed with it, $286.2m", (f["ltmRevenue"], f["ltmRevenueEnd"]), (286.2, "2022-04-30"))
+
+# Sanara MedTech moved a business to discontinued operations in its third
+# quarter of 2025. Its 10-K for 2025 (0001493152-26-012352), on the new basis
+# and never restated, states operating income of $7,304,538; the 10-Q of August
+# 2026 states the first half of 2026 at $4,426,958 and restates the first half
+# of 2025 to $3,312,839 (first filed as -$2,111,377).
+f = fin("SANARA")
+eq("Sanara: $7.305m + $4.427m - $3.313m = $8.4m, not $13.8m", (f["ltmEbit"], f["ltmEbitEnd"]), (8.4, "2026-06-30"))
+
+# ── the debt read for net debt, against what else the facts tag ─────────────
+
+# New Senior at 31 March 2021: net debt was read from a LongTermDebt of $116.7m
+# (a footnote figure, at 31 December 2020) less cash of $24.7m, $92.0m. The
+# 10-Q for the quarter (0001610114-21-000019) tags NotesPayable of $1,484,996
+# thousand at that date: its mortgage notes.
+f = fin("NEW SENIOR")
+eq("New Senior: net debt as read is unchanged, $92.0m", f["netDebt"], 92.0)
+eq("New Senior: the larger debt tagged at the date is recorded", f["netDebtCheck"], {"kind": "larger", "tag": "NotesPayable", "value": 1485.0, "read": 116.7, "end": "2021-03-31"})
+n = database.finalize({**copy.deepcopy(FIX["NEW SENIOR"]["stored"]), **{k: f.get(k) for k in filings.FINANCIAL_FIELDS}})
+# EV $9.10 x 83.82m = $762.8m + $92.0m = $854.8m; the gap, $1,485.0m - $116.7m
+# = $1,368.3m, is 160% of it.
+eq("New Senior: its EV is flagged as uncertain, multiples in doubt", (any(x.startswith("net debt may be partial: NotesPayable of 1,485.0") for x in n["flags"]), "multiples" in n["doubt"], n["ev"]), (True, True, 854.8))
+
+# Farmer Brothers at 31 December 2025: no debt read at the date (net debt is
+# cash alone, -$4.2m), beside LongTermLineOfCredit of $21.3m.
+f = fin("FARMER BROTHERS")
+eq("Farmer Brothers: the revolver tagged at the date is recorded", (f["netDebt"], f["netDebtCheck"]["tag"], f["netDebtCheck"]["value"], f["netDebtCheck"]["read"]), (-4.2, "LongTermLineOfCredit", 21.3, 0.0))
+eq("Ortho, L3, Sanara: no debt tagged at the date beyond what is read", [fin(k)["netDebtCheck"] for k in ("ORTHO", "L3", "SANARA")], [None, None, None])
+# Steel Connect reads LongTermDebt of $10.5m beside $361.0m current: a
+# LongTermDebt smaller than the current piece cannot hold it.
+eq("Steel Connect: nothing counted twice", fin("STEEL CONNECT")["netDebtCheck"], None)
+
+def chk(**kw) -> dict:
+    row = {"id": "x", "status": "ok", "offerPrice": 10.0, "consideration": "cash", "sharesOut": 10.0, "netDebt": 50.0, "target": {"name": "X Inc", "cik": "1"}, "filed": "2024-02-01", "announced": "2024-01-01", "acquirerBasis": "x"}
+    return database.finalize({**row, **kw})
+
+# EV $100m + $50m = $150m; a tenth of it is $15m.
+r = chk(netDebtCheck={"kind": "larger", "tag": "NotesPayable", "value": 70.0, "read": 50.0, "end": "2023-12-31"})
+eq("a larger debt $20m above the debt read, over a tenth of EV: flagged", (any("net debt may be partial" in x for x in r["flags"]), "multiples" in r["doubt"]), (True, True))
+r = chk(netDebtCheck={"kind": "larger", "tag": "NotesPayable", "value": 64.0, "read": 50.0, "end": "2023-12-31"})
+eq("$14m above it, under a tenth: not flagged", r["flags"], [])
+r = chk(netDebtCheck={"kind": "doubled", "tag": "LongTermDebtCurrent", "value": 16.0, "read": 50.0, "end": "2023-12-31"})
+eq("current debt of $16m that may be counted twice, over a tenth: flagged", any("may count 16.0 of current debt twice" in x for x in r["flags"]), True)
+
 # ── which rows are due, and what they cost ──────────────────────────────────
 
 stored = {k: copy.deepcopy(FIX[k]["stored"]) for k in FIX}
 eq("every fixture row was read at version 5", {k: r["financialsReader"] for k, r in stored.items()}, {k: 5 for k in stored})
-eq("all of them are due at version 6", all(filings.needs_financials_reread(r) for r in stored.values()), True)
-asks = {k for k, r in stored.items() if filings._facts_due(r)}
-# Operating income and no EBITDA: New Senior, AMIC, Hill-Rom, Snap One, Jagged
-# Peak. EBITDA on Depreciation alone: CAI. EBITDA below operating income (the
-# negative D&A): Greystone. Platinum's count needs only the row; Ortho's
-# EBITDA is on the whole D&A line.
-eq("the company facts are asked for only where version 6 can change them", asks, {"NEW SENIOR", "AMIC", "HILL-ROM", "SNAP ONE", "JAGGED PEAK", "CAI", "GREYSTONE"})
-eq("a row read at version 5 with an EBITDA on the whole D&A line is stamped, no request", filings._facts_due(stored["ORTHO"]), False)
-eq("nor is its document read again for the share count", filings._shares_due(stored["ORTHO"]), False)
+eq("every one is due at version 6, and asks for its company facts", {k for k, r in stored.items() if filings.needs_financials_reread(r) and filings._facts_due(r)}, set(stored))
+eq("none has a document read again for its share count (read at 5)", {k for k, r in stored.items() if filings._shares_due(r)}, set())
+eq("a fresh 404 marker still waits its six months, and the row is stamped", filings._facts_due({**stored["ORTHO"], "companyFactsMissing": "2099-01-01"}), False)
 
-# The stamping pass changes only the version on Ortho, and scales Platinum.
+# Ortho read again at the filing date: the facts give what they gave.
 o = filings.reread_financials(copy.deepcopy(stored["ORTHO"]))
-eq("Ortho stamped: the version moves, nothing else", ({k: v for k, v in o.items() if k != "financialsReader"}, o["financialsReader"]), ({k: v for k, v in stored["ORTHO"].items() if k != "financialsReader"}, filings.FINANCIALS_READER))
+eq("Ortho read again: revenue, EBITDA, EBIT and net debt as before", tuple(o[k] for k in ("ltmRevenue", "ltmEbitda", "ltmEbit", "netDebt")), tuple(stored["ORTHO"][k] for k in ("ltmRevenue", "ltmEbitda", "ltmEbit", "netDebt")))
 
 # ── the guard records what moved, under the reader's version ────────────────
 

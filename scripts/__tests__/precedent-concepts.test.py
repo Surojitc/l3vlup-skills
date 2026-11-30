@@ -68,12 +68,17 @@ eq("El Paso Electric: revenue is the $902.3m total the filing tags as Revenues, 
 eq("El Paso Electric: EV $4,094.6m / revenue $902.3m = 4.54x; / EBITDA $270.2m = 15.15x", (e["ev"], e["evLtmRev"], e["evLtmEbitda"]), (4094.6, 4.54, 15.15))
 
 # Snyder's-Lance: $50.00 x 97.455m = $4,872.8m; + $1,096.5m = EV $5,969.3m.
-# Net sales (SalesRevenueGoodsNet) LTM to Q3 2017 $2,123.4m; EBITDA $136.0m after
-# a tagged impairment of $116.2m in the same twelve months.
+# Net sales (SalesRevenueGoodsNet) LTM to Q3 2017: its 10-K for 2016 states the
+# year at $2,109.2m on the basis it restated for the business it sold, and the
+# first three quarters of 2016 on that basis at $447.9m + $561.3m + $543.9m =
+# $1,553.1m; plus the nine months of 2017, $1,675.3m: $2,231.4m. The earlier
+# reading subtracted the $1,661.1m first filed with the business still in it
+# and got $2,123.4m. EBITDA $136.2m after a tagged impairment of $116.2m in the
+# same twelve months.
 s = row("SNYDER")
-eq("Snyder's-Lance: revenue read from SalesRevenueGoodsNet", (s["ltmRevenue"], s["revenueTag"]), (2123.4, "us-gaap:SalesRevenueGoodsNet"))
-eq("Snyder's-Lance: EV $5,969.3m / $2,123.4m = 2.81x", (s["ev"], s["evLtmRev"]), (5969.3, 2.81))
-eq("Snyder's-Lance: $5,969.3m / EBITDA $136.0m = 43.89x, on EBITDA after $116.2m of tagged impairments", (s["evLtmEbitda"], s["ltmImpairment"]), (43.89, 116.2))
+eq("Snyder's-Lance: revenue read from SalesRevenueGoodsNet, the prior months on the year's basis", (s["ltmRevenue"], s["revenueTag"]), (2231.4, "us-gaap:SalesRevenueGoodsNet"))
+eq("Snyder's-Lance: EV $5,969.3m / $2,231.4m = 2.68x", (s["ev"], s["evLtmRev"]), (5969.3, 2.68))
+eq("Snyder's-Lance: $5,969.3m / EBITDA $136.2m = 43.83x, on EBITDA after $116.2m of tagged impairments", (s["evLtmEbitda"], s["ltmImpairment"]), (43.83, 116.2))
 eq("Snyder's-Lance: the impairment is 85% of EBITDA, so the row says so and the EBITDA multiple is in doubt", (any("tagged impairment of 116.2 (85%)" in x for x in s["flags"]), "ebitda" in s["doubt"], "multiples" in s["doubt"]), (True, True, False))
 
 # Delta Natural Gas: $30.50 x 7.124m = $217.3m; + $41.6m = EV $258.9m.

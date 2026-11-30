@@ -101,7 +101,7 @@ SOURCED: dict[str, str | None] = {
 DATE_FIELDS = ("announced", "announcedBasis", "announcedOriginal")
 DATE_READER = "announcedReader"
 #: what is read at the announcement date, put back with the date
-AT_DATE = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitEnd", "netDebt", "ltmPeriodEnd", "ltmRevenueEnd", "ltmEbitdaEnd", "revenueTag", "ltmImpairment", "impairmentTag", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "sharesBasis", "formsUsed", "financialsReader", "companyFactsMissing")
+AT_DATE = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitEnd", "netDebt", "ltmPeriodEnd", "ltmRevenueEnd", "ltmEbitdaEnd", "revenueTag", "ltmImpairment", "impairmentTag", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "netDebtCheck", "sharesBasis", "formsUsed", "financialsReader", "companyFactsMissing")
 
 #: statuses a row can be moved to on purpose by a classification, after which its figures no longer count
 SET_ASIDE = ("rejected", "duplicate", "no-consideration")

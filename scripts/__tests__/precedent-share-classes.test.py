@@ -81,8 +81,20 @@ def fixture_fetch(url, accept="text/html", tries=3, cap=None):
     return DOCS[url]
 
 
-def no_facts(url):
-    raise AssertionError(f"company facts asked for: {url}")
+#: Each target's company facts as EDGAR serves them, cut to the concepts the
+#: reader reads (fixtures/precedent-shares-facts.json). From FINANCIALS_READER
+#: 6 every priced row has its company facts read again, so a re-read here asks
+#: for them as a run does; a target with a 404 marker is never asked.
+FACTS = json.loads((ROOT / "scripts" / "__tests__" / "fixtures" / "precedent-shares-facts.json").read_text())
+facts_asked: list[str] = []
+
+
+def company_facts(url):
+    cik = url.split("CIK")[1].split(".json")[0]
+    facts_asked.append(cik)
+    if cik not in FACTS:
+        raise AssertionError(f"company facts asked for a target with no fixture: {url}")
+    return FACTS[cik]
 
 
 def stored(key: str) -> dict:
@@ -97,7 +109,7 @@ def reread(key: str) -> dict:
     """The stored row's financials read again at this version, from the fixture's documents and never the company facts."""
     row = stored(key)
     real = filings.fetch, filings.to_text, filings.fetch_json
-    filings.fetch, filings.to_text, filings.fetch_json = fixture_fetch, (lambda raw: raw), no_facts
+    filings.fetch, filings.to_text, filings.fetch_json = fixture_fetch, (lambda raw: raw), company_facts
     try:
         filings.reread_financials(row)
     finally:

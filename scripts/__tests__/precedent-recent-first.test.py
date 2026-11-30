@@ -164,12 +164,15 @@ PASSES = {
         rows={
             # within each group: a request first (facts read under an earlier
             # concept list), an incomplete row first among those, then a row
-            # whose only change is the version; oldest first after that
+            # whose only change is the version; oldest first after that. From
+            # version 6 every row read before it asks for its company facts,
+            # so the rows stamped without a request are those whose facts EDGAR
+            # answered with a 404 inside the last six months
             "o-ask-done": {"status": "ok", "offerPrice": 21.0, "filed": "2013-01-01", "financialsReader": 1, "ltmRevenue": 5.0, "ltmEbitda": 1.0},
-            "r-stamp": {"status": "ok", "offerPrice": 21.0, "filed": ago(60), "financialsReader": 4, "ltmRevenue": 5.0, "ltmEbitda": 1.0},
+            "r-stamp": {"status": "ok", "offerPrice": 21.0, "filed": ago(60), "financialsReader": 5, "companyFactsMissing": ago(30), "ltmRevenue": 5.0, "ltmEbitda": 1.0},
             "o-ask-gap": {"status": "ok", "offerPrice": 21.0, "filed": "2018-01-01", "financialsReader": 1},
             "r-ask-done": {"status": "ok", "offerPrice": 21.0, "filed": ago(400), "financialsReader": 2, "ltmRevenue": 5.0, "ltmEbitda": 1.0},
-            "o-stamp": {"status": "ok", "offerPrice": 21.0, "filed": "2012-01-01", "financialsReader": 4, "ltmRevenue": 5.0, "ltmEbitda": 1.0},
+            "o-stamp": {"status": "ok", "offerPrice": 21.0, "filed": "2012-01-01", "financialsReader": 5, "companyFactsMissing": ago(30), "ltmRevenue": 5.0, "ltmEbitda": 1.0},
             "r-ask-gap": {"status": "ok", "offerPrice": 21.0, "filed": ago(200), "financialsReader": 1},
             "unpriced": {"status": "ok", "offerPrice": None, "filed": ago(30), "financialsReader": 1},
         },
