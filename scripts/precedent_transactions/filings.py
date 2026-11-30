@@ -376,7 +376,21 @@ def reread_stale_securities(rows: dict[str, dict], ids: list[str], write, *, min
 #: (premiumTie). 6: a premium that prices another instrument's terms (a capped
 #: call's cap, a conversion, exercise or strike price) is set aside: TESCO's
 #: 75% is the cap on Nabors' capped calls, and its own premium is 19%.
-PREMIUM_READER = 6
+#: 7: a proposal's premium is the deal's only where it names the agreed offer
+#: or is measured to the price the filing calls unaffected
+#: (parse.premium_eligible): CIBC's $47.00 proposal, Party C REIT's 15%,
+#: Redfin's proposals had stood as the premium. A statement naming a proposal
+#: by its defined term ("the “Party A May 2025 Proposal”": Axalta's 15%) is a
+#: proposal's; an unaffected close the clause also calls the 52-week high is
+#: a close (Exact Sciences' 51%, which a proposal's 66% had displaced); and a
+#: proposal named only as the day a reference ends ("the 30 trading days
+#: prior to its receipt of the going-private proposal") is no proposal's
+#: premium. Only the rows read under 6 whose
+#: stored premiums show it are read again (premium_symptoms).
+PREMIUM_READER = 7
+
+#: the premium reader whose stored statements carry the flags premium_symptoms reads
+_FLAGGED_PREMIUM_READER = 6
 
 
 #: The offer reading the stored rows were made with. 2: the whole offer
@@ -581,7 +595,7 @@ def apply_premiums(row: dict, statements: list[dict], aside: list[dict], texts: 
             row["premiumTie"] = "tied to the whole offer"
     for k in ("premium1Day", "premium30DayVwap", "premium52WeekHigh", "unaffectedPriceStated", "unaffectedPricePer", "unaffectedDate", "unaffectedPriceBasis", "premiumBasis", "premiumPreAnnouncement", "premiumPreAnnouncementDate"):
         row[k] = chosen[k]
-    keep = ("basis", "window", "premium", "price", "date", "unaffected", "proposal", "namesOffer", "sharesReference", "excerpt", "document")
+    keep = ("basis", "window", "premium", "price", "date", "unaffected", "proposal", "proposalReference", "namesOffer", "sharesReference", "excerpt", "document")
     row["premiumStatements"] = [{**{k: s.get(k) for k in keep}, **({"untied": s["untied"]} if s.get("untied") else {})} for s in statements][:12]
     row["premiumsSetAside"] = [{k: s.get(k) for k in ("reason", "excerpt", "document")} for s in aside][:8]
     row["premiumReader"] = PREMIUM_READER
@@ -890,8 +904,53 @@ def reread_stale_premiums(rows: dict[str, dict], ids: list[str], write, *, cap: 
 
 def needs_premium_reread(row: dict) -> bool:
     """A stored row with documents read and premiums, its date or its offer from an earlier reading."""
-    stale = (row.get("premiumReader") or 1) < PREMIUM_READER or (row.get("announcedReader") or 1) < ANNOUNCED_READER or offer_due(row)
+    stale = premium_due(row) or (row.get("announcedReader") or 1) < ANNOUNCED_READER or offer_due(row)
     return stale and bool(row.get("documentsRead")) and row.get("status") in ("ok", "no-offer")
+
+
+#: an unaffected close a stored statement goes on to call the period's high
+_CLOSE_THEN_HIGH = re.compile(r"\b(?:unaffected|undisturbed)\s+(?:closing\s+)?(?:share\s+|stock\s+|trading\s+)?(?:price|clos)[^%]{0,240}?(?:highest|52[\s-]*week|\bhigh\b)", re.I)
+
+
+def premium_symptoms(row: dict) -> list[str]:
+    """
+    What, on a row whose premiums premium reader 6 chose, reader 7 chooses
+    differently, from the stored statements alone and with no request:
+
+      - a premium chosen from a statement flagged a proposal's that neither
+        names the agreed offer nor is measured to the unaffected price;
+      - one chosen from a statement naming a proposal by its defined term,
+        or saying what was proposed, which 6 did not flag;
+      - a statement read as a premium to the 52-week high whose clause is a
+        premium to the unaffected close that it also calls the high.
+
+    A row with none of them chooses the same premiums under 7.
+    """
+    out: list[str] = []
+    stmts = row.get("premiumStatements") or []
+    chosen = []
+    for field, basis in (("premium1Day", "close"), ("premium30DayVwap", "vwap"), ("premium52WeekHigh", "high")):
+        v = row.get(field)
+        if v is None:
+            continue
+        chosen += [x for x in stmts if x.get("basis") == basis and x.get("premium") == v and (basis != "close" or x.get("date") == row.get("unaffectedDate"))]
+    if any(not parse.premium_eligible(x) for x in chosen):
+        out.append("a premium chosen from another proposal's statement")
+    if any(not x.get("proposal") and (parse._NAMED_PROPOSAL.search(x.get("excerpt") or "") or re.search(r"\bpropos(?:ed|es|ing)\s+(?:that|to)\b", x.get("excerpt") or "", re.I)) for x in chosen):
+        out.append("a premium chosen from a statement naming a proposal")
+    if any(x.get("basis") == "high" and _CLOSE_THEN_HIGH.search(x.get("excerpt") or "") for x in stmts):
+        out.append("an unaffected close read as the 52-week high")
+    return out
+
+
+def premium_due(row: dict) -> bool:
+    """Whether a row's premiums are read again: every row read before reader 6, and one read under 6 with a symptom of what 7 chooses differently (premium_symptoms)."""
+    v = row.get("premiumReader") or 1
+    if v >= PREMIUM_READER:
+        return False
+    if v < _FLAGGED_PREMIUM_READER:
+        return True
+    return bool(premium_symptoms(row))
 
 
 def offer_symptoms(row: dict) -> list[str]:

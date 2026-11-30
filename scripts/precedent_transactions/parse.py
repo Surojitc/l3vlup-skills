@@ -1416,6 +1416,8 @@ _INSTRUMENT = re.compile(
 )
 #: a proposal before the one agreed: ranked below the agreed deal's own statement
 _PROPOSAL = re.compile(r"\bproposal\b|counterproposal|counter-proposal|indication of interest|\bbid\b|\bpreliminary\b|non-binding", re.I)
+#: a proposal's defined name: '(the “Party A May 2025 Proposal”)', '(the “Initial Transocean Proposal”)'
+_NAMED_PROPOSAL = re.compile(r"[“\"](?![^”\"]{0,60}?\b(?:Merger|Adjournment|Compensation|Issuance|Charter|Advisory|Stockholder|Shareholder|Plan)\b)[^”\"]{0,60}?\b(?:Proposal|Counterproposal|Indication|Bid|Offer\s+Letter)[”\"]")
 #: the proxy's own words for the last price before the news
 _UNAFFECTED = re.compile(
     r"unaffected|undisturbed|last\s+(?:full\s+)?trading\s+day\s+(?:prior\s+to|before)|latest\s+(?:unaffected\s+)?trading\s+day\s+prior"
@@ -1450,6 +1452,13 @@ def _clause(text: str, at: int) -> str:
     tail = text[at:at + 340]
     m = _STOP.search(tail, 6)
     return tail[: m.start()] if m else tail
+
+
+def _sentence_lead(text: str, at: int, reach: int) -> str:
+    """The sentence leading into a figure, back to its full stop, up to `reach` characters: the items of a list before it ('(i) ... prior to ... the “going private” proposal and (ii) ...')."""
+    before = text[max(0, at - reach):at]
+    stops = [m.end() for m in re.finditer(r"(?<!\bMr)(?<!\bMs)(?<!\bDr)(?<!\bNo)(?<!\bInc)(?<!\bCo)\.\s+(?=[A-Z(“\"])", before)]
+    return before[stops[-1]:] if stops else before
 
 
 def _lead(text: str, at: int) -> str:
@@ -1511,7 +1520,16 @@ def _basis(clause: str) -> tuple[str, str | None]:
             return "vwap", None
         words = {"one": "1", "two": "2", "three": "3", "six": "6", "twelve": "12", "thirty": "30", "sixty": "60", "ninety": "90"}
         return "vwap", f"{words.get(m.group(1), m.group(1))}-{m.group(2)}"
-    if re.search(r"52[\s-]*week|fifty[\s-]two[\s-]week|highest|\bhigh\b|twelve[\s-]month|\bltm\b", w):
+    high_at = re.search(r"52[\s-]*week|fifty[\s-]two[\s-]week|highest|\bhigh\b|twelve[\s-]month|\bltm\b", w)
+    # From premiumReader 7: a premium over the unaffected close is to that
+    # close, though the clause goes on to say the close was also the year's
+    # high: "over Exact's unaffected closing share price on November 18, 2025
+    # (the last full trading day before published news ... and the highest
+    # trading price of Exact common stock in the 52-week period ...)".
+    close_at = re.search(r"\b(?:unaffected|undisturbed)\s+(?:closing\s+)?(?:share\s+|stock\s+|trading\s+)?price|\bunaffected\s+clos", w)
+    if high_at and close_at and close_at.start() < high_at.start():
+        return "close", None
+    if high_at:
         # A premium to the period's low is quoted beside the one to its high
         # and is not a premium to the high.
         if re.search(r"\blow\b|lowest", w) and not re.search(r"highest|\bhigh\b", w):
@@ -1755,7 +1773,16 @@ def premium_statements(text: str, offer: float | None = None, announced: str | N
             # The filing's own defined term ("the unaffected closing price"),
             # over a description of the day ("the last trading day before").
             "defined": bool(re.search(r"unaffected|undisturbed", clause + lead[-160:], re.I)),
-            "proposal": bool(_PROPOSAL.search(lead)),
+            # From premiumReader 7 also a statement whose own clause names the
+            # proposal it measures ('... at a 15% premium to Axalta's
+            # then-current stock price ... (the “Party A May 2025 Proposal”)')
+            # or whose lead says what was proposed.
+            "proposal": bool(_PROPOSAL.search(lead) or _NAMED_PROPOSAL.search(clause) or re.search(r"\bpropos(?:ed|es|ing)\s+(?:that|to)\b", lead[-200:], re.I)),
+            # The proposal the sentence names is the day the reference ends
+            # ("... prior to its receipt of the “going-private” proposal, and a
+            # premium of 28.7% to the ... 30 trading days prior to" it), read
+            # over the whole lead, which the excerpt cuts (premium_eligible).
+            "proposalReference": bool(_BEFORE_PROPOSAL.search(_sentence_lead(text, at, 900) + clause)),
             # The statement names the agreed offer itself ("The $2.06 per share
             # proposal represented ..."): the deal's own, among the background's.
             "namesOffer": names_offer,
@@ -1845,6 +1872,22 @@ def _stated_price_on(text: str, when: str, offer) -> tuple[float | None, str | N
     return None, None
 
 
+#: a proposal named as the reference day, not as the price measured: 'a premium
+#: of 28.7% to the volume-weighted average closing price of the ADSs during the
+#: last 30 trading days prior to its receipt of the “going-private” proposal'
+_BEFORE_PROPOSAL = re.compile(r"\b(?:prior\s+to|before|preceding|ahead\s+of|up\s+to)\b(?:[^.;%]|\.(?=\S)|(?<=\bM[rs])\.){0,140}?\b(?:proposal|indication\s+of\s+interest|bid)\b", re.I)
+
+
+def premium_eligible(s: dict) -> bool:
+    """
+    Whether a kept statement can be the deal's premium: not a proposal's; or
+    one naming the agreed offer, measured to the unaffected price, or whose
+    proposal is only the day it is measured before (a going-private
+    proposal's receipt, the day the reference ends).
+    """
+    return not s.get("proposal") or bool(s.get("namesOffer")) or bool(s.get("unaffected")) or bool(s.get("proposalReference")) or bool(_BEFORE_PROPOSAL.search(s.get("excerpt") or ""))
+
+
 def choose_premiums(statements: list[dict], offer: float | None, cash_only: bool, texts: list[str] | None = None, ties: list[tuple[float, str]] | None = None) -> dict:
     """
     The deal's premiums from every statement kept across its documents:
@@ -1873,6 +1916,13 @@ def choose_premiums(statements: list[dict], offer: float | None, cash_only: bool
     # kept unaffected statement (sharesReference) fills a basis the window
     # left empty; it never displaces one inside the window (Distribution
     # Solutions: the 14.2% to the 30-day VWAP stands, not a misfiled 81%).
+    # From premiumReader 7 a proposal's premium is the deal's only where it
+    # names the agreed offer or is measured to the price the filing calls
+    # unaffected: CIBC's earlier $47.00 proposal, Party C REIT's 15%, Redfin's
+    # proposals before the agreed ratio stood as the premium where the filing
+    # stated no other close. Such a row carries no premium rather than another
+    # bid's; the statement stays in premiumStatements.
+    statements = [s for s in statements if premium_eligible(s)]
     pick = lambda xs: max(xs, key=lambda s: (not s.get("sharesReference"), not s.get("untied"), _score(s))) if xs else None  # noqa: E731
     close = pick([s for s in statements if s["basis"] == "close"])
     # The 30-day VWAP only where the filing says 30 days: a one-month or

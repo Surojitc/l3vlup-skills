@@ -44,6 +44,16 @@ found each of them to be a class, not a case:
                    13E-3 and the final amendment, 191 days apart, neither
                    dating an agreement.
 
+  a proposal     Exact Sciences stood at a proposal's 57%, its 51% over the
+                   unaffected close read as a 52-week-high statement because
+                   the clause calls that close the high too; PrivateBancorp at
+                   CIBC's $47.00 proposal's 25.9%, Axalta at Party A's 15%:
+                   a proposal's premium is the deal's only where it names the
+                   agreed offer, is measured to the unaffected price, or names
+                   the proposal only as the day its reference ends (Giant
+                   Interactive's 31.6% to the 30 days before its going-private
+                   proposal stands).
+
 And two that were right already and only waited to be read: Pingtan Marine
 (the China Equity Growth combination) and ZAIS Group's 2015 proxy (HF2
 Financial's) are de-SPACs the evidence rule rejects once it reaches them, and
@@ -146,7 +156,7 @@ for key, d in FIX.items():
     x = filings.resolve_offer(x, x["documentsRead"], t, reread=True)
     s, aside = filings.tied_statements(x, x["documentsRead"], t)
     filings.apply_premiums(x, s, aside, t)
-    sig["resolved"] = {k: x.get(k) for k in ("offerPrice", "consideration", "offerImplied", "status", "premium1Day", "premiumTie", "offerUnresolved", "offerWithdrawn")}
+    sig["resolved"] = {k: x.get(k) for k in ("offerPrice", "consideration", "offerImplied", "status", "premium1Day", "premium30DayVwap", "premium52WeekHigh", "unaffectedDate", "premiumTie", "offerUnresolved", "offerWithdrawn")}
     eq(f"{key}: the excerpt reads as the whole filing did", json.loads(json.dumps(sig, default=str)), d["reading"])
 
 # ── 1. a tender offer's price, and a placement's ─────────────────────────────
@@ -282,7 +292,31 @@ for key, buyer in (("FARMER", "Royal Cup, Inc."), ("REMAX", None), ("ARDEA", "As
     eq(f"{was['target']['name']}: a second write changes nothing", database.finalize(copy.deepcopy(r))["acquirer"], buyer)
 eq("a buyer the sentence names as a party stands", database.finalize(stored("ACACIA21"))["acquirer"], "Cisco Systems, Inc.")
 
-# ── 10. only the rows that show a symptom are read again ─────────────────────
+# ── 10. a proposal's premium is not the deal's ───────────────────────────────
+
+r = reread("EXACT")
+eq("Exact Sciences: 51% over the unaffected close of 18 November 2025, a close the clause also calls the 52-week high", (r["premium1Day"], r["unaffectedDate"], r["premiumTie"]), (0.51, "2025-11-18", "tied to the whole offer"))
+eq("not the 57% to 13 October, nor the October 29 Proposal's 66%", stored("EXACT")["premium1Day"], 0.57)
+eq("the stored row shows why it is read again", filings.premium_symptoms(stored("EXACT")), ["an unaffected close read as the 52-week high"])
+eq("the guard records 57% to 51% under the premium reader", revisions(stored("EXACT"), r).get("premium1Day"), (0.57, 0.51, f"premiumReader 6 to {filings.PREMIUM_READER}"))
+r = reread("AXALTA")
+eq("Axalta: the 15% is Party A's May 2025 proposal (its own defined term), and no premium of the deal", (stored("AXALTA")["premium1Day"], r["premium1Day"]), (0.15, None))
+eq("the stored row shows why", filings.premium_symptoms(stored("AXALTA")), ["a premium chosen from a statement naming a proposal"])
+r = reread("PVTB")
+eq("PrivateBancorp: 25.9% was CIBC's $47.00 proposal; no premium of the deal is stated", (stored("PVTB")["premium1Day"], r["premium1Day"]), (0.259, None))
+eq("the statement stays on the row as read, a proposal's", any(x["premium"] == 0.259 and x["proposal"] for x in r["premiumStatements"]), True)
+r = reread("GIANT")
+eq("Giant Interactive: a premium measured to the day before a going-private proposal is the deal's own, and stands", (r["premium1Day"], r["premium30DayVwap"]), (stored("GIANT")["premium1Day"], stored("GIANT")["premium30DayVwap"]))
+eq("a premium the agreed offer names stands though the sentence calls it a proposal ('best and final')", parse.premium_eligible({"proposal": True, "namesOffer": True}), True)
+eq("one measured to the unaffected price stands", parse.premium_eligible({"proposal": True, "unaffected": True}), True)
+eq("another bid's does not", parse.premium_eligible({"proposal": True, "excerpt": "Party B's proposal represented a 38% premium over the closing price on that date"}), False)
+eq("a premium to the 52-week high stays one", parse._basis("over the 52-week high closing price of $40.10"), ("high", None))
+plain6 = {"premiumReader": 6, "announcedReader": filings.ANNOUNCED_READER, "offerReader": filings.OFFER_READER, "documentsRead": ["x"], "status": "ok", "premium1Day": 0.3, "unaffectedDate": "2020-01-02",
+          "premiumStatements": [{"basis": "close", "premium": 0.3, "date": "2020-01-02", "proposal": False, "unaffected": True, "excerpt": "a premium of 30% to the unaffected closing price on January 2, 2020"}]}
+eq("a row whose premiums 6 chose from the deal's own statement is not read again", filings.needs_premium_reread(plain6), False)
+eq("one whose premium was another bid's is", filings.needs_premium_reread({**plain6, "premiumStatements": [{**plain6["premiumStatements"][0], "proposal": True, "unaffected": False, "excerpt": "Party B's proposal represented a 30% premium"}]}), True)
+
+# ── 11. only the rows that show a symptom are read again ─────────────────────
 
 plain = {"premiumReader": filings.PREMIUM_READER, "announcedReader": filings.ANNOUNCED_READER, "offerReader": 6, "documentsRead": ["x"], "status": "ok", "consideration": "cash", "offerPrice": 20.0}
 eq("a row read under offer reader 6 with no symptom is not read again", filings.needs_premium_reread(plain), False)
