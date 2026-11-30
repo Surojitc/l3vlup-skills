@@ -174,7 +174,11 @@ def _year_before(iso: str) -> str:
 #: The acquirer reading. A guard that protects stored figures can protect the
 #: acquirer from this version on: a change made under the same version is a
 #: lost reading, one made under a newer version is the reader's correction.
-ACQUIRER_READER = 2
+#: 3: the agreement sentence's own words overrule the party picked from it
+#: (parse.acquirer_in_sentence): the company it says is acquired is never the
+#: buyer, nor is a party it calls another's wholly owned subsidiary. Applied
+#: by finalize to every row on the next write, with no request.
+ACQUIRER_READER = 3
 
 #: an unaffected date more than this many days before the announcement is flagged long-unaffected-window
 LONG_UNAFFECTED_DAYS = 90
@@ -212,6 +216,15 @@ def finalize(row: dict) -> dict:
         # may name the merger vehicle ('ALTA Acquisition Corp. ("Merger Sub")')
         # as the buyer. The stored sentence says who its parent is.
         row["acquirer"] = parse.vehicle_parent(row["acquirerBasis"], row["acquirer"], (row.get("target") or {}).get("name") or "")
+    # A stored acquirer the agreement sentence itself says is the company
+    # acquired (Farmer Bros. for Royal Cup's purchase of it), or another
+    # party's wholly owned subsidiary (RE/MAX's "Rome Wildlife, Inc.", Real's
+    # holding company; a buyer's "Comet Acquisition Corp."), gives way to the
+    # buyer the sentence names, or to none (acquirerReader 3).
+    if row.get("acquirer") and row.get("acquirerBasis"):
+        wrong, buyer = parse.acquirer_in_sentence(row["acquirerBasis"], row["acquirer"], (row.get("target") or {}).get("name") or "")
+        if wrong:
+            row["acquirer"] = buyer
     row["acquirer"] = parse.pretty(row.get("acquirer")) or None
     # A fragment of the sentence is no buyer: a page would read that "Inc."
     # or "Holding" bought Tiffany. The parent the sentence names stands where
@@ -413,6 +426,14 @@ def finalize(row: dict) -> dict:
 
 DEAL_DAYS = 180
 SAME_AGREEMENT_DAYS = 7
+#: how far apart two readings dated only by their filings, at one price, may be and still be one deal
+SAME_PRICE_DAYS = 366
+
+
+def _same_price(a: dict, b: dict) -> bool:
+    """Whether two readings state the same price per share, to the cent."""
+    pa, pb = a.get("offerPrice"), b.get("offerPrice")
+    return pa is not None and pb is not None and abs(pa - pb) < 0.005
 
 #: fields borrowed together, so a premium never travels without its sentence
 #: and a multiple never mixes one reading's share count with another's LTM
@@ -563,7 +584,17 @@ def same_deal(a: dict, b: dict) -> bool:
     if ga and gb:
         return abs((ga - gb).days) <= SAME_AGREEMENT_DAYS
     da, db = _day(a), _day(b)
-    return bool(da and db) and abs((da - db).days) <= DEAL_DAYS
+    if not (da and db):
+        return False
+    if abs((da - db).days) <= DEAL_DAYS:
+        return True
+    # Neither reading states an agreement, and both state the same price: a
+    # transaction statement and its last amendment, filed months apart. Parker
+    # Drilling's reverse stock split at $30.00 a share was filed in September
+    # 2019 and its final amendment in March 2020, 191 days later; no merger
+    # agreement dates either, and two deals at one price within a year for
+    # one company are one deal read twice.
+    return not (ga or gb or _original(a) or _original(b)) and _same_price(a, b) and abs((da - db).days) <= SAME_PRICE_DAYS
 
 
 def deal_groups(rows: dict[str, dict]) -> list[list[dict]]:
@@ -690,14 +721,14 @@ def line(row: dict) -> str:
 
 METHOD = {
     "source": "SEC EDGAR: Schedule 13E-3 transaction statements and the proxy statements attached to or filed with them (dealType take-private), and DEFM14A / DEFM14C definitive merger proxies found through the quarterly form index (dealType public merger); XBRL company facts for the target's financials",
-    "acquirer": "for a take-private, the buyer a page names from the 13E-3 filer list; for a merger proxy, the first named party of the merger agreement sentence that is neither the target nor a merger vehicle (acquirerBasis is the sentence), null where the parties are named only by defined term or the reading names no one (a sentence fragment such as 'Inc.', the merger vehicle, the target's own general partner); the primary then takes the buyer the latest reading of the deal names (filledFrom.acquirer). acquirerReader is the version of this rule",
-    "target": "the company whose holders are paid: for a merger proxy, the registrant, under the name it filed under (the form index; currentName is EDGAR's name today, where the company has since been renamed, often for the vehicle merged into it), unless the proxy pays another company's holders in the registrant's own stock or puts a split-off to its own holders, when the row is set aside (status) with targetBasis the sentences; for a take-private, the subject company the deck index or the 13E-3 filer list names, and a statement the deck index files under another deal takes that deal's subject. targetReader is this rule's version",
+    "acquirer": "for a take-private, the buyer a page names from the 13E-3 filer list; for a merger proxy, the first named party of the merger agreement sentence that is neither the target nor a merger vehicle (acquirerBasis is the sentence), null where the parties are named only by defined term or the reading names no one (a sentence fragment such as 'Inc.', the merger vehicle, the target's own general partner, a party the sentence itself says is acquired, or one it calls another party's wholly owned subsidiary, which gives way to that parent where the sentence names it as a company); the primary then takes the buyer the latest reading of the deal names (filledFrom.acquirer). acquirerReader is the version of this rule",
+    "target": "the company whose holders are paid: for a merger proxy, the registrant, under the name it filed under (the form index; currentName is EDGAR's name today, where the company has since been renamed, often for the vehicle merged into it), unless the proxy pays another company's holders in the registrant's own stock (its own holders exchanged only into its successor, 'New Medtronic', count as paid by no one) or puts a split-off to its own holders, when the row is set aside (status) with targetBasis the sentences; for a take-private, the subject company the deck index or the 13E-3 filer list names, and a statement the deck index files under another deal takes that deal's subject. targetReader is this rule's version",
     "dealId": "one transaction: the target's CIK and the date of its earliest reading. A deal read from several filings (a 13E-3 and its proxy, a proxy and its supplement) has one primary row, the latest filing to state an offer; the others are status 'duplicate' with duplicateOf the primary and their own reading kept under readStatus. readings lists every filing of the deal, offerHistory the offers they state where they differ, filledFrom the reading each borrowed field came from. Two buyers each named by the filings are two deals, unless each is a party to the other's agreement; a second deal for one target that starts on the same day carries its buyer after the date",
     "status": "ok, duplicate (another reading of a deal on file under duplicateOf), no-offer (read, no per-share cash figure stated), no-consideration (an acquirer-side vote: the filer's own holders voted on issuing shares, or a joint proxy whose registrant issues the shares and so is the buyer, acquirerSideBasis the sentences that say so, or a proxy that pays another company's holders in the registrant's own stock, targetBasis the sentences), rejected (a blank-check shell, a fund reorganisation, a split-off the registrant puts to its own holders (targetBasis), or a tender offer for warrants, notes or dividend-bearing preferred stock rather than the company's equity: not a precedent transaction; error says which, and securitiesSought the class the 13E-3 cover names) or error",
     "announced": "the merger agreement date as stated in the transaction statement; the 13E-3 filing date when no agreement date is stated (announcedBasis). announcedReader is the date rule's version: 2 reads only the deal's own agreement (a merger, arrangement, transaction, implementation or business combination agreement, or the purchase, sale, contribution or share exchange agreement of an asset sale or share purchase), never a credit, settlement, lease, confidentiality, voting or financing agreement the proxy recites. A date moves only when that version, the target or the classification does, and the LTM financials move with it",
     "reverseMergerBasis": "dealType 'reverse-merger': the proxy states that a private company's holders will own the majority (60% or more) of the listed company and its current holders the rest; the sentence and both stakes are kept. Such a row is not a control acquisition of the listed company",
     "spacEvidence": "for a merger proxy, how often its documents mention a trust account, an initial business combination, a blank-check company and a special purpose acquisition company; a proxy with at least 100 of the first and 5 of any other is a de-SPAC and rejected (spacRule 2), whatever its counterparty is called",
-    "offerPrice": "per-share cash consideration as stated in the filing: the figure stated most often (offerBasis is the phrase matched), never a proposal, framework or bid the background recites, the issuer's own repurchase or self-tender, or a share count printed with a dollar sign; a stored price the reader now refuses everywhere is withdrawn and offerWithdrawn says why (offerReader 6)",
+    "offerPrice": "per-share cash consideration as stated in the filing: the figure stated most often (offerBasis is the phrase matched), never a proposal, framework or bid the background recites, the issuer's own repurchase or self-tender, a share count printed with a dollar sign, the company's own sale of shares in a placement or an offering, or a payment per $1,000 of a debt security's principal; a stored price the reader now refuses everywhere is withdrawn and offerWithdrawn says why, and a row that had none stands as a deal again once one is read where its holders are paid (offerReader 7)",
     "offerImplied": "the whole offer per share (offerReader 4): the cash of an all-cash deal, or a package with stock, an all-stock deal included, at the value its filing states for it on the last trading day before the announcement, as the agreed price or on a date near the agreement ('stated', offerImpliedDate), or as the filing works it from its own parts, an exchange ratio times the acquirer's stated close, plus any cash ('computed from stated components'). A value stated only at the proxy's practicable date is never the offer, no ratio is assumed and no price looked up: such a row carries offerUnresolved instead. offerComponents keeps every part with its passage and document; consideration is 'stock' where no cash is part of the package. premiumTie says whether the premium was checked against the whole offer: a stock package's premium is checked only on the day the package is valued, or where its stated price reproduces it",
     "premiums": "as the filing states them for its own deal, to the unaffected close (the last trading day before the news, as the filing defines it), the 30-trading-day VWAP and the 52-week high; a financial adviser's analysis (an illustrative range, comparable deals), an earlier proposal and the terms of another instrument (a capped call's cap, a conversion, exercise or strike price) are never read as the deal's premium, nor, for an all-cash deal, a statement whose reference price plus its premium is not the final offer to within two points (another bid's), unless it names the agreed consideration. premiumStatements lists every statement kept with its document, premiumsSetAside the ones left out and why, premiumBasis the sentences chosen. A 30-day VWAP or 52-week-high premium measured to the same day as a kept unaffected statement is kept with sharesReference true, and fills only a basis the agreement window left empty; a premium is borrowed from another reading only where that reading states the same offer",
     "unaffectedGapDays": "days from unaffectedDate to announced; a row whose gap exceeds 90 days is flagged 'long-unaffected-window: ...' with its premiums in doubt, and keeps the filing's own unaffected price. premiumPreAnnouncement (and its date) is the premium the filing states to the last close before the announcement, where it states one",

@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""
+Which deal a row is, and at what price: the review of 22 October 2026.
+
+    python3 scripts/__tests__/precedent-deal-identity.test.py
+
+WHY THIS EXISTS
+---------------
+A review of the precedent rows against their filings found prices, labels and
+targets that the filings do not support, and a sweep of the 7 November file
+found each of them to be a class, not a case:
+
+  a placement      Satsuma Pharmaceuticals stood at $5.68, the price of its
+                   own 2021 private placement, recited in the tender offer
+                   that paid $0.91 and a CVR. The tender offer's words for its
+                   price ("$0.91 per Share, net to the seller in cash") were
+                   never read. Five more rows stood at a placement's or a
+                   preferred offering's price (Adynxx's $5.00 among them).
+  notes            The GEO Group stood at $1,043.45, a notes tender's payment
+                   per $1,000 of principal, in the proxy for its REIT
+                   reorganisation.
+  a CVR after      Monogram had no price: the sentence paying its holders
+                   "$4.04 per share ... plus (ii) one ... contingent value
+                   right" was read as a CVR's sentence because the CVR follows
+                   the price.
+  a ratio count    Integer Holdings, paid $127.00 all in cash, stood as cash
+                   and stock: its convertible notes' conversion rates ("11.4681
+                   shares of ITGR common stock per $1,000") and an
+                   institution's fractional holding ("1,821,161.01 shares")
+                   were counted as an exchange ratio. 74 of the 177 rows called
+                   cash and stock with no part read in stock were such misreads.
+  another merger   Medley Management stood at Medley Capital's 0.8050 Sierra
+                   shares, the other merger in their joint proxy; its own ratio
+                   is 0.3836.
+  a holding co.    Medtronic's proxy stood as a deal for Medtronic at Covidien's
+                   $35.19, ARRIS's at Pace's cash, Endo's at Paladin's,
+                   Charter's at Time Warner Cable's: the buyer's own holders
+                   are exchanged into its successor ("New Medtronic") and the
+                   target's are paid in that successor's shares.
+  an acquirer      Farmer Bros. was its own acquirer, and RE/MAX's was Real's
+                   holding company: the agreement sentence says which party is
+                   acquired and which is another's subsidiary.
+  one deal twice   Parker Drilling's reverse split at $30.00 was two deals: its
+                   13E-3 and the final amendment, 191 days apart, neither
+                   dating an agreement.
+
+And two that were right already and only waited to be read: Pingtan Marine
+(the China Equity Growth combination) and ZAIS Group's 2015 proxy (HF2
+Financial's) are de-SPACs the evidence rule rejects once it reaches them, and
+Acacia's $70.00 of 2019 is the original agreement its 2021 amended and
+restated one replaced, the same deal under the revised-deal rule.
+
+Every correction is general and every one is read again only where the stored
+row shows its symptom (filings.offer_symptoms, filings.target_due), so a
+version bump does not make every row due.
+
+The fixtures are each row's documents cut to the passages the readers look at
+(every offer pattern, ratio, stated value and premium passage, the cover, the
+definitions and every payment sentence in the front of a proxy), at their own
+offsets; each reads as its whole document did, checked when the fixture was
+cut and recorded as `reading`. The de-SPAC rows carry the evidence counted on
+the whole document. Stored rows are as the 7 November file holds them.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from precedent_transactions import database, filings, formindex, guard, parse  # noqa: E402
+
+_FIX = json.loads((ROOT / "scripts" / "__tests__" / "fixtures" / "precedent-deal-identity.json").read_text())
+FIX = {d["key"]: d for d in _FIX["documents"]}
+ROWS = _FIX["rows"]
+passed = failed = 0
+
+
+def eq(name, got, want):
+    global passed, failed
+    ok = got == want
+    print(f"{'PASS' if ok else 'FAIL'}  {name}" + ("" if ok else f" — got {got!r}, want {want!r}"))
+    if ok:
+        passed += 1
+    else:
+        failed += 1
+
+
+def placed(pieces) -> str:
+    """The excerpt as the reader sees it: each passage at its own offset, the gaps blank and closed with ';'."""
+    out, at = [], 0
+    for off, t in pieces:
+        gap = off - at
+        if gap > 0:
+            out.append(";" + "\n" * (gap - 2) + ";" if gap >= 2 else "\n" * gap)
+        out.append(t)
+        at = off + len(t)
+    return "".join(out)
+
+
+def texts(key: str) -> list[str]:
+    return [placed(d["pieces"]) for d in FIX[key]["documents"]]
+
+
+def stored(key: str, **extra) -> dict:
+    return {**copy.deepcopy(FIX[key]["stored"] if key in FIX else ROWS[key]), **extra}
+
+
+def reread(key: str, **extra) -> dict:
+    """The offer and premiums read again as reread_premiums reads them, on the excerpt."""
+    r = stored(key, **extra)
+    t = texts(key)
+    filings.resolve_announcement(r, t)
+    if filings.offer_due(r):
+        filings.resolve_offer(r, r["documentsRead"], t, reread=True)
+    s, aside = filings.tied_statements(r, r["documentsRead"], t)
+    return filings.apply_premiums(r, s, aside, t)
+
+
+def revisions(before: dict, after: dict) -> dict:
+    rows = {before["id"]: after}
+    guard.protect({before["id"]: before}, rows)
+    return {v["field"]: (v["from"], v["to"], v["cause"]) for v in rows[before["id"]].get("revisions") or [] if v["run"] == guard.RUN_AT}
+
+
+# ── 0. the excerpts read as their documents did ───────────────────────────────
+
+for key, d in FIX.items():
+    r, t = d["stored"], texts(key)
+    sig = {"offers": [list(parse.parse_offer(x)) for x in t], "mixed": [parse.mixed_consideration(x) for x in t]}
+    ref = parse.refused_offer(t, r.get("offerPrice"))
+    sig["refused"] = ref and ref["reason"]
+    st = parse.stock_terms(t, r.get("offerPrice"), r["target"]["name"])
+    sig["ratio"] = st["ratio"] and st["ratio"][0]
+    if r.get("source") in ("DEFM14A", "DEFM14C"):
+        pe = parse.paid_elsewhere(t[0], r["target"]["name"])
+        sig["paidElsewhere"] = pe and pe["paid"]
+        sig["filerIsBuyer"] = bool(parse.filer_is_buyer(t[0], r["target"]["name"]))
+    x = copy.deepcopy(r)
+    filings.resolve_announcement(x, t)
+    sig["announced"] = [x.get("announced"), x.get("announcedBasis"), x.get("announcedOriginal")]
+    x = filings.resolve_offer(x, x["documentsRead"], t, reread=True)
+    s, aside = filings.tied_statements(x, x["documentsRead"], t)
+    filings.apply_premiums(x, s, aside, t)
+    sig["resolved"] = {k: x.get(k) for k in ("offerPrice", "consideration", "offerImplied", "status", "premium1Day", "premiumTie", "offerUnresolved", "offerWithdrawn")}
+    eq(f"{key}: the excerpt reads as the whole filing did", json.loads(json.dumps(sig, default=str)), d["reading"])
+
+# ── 1. a tender offer's price, and a placement's ─────────────────────────────
+
+c = [c for t in texts("SATSUMA") for c in parse.offer_candidates(t)]
+five = [x for x in c if x["value"] == 5.68]
+eq("Satsuma: $5.68 is stated once, as its 2021 private placement's price", (len(five), "unregistered offering" in five[0]["excerpt"], "gross proceeds" in five[0]["excerpt"]), (1, True, True))
+eq("and it is refused as the company's own sale of shares", five[0]["refused"], "the company's own sale of shares (a placement or an offering), not a buyer's price for them")
+eq("the offer's own words are read: '$0.91 per Share, net to the seller in cash'", sorted({x["phrase"] for x in c if x["value"] == 0.91 and "net" in x["phrase"]}), ["$0.91 per Share (the “Cash Consideration”), net to the seller in cash", "$0.91 per Share, net in cash", "$0.91 per Share, net to the seller in cash"])
+r = reread("SATSUMA")
+eq("Satsuma: the price is $0.91, the cash its holders are paid beside one CVR", (r["offerPrice"], r["offerImplied"], r["consideration"], r["offerReader"]), (0.91, 0.91, "cash", filings.OFFER_READER))
+eq("and its 37.9% premium ties to it: $0.91 over the $0.66 close of 14 April 2023", (r["premium1Day"], r["premiumTie"], round(0.91 / 1.379, 2)), (0.379, "tied to the whole offer", 0.66))
+eq("the guard records $5.68 to $0.91 under the offer reader", revisions(stored("SATSUMA"), r).get("offerPrice"), (5.68, 0.91, f"offerReader 6 to {filings.OFFER_READER}"))
+eq("the stored row shows why it is read again: its two same-day readings disagree", filings.offer_symptoms(stored("SATSUMA")), ["readings filed the same day state different prices"])
+eq("a lower-case recital is not counted twice: 'per share, net to the seller in cash' is the first pattern's alone",
+   [x["value"] for x in parse.offer_candidates("Parent commenced a tender offer at a purchase price of $21.00 per share, net to the seller in cash.")], [21.0, 21.0])
+eq("a buyer's tender is still a price: '$21.00 per Share, net to the seller in cash'", parse.parse_offer("Purchaser is offering to purchase all outstanding Shares at $21.00 per Share, net to the seller in cash, without interest.")[0], 21.0)
+for s in ("In March 2021 we sold 5,000,000 shares in an underwritten public offering at a price of $12.50 per share in cash.",
+          "The Company completed a registered direct offering of 2,000,000 shares at a purchase price of $3.10 per share, for gross proceeds of $6.2 million."):
+    eq(f"an offering of the company's own shares is not the price: {s[:55]}...", parse.parse_offer(s), (None, None))
+eq("a sentence paying the holders stands though it names an offering: 'you will receive $9.00 in cash, the price of the IPO'",
+   parse.parse_offer("If the merger is completed, you will receive $9.00 in cash for each share, the same price as in our initial public offering."), (9.0, "$9.00 in cash"))
+r = reread("ADYNXX")
+eq("Adynxx: its $5.00 was a 2017 private placement's; withdrawn, with the reason", (r["offerPrice"], r["status"], r["offerWithdrawn"].startswith("no per-share price is stated where the holders are paid; the $5 read before is the company's own sale of shares")), (None, "no-offer", True))
+
+# ── 2. a debt security's payment per $1,000 ──────────────────────────────────
+
+g = [c for t in texts("GEO") for c in parse.offer_candidates(t)]
+eq("GEO: the only figure is a notes tender's $1,043.45 'for each $1,000 principal amount', refused", [(x["value"], x["refused"]) for x in g], [(1043.45, "a payment per $1,000 of a debt security's principal, not a price per share")])
+r = reread("GEO")
+eq("GEO's REIT reorganisation has no price: withdrawn, the row no deal", (r["offerPrice"], r["status"]), (None, "no-offer"))
+eq("the stored row shows why it is read again: a price above $1,000 a share", filings.offer_symptoms(stored("GEO")), ["a price above $1,000 a share"])
+eq("a price stated per share and not per principal stands", parse.offer_refusal("will receive $1,043.45 in cash per share of Class A stock", 14, 22), None)
+
+# ── 3. the payee is named before the figure ──────────────────────────────────
+
+m = [c for t in texts("MONOGRAM") for c in parse.offer_candidates(t)]
+eq("Monogram: $4.00, the counterproposal, and $4.04, the agreed cash, are each stated eight times", (sum(1 for x in m if x["value"] == 4.0), sum(1 for x in m if x["value"] == 4.04)), (8, 8))
+eq("every $4.00 is refused as a proposal", {x["refused"] for x in m if x["value"] == 4.0}, {"a proposal, framework or bid before the one agreed, not the deal's terms"})
+eq("four sentences pay the holders $4.04, a CVR following it", sum(1 for x in m if x["value"] == 4.04 and x["pays"]), 4)
+eq("a CVR's own payment is never the price: '$1.04 per CVR for the First Milestone'", {x["refused"] for x in m if x["value"] == 1.04}, {"a contingent payment (a CVR or milestone), not the price"})
+was = stored("MONOGRAM")
+eq("the stored row shows why it is read again: no price where the holders are paid", filings.offer_symptoms(was), ["no price where the holders are paid"])
+r = reread("MONOGRAM", financialsReader=5)
+eq("Monogram: $4.04, a deal again, its financials to be read at the announcement", (r["offerPrice"], r["status"], r["consideration"], "financialsReader" in r), (4.04, "ok", "cash", False))
+eq("and its premium ties to $4.04", (r["premium1Day"], r["premiumTie"]), (0.23, "tied to the whole offer"))
+eq("the guard records the price gained under the offer reader", revisions(was, r).get("offerPrice"), (None, 4.04, f"offerReader 6 to {filings.OFFER_READER}"))
+eq("an option's payout is still not the holders': 'each option ... the excess of $4.04 over its exercise price'",
+   [x["pays"] for x in parse.offer_candidates("Each vested option will be converted into the right to receive cash equal to $4.04 in cash less its exercise price.")], [False, False, False])
+
+# ── 4. cash and stock only where stock is paid ───────────────────────────────
+
+t = texts("INTEGER")[0]
+eq("Integer Holdings: the ratio the old count took is its convertible notes' conversion rate", "conversion rate of 11.4681 shares of ITGR common stock per $1,000 in principal amount" in t, True)
+eq("a fraction of a share inside a larger number is not a ratio: '1,821,161.01 shares of ITGR'", parse._MIXED.search("over 1,821,161.01 shares of ITGR common stock"), None)
+eq("so the consideration is cash", parse.mixed_consideration(t), False)
+r = reread("INTEGER")
+eq("Integer: $127.00 in cash, the whole offer, and its 51.8% premium tied to it", (r["consideration"], r["offerImplied"], r["premium1Day"], r["premiumTie"]), ("cash", 127.0, 0.518, "tied to the whole offer"))
+eq("the stored row shows why it is read again", filings.offer_symptoms(stored("INTEGER")), ["cash and stock with no part of the offer read in stock"])
+eq("the guard records cash and stock to cash under the offer reader", revisions(stored("INTEGER"), r).get("consideration"), ("cash and stock", "cash", f"offerReader 6 to {filings.OFFER_READER}"))
+for s in ("The Series A Preferred Stock is convertible into 2.2955 shares of Common Stock.",
+          "Each warrant entitles the holder to purchase 0.2857 shares of common stock at $40.25.",
+          "Section 3.05 Shares of Dissenting Holders. Section 3.06 Shares of Dissenting Holders."):
+    eq(f"not the holders' consideration: {s[:50]}...", parse.mixed_consideration(s + " " + s), False)
+eq("a ratio the holders receive still counts: 'converted into the right to receive (x) 0.8660 shares of AbbVie'", parse.mixed_consideration(texts("ALLERGAN")[0]), True)
+
+# ── 5. another merger's ratio in a joint proxy ───────────────────────────────
+
+t = texts("MEDLEY")
+d = parse.defined_names(t[0])
+eq("Medley's proxy defines MCC and MDLY for two companies", (d["mcc"], d["mdly"]), ("Medley Capital Corporation", "Medley Management Inc."))
+eq("Medley Management's ratio is its own 0.3836 Sierra shares, not Medley Capital's 0.8050", parse.stock_terms(t, 3.44, "MEDLEY MANAGEMENT INC.")["ratio"][0], 0.3836)
+eq("the stored row's 0.8050 passage names MCC's shares: a reason to read it again", parse.names_another_party(next(c["excerpt"] for c in stored("MEDLEY")["offerComponents"] if c.get("part") == "stock"), "MEDLEY MANAGEMENT INC."), "MCC")
+eq("a ticker the document never defines is not judged", parse.ratio_for_another("each share of ITGR common stock will be converted into the right to receive", "Integer Holdings Corp", {}), None)
+
+# ── 6. a buyer exchanging its own holders into its successor ─────────────────
+
+for key, paid in (("ARRIS", ["Pace", "Pace Scheme"]), ("MEDTRONIC", ["Covidien"]), ("ENDO", ["Paladin"]), ("CHARTER", ["TWC"]), ("ATLANTIC", ["Cpilp"])):
+    was = stored(key)
+    eq(f"{was['target']['name']}: the proxy pays {paid[0]}'s holders, in its own successor's shares", parse.paid_elsewhere(texts(key)[0], was["target"]["name"])["paid"], paid)
+    eq(f"{was['target']['name']}: judged again, for its reading has stock in it", filings.needs_target_reread(was), True)
+    r = filings.judge_target(copy.deepcopy(was), texts(key)[0])
+    eq(f"{was['target']['name']}: set aside as the buyer, its ${was['offerPrice']} withdrawn", (r["status"], r["offerPrice"]), ("no-consideration", None))
+    rev = revisions(was, r)
+    eq(f"{was['target']['name']}: the guard records it under the target rule", (rev["status"][2], rev["offerPrice"][2]), (f"targetReader {was.get('targetReader') or 1} to {filings.TARGET_READER}", f"reclassified ok/public merger to no-consideration/public merger under targetReader {was.get('targetReader') or 1} to {filings.TARGET_READER}"))
+eq("Medtronic's own holders get one share of New Medtronic, which pays nobody", parse._into_successor({"medtronic"}, "", "Medtronic shareholders will receive one New Medtronic ordinary share for each Medtronic share"), True)
+eq("but cash beside the successor's shares is a payment", parse._into_successor({"medtronic"}, "", "Medtronic shareholders will receive $10.00 in cash and one ordinary share of New Medtronic"), False)
+eq("and cash for a fraction of a share is not", parse._into_successor({"charter"}, "", "Charter stockholders will receive cash in lieu of any fractional shares of New Charter Class A common stock"), True)
+eq("another company's 'New' name is not the registrant's successor", parse._into_successor({"covidien"}, "", "Covidien shareholders will receive 0.956 of a New Medtronic ordinary share"), False)
+eq("Allergan, paid cash and AbbVie shares, is still the target", parse.paid_elsewhere(texts("ALLERGAN")[0], "Allergan plc"), None)
+cash_row = {"targetReader": 2, "consideration": "cash", "source": "DEFM14A", "status": "ok", "documentsRead": ["x"]}
+eq("an all-cash proxy judged under rule 2 is not judged again: no buyer pays in its successor's shares with cash alone", filings.needs_target_reread(cash_row), False)
+eq("one judged before rule 2 is", filings.needs_target_reread({**cash_row, "targetReader": None}), True)
+eq("and one judged now is not", filings.needs_target_reread({**cash_row, "consideration": "stock", "targetReader": filings.TARGET_READER}), False)
+
+# ── 7. de-SPACs: right already, waiting to be reached ────────────────────────
+
+for key in ("PINGTAN", "ZAIS15"):
+    was = stored(key)
+    ev = was["spacEvidenceWhole"]
+    eq(f"{was['target']['name']} ({was['filed'][:4]}): the shell's own proxy, {ev['trustAccount']} trust-account mentions", (parse.is_despac(ev), ev["trustAccount"] >= parse.SPAC_TRUST_MIN), (True, True))
+    eq(f"{was['target']['name']} ({was['filed'][:4]}): never judged by the evidence rule, so due", formindex.needs_spac_check(was), True)
+    r = formindex.judge_spac(copy.deepcopy(was), ev)
+    eq(f"{was['target']['name']} ({was['filed'][:4]}): rejected once reached", (r["status"], r["error"].startswith("de-SPAC")), ("rejected", True))
+ev = stored("ZAIS18")["spacEvidenceWhole"]
+eq("ZAIS Group's 2018 take-private at $4.10 recites its SPAC past three times, and is no de-SPAC", (ev["trustAccount"], parse.is_despac(ev), formindex.judge_spac(stored("ZAIS18"), ev)["status"]), (3, False, "ok"))
+eq("Pingtan's proxy also pays CDGC's and Merchant Supreme's holders in the shell's shares: the shell is the buyer", parse.paid_elsewhere(texts("PINGTAN")[0], stored("PINGTAN")["target"]["name"])["paid"], ["CDGC", "CDGC and Merchant Supreme"])
+
+# ── 8. a revised deal, and a statement and its amendment ─────────────────────
+
+r = reread("ACACIA21")
+eq("Acacia: the 2021 proxy is dated by the amended and restated agreement, the 2019 one kept as the original", (r["announced"], r["announcedBasis"], r["announcedOriginal"]), ("2021-01-14", "amended merger agreement", "2019-07-08"))
+eq("so the $70.00 reading of 2019 is the same deal, revised to $115.00", database.same_deal(database.finalize(copy.deepcopy(r)), database.finalize(stored("ACACIA19"))), True)
+rows = {x["id"]: database.finalize(x) for x in (copy.deepcopy(r), stored("ACACIA19"))}
+out = database.dedupe(rows)
+eq("one deal at $115.00, the $70.00 in its offer history", (out[r["id"]]["status"], out[stored("ACACIA19")["id"]]["status"], [o["offerPrice"] for o in out[r["id"]]["offerHistory"]]), ("ok", "duplicate", [70.0, 115.0]))
+a, b = stored("PARKER19"), stored("PARKER20")
+eq("Parker Drilling: the 13E-3 and its final amendment, 191 days apart, both at $30.00 and neither dating an agreement", ((database._day(b) - database._day(a)).days, a["offerPrice"], b["offerPrice"], a["announcedBasis"], b["announcedBasis"]), (191, 30.0, 30.0, "filing date", "filing date"))
+eq("are one deal", database.same_deal(a, b), True)
+out = database.dedupe({a["id"]: copy.deepcopy(a), b["id"]: copy.deepcopy(b)})
+eq("the later filing carries it, the earlier a duplicate of it", (out[b["id"]]["status"], out[a["id"]]["status"], out[a["id"]]["duplicateOf"]), ("ok", "duplicate", b["id"]))
+eq("at another price they are two", database.same_deal(a, {**b, "offerPrice": 31.0}), False)
+eq("and two agreements a year apart at one price are two", database.same_deal({**a, "announcedBasis": "merger agreement"}, {**b, "announcedBasis": "merger agreement"}), False)
+eq("nor does the rule reach past a year", database.same_deal(a, {**b, "announced": "2020-09-30", "filed": "2020-09-30"}), False)
+
+# ── 9. the acquirer the agreement sentence names ─────────────────────────────
+
+for key, buyer in (("FARMER", "Royal Cup, Inc."), ("REMAX", None), ("ARDEA", "AstraZeneca PLC")):
+    was = stored(key)
+    r = database.finalize(copy.deepcopy(was))
+    eq(f"{was['target']['name']}: '{was['acquirer']}' gives way to {buyer!r}", r["acquirer"], buyer)
+    eq(f"{was['target']['name']}: and the guard records it under the acquirer reader", revisions(was, r).get("acquirer"), (was["acquirer"], buyer, f"acquirerReader {was.get('acquirerReader') or 1} to {database.ACQUIRER_READER}"))
+    eq(f"{was['target']['name']}: a second write changes nothing", database.finalize(copy.deepcopy(r))["acquirer"], buyer)
+eq("a buyer the sentence names as a party stands", database.finalize(stored("ACACIA21"))["acquirer"], "Cisco Systems, Inc.")
+
+# ── 10. only the rows that show a symptom are read again ─────────────────────
+
+plain = {"premiumReader": filings.PREMIUM_READER, "announcedReader": filings.ANNOUNCED_READER, "offerReader": 6, "documentsRead": ["x"], "status": "ok", "consideration": "cash", "offerPrice": 20.0}
+eq("a row read under offer reader 6 with no symptom is not read again", filings.needs_premium_reread(plain), False)
+eq("one with a symptom is", filings.needs_premium_reread({**plain, "consideration": "cash and stock", "offerComponents": [{"part": "cash", "value": 20.0}]}), True)
+eq("a part in stock beside the cash is no symptom", filings.offer_symptoms({**plain, "consideration": "cash and stock", "offerComponents": [{"part": "cash", "value": 20.0}, {"part": "stock", "exchangeRatio": 0.5, "excerpt": "each share of Company common stock will be converted into the right to receive 0.5 shares"}]}), [])
+eq("every row read before 6 is due as it was", filings.needs_premium_reread({**plain, "offerReader": 5}), True)
+eq("and one read now is not", filings.needs_premium_reread({**plain, "offerReader": filings.OFFER_READER, "consideration": "cash and stock"}), False)
+eq("premiums are still tied for a row read under 6", filings.offer_ties({**plain, "offerImplied": 20.0}), [(20.0, "share")])
+
+print(f"\n{passed} passed, {failed} failed")
+sys.exit(1 if failed else 0)

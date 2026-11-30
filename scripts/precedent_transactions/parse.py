@@ -166,9 +166,16 @@ _OFFER_PATTERNS = [
     rf"(?:offer|purchase|per\s+share)\s+price\s+of\s+{_AMT}",
     # Medley Management's "(ii) cash in an amount equal to $3.44 per share"
     rf"cash\s+in\s+an\s+amount\s+equal\s+to\s+{_AMT}",
+    # A tender offer's own words for its price, which the patterns above,
+    # written for proxies, never read: Satsuma's "$0.91 per Share, net to the
+    # seller in cash" and "IN EXCHANGE FOR (I) $0.91 PER SHARE (THE “CASH
+    # CONSIDERATION”), NET TO THE SELLER IN CASH". Only the capitalised
+    # defined term, which the lower-case patterns above never match, so no
+    # passage they read is counted twice. Read from offerReader 7.
+    rf"{_AMT}\s+(?:per|PER)\s+(?:Share|SHARE)\b(?:\s*\([^()]{{0,60}}\))?,?\s+(?i:net\s+(?:to\s+(?:the\s+)?(?:seller|holder)s?\s+)?in\s+cash)",
 ]
 #: the offer patterns read before offerReader 6, by which a tie is still settled as it was
-_OFFER_PATTERNS_BEFORE = len(_OFFER_PATTERNS) - 1
+_OFFER_PATTERNS_BEFORE = len(_OFFER_PATTERNS) - 2
 _NOT_OFFER = re.compile(r"par\s+value|increase\s+of|decrease\s+of|less\s+than|more\s+than|in\s+excess\s+of|reduction\s+of|per\s+share\s+for\s+the\s+(?:first|second|third|fourth)|fee|expense|dividend|termination", re.I)
 #: the issuer buying its own shares, which is never a deal's price: 'On May 21,
 #: 2018, the Company offered to purchase 284,984 shares of its issued and
@@ -203,15 +210,37 @@ _EARLIER = re.compile(
 )
 
 
+#: a payment on a debt security, priced per $1,000 of principal: 'received a
+#: cash payment of $1,043.45 for each $1,000 principal amount of notes' (a
+#: notes tender The GEO Group's 2014 proxy recites, which stood as the price)
+_PER_PRINCIPAL = re.compile(r"^[^.;$]{0,40}?\b(?:for\s+each|per|for\s+every)\s+(?:US)?\$\s?1,000\b|^[^.;$]{0,40}?\bprincipal\s+amount\b", re.I)
+#: the company selling its own shares, at a price that is the investors', not
+#: a buyer's for the company: 'in an unregistered offering, 14,084,507 Shares
+#: for aggregate gross proceeds of approximately $80.0 million at a per share
+#: purchase price of $5.68 ... (the “Private Placement”)' (Satsuma's 2021
+#: placement, which stood as its 2023 tender offer's price)
+_ISSUANCE = re.compile(r"\bprivate\s+placement|\bregistered\s+direct\b|\b(?:initial\s+|secondary\s+|follow-on\s+|underwritten\s+|unregistered\s+)?public\s+offering\b|\bunregistered\s+offering\b|\bunderwritten\s+offering\b|\bat-the-market\b|\bgross\s+proceeds\b|\brights\s+offering\b|\bsubscription\s+price\b", re.I)
+
+
 def offer_refusal(text: str, start: int, end: int) -> str | None:
-    """Why the dollar figure at text[start:end] is not this deal's price, or None: a count of shares, the issuer buying its own shares, or an earlier proposal."""
+    """
+    Why the dollar figure at text[start:end] is not this deal's price, or
+    None: a count of shares, the issuer buying its own shares, an earlier
+    proposal, a payment per $1,000 of a debt security's principal, or the
+    company's own sale of shares (a placement or an offering) in a sentence
+    that pays no holder for theirs.
+    """
     if _SHARES_AFTER.match(text[end:end + 40]):
         return "an exchange ratio printed with a dollar sign, not dollars"
+    if _PER_PRINCIPAL.match(text[end:end + 80]):
+        return "a payment per $1,000 of a debt security's principal, not a price per share"
     sentence = _sentence(text, start, end)
     if _SELF_TENDER.search(sentence):
         return "the issuer buying its own shares (a repurchase or self-tender), not the deal"
     if _EARLIER.search(sentence):
         return "a proposal, framework or bid before the one agreed, not the deal's terms"
+    if _ISSUANCE.search(sentence) and not _PAYS.search(sentence):
+        return "the company's own sale of shares (a placement or an offering), not a buyer's price for them"
     return None
 
 
@@ -245,12 +274,21 @@ def offer_candidates(text: str) -> list[dict]:
                 continue
             if not 0.05 <= v <= 10_000:
                 continue
-            sentence = _sentence(text, m.start(), m.end())
+            sentence, at = _sentence_at(text, m.start(), m.end())
             # A contingent value right's payment is never counted (parse_offer
             # passes over it, as it always has), but it is a reason a stored
             # price is not the price: Spectrum stood at a CVR's "$0.20".
             refused = "a contingent payment (a CVR or milestone), not the price" if cvr else offer_refusal(text, m.start(1), m.end(1))
-            pays = not refused and bool(_PAYS.search(sentence)) and not _NOT_PAID.search(sentence)
+            # Who is paid, and with what, is said before the figure ("each
+            # Vested Company Option ... the excess of $0.91 over", "the right
+            # to receive a contingent payment of $1.04") or just after it ("per
+            # option", "per CVR"). What follows in the sentence is the rest of
+            # the package: Monogram's holders are "entitled to receive ... (i)
+            # $4.04 per share (the “cash amount”) ..., plus (ii) one ...
+            # contingent value right", and that sentence pays them $4.04.
+            # Read so from offerReader 7; before, the whole sentence was read.
+            payee = sentence[:at + (m.start(1) - m.start())] + text[m.end(1):m.end(1) + 25]
+            pays = not refused and bool(_PAYS.search(sentence)) and not _NOT_PAID.search(payee)
             out.append({"value": v, "phrase": re.sub(r"\s+", " ", m.group(0)).strip(), "refused": refused, "pays": pays, "cvr": cvr, "earlier": k < _OFFER_PATTERNS_BEFORE, "excerpt": re.sub(r"\s+", " ", sentence).strip()[:400]})
     return out
 
@@ -309,12 +347,49 @@ def refused_offer(texts: list[str], offer: float | None) -> dict | None:
     return {"reason": seen[0]["refused"], "excerpt": seen[0]["excerpt"]}
 
 
-_MIXED = re.compile(r"[“\"](?:Exchange Ratio|Stock Consideration|Share Consideration|Stock Election|Cash Election|Mixed Consideration)[”\"]|\d\.\d{2,4}\s+(?:of\s+an?\s+|validly\s+issued\s+|fully\s+paid\s+)*(?:shares?|units?)\s+of\b", re.I)
+_MIXED = re.compile(r"[“\"](?:Exchange Ratio|Stock Consideration|Share Consideration|Stock Election|Cash Election|Mixed Consideration)[”\"]|(?<![\d,.$])\d\.\d{2,4}\s+(?:of\s+an?\s+|validly\s+issued\s+|fully\s+paid\s+)*(?:shares?|units?)\s+of\b", re.I)
+#: what a ratio of shares is when it is not the holders' consideration: a
+#: convertible's or a preferred's conversion rate ("a conversion rate of
+#: 11.4681 shares of ITGR common stock per $1,000 in principal amount", Integer
+#: Holdings, paid all in cash), a warrant's or an option's exercise, a rights
+#: offering's subscription, units bought or repurchased, a holding reported
+#: with its voting power, or a rival's proposal in the background
+_NOT_CONSIDERATION = re.compile(
+    r"conver(?:sion|tible)|exercis|warrants?\b|options?\b|rights\s+offering|subscri|\bpurchase\b|repurchas|\bpaid\s+for\b|beneficially|voting\s+power|dispositive|preferred|\bproposal|\bbid\b|indication\s+of\s+interest|non-binding",
+    re.I,
+)
+#: a table of contents or an index of defined terms: 'Section 3.05 Shares of
+#: Dissenting Holders', '“Exchange Ratio” 9.14'
+_INDEX_ENTRY = re.compile(r"^\s*(?:Section\s+)?\d{1,2}\.\d{1,2}(?:\([a-z]\))?\b")
 
 
 def mixed_consideration(text: str) -> bool:
-    """Whether the consideration includes stock or units: a per-share cash figure alone then misstates the price."""
-    return len(_MIXED.findall(text)) >= 2
+    """
+    Whether the consideration includes stock or units: a per-share cash figure
+    alone then misstates the price. Two mentions are needed: the package's
+    defined terms, or a ratio of another company's shares. From offerReader 7
+    a ratio counts only as the holders' consideration: not inside a larger
+    number (the ".01 shares" of "1,821,161.01 shares" a holder reports), not a
+    section number ("3.05 Shares of Dissenting Holders"), and not a
+    conversion, an exercise, a subscription, a purchase, a holding or a
+    proposal (_NOT_CONSIDERATION); and a defined "Exchange Ratio" counts not
+    where an index of terms lists it. Integer Holdings, paid $127.00 all in
+    cash, stood as cash and stock on its convertible notes' conversion rates
+    and an institution's fractional holding.
+    """
+    n = 0
+    for m in _MIXED.finditer(text):
+        if _INDEX_ENTRY.match(text[m.end():m.end() + 12]) or re.search(r"(?:Section|Article)\s*$", text[max(0, m.start() - 12):m.start()]):
+            continue
+        if not m.group(0).startswith(("“", '"')):
+            lead = text[max(0, m.start() - 160):m.start()]
+            lead = lead[max(lead.rfind(". "), lead.rfind(";")) + 1:]
+            if _NOT_CONSIDERATION.search(lead) or re.match(r"[^.;]{0,40}?(?:\bper\s+(?:US)?\$\s?1,000\b|\bprincipal\s+amount\b)", text[m.end():m.end() + 60], re.I):
+                continue
+        n += 1
+        if n >= 2:
+            return True
+    return False
 
 
 # ── the whole offer ──────────────────────────────────────────────────────────
@@ -499,6 +574,68 @@ def _another_company_into_holdco(lead: str, received: str, target: str | None) -
     return not _HOLDCO_SHARES.search(party) and not _party_names_target(party, target)
 
 
+def defined_names(text: str) -> dict[str, str]:
+    """The terms a document defines for companies, each with the name it stands for: {'mcc': 'Medley Capital Corporation', 'mdly': 'Medley Management Inc.'}."""
+    out: dict[str, str] = {}
+    for m in _DEFINES.finditer(text[:150_000]):
+        term = norm_name(m.group(2))
+        if term and term not in out and term not in _PRONOUNS:
+            out[term] = re.sub(r"^(?:[Tt]he)\s+", "", m.group(1).strip())
+    return out
+
+
+def ratio_for_another(lead: str, target: str | None, defined: dict[str, str]) -> str | None:
+    """
+    The company whose shares a ratio is exchanged for, where the lead names
+    them by a term the document defines for a company other than the
+    target, or None. A joint proxy for two mergers into one buyer states
+    both ratios: Medley Management's 0.3836 Sierra shares a share, and Medley
+    Capital's 0.8050 ("each share of MCC Common Stock ... will be converted
+    into the right to receive 0.8050 shares of Sierra Common Stock"), and
+    Medley Management stood at Medley Capital's ratio. A name the document
+    defines for no company (a ticker it never spells out) is not judged.
+    """
+    if not target:
+        return None
+    found = [(m.start(), m.group(1)) for pat in (*_EXCHANGED, *_HOLDERS_OF) for m in pat.finditer(lead)]
+    if not found:
+        return None
+    party = max(found)[1]
+    full = defined.get(norm_name(party))
+    # The defined name decides: "Medley Capital Corporation" shares a word
+    # with Medley Management, and is not it.
+    if not full or _party_names_target(party, target) or same_company(full, target):
+        return None
+    return full
+
+
+def names_another_party(passage: str, target: str | None) -> str | None:
+    """
+    The party a stored stock part's passage pays, where it is not plainly the
+    target: a defined term or ticker ('MCC', 'REMAX') or another company's
+    name. Read from the passage alone, without the document's defined terms,
+    so it is a reason to read the row again (filings.offer_symptoms), never a
+    verdict: ratio_for_another decides, with the document in hand.
+    """
+    if not target:
+        return None
+    ratio = re.search(r"(?<![\d.$])\d{1,2}\.\d{1,5}\s", passage)
+    lead = passage[: ratio.start()] if ratio else passage
+    found = [(m.start(), m.group(1)) for pat in (*_EXCHANGED, *_HOLDERS_OF) for m in pat.finditer(lead)]
+    if not found:
+        return None
+    party = max(found)[1]
+    return None if _party_names_target(party, target) else party
+
+
+#: whose shares, or whose holders, a sentence pays: 'shares of MCC Common
+#: Stock will be converted', 'MCC Stockholders will receive'
+_HOLDERS_OF = [
+    re.compile(r"\bshares?\s+of\s+" + _PARTY + r"\s+(?:Class\s+[A-Z]\s+)?(?:Common|Ordinary)\s+(?:Stock|Shares?)\b"),
+    re.compile(_PARTY + r"\s+(?:Stockholders|Shareholders|stockholders|shareholders)\b"),
+]
+
+
 def stock_terms(texts: list[str], cash: float | None = None, target: str | None = None) -> dict:
     """
     What the holders receive in stock, where the consideration sentence says:
@@ -513,13 +650,16 @@ def stock_terms(texts: list[str], cash: float | None = None, target: str | None 
     all-stock election's dollar amount is the whole package, not a part.
     Where the target is named (`target`), a ratio in a holding company's
     shares for another company's shares is that company's share exchange,
-    not the target holders' consideration (_another_company_into_holdco).
+    not the target holders' consideration (_another_company_into_holdco),
+    and so is a ratio for shares the document names by a term it defines
+    for another company (ratio_for_another).
     """
     ratios: Counter = Counter()
     rphrase: dict[float, str] = {}
     fixed: Counter = Counter()
     fphrase: dict[float, str] = {}
     for text in texts:
+        defined = defined_names(text) if target else {}
         for m in _FIXED_STOCK.finditer(text):
             v = float(m.group(1).replace(",", ""))
             lead = text[max(0, m.start() - 300):m.start()]
@@ -535,6 +675,9 @@ def stock_terms(texts: list[str], cash: float | None = None, target: str | None 
             if not _RECEIVE.search(lead) or _NOT_HOLDERS.search(lead) or _PROPOSAL.search(lead):
                 continue
             if _another_company_into_holdco(lead, text[m.start():m.end() + 60], target):
+                continue
+            # From offerReader 7: another merger's ratio in a joint proxy.
+            if ratio_for_another(lead, target, defined):
                 continue
             v = float(m.group(1))
             if not 0.001 <= v <= 50 or v == 1.0:
@@ -2860,6 +3003,65 @@ def parse_acquirer(text: str, target_name: str) -> tuple[str | None, str | None]
     return None, None
 
 
+#: the party the agreement sentence says is bought: 'pursuant to which Farmer
+#: Bros. would be acquired', '... will become a wholly-owned subsidiary of'
+_ACQUIRED_PARTY = re.compile(r"\bpursuant\s+to\s+which\s+" + r"((?:the\s+)?[A-Z][\w&.\-’']*(?:\s+(?:&|of|and|[A-Z][\w&.\-’']*)){0,5})" + r"\s+(?:would|will|shall)\s+(?:be\s+acquired|merge\s+with|become\s+an?\s+(?:direct\s+|indirect\s+)?wholly[- ]owned\s+subsidiary)")
+#: a party the agreement sentence describes as another's subsidiary: 'Rome
+#: Wildlife, Inc., a Delaware corporation and a wholly owned subsidiary of Real'
+_SUBSIDIARY_OF = re.compile(r"^[^()]{0,12}?(?:\([^()]{0,80}\))?\s*,\s*(?:an?\s+[^,;()]{0,80}?\s+and\s+)?an?\s+(?:direct\s+|indirect\s+)?(?:direct\s+or\s+indirect\s+)?wholly[- ]owned\s+subsidiary\s+of\s+((?:the\s+)?[A-Z][\w&.\-’']*(?:\s+[A-Z][\w&.\-’']*){0,4})")
+
+
+def acquirer_in_sentence(sentence: str, acquirer: str | None, target_name: str) -> tuple[bool, str | None]:
+    """
+    Whether a stored acquirer is wrong on the agreement sentence's own words,
+    and who the buyer is then: (wrong, buyer). The acquirer is wrong where
+    the sentence says it is the party acquired ('by and among Farmer Bros.
+    Co., Royal Cup, Inc., and BP I Brew Merger Sub Inc., pursuant to which
+    Farmer Bros. would be acquired ... and become a wholly-owned subsidiary of
+    Royal Cup, Inc.'), or calls it a wholly owned subsidiary of another
+    party ('Rome Wildlife, Inc., a Delaware corporation and a wholly owned
+    subsidiary of Real (“New Wildlife”)': RE/MAX's buyer is Real, not its
+    holding company). The buyer is then the parent where the sentence names
+    it as a company, the next named party where the stored one was the
+    target, and nobody where it is only a defined term ('Real'): an acquirer
+    left empty is better than a vehicle's or the target's own name.
+    """
+    if not acquirer or not sentence:
+        return False, acquirer
+    sentence = re.sub(r"\s+", " ", sentence)
+    m = _AMONG.search(sentence)
+    if not m:
+        return False, acquirer
+    seg = m.group(1)
+    acquired = _ACQUIRED_PARTY.search(sentence)
+    if acquired and same_company(acquired.group(1), acquirer) and not same_company(acquired.group(1), target_name):
+        parties = parse_parties(seg)
+        for p in parties:
+            if same_company(p, acquirer) or same_company(p, acquired.group(1)) or same_company(p, target_name) or _VEHICLE.search(p) or is_vehicle(p) or _defined_vehicle(seg, p) or not named_party(p):
+                continue
+            return True, _clean_party(p)
+        return True, None
+    at = seg.find(acquirer.split(",")[0])
+    if at < 0:
+        return False, acquirer
+    sub = _SUBSIDIARY_OF.match(seg[at + len(acquirer.split(",")[0]):])
+    if not sub:
+        return False, acquirer
+    parent = re.sub(r"\s+(?:and|which|that)$", "", sub.group(1).strip())
+    # The parent as the clause names it: a party of the clause it opens
+    # ('Skyworks' for 'Skyworks Solutions, Inc.'), or the name the sentence
+    # defines the term for ('Real Brokerage Inc. (“Real”)').
+    key = norm_name(parent)
+    named = [p for p in parse_parties(seg) if key and (norm_name(p) == key or norm_name(p).startswith(key + " ")) and _FIRM.search(p)]
+    defined = re.search(r"((?:[Tt]he\s+)?[A-Z][\w&.\-’']*(?:\s+[A-Z][\w&.,\-’']*){0,5})\s*\(\s*(?:the\s+)?[“\"]\s*" + re.escape(parent) + r"\s*[”\"]", sentence)
+    for cand in named + ([defined.group(1).strip(" ,")] if defined else []) + [parent]:
+        if same_company(cand, acquirer):
+            continue
+        if named_party(cand) and _FIRM.search(cand) and not same_company(cand, target_name) and not _VEHICLE.search(cand) and not is_vehicle(cand):
+            return True, _clean_party(cand)
+    return True, None
+
+
 def acquirer_side(text: str) -> bool:
     """
     Whether the filer is the buyer rather than the target, which is why the
@@ -3098,7 +3300,47 @@ _OURS_PAID = re.compile(
     r"|\bspecial\s+(?:cash\s+)?dividend\b[^.;]{0,160}?\b(?:holders|stockholders|shareholders)\s+of\s+(?:record\s+of\s+)?(?:the\s+)?(?:outstanding\s+)?shares\s+of\s+our\b"
 )
 #: a holder's own share becoming one share of the registrant's successor: a reincorporation, not a payment
-_ONE_FOR_ONE = re.compile(r"^[^.;]{0,80}?\bone\s+(?:share|unit)\s+of\s+" + _CO)
+_ONE_FOR_ONE = re.compile(r"^[^.;]{0,80}?\bone\s+(?:(?:ordinary|common)\s+)?(?:share|unit)\s+of\s+" + _CO)
+#: shares named for their company before the noun: '0.956 of a New Medtronic
+#: ordinary share', '1.6331 newly issued New Endo ordinary shares', 'one New
+#: ARRIS share'
+_NAMED_STOCK = re.compile(_CO + r"\s+(?:(?:[Cc]lass\s+[A-C]\s+)?(?:[Oo]rdinary|[Cc]ommon)\s+)?(?:[Ss]hares?|[Ss]tock)\b")
+#: the registrant's own successor, formed for the deal: 'New Medtronic', 'New
+#: Cigna', 'New ARRIS', 'the new holding company'
+_NEW_COMPANY = re.compile(r"^New\s+[A-Z]")
+_NEW_HOLDING = re.compile(r"\bnew\s+holding\s+company\b", re.I)
+#: cash paid for a fraction of a share
+_IN_LIEU = re.compile(r"\bcash\s+in\s+lieu\s+of\s+(?:any\s+)?fractional\s+(?:shares?|interests?)\b", re.I)
+#: what a holder is paid in money, beside or instead of shares
+_MONEY_PAID = re.compile(r"(?:US|C|A)?\$\s?\d|\bpence\b|\bcash\b", re.I)
+
+
+def _into_successor(alias: set[str], before: str, paid: str) -> bool:
+    """
+    Whether the registrant's holders, in `window`, receive only shares of the
+    registrant's own successor and no money: 'Medtronic shareholders will
+    receive one ordinary share of New Medtronic', 'each share of Charter
+    Class A common stock ... converted into the right to receive 0.9042
+    shares of New Charter Class A common stock', 'The number of New ARRIS
+    shares that ARRIS stockholders will receive', 'one share of the new
+    holding company'. A holding company formed above the buyer to take in the
+    target (an inversion, or a structure like Cigna's for Express Scripts)
+    pays nobody: the registrant's holders are exchanged into it, and it pays
+    the other company's holders. Counted on neither side, like a
+    reincorporation. `before` is the sentence up to the holders named, where
+    the shares may be named first; `paid` is what follows, where money paid
+    to them would be (the other company's cash, earlier in the sentence, is
+    not theirs: 'Pace Scheme shareholders will receive 132.5 pence in cash
+    ... and (b) ARRIS stockholders will receive one New ARRIS share').
+    """
+    # Cash for a fraction of a share is not a payment for the shares.
+    if _MONEY_PAID.search(_IN_LIEU.sub(" ", paid)):
+        return False
+    window = before + paid
+    if _NEW_HOLDING.search(window):
+        return True
+    named = [s.group(1) for s in _STOCK_OF.finditer(window)] + [s.group(1) for s in _NAMED_STOCK.finditer(window)]
+    return any(_NEW_COMPANY.match(re.sub(r"^(?:the|The)\s+", "", c.strip())) and _is(alias, _who(c)) for c in named)
 #: what the holders are paid with, in the words after the sentence's subject: the registrant's own stock
 _OUR_STOCK = re.compile(r"\b(?:shares?|units?)\s+of\s+(?:our|its)\s+(?:[Cc]lass\s+[A-C]\s+)?(?:common|ordinary|capital)\b|\bour\s+(?:[Cc]lass\s+[A-C]\s+)?(?:common|ordinary)\s+(?:stock|shares|units)\b")
 _STOCK_OF = re.compile(r"\b(?:shares?|units?)\s+of\s+(?:the\s+)?" + _CO + r"\s+" + _SHARE_WORDS)
@@ -3200,11 +3442,25 @@ def holders_paid(text: str, name: str) -> dict:
                 one = _ONE_FOR_ONE.match(after) or (received and _ONE_FOR_ONE.match(received.group(1)))
                 if one and _is(alias, _who(one.group(1))):
                     continue
+                # From targetReader 3: shares of the registrant's own
+                # successor, received or named in the sentence before
+                # ('The number of New ARRIS shares that ARRIS stockholders
+                # will receive'), are not a payment either.
+                # What they receive is said after the last "receive" of the
+                # match: 'Pace Scheme shareholders will receive 132.5 pence in
+                # cash and 0.1455 shares of New ARRIS for each Pace share they
+                # hold and (b) ARRIS stockholders will receive one New ARRIS
+                # share for each share of ARRIS common stock they hold'.
+                last = [r.start() for r in re.finditer(r"\breceive\b", m.group(0))]
+                before = head[max(0, m.start() - 160): m.start()]
+                before = before[max(before.rfind(". "), before.rfind(";")) + 1:]
+                if _into_successor(alias, before + m.group(0)[: last[-1] if last else 0], m.group(0)[last[-1] if last else 0:] + after):
+                    continue
                 out["registrant"].append(passage)
                 continue
             out["other"].append((pretty(who), passage))
             lead = head[max(0, m.start() - 60): m.start()]
-            if _OUR_STOCK.search(after) or _WE_ISSUE.search(lead + m.group(0)) or any(_is(alias, _who(s.group(1))) for s in _STOCK_OF.finditer(after)):
+            if _OUR_STOCK.search(after) or _WE_ISSUE.search(lead + m.group(0)) or any(_is(alias, _who(s.group(1))) for s in [*_STOCK_OF.finditer(after), *_NAMED_STOCK.finditer(after)]):
                 out["payer"].append(passage)
     for m in _OURS_PAID.finditer(head):
         out["registrant"].append(re.sub(r"\s+", " ", head[max(0, m.start() - 40): m.end() + 120]).strip()[:280])
