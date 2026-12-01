@@ -386,7 +386,30 @@ eq("China Housing 2015: two of its six passages are a fairness opinion's, and it
 eq("the 2015 proxy names no merger, arrangement or tender", any(parse._NOT_SPLIT_ONLY.search(x) for x in texts("CHINA15")), False)
 eq("a merger proxy is held to every passage: half is not enough where a merger is named", parse.reverse_split_cashout(["Agreement and Plan of Merger. In lieu of issuing fractional shares after the Reverse Stock Split, holders will receive $5.00 in cash. The board considered the $5.00 in cash fair."], 5.0), None)
 
-# ── 13. only the rows that show a symptom are read again ─────────────────────
+# ── 13. one write and the next decide the same deal ──────────────────────────
+
+
+def writes(keys, n=3):
+    """The readings through dedupe and finalize, as each write does, n times: the statuses after each."""
+    rows = {ROWS[k]["id"]: copy.deepcopy(ROWS[k]) for k in keys}
+    seen = []
+    for _ in range(n):
+        database.dedupe(rows)
+        for r in rows.values():
+            database.finalize(r)
+        seen.append({k: rows[ROWS[k]["id"]]["status"] for k in keys})
+    return seen, rows
+
+
+seen, rows = writes(["ALERIS_A", "ALERIS_B"])
+eq("AlerisLife's two statements filed the same day: the deal stays where it was, write after write", seen, [{"ALERIS_A": "ok", "ALERIS_B": "duplicate"}] * 3)
+eq("and it is the $1.31 the holders were paid", rows[ROWS["ALERIS_A"]["id"]]["offerPrice"], 1.31)
+eq("a duplicate's own flags are counted as if it stood as the deal, never as the empty list finalize leaves it", database._own_flags({**ROWS["ALERIS_B"], "status": "duplicate", "flags": []}) == database._own_flags({**ROWS["ALERIS_B"], "status": "ok"}), True)
+seen, rows = writes(["BATTALION_A", "BATTALION_B"])
+eq("Battalion Oil: the December 2023 agreement at $9.80 is the amended $7.00 deal's original, settled after one write", seen[1:], [{"BATTALION_A": "ok", "BATTALION_B": "duplicate"}] * 2)
+eq("a clause read as a buyer is cleared whatever the row's status, so a duplicate names no buyer its deal does not", database.finalize({**copy.deepcopy(ROWS["BATTALION_B"]), "status": "duplicate", "acquirerBasis": None, "acquirer": "Luminus Energy Partners Master Fund, LTD."})["acquirer"], None)
+
+# ── 14. only the rows that show a symptom are read again ─────────────────────
 
 plain = {"premiumReader": filings.PREMIUM_READER, "announcedReader": filings.ANNOUNCED_READER, "offerReader": 6, "documentsRead": ["x"], "status": "ok", "consideration": "cash", "offerPrice": 20.0}
 eq("a row read under offer reader 6 with no symptom is not read again", filings.needs_premium_reread(plain), False)

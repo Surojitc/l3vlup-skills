@@ -265,6 +265,16 @@ def finalize(row: dict) -> dict:
         except ValueError:
             pass
     offer = row.get("offerPrice")
+    # A clause or the filer itself is no buyer, whatever the row's status: a
+    # duplicate that kept one ("Luminus Energy Partners Master Fund, LTD.",
+    # read as a clause, on Battalion Oil's statement) named a buyer that its
+    # deal's other reading does not, so the two were two deals on one write
+    # and one deal on the next, which cleared it again.
+    acq = (row.get("acquirer") or "").strip()
+    target_name = (row.get("target") or {}).get("name") or ""
+    acquirer_is_filer = bool(acq) and parse.same_registrant(acq, target_name)
+    if acq and (parse.is_clause(acq) or acquirer_is_filer):
+        row["acquirer"] = None
     if row.get("status") != "ok" or offer is None:
         row["flags"] = flags
         row["doubt"] = sorted(doubt)
@@ -284,12 +294,9 @@ def finalize(row: dict) -> dict:
     if offer > 2000:
         flag(f"consideration of ${offer:,.2f} per share: not a per-share figure", "multiples")
         doubt.add("premiums")
-    acq = (row.get("acquirer") or "").strip()
-    if acq and (parse.is_clause(acq) or parse.same_registrant(acq, (row.get("target") or {}).get("name") or "")):
-        if parse.same_registrant(acq, (row.get("target") or {}).get("name") or ""):
-            flag("the buyer named in the merger agreement is the filer: an acquirer-side vote", "multiples")
-            doubt.add("premiums")
-        row["acquirer"] = None
+    if acquirer_is_filer:
+        flag("the buyer named in the merger agreement is the filer: an acquirer-side vote", "multiples")
+        doubt.add("premiums")
     same_day = {}
     for o in row.get("offerHistory") or []:
         same_day.setdefault(o["filed"], set()).add(o["offerPrice"])
@@ -620,10 +627,33 @@ def deal_groups(rows: dict[str, dict]) -> list[list[dict]]:
     return groups
 
 
-def _primary(group: list[dict]) -> dict:
+def _own_flags(row: dict) -> int:
+    """
+    How many flags a reading raises as a deal of its own: finalize on a copy,
+    standing as ok. A duplicate's stored flags are always empty (finalize
+    flags only an ok row), so ranking readings by their stored flags made
+    the duplicate the cleaner one on the next write, and two readings filed
+    the same day swapped places on every run (Satsuma, AlerisLife, Juno and
+    seven more, on main as on this branch).
+    """
+    if row.get("status") != "ok" or row.get("offerPrice") is None:
+        return len(row.get("flags") or [])
+    return len(finalize(copy.deepcopy(row)).get("flags") or [])
+
+
+def _primary(group: list[dict], was_primary: set[str] | None = None) -> dict:
+    """
+    The reading that carries the deal: the latest filed that states an
+    offer; on the same day, the one raising fewer flags as a deal of its own
+    (_own_flags), then the one that carried the deal on the last write, so
+    readings otherwise equal never trade places from one write to the next
+    (AlerisLife's $1.31 statement stays the deal over the same day's $1.98
+    reading), and last the accession number.
+    """
     priced = [r for r in group if r.get("status") == "ok" and r.get("offerPrice") is not None]
     pool = priced or group
-    return max(pool, key=lambda r: (r.get("filed") or "", -len(r.get("flags") or []), r["id"]))
+    kept = was_primary or set()
+    return max(pool, key=lambda r: (r.get("filed") or "", -_own_flags(r), r["id"] in kept, r["id"]))
 
 
 def reject_cashout_siblings(rows: dict[str, dict]) -> int:
@@ -661,6 +691,8 @@ def dedupe(rows: dict[str, dict]) -> dict[str, dict]:
     every borrowed field is taken back off first, so a run that adds a reading
     re-decides the deal from the readings themselves.
     """
+    # The readings that carried their deal on the last write (_primary).
+    was_primary = {r["id"] for r in rows.values() if r.get("status") != "duplicate" and r.get("readings")}
     for r in rows.values():
         if r.get("cashoutOf"):
             r["status"] = r.pop("statusBeforeCashout", None) or "ok"
@@ -679,7 +711,7 @@ def dedupe(rows: dict[str, dict]) -> dict[str, dict]:
     reject_cashout_siblings(rows)
     ids: dict[str, list[dict]] = {}
     for group in deal_groups(rows):
-        primary = _primary(group)
+        primary = _primary(group, was_primary)
         first = min(min(d for d in (_day(r), _original(r)) if d) if (_day(r) or _original(r)) else date.max for r in group)
         primary["dealId"] = f"{str(primary['target']['cik']).zfill(10)}:{first.isoformat() if first != date.max else primary['id']}"
         ids.setdefault(primary["dealId"], []).append(primary)
