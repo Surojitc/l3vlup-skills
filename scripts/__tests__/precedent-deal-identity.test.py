@@ -54,6 +54,15 @@ found each of them to be a class, not a case:
                    Interactive's 31.6% to the 30 days before its going-private
                    proposal stands).
 
+  no sale at all   Leafly, Parker Drilling and Powin were reverse-split
+                   cash-outs: holders left with a fraction of a share are paid
+                   for it and the company carries on (45 of the 324 rows a
+                   symptom makes due in the combined run). Tropicana and HASCO
+                   stood at a holder's example for 100 and 1,000 shares,
+                   Evofem at Aditxt's price for Appili's shares, IsoPlexis at
+                   its Series D preferred's purchase price, Alliqua at a
+                   buyer's revised terms it then rescinded.
+
 And two that were right already and only waited to be read: Pingtan Marine
 (the China Equity Growth combination) and ZAIS Group's 2015 proxy (HF2
 Financial's) are de-SPACs the evidence rule rejects once it reaches them, and
@@ -141,8 +150,8 @@ def revisions(before: dict, after: dict) -> dict:
 
 for key, d in FIX.items():
     r, t = d["stored"], texts(key)
-    sig = {"offers": [list(parse.parse_offer(x)) for x in t], "mixed": [parse.mixed_consideration(x) for x in t]}
-    ref = parse.refused_offer(t, r.get("offerPrice"))
+    sig = {"offers": [list(parse.parse_offer(x, r["target"]["name"])) for x in t], "mixed": [parse.mixed_consideration(x) for x in t]}
+    ref = parse.refused_offer(t, r.get("offerPrice"), r["target"]["name"])
     sig["refused"] = ref and ref["reason"]
     st = parse.stock_terms(t, r.get("offerPrice"), r["target"]["name"])
     sig["ratio"] = st["ratio"] and st["ratio"][0]
@@ -150,6 +159,7 @@ for key, d in FIX.items():
         pe = parse.paid_elsewhere(t[0], r["target"]["name"])
         sig["paidElsewhere"] = pe and pe["paid"]
         sig["filerIsBuyer"] = bool(parse.filer_is_buyer(t[0], r["target"]["name"]))
+    sig["cashout"] = bool(parse.reverse_split_cashout(t, r.get("offerPrice")))
     x = copy.deepcopy(r)
     filings.resolve_announcement(x, t)
     sig["announced"] = [x.get("announced"), x.get("announcedBasis"), x.get("announcedOriginal")]
@@ -323,7 +333,32 @@ plain6 = {"premiumReader": 6, "announcedReader": filings.ANNOUNCED_READER, "offe
 eq("a row whose premiums 6 chose from the deal's own statement is not read again", filings.needs_premium_reread(plain6), False)
 eq("one whose premium was another bid's is", filings.needs_premium_reread({**plain6, "premiumStatements": [{**plain6["premiumStatements"][0], "proposal": True, "unaffected": False, "excerpt": "Party B's proposal represented a 30% premium"}]}), True)
 
-# ── 11. only the rows that show a symptom are read again ─────────────────────
+# ── 11. a price that is no sale of the company ───────────────────────────────
+
+for key, why in (("LEAFLY", "1 for 200 to 1 for 500"), ("PARKER", "reverse/forward stock split"), ("POWIN", "fraction of a share")):
+    was = stored(key)
+    t = texts(key)
+    eq(f"{was['target']['name']}: ${was['offerPrice']:,.2f} is a reverse split's cash-out of fractional holdings", bool(parse.reverse_split_cashout(t, was["offerPrice"])), True)
+    eq(f"{was['target']['name']}: the stored row is due again, naming no buyer", "a going-private statement naming no buyer" in filings.offer_symptoms(was), True)
+    r = filings.resolve_offer(copy.deepcopy(was), was["documentsRead"], t, reread=True)
+    eq(f"{was['target']['name']}: rejected, with the cash-out sentence kept", (filings.set_aside_cashout(r, t), r["status"], r["error"].startswith("a reverse-split cash-out"), bool(r["cashoutBasis"])), (True, "rejected", True, True))
+    eq(f"{was['target']['name']}: set aside, it leaves the guard's count of rows carrying a price", (r["status"] in guard.SET_ASIDE, r["offerPrice"]), (True, was["offerPrice"]))
+eq("a merger paying cash for fractions of the buyer's shares is no cash-out: its price is stated elsewhere too", parse.reverse_split_cashout(texts("MEDTRONIC"), stored("MEDTRONIC")["offerPrice"]), None)
+eq("Parker Drilling's statement: 'for $30.00 per share in cash in lieu of issuing fractional shares to holders of less than 100 shares ... after the proposed reverse/forward stock split'", "in lieu of issuing fractional shares" in parse.reverse_split_cashout(texts("PARKER"), 30.0)["excerpt"], True)
+for key, block, each in (("TROPICANA", 100, 74.18), ("HASCO", 1000, 0.02333)):
+    r = reread(key)
+    eq(f"{stored(key)['target']['name']}: 'if you own {block:,} shares ... you will receive' is priced per share: ${stored(key)['offerPrice']:,.2f} / {block:,}", (r["offerPrice"], r["offerBasis"].endswith(f"(for {block:,} shares)")), (each, True))
+eq("Tropicana's equity value is then the $1.77bn the information statement estimates", round(74.18 * stored("TROPICANA")["sharesOut"]), 1768)
+r = reread("EVOFEM")
+eq("Evofem: $116.75 is Aditxt's price for each Appili Share, another company's; withdrawn", (r["offerPrice"], "Appili" in r["offerWithdrawn"]), (None, True))
+r = reread("ISOPLEXIS")
+eq("IsoPlexis: $76.92 is its Series D preferred's purchase price; withdrawn, the Berkeley Lights deal being all stock", (r["offerPrice"], r["status"], r["consideration"]), (None, "no-offer", "stock"))
+r = filings.resolve_offer(stored("ALLIQUA"), stored("ALLIQUA")["documentsRead"], texts("ALLIQUA"), reread=True)
+eq("Alliqua (Adynxx) 2018: $3.60 was a buyer's revised terms, then rescinded; read again, the asset sale has no price a share", (r["offerPrice"], r["status"]), (None, "no-offer"))
+eq("but the stored row shows no symptom, so it is not read again: a limitation", filings.offer_symptoms(stored("ALLIQUA")), [])
+eq("a price the holders are paid stands though the sentence recites the company's IPO", parse.parse_offer("Each share will be converted into the right to receive $9.00 in cash, the price of our initial public offering.")[0], 9.0)
+
+# ── 12. only the rows that show a symptom are read again ─────────────────────
 
 plain = {"premiumReader": filings.PREMIUM_READER, "announcedReader": filings.ANNOUNCED_READER, "offerReader": 6, "documentsRead": ["x"], "status": "ok", "consideration": "cash", "offerPrice": 20.0}
 eq("a row read under offer reader 6 with no symptom is not read again", filings.needs_premium_reread(plain), False)

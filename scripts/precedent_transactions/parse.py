@@ -205,11 +205,14 @@ _NOT_PAID = re.compile(r"contingent|conditional|\bCVRs?\b|option|warrant|restric
 #: own, which is also the vote put to the holders ("the merger proposal").
 _EARLIER = re.compile(
     r"\b(?:initial|first|revised|second|third|final|preliminary|written|verbal|oral|original|prior|earlier|competing|alternative|unsolicited|best\s+and\s+final)\s+(?:non-binding\s+)?(?:proposal|offer|bid|indication)s?\b"
+    r"|\brevised\s+(?:transaction\s+)?terms\b|\brescind\w*"
     r"|\bnon-binding\b|\bindications?\s+of\s+interest\b|\bcounter-?(?:proposal|offer)s?\b|\bframework\b|\bterm\s+sheet\b|\bbids?\b|(?-i:\b(?:Party|Bidder|Company|Sponsor|Bank)\s+[A-Z0-9]\b)",
     re.I,
 )
 
 
+#: a price per share of a named company's stock, not the Company's: 'per share of First Bancorp common stock'
+_ANOTHER_SHARE_PRICE = re.compile(r"\s*per\s+share\s+of\s+(?!(?:the\s+)?Company\b|our\b|its\b)[A-Z][\w&.’'-]*(?:\s+[A-Z][\w&.’'-]*){0,3}\s+(?:[Cc]ommon|[Oo]rdinary|Class\b)")
 #: a payment on a debt security, priced per $1,000 of principal: 'received a
 #: cash payment of $1,043.45 for each $1,000 principal amount of notes' (a
 #: notes tender The GEO Group's 2014 proxy recites, which stood as the price)
@@ -219,7 +222,7 @@ _PER_PRINCIPAL = re.compile(r"^[^.;$]{0,40}?\b(?:for\s+each|per|for\s+every)\s+(
 #: for aggregate gross proceeds of approximately $80.0 million at a per share
 #: purchase price of $5.68 ... (the “Private Placement”)' (Satsuma's 2021
 #: placement, which stood as its 2023 tender offer's price)
-_ISSUANCE = re.compile(r"\bprivate\s+placement|\bregistered\s+direct\b|\b(?:initial\s+|secondary\s+|follow-on\s+|underwritten\s+|unregistered\s+)?public\s+offering\b|\bunregistered\s+offering\b|\bunderwritten\s+offering\b|\bat-the-market\b|\bgross\s+proceeds\b|\brights\s+offering\b|\bsubscription\s+price\b", re.I)
+_ISSUANCE = re.compile(r"\bprivate\s+placement|\bregistered\s+direct\b|\b(?:initial\s+|secondary\s+|follow-on\s+|underwritten\s+|unregistered\s+)?public\s+offering\b|\bunregistered\s+offering\b|\bunderwritten\s+offering\b|\bat-the-market\b|\bgross\s+proceeds\b|\brights\s+offering\b|\bsubscription\s+price\b|\bSeries\s+[A-Z0-9][\w-]*\s+(?:Convertible\s+)?Preferred\b", re.I)
 
 
 def offer_refusal(text: str, start: int, end: int) -> str | None:
@@ -235,6 +238,12 @@ def offer_refusal(text: str, start: int, end: int) -> str | None:
     if _PER_PRINCIPAL.match(text[end:end + 80]):
         return "a payment per $1,000 of a debt security's principal, not a price per share"
     sentence = _sentence(text, start, end)
+    # 'Select shareholders who would otherwise be entitled to a fractional
+    # share of First Bancorp common stock ... will instead be entitled to
+    # receive an amount in cash ... based on $44.12 per share of First Bancorp
+    # common stock': the buyer's share price for the fractions (offerReader 7).
+    if re.search(r"\bfractional\b", sentence[: max(0, sentence.find(text[start:end]))], re.I) and _ANOTHER_SHARE_PRICE.match(text[end:end + 80]):
+        return "the buyer's share price for cash in lieu of fractional shares, not the price"
     if _SELF_TENDER.search(sentence):
         return "the issuer buying its own shares (a repurchase or self-tender), not the deal"
     if _EARLIER.search(sentence):
@@ -244,14 +253,39 @@ def offer_refusal(text: str, start: int, end: int) -> str | None:
     return None
 
 
-def offer_candidates(text: str) -> list[dict]:
+#: a holder's example the proxy prices for a block of shares: 'if you own 100
+#: shares of Common Stock, you will receive approximately $7,418.00 in cash'
+#: (Tropicana, $74.18 a share), 'if you own 1,000 shares ... $23.33' (HASCO)
+_HOLDING_EXAMPLE = re.compile(r"\bif\s+you\s+(?:own|hold|held)\s+(\d{1,3}(?:,\d{3})+|\d+)\s+(?:shares|units)\b[^.;$]{0,160}(?:US\s?)?\$?\s?$", re.I)
+#: whose shares a sentence pays: 'each Appili Share outstanding ... in exchange for (i) $116.75'
+_EACH_PARTY_SHARE = re.compile(r"\b[Ee]ach\s+(?:issued\s+and\s+outstanding\s+|outstanding\s+)?([A-Z][\w&.’'-]*(?:\s+[A-Z][\w&.’'-]*){0,2}?)\s+(?:[Cc]ommon\s+|[Oo]rdinary\s+)?[Ss]hares?\b")
+
+
+def _party_company(party: str, text: str, defined: dict[str, str]) -> str | None:
+    """The company a short name stands for: the name the document defines it for, or a company name it opens ('Appili' for 'Appili Therapeutics, Inc.')."""
+    full = defined.get(norm_name(party))
+    if full:
+        return full
+    if norm_name(party) in ("", "company", "the company", "parent", "buyer", "purchaser", "target"):
+        return None
+    m = re.search(r"\b" + re.escape(party) + r"(?:\s+[A-Z][\w&.’'-]*){0,3},?\s+(?:Inc|Corp|Corporation|Ltd|Limited|plc|PLC|LLC|L\.P|N\.V|S\.A|AG|SE)\b\.?", text)
+    return m.group(0) if m else None
+
+
+def offer_candidates(text: str, target: str | None = None) -> list[dict]:
     """
     Every per-share cash figure the offer patterns find: {value, phrase,
     refused, pays, excerpt}. `refused` says why a figure is not this deal's
     price (offer_refusal); `pays` is whether its sentence is the one that pays
     the holders for their shares (_PAYS), and the excerpt is the sentence.
+    A holder's example for a block of shares is priced per share
+    (_HOLDING_EXAMPLE). With the target named, a sentence paying the shares of
+    a company the document defines as another one is refused: Evofem's proxy
+    recites Aditxt's purchase of Appili ("each Appili Share ... in exchange
+    for (i) $116.75 in cash"), which stood as Evofem's price.
     """
     out: list[dict] = []
+    defined = defined_names(text) if target else {}
     for k, pat in enumerate(_OFFER_PATTERNS):
         for m in re.finditer(pat, text):
             before = text[max(0, m.start() - 60):m.start()]
@@ -272,13 +306,25 @@ def offer_candidates(text: str) -> list[dict]:
                 v = float(m.group(1).replace(",", ""))
             except ValueError:
                 continue
-            if not 0.05 <= v <= 10_000:
-                continue
             sentence, at = _sentence_at(text, m.start(), m.end())
+            # From offerReader 7: a block's amount is divided by the block.
+            block = _HOLDING_EXAMPLE.search(sentence[:at + (m.start(1) - m.start())])
+            per_block = None
+            if block and int(block.group(1).replace(",", "")) > 1:
+                per_block = int(block.group(1).replace(",", ""))
+                v = float(f"{v / per_block:.8g}")
+            if not (0.0001 if per_block else 0.05) <= v <= 10_000:
+                continue
             # A contingent value right's payment is never counted (parse_offer
             # passes over it, as it always has), but it is a reason a stored
             # price is not the price: Spectrum stood at a CVR's "$0.20".
             refused = "a contingent payment (a CVR or milestone), not the price" if cvr else offer_refusal(text, m.start(1), m.end(1))
+            if not refused and defined:
+                lead_in = sentence[:at + (m.start(1) - m.start())]
+                parties = [x.group(1) for x in _EACH_PARTY_SHARE.finditer(lead_in)]
+                full = _party_company(parties[-1], text, defined) if parties else None
+                if full and not _party_names_target(parties[-1], target) and not same_company(full, target):
+                    refused = f"the price of another company's shares ({full[:60]}), not the target's"
             # Who is paid, and with what, is said before the figure ("each
             # Vested Company Option ... the excess of $0.91 over", "the right
             # to receive a contingent payment of $1.04") or just after it ("per
@@ -289,11 +335,12 @@ def offer_candidates(text: str) -> list[dict]:
             # Read so from offerReader 7; before, the whole sentence was read.
             payee = sentence[:at + (m.start(1) - m.start())] + text[m.end(1):m.end(1) + 25]
             pays = not refused and bool(_PAYS.search(sentence)) and not _NOT_PAID.search(payee)
-            out.append({"value": v, "phrase": re.sub(r"\s+", " ", m.group(0)).strip(), "refused": refused, "pays": pays, "cvr": cvr, "earlier": k < _OFFER_PATTERNS_BEFORE, "excerpt": re.sub(r"\s+", " ", sentence).strip()[:400]})
+            phrase = re.sub(r"\s+", " ", m.group(0)).strip() + (f" (for {per_block:,} shares)" if per_block else "")
+            out.append({"value": v, "phrase": phrase, "refused": refused, "pays": pays, "cvr": cvr, "earlier": k < _OFFER_PATTERNS_BEFORE, "excerpt": re.sub(r"\s+", " ", sentence).strip()[:400]})
     return out
 
 
-def parse_offer(text: str) -> tuple[float | None, str | None]:
+def parse_offer(text: str, target: str | None = None) -> tuple[float | None, str | None]:
     """
     The per-share cash consideration, with the phrase it was read from: the
     figure the document states most often, as it always was, unless every
@@ -309,7 +356,7 @@ def parse_offer(text: str) -> tuple[float | None, str | None]:
     in its consideration sentence, outnumbers the first framework's $3.75 as
     soon as "cash in an amount equal to" is read.
     """
-    cands = [c for c in offer_candidates(text) if not c["cvr"]]
+    cands = [c for c in offer_candidates(text, target) if not c["cvr"]]
     found: Counter = Counter(c["value"] for c in cands)
     if not found:
         return None, None
@@ -331,7 +378,7 @@ def parse_offer(text: str) -> tuple[float | None, str | None]:
     return v, phrase[v]
 
 
-def refused_offer(texts: list[str], offer: float | None) -> dict | None:
+def refused_offer(texts: list[str], offer: float | None, target: str | None = None) -> dict | None:
     """
     Where a stored price is no longer read: whether every passage the offer
     patterns find it in is refused (offer_refusal), and why, with the first
@@ -341,7 +388,7 @@ def refused_offer(texts: list[str], offer: float | None) -> dict | None:
     """
     if offer is None:
         return None
-    seen = [c for t in texts for c in offer_candidates(t) if abs(c["value"] - offer) < 0.00005]
+    seen = [c for t in texts for c in offer_candidates(t, target) if abs(c["value"] - offer) < 0.00005]
     if not seen or any(not c["refused"] for c in seen):
         return None
     return {"reason": seen[0]["refused"], "excerpt": seen[0]["excerpt"]}
@@ -3754,6 +3801,44 @@ def securities_sought(text: str) -> dict | None:
 
 #: the classes whose purchase is not a control acquisition of the company
 NOT_CONTROL = {"warrants": "warrants", "debt": "notes or debentures", "preferred": "preferred stock", "rights": "rights"}
+
+
+# ── a reverse-split cash-out ─────────────────────────────────────────────────
+#
+# A going-private by reverse stock split buys no company: holders left with
+# less than one share after the split are paid cash for the fraction, the
+# company deregisters and carries on, owned by its larger holders. Its 13E-3 or
+# information statement prices the cash-out per post-split (or pre-split)
+# share, and read as a sale that price makes nonsense of equity value: Leafly's
+# $400.00 a post-split share times its pre-split count was a $1.25bn equity
+# value; Powin's "$176.00 times such fraction of a share"; Parker Drilling's
+# "$30.00 per share in cash in lieu of issuing fractional shares to holders of
+# less than 100 shares ... after the proposed reverse/forward stock split".
+
+#: the cash-out sentence: a fraction of a share paid in cash after a split
+_CASHOUT = re.compile(r"reverse(?:/forward|\s+and\s+forward)?\s+(?:stock\s+|share\s+)?split|in\s+lieu\s+of\s+(?:issuing\s+|any\s+)?fractional|fraction(?:al)?\s+(?:of\s+a\s+)?(?:post-split\s+)?shares?|cash(?:ed)?[\s-]out|\bOdd[\s-]Lot\s+Cash|Cash-Out\s+Price", re.I)
+_SPLIT = re.compile(r"\breverse(?:/forward|\s+and\s+forward)?\s+(?:stock\s+|share\s+)?split\b", re.I)
+#: a figure restated for a split, not a split's cash-out: '(on a pre-reverse stock split basis)'
+_SPLIT_BASIS = re.compile(r"\b(?:on\s+an?\s+)?(?:pre|post)-?\s*(?:reverse\s+)?(?:stock\s+)?split(?:-adjusted)?\s+basis\b|\bsplit-adjusted\b", re.I)
+
+
+def reverse_split_cashout(texts: list[str], offer: float | None) -> dict | None:
+    """
+    Whether the price read is a reverse split's cash-out of fractional
+    holdings rather than a buyer's price for the company: every passage the
+    offer patterns read it from is a cash-out sentence (_CASHOUT), and the
+    documents describe a reverse stock split. The evidence, or None. A merger
+    paying cash for fractional shares of the buyer's stock states its price
+    in other sentences too, so it is never one.
+    """
+    if offer is None or not any(_SPLIT.search(t) for t in texts):
+        return None
+    seen = [c for t in texts for c in offer_candidates(t) if not c["cvr"] and abs(c["value"] - offer) < 0.00005]
+    # A price stated "on a pre-reverse stock split basis" is only restated; a
+    # merger's cash for fractions of the buyer's shares is the merger's.
+    if not seen or not all(_CASHOUT.search(_SPLIT_BASIS.sub(" ", c["excerpt"])) for c in seen) or any(re.search(r"\bmerger\b", c["excerpt"], re.I) for c in seen):
+        return None
+    return {"excerpt": seen[0]["excerpt"][:400], "passages": len(seen)}
 
 
 def not_control_reason(sought: dict | None) -> str | None:

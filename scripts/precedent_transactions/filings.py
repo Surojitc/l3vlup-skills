@@ -221,7 +221,7 @@ def read_documents(row: dict, docs: list[dict], *, cap: int | None = None, on_te
                 row["announced"], row["announcedBasis"] = agreed, "merger agreement"
         resolve_announcement(row, [text])
         if row["offerPrice"] is None:
-            offer, basis = parse.parse_offer(text)
+            offer, basis = parse.parse_offer(text, row["target"].get("name"))
             if offer is not None:
                 row["offerPrice"], row["offerBasis"] = offer, basis
         if parse.mixed_consideration(text):
@@ -245,6 +245,8 @@ def read_documents(row: dict, docs: list[dict], *, cap: int | None = None, on_te
         resolve_offer(row, urls, texts)
         statements, aside = tied_statements(row, urls, texts)
     apply_premiums(row, statements, aside, texts)
+    if set_aside_cashout(row, texts):
+        return row
     reason = parse.not_control_reason(row.get("securitiesSought"))
     if reason:
         # A tender for warrants, notes or a dividend-bearing preferred is not a
@@ -479,7 +481,7 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
     refused = None
     if reread:
         for text in texts:
-            offer, basis = parse.parse_offer(text)
+            offer, basis = parse.parse_offer(text, (row.get("target") or {}).get("name"))
             if offer is not None:
                 if offer != row.get("offerPrice"):
                     row["offerPrice"], row["offerBasis"] = offer, basis
@@ -496,7 +498,7 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
             # see it at all, and is withdrawn where every passage it is stated
             # in is one the reader now refuses: a price is never kept because
             # an earlier reader took it from the wrong sentence.
-            refused = parse.refused_offer(texts, row.get("offerPrice"))
+            refused = parse.refused_offer(texts, row.get("offerPrice"), (row.get("target") or {}).get("name"))
     # Cash and stock is the offer reader's own call where no document says
     # the consideration is mixed: on a re-read it is made again, so a
     # correction that finds no stock puts the cash back.
@@ -540,6 +542,25 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
     if o["unresolved"]:
         row["offerUnresolved"] = o["unresolved"]
     return row
+
+
+def set_aside_cashout(row: dict, texts: list[str]) -> bool:
+    """
+    A going-private by reverse stock split is rejected, as a tender for
+    another security is: its price is a cash-out of fractional holdings, and
+    no company is sold (parse.reverse_split_cashout). The price stays on the
+    row with the sentence it was read from (cashoutBasis), so the call can be
+    checked against the filing. From offerReader 7.
+    """
+    if row.get("status") not in ("ok", "no-offer"):
+        return False
+    found = parse.reverse_split_cashout(texts, row.get("offerPrice"))
+    if not found:
+        return False
+    row["status"] = "rejected"
+    row["error"] = "a reverse-split cash-out: holders left with a fraction of a share are paid for it and the company continues, owned by its larger holders; no sale of control"
+    row["cashoutBasis"] = found["excerpt"]
+    return True
 
 
 def offer_ties(row: dict) -> list[tuple[float, str]] | None:
@@ -869,6 +890,8 @@ def reread_premiums(row: dict, *, cap: int | None = None, filed: str | None = No
     resolve_announcement(row, texts)
     if offer_due(row):
         resolve_offer(row, urls, texts, reread=True)
+        if set_aside_cashout(row, texts):
+            return row
     statements, aside = tied_statements(row, urls, texts)
     row = apply_premiums(row, statements, aside, texts)
     # A stored merger proxy read again is asked the joint-proxy question too
@@ -997,6 +1020,14 @@ def offer_symptoms(row: dict) -> list[str]:
         out.append("readings filed the same day state different prices")
     if (row.get("offerPrice") or 0) > 1000:
         out.append("a price above $1,000 a share")
+    # A reverse split's cash-out (set_aside_cashout), or a price for a block
+    # of shares, leaves its mark on what is derived from it: a going-private
+    # statement that names no buyer, or an equity value far out of line with
+    # the company's revenue or its own fee table.
+    if row.get("source") in ("SC 13E3", "DEFM14C") and row.get("offerPrice") is not None and not row.get("acquirer") and not (row.get("buyers") or []):
+        out.append("a going-private statement naming no buyer")
+    if any("above 60x" in f or "fee-table value" in f for f in row.get("flags") or []):
+        out.append("an equity value out of line with revenue or the fee table")
     name = (row.get("target") or {}).get("name")
     if any(c.get("part") == "stock" and parse.names_another_party(c.get("excerpt") or "", name) for c in parts):
         out.append("a stock part whose passage may pay another company's holders")
