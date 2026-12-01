@@ -3816,7 +3816,9 @@ NOT_CONTROL = {"warrants": "warrants", "debt": "notes or debentures", "preferred
 # less than 100 shares ... after the proposed reverse/forward stock split".
 
 #: the cash-out sentence: a fraction of a share paid in cash after a split
-_CASHOUT = re.compile(r"reverse(?:/forward|\s+and\s+forward)?\s+(?:stock\s+|share\s+)?split|in\s+lieu\s+of\s+(?:issuing\s+|any\s+)?fractional|fraction(?:al)?\s+(?:of\s+a\s+)?(?:post-split\s+)?shares?|cash(?:ed)?[\s-]out|\bOdd[\s-]Lot\s+Cash|Cash-Out\s+Price", re.I)
+#: a document about another transaction than a split: a merger, an arrangement, a tender offer
+_NOT_SPLIT_ONLY = re.compile(r"Agreement\s+and\s+Plan\s+of\s+(?:Merger|Arrangement|Reorganization)|\b[Mm]erger\s+[Aa]greement\b|\bArrangement\s+Agreement\b|\bOffer\s+to\s+Purchase\b")
+_CASHOUT = re.compile(r"\bStock\s+Splits?\b|reverse(?:/forward|\s+and\s+forward)?\s+(?:stock\s+|share\s+)?split|in\s+lieu\s+of\s+(?:issuing\s+|any\s+)?fractional|fraction(?:al)?\s+(?:of\s+a\s+)?(?:post-split\s+)?shares?|cash(?:ed)?[\s-]out|\bOdd[\s-]Lot\s+Cash|Cash-Out\s+Price", re.I)
 _SPLIT = re.compile(r"\breverse(?:/forward|\s+and\s+forward)?\s+(?:stock\s+|share\s+)?split\b", re.I)
 #: a figure restated for a split, not a split's cash-out: '(on a pre-reverse stock split basis)'
 _SPLIT_BASIS = re.compile(r"\b(?:on\s+an?\s+)?(?:pre|post)-?\s*(?:reverse\s+)?(?:stock\s+)?split(?:-adjusted)?\s+basis\b|\bsplit-adjusted\b", re.I)
@@ -3836,9 +3838,17 @@ def reverse_split_cashout(texts: list[str], offer: float | None) -> dict | None:
     seen = [c for t in texts for c in offer_candidates(t) if not c["cvr"] and abs(c["value"] - offer) < 0.00005]
     # A price stated "on a pre-reverse stock split basis" is only restated; a
     # merger's cash for fractions of the buyer's shares is the merger's.
-    if not seen or not all(_CASHOUT.search(_SPLIT_BASIS.sub(" ", c["excerpt"])) for c in seen) or any(re.search(r"\bmerger\b", c["excerpt"], re.I) for c in seen):
+    cash_out = [c for c in seen if _CASHOUT.search(_SPLIT_BASIS.sub(" ", c["excerpt"]))]
+    if not cash_out or any(re.search(r"\bmerger\b", c["excerpt"], re.I) for c in seen):
         return None
-    return {"excerpt": seen[0]["excerpt"][:400], "passages": len(seen)}
+    # Every passage a cash-out sentence, as a 13E-3 states it; or, in a proxy
+    # that puts a reverse split to the vote and names no merger or tender, at
+    # least half of them, the rest being the same price in a fairness
+    # opinion's or a committee's words (China Housing's 2015 proxy at $3.00,
+    # Parker Drilling's 2019 one at $30.00).
+    if len(cash_out) < len(seen) and (2 * len(cash_out) < len(seen) or any(_NOT_SPLIT_ONLY.search(t) for t in texts)):
+        return None
+    return {"excerpt": cash_out[0]["excerpt"][:400], "passages": len(seen)}
 
 
 def not_control_reason(sought: dict | None) -> str | None:

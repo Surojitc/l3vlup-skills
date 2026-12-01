@@ -358,7 +358,35 @@ eq("Alliqua (Adynxx) 2018: $3.60 was a buyer's revised terms, then rescinded; re
 eq("but the stored row shows no symptom, so it is not read again: a limitation", filings.offer_symptoms(stored("ALLIQUA")), [])
 eq("a price the holders are paid stands though the sentence recites the company's IPO", parse.parse_offer("Each share will be converted into the right to receive $9.00 in cash, the price of our initial public offering.")[0], 9.0)
 
-# ── 12. only the rows that show a symptom are read again ─────────────────────
+# ── 12. a cash-out's other readings, and a second attempt ────────────────────
+
+t19 = texts("PARKER19DOC")
+eq("Parker Drilling's 2019 statement and proxy are the same $30.00 cash-out, read on their own", bool(parse.reverse_split_cashout(t19, 30.0)), True)
+eq("but a duplicate is never read again, so only the 2020 reading was rejected: the 2019 one must go with it", (a19 := stored("PARKER19"))["status"] in ("ok", "duplicate") and not filings.needs_premium_reread({**a19, "status": "duplicate"}), True)
+a19, a20 = stored("PARKER19"), stored("PARKER20")
+r20 = filings.resolve_offer(copy.deepcopy(a20), a20["documentsRead"], texts("PARKER"), reread=True)
+filings.set_aside_cashout(r20, texts("PARKER"))
+rows = {a19["id"]: copy.deepcopy(a19), r20["id"]: r20}
+database.dedupe(rows)
+eq("the 2020 amendment rejected, the 2019 statement of the same transaction is rejected with it, never promoted to the deal", (rows[a20["id"]]["status"], rows[a19["id"]]["status"], rows[a19["id"]]["cashoutOf"]), ("rejected", "rejected", a20["id"]))
+eq("its own reading kept beneath the marking", rows[a19["id"]]["statusBeforeCashout"], "ok")
+rep_rows = {k: database.finalize(v) for k, v in rows.items()}
+guard.protect({a19["id"]: a19}, rep_rows)
+rev = [v for v in rep_rows[a19["id"]].get("revisions") or [] if v["field"] == "status" and v["run"] == guard.RUN_AT]
+eq("the guard records it, with the reading that showed it", (rev[0]["from"], rev[0]["to"], rev[0]["cause"].startswith(f"reverse-split cash-out, the same transaction as {a20['id']}")), ("ok", "rejected", True))
+database.dedupe(rows)
+eq("dedupe takes the marking off and puts it back: a second write changes nothing", (rows[a19["id"]]["status"], rows[a19["id"]]["cashoutOf"]), ("rejected", a20["id"]))
+rows[a20["id"]]["status"] = "ok"
+rows[a20["id"]].pop("cashoutBasis")
+database.dedupe(rows)
+eq("and if the reading that showed it stands again, so does its sibling", (rows[a19["id"]]["status"] in ("ok", "duplicate"), "cashoutOf" in rows[a19["id"]]), (True, False))
+for key, price in (("CHINA14", 1.75), ("CHINA15", 3.0)):
+    eq(f"China Housing {stored(key)['filed'][:4]}: ${price:.2f} for the fractions of a reverse split (the 2015 one 1-for-50,000), a second attempt and no sale", bool(parse.reverse_split_cashout(texts(key), price)), True)
+eq("China Housing 2015: two of its six passages are a fairness opinion's, and it is caught for the four that are the cash-out's", (lambda c: (len(c), sum(1 for x in c if parse._CASHOUT.search(x["excerpt"]))))([c for x in texts("CHINA15") for c in parse.offer_candidates(x) if c["value"] == 3.0]), (6, 4))
+eq("the 2015 proxy names no merger, arrangement or tender", any(parse._NOT_SPLIT_ONLY.search(x) for x in texts("CHINA15")), False)
+eq("a merger proxy is held to every passage: half is not enough where a merger is named", parse.reverse_split_cashout(["Agreement and Plan of Merger. In lieu of issuing fractional shares after the Reverse Stock Split, holders will receive $5.00 in cash. The board considered the $5.00 in cash fair."], 5.0), None)
+
+# ── 13. only the rows that show a symptom are read again ─────────────────────
 
 plain = {"premiumReader": filings.PREMIUM_READER, "announcedReader": filings.ANNOUNCED_READER, "offerReader": 6, "documentsRead": ["x"], "status": "ok", "consideration": "cash", "offerPrice": 20.0}
 eq("a row read under offer reader 6 with no symptom is not read again", filings.needs_premium_reread(plain), False)

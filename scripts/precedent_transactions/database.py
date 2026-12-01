@@ -626,6 +626,35 @@ def _primary(group: list[dict]) -> dict:
     return max(pool, key=lambda r: (r.get("filed") or "", -len(r.get("flags") or []), r["id"]))
 
 
+def reject_cashout_siblings(rows: dict[str, dict]) -> int:
+    """
+    Every other reading of a transaction one reading shows to be a reverse
+    split's cash-out (filings.set_aside_cashout) is rejected with it. A
+    rejected reading is no deal's (deal_groups), so without this the reading
+    it carried as a duplicate would stand as the deal: Parker Drilling's 2020
+    final amendment was rejected and its September 2019 statement, the same
+    $30.00 cash-out, became the deal of record. The sibling keeps its own
+    reading under statusBeforeCashout and cashoutOf names the reading that
+    showed it, so dedupe takes the marking back off before deciding again.
+    """
+    shown = [r for r in rows.values() if r.get("status") == "rejected" and r.get("cashoutBasis") and not r.get("cashoutOf")]
+    n = 0
+    for c in shown:
+        cik = str((c.get("target") or {}).get("cik") or "").zfill(10)
+        for r in rows.values():
+            if r is c or r.get("status") in ("rejected", "error") or str((r.get("target") or {}).get("cik") or "").zfill(10) != cik:
+                continue
+            if not same_deal(r, c):
+                continue
+            r["statusBeforeCashout"] = r.get("status")
+            r["status"] = "rejected"
+            r["error"] = f"a reverse-split cash-out: the same transaction as {c['id']}, whose statement shows it"
+            r["cashoutBasis"] = c["cashoutBasis"]
+            r["cashoutOf"] = c["id"]
+            n += 1
+    return n
+
+
 def dedupe(rows: dict[str, dict]) -> dict[str, dict]:
     """
     One row per transaction (see above). Idempotent: every earlier marking and
@@ -633,6 +662,10 @@ def dedupe(rows: dict[str, dict]) -> dict[str, dict]:
     re-decides the deal from the readings themselves.
     """
     for r in rows.values():
+        if r.get("cashoutOf"):
+            r["status"] = r.pop("statusBeforeCashout", None) or "ok"
+            for k in ("cashoutOf", "cashoutBasis", "error"):
+                r.pop(k, None)
         if r.get("readStatus"):
             r["status"] = r.pop("readStatus")
         r.pop("duplicateOf", None)
@@ -643,6 +676,7 @@ def dedupe(rows: dict[str, dict]) -> dict[str, dict]:
                 r.pop(f, None)
         for k in ("dealId", "readings", "offerHistory"):
             r.pop(k, None)
+    reject_cashout_siblings(rows)
     ids: dict[str, list[dict]] = {}
     for group in deal_groups(rows):
         primary = _primary(group)
@@ -724,7 +758,7 @@ METHOD = {
     "acquirer": "for a take-private, the buyer a page names from the 13E-3 filer list; for a merger proxy, the first named party of the merger agreement sentence that is neither the target nor a merger vehicle (acquirerBasis is the sentence), null where the parties are named only by defined term or the reading names no one (a sentence fragment such as 'Inc.', the merger vehicle, the target's own general partner, a party the sentence itself says is acquired, or one it calls another party's wholly owned subsidiary, which gives way to that parent where the sentence names it as a company); the primary then takes the buyer the latest reading of the deal names (filledFrom.acquirer). acquirerReader is the version of this rule",
     "target": "the company whose holders are paid: for a merger proxy, the registrant, under the name it filed under (the form index; currentName is EDGAR's name today, where the company has since been renamed, often for the vehicle merged into it), unless the proxy pays another company's holders in the registrant's own stock (its own holders exchanged only into its successor, 'New Medtronic', count as paid by no one) or puts a split-off to its own holders, when the row is set aside (status) with targetBasis the sentences; for a take-private, the subject company the deck index or the 13E-3 filer list names, and a statement the deck index files under another deal takes that deal's subject. targetReader is this rule's version",
     "dealId": "one transaction: the target's CIK and the date of its earliest reading. A deal read from several filings (a 13E-3 and its proxy, a proxy and its supplement) has one primary row, the latest filing to state an offer; the others are status 'duplicate' with duplicateOf the primary and their own reading kept under readStatus. readings lists every filing of the deal, offerHistory the offers they state where they differ, filledFrom the reading each borrowed field came from. Two buyers each named by the filings are two deals, unless each is a party to the other's agreement; a second deal for one target that starts on the same day carries its buyer after the date",
-    "status": "ok, duplicate (another reading of a deal on file under duplicateOf), no-offer (read, no per-share cash figure stated), no-consideration (an acquirer-side vote: the filer's own holders voted on issuing shares, or a joint proxy whose registrant issues the shares and so is the buyer, acquirerSideBasis the sentences that say so, or a proxy that pays another company's holders in the registrant's own stock, targetBasis the sentences), rejected (a blank-check shell, a fund reorganisation, a split-off the registrant puts to its own holders (targetBasis), a tender offer for warrants, notes or dividend-bearing preferred stock rather than the company's equity, or a reverse-split cash-out of fractional holdings with no sale of the company (cashoutBasis the sentence): not a precedent transaction; error says which, and securitiesSought the class the 13E-3 cover names) or error",
+    "status": "ok, duplicate (another reading of a deal on file under duplicateOf), no-offer (read, no per-share cash figure stated), no-consideration (an acquirer-side vote: the filer's own holders voted on issuing shares, or a joint proxy whose registrant issues the shares and so is the buyer, acquirerSideBasis the sentences that say so, or a proxy that pays another company's holders in the registrant's own stock, targetBasis the sentences), rejected (a blank-check shell, a fund reorganisation, a split-off the registrant puts to its own holders (targetBasis), a tender offer for warrants, notes or dividend-bearing preferred stock rather than the company's equity, or a reverse-split cash-out of fractional holdings with no sale of the company (cashoutBasis the sentence; every other reading of the same transaction with it, cashoutOf naming the reading that showed it): not a precedent transaction; error says which, and securitiesSought the class the 13E-3 cover names) or error",
     "announced": "the merger agreement date as stated in the transaction statement; the 13E-3 filing date when no agreement date is stated (announcedBasis). announcedReader is the date rule's version: 2 reads only the deal's own agreement (a merger, arrangement, transaction, implementation or business combination agreement, or the purchase, sale, contribution or share exchange agreement of an asset sale or share purchase), never a credit, settlement, lease, confidentiality, voting or financing agreement the proxy recites. A date moves only when that version, the target or the classification does, and the LTM financials move with it",
     "reverseMergerBasis": "dealType 'reverse-merger': the proxy states that a private company's holders will own the majority (60% or more) of the listed company and its current holders the rest; the sentence and both stakes are kept. Such a row is not a control acquisition of the listed company",
     "spacEvidence": "for a merger proxy, how often its documents mention a trust account, an initial business combination, a blank-check company and a special purpose acquisition company; a proxy with at least 100 of the first and 5 of any other is a de-SPAC and rejected (spacRule 2), whatever its counterparty is called",
