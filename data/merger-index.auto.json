@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-07T21:16:29Z",
+ "generatedAt": "2026-12-02T05:14:42Z",
  "source": "https://www.sec.gov/Archives/edgar/full-index/<year>/QTR<n>/form.idx, DEFM14A and DEFM14C and SC 13E3 rows only",
  "quarters": {
   "2010Q1": [
@@ -36451,11 +36451,35 @@
   "2026Q4": [
    {
     "form": "DEFM14A",
+    "name": "Accelerant Holdings",
+    "cik": "0001997350",
+    "filed": "2026-12-01",
+    "accession": "0001104659-26-133447",
+    "file": "edgar/data/1997350/0001104659-26-133447.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "Alchemy Investments Acquisition Corp 1",
+    "cik": "0001901336",
+    "filed": "2026-11-17",
+    "accession": "0001104659-26-128751",
+    "file": "edgar/data/1901336/0001104659-26-128751.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "BLUE RIDGE BANKSHARES, INC.",
     "cik": "0000842717",
     "filed": "2026-11-03",
     "accession": "0001104659-26-121764",
     "file": "edgar/data/842717/0001104659-26-121764.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "Baldwin Insurance Group, Inc.",
+    "cik": "0001781755",
+    "filed": "2026-11-16",
+    "accession": "0001140361-26-044248",
+    "file": "edgar/data/1781755/0001140361-26-044248.txt"
    },
    {
     "form": "DEFM14A",
@@ -36483,6 +36507,22 @@
    },
    {
     "form": "DEFM14A",
+    "name": "Braze, Inc.",
+    "cik": "0001676238",
+    "filed": "2026-11-30",
+    "accession": "0001140361-26-045933",
+    "file": "edgar/data/1676238/0001140361-26-045933.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "CCC Intelligent Solutions Holdings Inc.",
+    "cik": "0001818201",
+    "filed": "2026-11-30",
+    "accession": "0001140361-26-045928",
+    "file": "edgar/data/1818201/0001140361-26-045928.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "CENTERSPACE",
     "cik": "0000798359",
     "filed": "2026-10-07",
@@ -36507,6 +36547,14 @@
    },
    {
     "form": "DEFM14A",
+    "name": "Constellation Acquisition Corp I",
+    "cik": "0001834032",
+    "filed": "2026-11-12",
+    "accession": "0001213900-26-118992",
+    "file": "edgar/data/1834032/0001213900-26-118992.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "Criteo S.A.",
     "cik": "0001576427",
     "filed": "2026-11-05",
@@ -36528,6 +36576,14 @@
     "filed": "2026-11-05",
     "accession": "0001193125-26-449892",
     "file": "edgar/data/26780/0001193125-26-449892.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "DESTINATION XL GROUP, INC.",
+    "cik": "0000813298",
+    "filed": "2026-11-16",
+    "accession": "0001193125-26-463667",
+    "file": "edgar/data/813298/0001193125-26-463667.txt"
    },
    {
     "form": "DEFM14A",
@@ -36571,11 +36627,27 @@
    },
    {
     "form": "DEFM14A",
+    "name": "JATT II Acquisition Corp.",
+    "cik": "0002112446",
+    "filed": "2026-11-09",
+    "accession": "0001193125-26-453744",
+    "file": "edgar/data/2112446/0001193125-26-453744.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "LCI INDUSTRIES",
     "cik": "0000763744",
     "filed": "2026-10-19",
     "accession": "0000763744-26-000091",
     "file": "edgar/data/763744/0000763744-26-000091.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "LIFECORE BIOMEDICAL, INC. \\DE\\",
+    "cik": "0001005286",
+    "filed": "2026-11-13",
+    "accession": "0001140361-26-043742",
+    "file": "edgar/data/1005286/0001140361-26-043742.txt"
    },
    {
     "form": "DEFM14A",
@@ -36627,6 +36699,22 @@
    },
    {
     "form": "DEFM14A",
+    "name": "Option Care Health, Inc.",
+    "cik": "0001014739",
+    "filed": "2026-11-09",
+    "accession": "0001140361-26-042547",
+    "file": "edgar/data/1014739/0001140361-26-042547.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "PTC INC.",
+    "cik": "0000857005",
+    "filed": "2026-11-13",
+    "accession": "0001140361-26-043760",
+    "file": "edgar/data/857005/0001140361-26-043760.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "Personalis, Inc.",
     "cik": "0001527753",
     "filed": "2026-10-21",
@@ -36635,11 +36723,27 @@
    },
    {
     "form": "DEFM14A",
+    "name": "Piermont Valley Acquisition Corp",
+    "cik": "0001865248",
+    "filed": "2026-11-13",
+    "accession": "0001477932-26-006925",
+    "file": "edgar/data/1865248/0001477932-26-006925.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "Planet 13 Holdings Inc.",
     "cik": "0001813452",
     "filed": "2026-11-02",
     "accession": "0001104659-26-121478",
     "file": "edgar/data/1813452/0001104659-26-121478.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "RREEF Property Trust, Inc.",
+    "cik": "0001542447",
+    "filed": "2026-11-09",
+    "accession": "0001542447-26-000119",
+    "file": "edgar/data/1542447/0001542447-26-000119.txt"
    },
    {
     "form": "DEFM14A",
@@ -36672,6 +36776,14 @@
     "filed": "2026-10-02",
     "accession": "0001193125-26-411198",
     "file": "edgar/data/1739566/0001193125-26-411198.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "VARONIS SYSTEMS INC",
+    "cik": "0001361113",
+    "filed": "2026-11-16",
+    "accession": "0001213900-26-120640",
+    "file": "edgar/data/1361113/0001213900-26-120640.txt"
    },
    {
     "form": "DEFM14A",
@@ -36715,11 +36827,43 @@
    },
    {
     "form": "SC 13E3",
+    "name": "Bumble Inc.",
+    "cik": "0001830043",
+    "filed": "2026-11-20",
+    "accession": "0001193125-26-470530",
+    "file": "edgar/data/1830043/0001193125-26-470530.txt"
+   },
+   {
+    "form": "SC 13E3",
     "name": "CEMENTOS PACASMAYO SAA",
     "cik": "0001221029",
     "filed": "2026-10-21",
     "accession": "0001140361-26-040406",
     "file": "edgar/data/1221029/0001140361-26-040406.txt"
+   },
+   {
+    "form": "SC 13E3",
+    "name": "DoubleDown Interactive Co., Ltd.",
+    "cik": "0001799567",
+    "filed": "2026-11-10",
+    "accession": "0001193125-26-455784",
+    "file": "edgar/data/1799567/0001193125-26-455784.txt"
+   },
+   {
+    "form": "SC 13E3",
+    "name": "Greenfire Resources Ltd.",
+    "cik": "0001966287",
+    "filed": "2026-11-24",
+    "accession": "0001213900-26-123393",
+    "file": "edgar/data/1966287/0001213900-26-123393.txt"
+   },
+   {
+    "form": "SC 13E3",
+    "name": "PENSKE AUTOMOTIVE GROUP, INC.",
+    "cik": "0001019849",
+    "filed": "2026-11-24",
+    "accession": "0001140361-26-045394",
+    "file": "edgar/data/1019849/0001140361-26-045394.txt"
    },
    {
     "form": "SC 13E3",
