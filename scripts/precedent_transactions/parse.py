@@ -256,7 +256,7 @@ def offer_refusal(text: str, start: int, end: int) -> str | None:
 #: a holder's example the proxy prices for a block of shares: 'if you own 100
 #: shares of Common Stock, you will receive approximately $7,418.00 in cash'
 #: (Tropicana, $74.18 a share), 'if you own 1,000 shares ... $23.33' (HASCO)
-_HOLDING_EXAMPLE = re.compile(r"\bif\s+you\s+(?:own|hold|held)\s+(\d{1,3}(?:,\d{3})+|\d+)\s+(?:shares|units)\b[^.;$]{0,160}(?:US\s?)?\$?\s?$", re.I)
+_HOLDING_EXAMPLE = re.compile(r"\bif\s+you\s+(?:own|hold|held)\s+(\d{1,3}(?:,\d{3})+|\d+)\s+(?:shares|units)\b(?:[^.;]|\.(?=\d)){0,200}?(?:US\s?)?\$?\s?$", re.I)
 #: whose shares a sentence pays: 'each Appili Share outstanding ... in exchange for (i) $116.75'
 _EACH_PARTY_SHARE = re.compile(r"\b[Ee]ach\s+(?:issued\s+and\s+outstanding\s+|outstanding\s+)?([A-Z][\w&.’'-]*(?:\s+[A-Z][\w&.’'-]*){0,2}?)\s+(?:[Cc]ommon\s+|[Oo]rdinary\s+)?[Ss]hares?\b")
 
@@ -310,7 +310,10 @@ def offer_candidates(text: str, target: str | None = None) -> list[dict]:
             # From offerReader 7: a block's amount is divided by the block.
             block = _HOLDING_EXAMPLE.search(sentence[:at + (m.start(1) - m.start())])
             per_block = None
-            if block and int(block.group(1).replace(",", "")) > 1:
+            # A figure the sentence itself states per share is not the
+            # block's: '... you will be entitled to receive $74.18 per share in
+            # cash, or $7,418.00 in total'.
+            if block and int(block.group(1).replace(",", "")) > 1 and not re.match(r"\s*(?:per|a|for\s+each)\s+(?:share|unit|ADS)\b", text[m.end(1):m.end(1) + 30], re.I):
                 per_block = int(block.group(1).replace(",", ""))
                 v = float(f"{v / per_block:.8g}")
             if not (0.0001 if per_block else 0.05) <= v <= 10_000:
@@ -1936,7 +1939,7 @@ def _stated_price_on(text: str, when: str, offer) -> tuple[float | None, str | N
 #: a proposal named as the reference day, not as the price measured: 'a premium
 #: of 28.7% to the volume-weighted average closing price of the ADSs during the
 #: last 30 trading days prior to its receipt of the “going-private” proposal'
-_BEFORE_PROPOSAL = re.compile(r"\b(?:prior\s+to|before|preceding|ahead\s+of|up\s+to)\b(?:[^.;%]|\.(?=\S)|(?<=\bM[rs])\.){0,140}?\b(?:proposal|indication\s+of\s+interest|bid)\b", re.I)
+_BEFORE_PROPOSAL = re.compile(r"\b(?:prior\s+to|before|preceding|ahead\s+of|up\s+to)\b(?:[^.;%]|\.(?=\S)|(?<=\bM[rs])\.(?=\s)){0,140}?\b(?:proposal|indication\s+of\s+interest|bid)\b", re.I)
 
 
 #: the filing's own preliminary document, which the proposal words also match
@@ -3154,7 +3157,7 @@ def acquirer_in_sentence(sentence: str, acquirer: str | None, target_name: str) 
     if acquired and same_company(acquired.group(1), acquirer) and not same_company(acquired.group(1), target_name):
         parties = parse_parties(seg)
         for p in parties:
-            if same_company(p, acquirer) or same_company(p, acquired.group(1)) or same_company(p, target_name) or _VEHICLE.search(p) or is_vehicle(p) or _defined_vehicle(seg, p) or not named_party(p):
+            if same_company(p, acquirer) or same_company(p, acquired.group(1)) or same_company(p, target_name) or same_registrant(p, target_name) or _VEHICLE.search(p) or is_vehicle(p) or _defined_vehicle(seg, p) or not named_party(p):
                 continue
             return True, _clean_party(p)
         return True, None
@@ -3167,16 +3170,48 @@ def acquirer_in_sentence(sentence: str, acquirer: str | None, target_name: str) 
     parent = re.sub(r"\s+(?:and|which|that)$", "", sub.group(1).strip())
     # The parent as the clause names it: a party of the clause it opens
     # ('Skyworks' for 'Skyworks Solutions, Inc.'), or the name the sentence
-    # defines the term for ('Real Brokerage Inc. (“Real”)').
+    # defines the term for ('Real Brokerage Inc. (“Real”)'). Compared with
+    # the stored subsidiary and the target by their whole names: Schlumberger
+    # Limited is not Schlumberger Holdings Corporation, nor Hilltop Holdings
+    # Inc. the target Hilltop Securities Holdings LLC (SWS, as it was renamed).
     key = norm_name(parent)
     named = [p for p in parse_parties(seg) if key and (norm_name(p) == key or norm_name(p).startswith(key + " ")) and _FIRM.search(p)]
     defined = re.search(r"((?:[Tt]he\s+)?[A-Z][\w&.\-’']*(?:\s+[A-Z][\w&.,\-’']*){0,5})\s*\(\s*(?:the\s+)?[“\"]\s*" + re.escape(parent) + r"\s*[”\"]", sentence)
     for cand in named + ([defined.group(1).strip(" ,")] if defined else []) + [parent]:
-        if same_company(cand, acquirer):
+        if norm_name(cand) == norm_name(acquirer):
             continue
-        if named_party(cand) and _FIRM.search(cand) and not same_company(cand, target_name) and not _VEHICLE.search(cand) and not is_vehicle(cand):
+        if named_party(cand) and _FIRM.search(cand) and not _is_or_under_target(cand, target_name) and not _VEHICLE.search(cand) and not is_vehicle(cand):
             return True, _clean_party(cand)
-    return True, None
+    # No parent the sentence names as a company: a merger vehicle gives way
+    # to nobody ("Comet Acquisition Corp.", "Falcon Sub Inc."), and any other
+    # subsidiary stays the buyer, a real company in its own right ("North
+    # American Stainless, Inc.", "Wesbanco Bank, Inc.", "BATUS Holdings").
+    # One named for its parent is the parent's own company, whatever its
+    # suffix ("Delek Holdco, Inc.", a wholly owned subsidiary of Delek, became
+    # Delek's listed parent): it stays.
+    if key and (norm_name(acquirer) + " ").startswith(key + " "):
+        return False, acquirer
+    if _VEHICLE.search(acquirer) or is_vehicle(acquirer) or _MERGER_VEHICLE.search(acquirer):
+        return True, None
+    return False, acquirer
+
+
+def _is_or_under_target(name: str, target_name: str) -> bool:
+    """
+    Whether a name is the target itself or one of its own companies ('Lennar
+    Corporation' for LENNAR CORP /NEW/, 'Ribbon Communications Israel Ltd.'
+    for Ribbon), never a name the target's merely starts with (Hilltop
+    Holdings Inc. bought SWS, which was then renamed Hilltop Securities
+    Holdings LLC).
+    """
+    def compact(v: str) -> str:
+        return re.sub(r"[^a-z0-9]+", "", _SUFFIXES.sub(" ", re.sub(r"/[A-Z]+/?", " ", v or "")).lower())
+    a, t = compact(name), compact(target_name)
+    return bool(a) and bool(t) and a.startswith(t)
+
+
+#: a merger vehicle by its name: 'Transform Merger Corporation', 'Prota Merger, LLC'
+_MERGER_VEHICLE = re.compile(r"\bMerger\b,?\s+(?:Corp|Corporation|Co|Inc|LLC|L\.?P|Ltd|Limited)\b", re.I)
 
 
 def acquirer_side(text: str) -> bool:

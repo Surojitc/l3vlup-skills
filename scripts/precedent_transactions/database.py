@@ -265,15 +265,19 @@ def finalize(row: dict) -> dict:
         except ValueError:
             pass
     offer = row.get("offerPrice")
-    # A clause or the filer itself is no buyer, whatever the row's status: a
+    # A clause or the filer itself is no buyer, on a deal and on each of its
+    # duplicates alike (as before, other statuses keep what they read): a
     # duplicate that kept one ("Luminus Energy Partners Master Fund, LTD.",
     # read as a clause, on Battalion Oil's statement) named a buyer that its
     # deal's other reading does not, so the two were two deals on one write
     # and one deal on the next, which cleared it again.
     acq = (row.get("acquirer") or "").strip()
     target_name = (row.get("target") or {}).get("name") or ""
-    acquirer_is_filer = bool(acq) and parse.same_registrant(acq, target_name)
-    if acq and (parse.is_clause(acq) or acquirer_is_filer):
+    # The filer itself, or a name extending it; not a shorter name the
+    # target's own merely starts with (Hilltop Holdings Inc. bought SWS, since
+    # renamed Hilltop Securities Holdings LLC).
+    acquirer_is_filer = bool(acq) and parse.same_registrant(acq, target_name) and parse._is_or_under_target(acq, target_name)
+    if acq and (parse.is_clause(acq) or acquirer_is_filer) and row.get("status") in ("ok", "duplicate"):
         row["acquirer"] = None
     if row.get("status") != "ok" or offer is None:
         row["flags"] = flags
@@ -519,7 +523,9 @@ def names_no_one(row: dict) -> bool:
     suffix list knew "Incorporated") is not one of these: it names someone.
     """
     a = (row.get("acquirer") or "").strip()
-    if not a or parse.is_vehicle(a):
+    # A clause read as a buyer names no one, as finalize clears it (Battalion
+    # Oil's "Luminus Energy Partners Master Fund, LTD.").
+    if not a or parse.is_vehicle(a) or parse.is_clause(a):
         return True
     words = parse.norm_name(a).split()
     if not words or all(w in _FRAGMENT for w in words):
@@ -674,7 +680,10 @@ def reject_cashout_siblings(rows: dict[str, dict]) -> int:
         for r in rows.values():
             if r is c or r.get("status") in ("rejected", "error") or str((r.get("target") or {}).get("cik") or "").zfill(10) != cik:
                 continue
-            if not same_deal(r, c):
+            # The same cash-out read again: one price, and no merger agreement
+            # dating the sibling. A merger agreed weeks after a cash-out was
+            # filed, at another price, is a deal of its own.
+            if not same_deal(r, c) or not _same_price(r, c) or _agreed(r) or _original(r):
                 continue
             r["statusBeforeCashout"] = r.get("status")
             r["status"] = "rejected"

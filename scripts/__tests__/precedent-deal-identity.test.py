@@ -294,13 +294,14 @@ eq("nor does the rule reach past a year", database.same_deal(a, {**b, "announced
 
 # ── 9. the acquirer the agreement sentence names ─────────────────────────────
 
-for key, buyer in (("FARMER", "Royal Cup, Inc."), ("REMAX", None), ("ARDEA", "AstraZeneca PLC")):
+for key, buyer in (("FARMER", "Royal Cup, Inc."), ("ARDEA", "AstraZeneca PLC")):
     was = stored(key)
     r = database.finalize(copy.deepcopy(was))
     eq(f"{was['target']['name']}: '{was['acquirer']}' gives way to {buyer!r}", r["acquirer"], buyer)
     eq(f"{was['target']['name']}: and the guard records it under the acquirer reader", revisions(was, r).get("acquirer"), (was["acquirer"], buyer, f"acquirerReader {was.get('acquirerReader') or 1} to {database.ACQUIRER_READER}"))
     eq(f"{was['target']['name']}: a second write changes nothing", database.finalize(copy.deepcopy(r))["acquirer"], buyer)
 eq("a buyer the sentence names as a party stands", database.finalize(stored("ACACIA21"))["acquirer"], "Cisco Systems, Inc.")
+eq("RE/MAX: 'Rome Wildlife, Inc.', the holding company Real forms to own the combined group, is a company and not a merger vehicle, and stays (Real is only a defined term in the sentence)", database.finalize(stored("REMAX"))["acquirer"], "Rome Wildlife, Inc.")
 
 # ── 10. a proposal's premium is not the deal's ───────────────────────────────
 
@@ -409,7 +410,76 @@ seen, rows = writes(["BATTALION_A", "BATTALION_B"])
 eq("Battalion Oil: the December 2023 agreement at $9.80 is the amended $7.00 deal's original, settled after one write", seen[1:], [{"BATTALION_A": "ok", "BATTALION_B": "duplicate"}] * 2)
 eq("a clause read as a buyer is cleared whatever the row's status, so a duplicate names no buyer its deal does not", database.finalize({**copy.deepcopy(ROWS["BATTALION_B"]), "status": "duplicate", "acquirerBasis": None, "acquirer": "Luminus Energy Partners Master Fund, LTD."})["acquirer"], None)
 
-# ── 14. only the rows that show a symptom are read again ─────────────────────
+# ── 14. what the review of 5 December found ──────────────────────────────────
+
+# A real company behind the agreement sentence's words stays the buyer; only a
+# merger vehicle gives way to nobody (the sentences as the published file
+# stores them).
+cases = (
+    ("Agreement and Plan of Merger, dated as of August 25, 2015, is by and among Schlumberger Holdings Corporation, a Delaware corporation and an indirect wholly owned subsidiary of Schlumberger (“ Schlumberger US ”), Rain Merger Sub LLC, a Delaware limited liability company and a direct wholly owned subsidiary of Schlumberger US (“ Merger Sub ”), Schlumberger N.V., a Curaçao corpora",
+     "Schlumberger Holdings Corporation", "CAMERON INTERNATIONAL CORP", "Schlumberger Holdings Corporation"),
+    ("Agreement and Plan of Merger, dated as of January 16, 2017 (the “Agreement”), by and among BAT, BATUS Holdings, Inc., an indirect wholly owned subsidiary of BAT, Flight Acquisition Corporation, an indirect wholly owned subsidiary of BAT (“Acquisition Sub”), and the Company.",
+     "BATUS Holdings, Inc.", "REYNOLDS AMERICAN INC", "BATUS Holdings, Inc."),
+    ("Agreement and Plan of Merger, referred to (as it may be amended from time to time) as the “merger agreement”, dated as of January 2, 2017, by and among Delek, Alon USA Energy, Inc. (“Alon”), Delek Holdco, Inc., a wholly owned subsidiary of Delek (“HoldCo”), Dione Mergeco, Inc., a wholly owned subsidiary of HoldCo",
+     "Delek Holdco, Inc.", "Alon USA Energy, Inc.", "Delek Holdco, Inc."),
+    ("Agreement and Plan of Merger, dated as of March 1, 2016, by and among Skyworks, Comet Acquisition Corp., a Delaware corporation and a wholly owned subsidiary of Skyworks, and the Company.",
+     "Comet Acquisition Corp.", "Qorvo, Inc.", None),
+)
+for sentence, stored_buyer, target, want in cases:
+    eq(f"{target}: '{stored_buyer}' {'stays the buyer' if want else 'is a merger vehicle and gives way to nobody'}", parse.acquirer_in_sentence(sentence, stored_buyer, target)[1], want)
+eq("a parent the sentence names as a company replaces its subsidiary (Ardea: Zeneca Inc. to AstraZeneca PLC)", database.finalize(stored("ARDEA"))["acquirer"], "AstraZeneca PLC")
+eq("a parent is never taken for a target that only shares its first word: Hilltop Holdings Inc. is not Hilltop Securities Holdings LLC",
+   parse.acquirer_in_sentence("Agreement and Plan of Merger, dated as of March 31, 2014, by and among Hilltop Holdings Inc., Peruna LLC, a Delaware limited liability company and a wholly owned subsidiary of Hilltop Holdings Inc., and SWS Group, Inc.", "Peruna LLC", "Hilltop Securities Holdings LLC")[1], "Hilltop Holdings Inc.")
+
+# A merger agreed weeks after a cash-out, at another price, is a deal of its own.
+cash_out = {**copy.deepcopy(ROWS["PARKER20"]), "id": "cashout", "status": "rejected", "filed": "2019-09-01", "announced": "2019-09-01", "announcedBasis": "filing date", "offerPrice": 30.0,
+            "cashoutBasis": "for $30.00 per share in cash in lieu of issuing fractional shares after the reverse stock split", "error": "a reverse-split cash-out", "readStatus": None, "duplicateOf": None}
+merger = {**copy.deepcopy(ROWS["PARKER20"]), "id": "merger", "status": "ok", "filed": "2019-12-20", "announced": "2019-11-30", "announcedBasis": "merger agreement", "offerPrice": 45.0, "acquirer": "Buyer Holdings, Inc.", "readStatus": None, "duplicateOf": None}
+rows = {"cashout": cash_out, "merger": merger}
+database.dedupe(rows)
+eq("a real merger agreed after a cash-out, at $45.00 with a named buyer, is not rejected with it", rows["merger"]["status"], "ok")
+rows = {"cashout": copy.deepcopy(cash_out), "merger": {**copy.deepcopy(merger), "offerPrice": 30.0, "announcedBasis": "filing date", "announced": "2019-12-20"}}
+database.dedupe(rows)
+eq("the same $30.00 read again, dating no agreement, is", rows["merger"]["status"], "rejected")
+
+import time  # noqa: E402
+started = time.time()
+parse._BEFORE_PROPOSAL.search("prior to " + "Mr." * 60 + "x")
+eq("a run of 'Mr.' never backtracks: 60 of them read in well under a second", time.time() - started < 0.5, True)
+eq("and a proposal after a 'Mr.' still names the reference day", bool(parse._BEFORE_PROPOSAL.search("immediately prior to the public announcement of the Company’s receipt of Mr. Han and Mr. He’s “going private” proposal")), True)
+
+t = "For example, if you own 100 shares of Common Stock, you will be entitled to receive $74.18 per share in cash, or $7,418.00 in total."
+eq("a figure the example states per share is not divided by the block; the block's total is", sorted({c["value"] for c in parse.offer_candidates(t)}), [74.18])
+
+# ── 15. a quarter read while open is read once more after it closes ─────────
+
+import tempfile  # noqa: E402
+from datetime import date  # noqa: E402
+
+reads: list[str] = []
+EDGAR = {"2026Q3": [{"accession": "a-1", "filed": "2026-07-15", "form": "DEFM14A"}, {"accession": "0001104659-26-111962", "filed": "2026-09-29", "form": "DEFM14A"}],
+         "2026Q2": [{"accession": "b-1", "filed": "2026-05-01", "form": "DEFM14A"}], "2026Q4": [{"accession": "c-1", "filed": "2026-10-02", "form": "DEFM14A"}]}
+real_read, real_index = formindex.read_quarter, formindex.INDEX
+formindex.read_quarter = lambda q, tries=4: (reads.append(q), copy.deepcopy(EDGAR.get(q, [])))[1]
+with tempfile.TemporaryDirectory() as tmp:
+    formindex.INDEX = Path(tmp) / "merger-index.auto.json"
+    # A file as main writes it: 2026Q3 cached on 1 September, while still open, without the late September proxy.
+    formindex.INDEX.write_text(json.dumps({"quarters": {"2026Q2": EDGAR["2026Q2"], "2026Q3": EDGAR["2026Q3"][:1]}}))
+    got = formindex.index(since=2026, today=date(2026, 12, 1))
+    eq("a file from before readOn: every quarter of the last year is read once more, the current one with them", reads[:], ["2026Q1", "2026Q2", "2026Q3", "2026Q4"])
+    eq("and DoubleVerify's late-September proxy is found", "0001104659-26-111962" in {r["accession"] for r in got}, True)
+    stored_index = json.loads(formindex.INDEX.read_text())
+    eq("the day each quarter was read is recorded", (stored_index["readOn"]["2026Q3"], stored_index["readOn"]["2026Q4"]), ("2026-12-01", "2026-12-01"))
+    reads.clear()
+    formindex.index(since=2026, today=date(2027, 1, 1))
+    eq("a month on, the closed quarters read after closing stay as they are; the one read while open, 2026Q4, is read once more", reads, ["2026Q4", "2027Q1"])
+    reads.clear()
+    formindex.index(since=2026, today=date(2027, 2, 1))
+    eq("and then never again", reads, ["2027Q1"])
+formindex.read_quarter, formindex.INDEX = real_read, real_index
+eq("a quarter ends on its last day", (formindex.quarter_end("2026Q3"), formindex.quarter_end("2026Q4")), (date(2026, 9, 30), date(2026, 12, 31)))
+
+# ── 16. only the rows that show a symptom are read again ─────────────────────
 
 plain = {"premiumReader": filings.PREMIUM_READER, "announcedReader": filings.ANNOUNCED_READER, "offerReader": 6, "documentsRead": ["x"], "status": "ok", "consideration": "cash", "offerPrice": 20.0}
 eq("a row read under offer reader 6 with no symptom is not read again", filings.needs_premium_reread(plain), False)
