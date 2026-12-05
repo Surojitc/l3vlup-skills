@@ -1240,6 +1240,41 @@ class Filings:
         return self._fact(key, max(by_end.values(), key=lambda r: r["end"]))
 
     def ltm(self, key: str, only: list[str] | None = None) -> Fact | None:
+        """The last twelve months of one line (_ltm); for revenue, from the concept that gives the latest (_latest_revenue)."""
+        out = self._ltm(key, only)
+        if key == "revenue" and only is None:
+            ck = "L:revenue"
+            if ck not in self._cache:
+                self._cache[ck] = self._latest_revenue(out)
+            return self._cache[ck]
+        return out
+
+    def _latest_revenue(self, first: Fact | None) -> Fact | None:
+        """
+        The revenue concept read first is the one tagged to the latest period,
+        but it can have no fiscal year filed by the announcement, or only an
+        old one, while another concept has a later twelve months. McAfee,
+        announced 18 August 2010, tagged SalesRevenueNet in its 10-Qs and
+        Revenues in its 10-K for 2009: as filed by then, SalesRevenueNet has
+        no year and Revenues gives the twelve months to March 2010. So each
+        usual concept is read on its own and one ending later than the first
+        reading (by more than a week) takes over; the fallback concepts only
+        where no usual one ends within fifteen months (Wright Medical: net
+        sales to March 2019 beside a Revenues year last tagged for 2014). A
+        tie keeps the first reading, so a total chosen over its part (Wheeler)
+        stands.
+        """
+        best = first
+        usual = [f for f in (self._ltm("revenue", [t]) for t in CONCEPTS["revenue"][2]) if f]
+        floor = (date.fromisoformat(self.asof) - timedelta(days=456)).isoformat() if self.asof else ""
+        if not any(f.end >= floor for f in usual):
+            usual += [f for f in (self._ltm("revenue", [t]) for t in FALLBACK["revenue"]) if f]
+        for f in usual:
+            if best is None or (date.fromisoformat(f.end) - date.fromisoformat(best.end)).days > 7:
+                best = f
+        return best
+
+    def _ltm(self, key: str, only: list[str] | None = None) -> Fact | None:
         """
         Last twelve months: fiscal year + current YTD - prior-year YTD.
 

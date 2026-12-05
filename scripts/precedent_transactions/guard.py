@@ -227,7 +227,14 @@ def losses(baseline: dict[str, dict], rows: dict[str, dict]) -> dict[str, dict]:
     out: dict[str, dict] = {}
     for field in SOURCED:
         carried = [rid for rid, r in baseline.items() if not _empty(r.get(field)) and r.get("status") not in SET_ASIDE]
-        lost = [rid for rid in carried if rid in rows and _empty(rows[rid].get(field)) and rows[rid].get("status") not in SET_ASIDE]
+        # A figure withdrawn because no filing made by the announcement gives
+        # it (filings.financials_at names it in filedAfterAnnouncement) is a
+        # reading put right, not a figure lost: the financials are read as
+        # filed by the deal's own date, and an LTM the company first filed
+        # after it was never public. It is recorded as a revision like any
+        # other, but not counted against the run.
+        lost = [rid for rid in carried if rid in rows and _empty(rows[rid].get(field)) and rows[rid].get("status") not in SET_ASIDE
+                and field not in (rows[rid].get("filedAfterAnnouncement") or [])]
         out[field] = {"carried": len(carried), "lost": len(lost), "share": (len(lost) / len(carried)) if carried else 0.0, "examples": lost[:10]}
     return out
 

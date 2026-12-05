@@ -114,6 +114,15 @@ eq("Ortho at the agreement: the row says so", any(x.startswith("not filed by the
 f = fin("ORTHO")
 eq("Ortho at the filing date: the fiscal year, $502.0m to 2 January 2022", ebitda(f), (502.0, "2022-01-02"))
 
+# McAfee, announced 18 August 2010, tagged revenue as SalesRevenueNet in its
+# 10-Q of 6 August 2010, but its 10-K for 2009 tagged the year as Revenues
+# (SalesRevenueNet's 2009 appears only in the 10-K of February 2011). As filed
+# by the announcement, SalesRevenueNet has no year, so Revenues gives the
+# twelve months: $1,927.332m + Q1 2010 $502.745m - Q1 2009 $447.709m =
+# $1,982.4m to March 2010. The file had $2,002.9m to June, from the 2011 10-K.
+f = fin("MCAFEE")
+eq("McAfee: revenue from the concept that has a year filed by then, $1,982.4m to March 2010", (f["ltmRevenue"], f["ltmRevenueEnd"], f["revenueTag"]), (1982.4, "2010-03-31", "us-gaap:Revenues"))
+
 # Hill-Rom: operating income runs to June 2021 ($352.3m), but D&A has no
 # twelve months past its fiscal year to September 2020, so both are read
 # there: $367.7m + $178.8m (10-K, 0000047518-20-000129) = $546.5m.
