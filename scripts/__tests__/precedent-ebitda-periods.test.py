@@ -18,9 +18,14 @@ to the reader, and the file of 7 November still lacked two of them:
                              months, found none to 31 December, and gave up
   Ortho Clinical (2021)      quarterly D&A under one concept, the year under
                              another: the first concept had no year, and the
-                             reader stopped there (the file of 7 November has
-                             its EBITDA only because its date is the filing's,
-                             not the agreement's)
+                             reader stopped there
+
+and every LTM was read by period end alone, so a quarter that ended before
+the announcement but was filed after it was read as if public: Ortho's EBITDA
+at its filing date came from a 10-Q filed a month later. Figures are now read
+only as filed on or before the announcement; one that only a later filing
+gives is left out, and the row says so (Ortho at its agreement date has no
+LTM in the company facts until its 10-K of March 2022).
 
 and a sweep of that file found 324 EBITDA figures built on Depreciation alone,
 which leaves out amortisation and depletion (Instructure: $2.7m, so 1,675x),
@@ -84,25 +89,30 @@ eq("New Senior: operating income only to 31 December 2020", (f["ltmEbit"], f["lt
 eq("New Senior: EBITDA $138.220m + $66.291m = $204.5m, both for 2020", ebitda(f), (204.5, "2020-12-31"))
 eq("New Senior: revenue keeps its own twelve months, to March 2021", (f["ltmRevenue"], f["ltmRevenueEnd"]), (329.4, "2021-03-31"))
 
-# American Independence, 10-K for 2015 (0000097196-16-000040): operating
-# income $6,510 thousand, D&A $1,605 thousand; the 10-Q to March 2016 tags D&A
-# ($280 thousand) and no operating income.
+# American Independence, 10-K for 2015 (0000097196-16-000040), filed 6 June
+# 2016: operating income $6,510 thousand, D&A $1,605 thousand. Its 10-Q to
+# March 2016 was filed on 1 August, after the 28 June announcement, so the
+# year is all there is.
 f = fin("AMIC")
 eq("AMIC: EBITDA $6.510m + $1.605m = $8.1m, both for 2015", ebitda(f), (8.1, "2015-12-31"))
-eq("AMIC: the D&A is the year's, not the twelve months to March", "DepreciationAndAmortization" in f["ebitdaBasis"] and "YTD" not in f["ebitdaBasis"], True)
+eq("AMIC: revenue is the year's too, $183.3m: the next 10-Q came after the deal was public", (f["ltmRevenue"], f["ltmRevenueEnd"]), (183.3, "2015-12-31"))
 
-# Ortho at its agreement date, 22 December 2021. Operating income: year to
-# 3 January 2021 $88.3m + nine months to 3 October 2021 $142.8m - the same
-# months a year earlier $47.9m = $183.2m. D&A: the 10-Qs tag
-# DepreciationDepletionAndAmortization, which has no year; the 10-K tags the
-# year as DepreciationAndAmortization, $325.9m, beside the 10-Q's $246.6m and
-# $239.6m: $332.9m. EBITDA $516.1m to 3 October 2021.
+# Ortho at its agreement date, 22 December 2021. Its only fiscal-year figures
+# in the company facts come from its 10-K for 2021, filed 8 March 2022 (the
+# 10-K of March 2021 carries none), so nothing filed by the agreement gives a
+# twelve months: no LTM, and the row says the figures came later. The earlier
+# readings built $516.1m from that 10-K.
 f = fin("ORTHO", "2021-12-22")
-eq("Ortho at the agreement: EBITDA $183.2m + $332.9m = $516.1m to 3 October 2021", ebitda(f), (516.1, "2021-10-03"))
-eq("Ortho at the agreement: from the concept that has the year", "DepreciationAndAmortization)" in f["ebitdaBasis"], True)
-# At the filing date, as the file of 7 November has it: $163.6m + $324.8m.
+eq("Ortho at the agreement: no LTM figure filed by then", (f.get("ltmRevenue"), f.get("ltmEbit"), ebitda(f)), (None, None, (None, None)))
+eq("Ortho at the agreement: the figures filed only after it are named", f["filedAfterAnnouncement"], ["ltmRevenue", "ltmEbitda", "ltmEbit"])
+o = database.finalize({**copy.deepcopy(FIX["ORTHO"]["stored"]), "announced": "2021-12-22", **{k: f.get(k) for k in filings.FINANCIAL_FIELDS}})
+eq("Ortho at the agreement: the row says so", any(x.startswith("not filed by the announcement: LTM revenue, LTM EBITDA, LTM EBIT") for x in o["flags"]), True)
+# At the filing date, 11 April 2022: the 10-Q to 3 April 2022 was filed on 10
+# May, after it, so the twelve months are the fiscal year to 2 January 2022
+# (10-K, 8 March 2022): $173.9m + D&A $328.1m = $502.0m, not the $488.4m the
+# file of 7 November built from that later 10-Q.
 f = fin("ORTHO")
-eq("Ortho at the filing date: unchanged, $488.4m to 3 April 2022", ebitda(f), (488.4, "2022-04-03"))
+eq("Ortho at the filing date: the fiscal year, $502.0m to 2 January 2022", ebitda(f), (502.0, "2022-01-02"))
 
 # Hill-Rom: operating income runs to June 2021 ($352.3m), but D&A has no
 # twelve months past its fiscal year to September 2020, so both are read
@@ -126,12 +136,20 @@ eq("Snap One: the basis names both parts", f["ebitdaBasis"].endswith("(Operating
 f = fin("JAGGED PEAK")
 eq("Jagged Peak: EBITDA $131.479m + $1.9m + $220.3m = $353.7m, not $133.4m", ebitda(f), (353.7, "2018-12-31"))
 
-# Greystone, 10-K for the year to May 2013 (0001072613-13-000384): operating
-# income $3,067,607; DepreciationAndAmortization $1,387,987; and a
-# DepreciationDepletionAndAmortization of -$174,289, which is no D&A.
+# Belo, 10-K for 2012 (0001193125-13-093743), filed 6 March 2013, tags the
+# year's depreciation, $30,103 thousand in its text, as $30,103: with the 10-Q
+# to March 2013 the twelve months of D&A read -$0.456m, which is no D&A.
+f = fin("BELO")
+eq("Belo: operating income $229.6m stands", (f.get("ltmEbit"), f.get("ltmEbitEnd")), (229.6, "2013-03-31"))
+eq("Belo: the negative D&A is passed over, and no EBITDA is made from it", ebitda(f), (None, None))
+
+# Greystone, announced 18 June 2013: its 10-K for the year to May 2013 (with a
+# DepreciationDepletionAndAmortization of -$174,289) was filed in September,
+# after it. The LTM is to February 2013 as filed by then: operating income
+# $2.937m + $1.664m - $1.597m = $3.004m; D&A $1.166m + $0.996m - $0.867m =
+# $1.295m.
 f = fin("GREYSTONE")
-eq("Greystone: the negative D&A is passed over: $3.068m + $1.388m = $4.5m, not $2.9m", ebitda(f), (4.5, "2013-05-31"))
-eq("Greystone: read from the concept that is positive", "DepreciationAndAmortization)" in f["ebitdaBasis"], True)
+eq("Greystone: EBITDA $3.004m + $1.295m = $4.3m to February 2013", ebitda(f), (4.3, "2013-02-28"))
 
 # Two filers made up to show the guards, one fiscal year each.
 def facts(**tags) -> dict:
@@ -202,39 +220,32 @@ eq("CAI: EBITDA $165.666m + $112.157m = $277.8m, not $294.1m", ebitda(f), (277.8
 c = database.finalize({**copy.deepcopy(FIX["CAI"]["stored"]), **{k: v for k, v in f.items() if k in filings.FINANCIAL_FIELDS and k != "sharesOut"}})
 eq("CAI: no longer flagged for an EBITDA above its revenue", any("exceeds LTM revenue" in x for x in c["flags"]), False)
 
-# American Independence restated its first quarter of 2015 in the 10-Q for the
-# first quarter of 2016 ($39,435 thousand), after its 10-K for 2015 had stated
-# it at $43,557 thousand, the basis of that year's $183,266 thousand. The year
-# less its own first quarter, plus the new quarter's $29,402 thousand:
-# $183.266m - $43.557m + $29.402m = $169.1m. The 10-Q's comparative would put
-# the year and the subtraction on two bases ($173.2m).
-f = fin("AMIC")
-eq("AMIC: revenue $169.1m, the first quarter subtracted on the year's own basis", (f["ltmRevenue"], f["ltmRevenueEnd"]), (169.1, "2016-03-31"))
-
-# L3's 10-K for 2017 (0001140361-18-009565) tags its four quarters of
-# operating income: $236m, $292m, $229m and $263m of the year's $1,020m. Its
-# 10-Q of October 2018 restates the nine months of 2017 to $763m; the 10-Q of
-# October 2017 had filed $628m. On the year's basis the nine months are $1,020m
-# - $263m = $757m, and LTM to September 2018 is $1,020m + $844m - $757m.
+# L3, announced 12 October 2018: its 10-Q to September was filed on 25
+# October, so the twelve months are to June 2018. The 10-K for 2017
+# (0001140361-18-009565) tags the quarters of 2017: $236m and $292m of
+# operating income in the first half, $528m on the year's basis. The 10-Q of
+# July 2017 had first filed $565m, and the 10-Q of July 2018 restates it to
+# $531m. LTM $1,020m + $572m - $528m = $1,064m.
 f = fin("L3")
-eq("L3: operating income $1,020m + $844m - $757m = $1,107m, not $1,236m", (f["ltmEbit"], f["ltmEbitEnd"]), (1107.0, "2018-09-28"))
+eq("L3: operating income $1,020m + $572m - $528m = $1,064m, on the year's own quarters", (f["ltmEbit"], f["ltmEbitEnd"]), (1064.0, "2018-06-29"))
 
-# Steel Connect's 10-K for fiscal 2021 (0001628280-21-020879) states revenue of
-# $613,766 thousand with IWCO in it; its 10-Q of June 2022 restates the nine
-# months to April 2021 without IWCO ($178,552 thousand) and a later 10-K
-# restates the year. The year was filed before the restatement, so the months
-# subtracted are as filed with it, $477,766 thousand (10-Q of June 2021):
-# $613.766m + $150.223m - $477.766m = $286.2m (the comparative would give $585.4m).
+# Steel Connect, announced 12 June 2022, moved IWCO to discontinued
+# operations in its 10-Q of 14 June 2022, after the announcement. As filed by
+# the announcement, the year to July 2021 ($613,766 thousand, 10-K of October
+# 2021) and the six months to January 2022 and 2021 ($246,051 and $325,981
+# thousand, 10-Q of March 2022) all include IWCO: $613.766m + $246.051m -
+# $325.981m = $533.8m. The restatement filed two days later is not read.
 f = fin("STEEL CONNECT")
-eq("Steel Connect: a year restated later is read against the months as filed with it, $286.2m", (f["ltmRevenue"], f["ltmRevenueEnd"]), (286.2, "2022-04-30"))
+eq("Steel Connect: a restatement filed after the announcement is not read: $533.8m to January 2022", (f["ltmRevenue"], f["ltmRevenueEnd"]), (533.8, "2022-01-31"))
 
 # Sanara MedTech moved a business to discontinued operations in its third
 # quarter of 2025. Its 10-K for 2025 (0001493152-26-012352), on the new basis
-# and never restated, states operating income of $7,304,538; the 10-Q of August
-# 2026 states the first half of 2026 at $4,426,958 and restates the first half
-# of 2025 to $3,312,839 (first filed as -$2,111,377).
+# and never restated, states operating income of $7,304,538; the 10-Q of 12 May
+# 2026 states the first quarter of 2026 at $2,646,581 and restates the first
+# quarter of 2025 to $825,530 (first filed as -$2,080,029). The 10-Q to June
+# was filed after the 29 July announcement.
 f = fin("SANARA")
-eq("Sanara: $7.305m + $4.427m - $3.313m = $8.4m, not $13.8m", (f["ltmEbit"], f["ltmEbitEnd"]), (8.4, "2026-06-30"))
+eq("Sanara: $7.305m + $2.647m - $0.826m = $9.1m to March 2026", (f["ltmEbit"], f["ltmEbitEnd"]), (9.1, "2026-03-31"))
 
 # ── the debt read for net debt, against what else the facts tag ─────────────
 
@@ -256,9 +267,7 @@ eq("New Senior: its EV is flagged as uncertain, multiples in doubt", (any(x.star
 f = fin("FARMER BROTHERS")
 eq("Farmer Brothers: the revolver tagged at the date is recorded", (f["netDebt"], f["netDebtCheck"]["tag"], f["netDebtCheck"]["value"], f["netDebtCheck"]["read"]), (-4.2, "LongTermLineOfCredit", 21.3, 0.0))
 eq("Ortho, L3, Sanara: no debt tagged at the date beyond what is read", [fin(k)["netDebtCheck"] for k in ("ORTHO", "L3", "SANARA")], [None, None, None])
-# Steel Connect reads LongTermDebt of $10.5m beside $361.0m current: a
-# LongTermDebt smaller than the current piece cannot hold it.
-eq("Steel Connect: nothing counted twice", fin("STEEL CONNECT")["netDebtCheck"], None)
+eq("Steel Connect: no debt tagged at January 2022 beyond what is read", fin("STEEL CONNECT")["netDebtCheck"], None)
 
 def chk(**kw) -> dict:
     row = {"id": "x", "status": "ok", "offerPrice": 10.0, "consideration": "cash", "sharesOut": 10.0, "netDebt": 50.0, "target": {"name": "X Inc", "cik": "1"}, "filed": "2024-02-01", "announced": "2024-01-01", "acquirerBasis": "x"}
@@ -280,9 +289,9 @@ eq("every one is due at version 6, and asks for its company facts", {k for k, r 
 eq("none has a document read again for its share count (read at 5)", {k for k, r in stored.items() if filings._shares_due(r)}, set())
 eq("a fresh 404 marker still waits its six months, and the row is stamped", filings._facts_due({**stored["ORTHO"], "companyFactsMissing": "2099-01-01"}), False)
 
-# Ortho read again at the filing date: the facts give what they gave.
+# Ortho read again at the filing date: as filed by then, the fiscal year.
 o = filings.reread_financials(copy.deepcopy(stored["ORTHO"]))
-eq("Ortho read again: revenue, EBITDA, EBIT and net debt as before", tuple(o[k] for k in ("ltmRevenue", "ltmEbitda", "ltmEbit", "netDebt")), tuple(stored["ORTHO"][k] for k in ("ltmRevenue", "ltmEbitda", "ltmEbit", "netDebt")))
+eq("Ortho read again: EBITDA $502.0m and EBIT $173.9m to 2 January 2022", (o["ltmEbitda"], o["ltmEbit"], o["ltmEbitdaEnd"]), (502.0, 173.9, "2022-01-02"))
 
 # ── the guard records what moved, under the reader's version ────────────────
 
@@ -292,7 +301,9 @@ rev = {(k, x["field"]): (x["from"], x["to"], x["cause"]) for k, r in cur.items()
 cause = f"financialsReader 5 to {filings.FINANCIALS_READER}"
 eq("guard: New Senior's EBITDA recorded as gained under the reader", rev.get(("NEW SENIOR", "ltmEbitda")), (None, 204.5, cause))
 eq("guard: Snap One's EBITDA recorded as gained under the reader", rev.get(("SNAP ONE", "ltmEbitda")), (None, 87.5, cause))
-eq("guard: Greystone's EBITDA recorded as revised under the reader", rev.get(("GREYSTONE", "ltmEbitda")), (2.9, 4.5, cause))
+eq("guard: Greystone's EBITDA recorded as revised under the reader", rev.get(("GREYSTONE", "ltmEbitda")), (2.9, 4.3, cause))
+eq("guard: Belo's EBITDA recorded as withdrawn under the reader", rev.get(("BELO", "ltmEbitda")), (229.1, None, cause))
+eq("guard: Ortho's EBITDA recorded as revised under the reader", rev.get(("ORTHO", "ltmEbitda")), (488.4, 502.0, cause))
 eq("guard: Platinum's count recorded as revised under the reader", rev.get(("PLATINUM", "sharesOut")), (24827.245, 24.827, cause))
 eq("guard: nothing put back", (rep["keptPrior"], rep["restoredRows"]), ([], []))
 

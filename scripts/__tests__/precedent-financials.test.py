@@ -67,12 +67,13 @@ def row(key: str) -> dict:
 
 # ── 1. revenue is the total ─────────────────────────────────────────────────
 
-# Wheeler, LTM to 30 September 2022. Revenues: FY2021 $61.310m - 9M 2021
-# $45.726m + 9M 2022 $49.694m = $65.278m. Contract revenue alone: $0.942m -
-# $0.780m + $0.552m = $0.714m.
+# Wheeler, announced 1 November 2022: its 10-Q to September was filed after
+# it, so the LTM is to 30 June 2022, as filed by then. Revenues: FY2021
+# $61.310m (10-K, 28 February 2022) - 6M 2021 $30.218m + 6M 2022 $30.976m
+# (10-Q, 9 August 2022) = $62.068m. Its contract revenue is the fees alone.
 w = row("WHEELER")
-eq("Wheeler: revenue is the $65.3m the filing tags as Revenues, not the $0.7m of fees it tags as contract revenue", (w["ltmRevenue"], w["revenueTag"], w["ltmRevenueEnd"]), (65.3, "us-gaap:Revenues", "2022-09-30"))
-eq("Wheeler: so EV / revenue is the EV over $65.3m", w["evLtmRev"], round(w["ev"] / 65.3, 2))
+eq("Wheeler: revenue is the $62.1m the filing tags as Revenues, not the fees it tags as contract revenue", (w["ltmRevenue"], w["revenueTag"], w["ltmRevenueEnd"]), (62.1, "us-gaap:Revenues", "2022-06-30"))
+eq("Wheeler: so EV / revenue is the EV over $62.1m", w["evLtmRev"], round(w["ev"] / 62.1, 2))
 
 # Capri tags no Revenues total for the period, so its contract revenue stands.
 c = row("CAPRI")
@@ -95,7 +96,9 @@ eq("and a filed zero is zero", filings._millions(0), 0.0)
 # FY2023 $231m + Q1 FY2024 $80m = $528m; EBITDA $707m adds D&A of $179m.
 eq("Capri: LTM EBIT of $528m is kept although EBITDA was built", (c["ltmEbit"], c["ltmEbitEnd"], c["ltmEbitda"]), (528.0, "2023-07-01", 707.0))
 eq("Capri: EV / EBIT is the EV over $528m", c["evLtmEbit"], round(c["ev"] / 528.0, 2))
-eq("Wheeler: EBIT of $19.0m beside EBITDA of $35.0m, to the same quarter end", (w["ltmEbit"], w["ltmEbitda"], w["ltmEbitEnd"], w["ltmEbitdaEnd"]), (19.0, 35.0, "2022-09-30", "2022-09-30"))
+# Wheeler to June 2022: operating income $19.510m - $8.106m + $10.041m =
+# $21.445m; D&A $14.797m - $7.355m + $7.241m = $14.683m; EBITDA $36.128m.
+eq("Wheeler: EBIT of $21.4m beside EBITDA of $36.1m, to the same quarter end", (w["ltmEbit"], w["ltmEbitda"], w["ltmEbitEnd"], w["ltmEbitdaEnd"]), (21.4, 36.1, "2022-06-30", "2022-06-30"))
 
 # ── 4. a period is labelled by its own dates, not its filing's ──────────────
 

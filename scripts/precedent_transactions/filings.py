@@ -884,20 +884,27 @@ class Filings:
     """
     A filer's XBRL company facts, read as they stood on a given day.
 
-    `asof` drops every observation ending after it, so the balance sheet, the
-    LTM and the share count read as they stood at announcement rather than at
-    the latest filing. A precedent is priced on the day it was agreed.
+    `asof` drops every observation ending after it, and `known` every one
+    filed after it (by default the same day), so the balance sheet, the LTM
+    and the share count read as they were public at announcement: no period
+    ending before the announcement but filed after it, and no restatement
+    filed after it. A precedent is priced on the day it was agreed. Until
+    December 2026 only the period end was checked, and an LTM ending weeks
+    before the announcement was routinely a 10-Q filed after the deal was
+    public (Ortho Clinical, announced 11 April 2022: the quarter to 3 April,
+    filed 10 May).
     """
 
-    def __init__(self, cik: str, asof: str | None = None):
+    def __init__(self, cik: str, asof: str | None = None, known: str | None = None):
         self.cik = str(cik).zfill(10)
         self.asof = asof
+        self.known = known if known is not None else asof
         self.facts = fetch_json(f"{COMPANY_FACTS}/CIK{self.cik}.json")
         self.name = (self.facts.get("entityName") or "").strip()
         self._cache: dict[str, Fact | None] = {}
 
     def observations(self, tag: str, unit: str) -> list[dict]:
-        """Every observation of one tag, in the first taxonomy that carries it, on or before `asof`."""
+        """Every observation of one tag, in the first taxonomy that carries it, ending on or before `asof` and filed on or before `known`."""
         for tax in ("us-gaap", "ifrs-full", "dei", "srt"):
             node = self.facts.get("facts", {}).get(tax, {}).get(tag)
             if not node:
@@ -910,6 +917,8 @@ class Filings:
                 if not isinstance(r.get("val"), (int, float)):
                     continue
                 if self.asof and r.get("end", "") > self.asof:
+                    continue
+                if self.known and (r.get("filed") or "") > self.known:
                     continue
                 out.append({**r, "tag": f"{tax}:{tag}"})
             return out
@@ -1074,7 +1083,7 @@ class Filings:
         if self.asof and end >= self.asof:
             return self
         view = object.__new__(type(self))
-        view.cik, view.asof, view.facts, view.name, view._cache = self.cik, end, self.facts, self.name, {}
+        view.cik, view.asof, view.known, view.facts, view.name, view._cache = self.cik, end, self.known, self.facts, self.name, {}
         return view
 
     def _da_to(self, end: str) -> Fact | None:
@@ -1403,12 +1412,35 @@ def _millions(value: float) -> float:
     return round(value / 1e6, 1 if abs(value) >= 1e6 else 3)
 
 
+#: the figures a row is checked for, where nothing filed by the announcement gives them
+POINT_IN_TIME = ("ltmRevenue", "ltmEbitda", "ltmEbit", "netDebt", "sharesOut")
+
+
 def financials_at(cik: str, asof: str) -> dict:
     """
     LTM revenue and EBITDA to the last period end on or before `asof`, the
-    balance sheet at that date and the cover-page shares, in $mm and mm shares.
+    balance sheet at that date and the cover-page shares, in $mm and mm shares,
+    all as filed on or before `asof` (Filings.known).
+
+    A figure the filings of the day do not give stays absent, and is never
+    filled from a later filing. Where a later filing would have given it,
+    filedAfterAnnouncement names it, so the row can say why it is missing (an
+    LTM whose only 10-Q was filed after the deal was public, a company whose
+    first 10-K came after it).
     """
     fl = Filings(cik, asof=asof)
+    out = _financials(fl, asof)
+    gaps = [k for k in POINT_IN_TIME if out.get(k) is None]
+    if gaps:
+        later = object.__new__(Filings)
+        later.cik, later.asof, later.known, later.facts, later.name, later._cache = fl.cik, asof, None, fl.facts, fl.name, {}
+        after = _financials(later, asof)
+        out["filedAfterAnnouncement"] = [k for k in gaps if after.get(k) is not None] or None
+    return out
+
+
+def _financials(fl: "Filings", asof: str) -> dict:
+    """financials_at on a Filings view."""
     out: dict = {"forms": []}
     rev = fl.ltm("revenue")
     ebitda = fl.ebitda()
@@ -1471,7 +1503,7 @@ def financials_at(cik: str, asof: str) -> dict:
 
 
 #: what financials_at puts on a row
-FINANCIAL_FIELDS = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitEnd", "netDebt", "ltmPeriodEnd", "ltmRevenueEnd", "ltmEbitdaEnd", "revenueTag", "ltmImpairment", "impairmentTag", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "sharesBasis", "netDebtCheck")
+FINANCIAL_FIELDS = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitEnd", "netDebt", "ltmPeriodEnd", "ltmRevenueEnd", "ltmEbitdaEnd", "revenueTag", "ltmImpairment", "impairmentTag", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "sharesBasis", "netDebtCheck", "filedAfterAnnouncement")
 
 #: The reading a row's financials were made with. 3: the concept list (a
 #: priced row read before it has its company facts read again, one request:
