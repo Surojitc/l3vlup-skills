@@ -104,3 +104,59 @@ print("  median rows are live formulas:", len(med))
 srcc = wbc["Sources"]
 print("  sourced figures indexed:", sum(1 for r in range(8, srcc.max_row + 1) if srcc.cell(r, 3).value))
 print("\nALL OFFLINE CHECKS PASSED")
+
+
+# --- the economic backdrop's fetcher waits between attempts (20-22 Nov 2026) --
+import urllib.error as _ue  # noqa: E402
+from email.message import Message as _Msg  # noqa: E402
+from scripts import sync_econ as _econ  # noqa: E402
+
+
+def _fake(answers):
+    calls = []
+
+    class _R:
+        def __init__(self, body): self.body = body
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return self.body
+
+    def urlopen(req, timeout=None):
+        calls.append(req.full_url)
+        a = answers[len(calls) - 1]
+        if isinstance(a, bytes):
+            return _R(a)
+        code, retry_after = a
+        h = _Msg()
+        if retry_after:
+            h["Retry-After"] = retry_after
+        raise _ue.HTTPError(req.full_url, code, "x", h, None)
+    return urlopen, calls
+
+
+_real = _econ.urllib.request.urlopen
+try:
+    slept = []
+    _econ.urllib.request.urlopen, calls = _fake([(404, None), (429, "7"), b"ok"])
+    assert _econ.get("https://imf.invalid/x", sleep=slept.append) == b"ok", "a 404 then a 429 then an answer must succeed"
+    assert slept == [5.0, 7.0], f"waits: back off 5s, then honour Retry-After 7: {slept}"
+    slept = []
+    _econ.urllib.request.urlopen, calls = _fake([(403, None), b"never"])
+    try:
+        _econ.get("https://imf.invalid/x", sleep=slept.append)
+        raise AssertionError("a 403 must not be retried")
+    except RuntimeError:
+        pass
+    assert len(calls) == 1 and slept == [], "a refusal is asked once, with no wait"
+    slept = []
+    _econ.urllib.request.urlopen, calls = _fake([(503, None)] * 4)
+    try:
+        _econ.get("https://imf.invalid/x", sleep=slept.append)
+        raise AssertionError("four 503s must fail")
+    except RuntimeError:
+        pass
+    assert len(calls) == 4 and slept == [5.0, 10.0, 20.0], f"four attempts, three waits, doubling: {slept}"
+    assert _econ._wait(0, "99999") == 120.0, "Retry-After is capped at two minutes"
+finally:
+    _econ.urllib.request.urlopen = _real
+print("PASS  sync_econ.get backs off, honours Retry-After and never retries a refusal")
