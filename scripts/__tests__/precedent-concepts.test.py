@@ -68,12 +68,17 @@ eq("El Paso Electric: revenue is the $902.3m total the filing tags as Revenues, 
 eq("El Paso Electric: EV $4,094.6m / revenue $902.3m = 4.54x; / EBITDA $270.2m = 15.15x", (e["ev"], e["evLtmRev"], e["evLtmEbitda"]), (4094.6, 4.54, 15.15))
 
 # Snyder's-Lance: $50.00 x 97.455m = $4,872.8m; + $1,096.5m = EV $5,969.3m.
-# Net sales (SalesRevenueGoodsNet) LTM to Q3 2017 $2,123.4m; EBITDA $136.0m after
-# a tagged impairment of $116.2m in the same twelve months.
+# Net sales (SalesRevenueGoodsNet) LTM to Q3 2017: its 10-K for 2016 states the
+# year at $2,109.2m on the basis it restated for the business it sold, and the
+# first three quarters of 2016 on that basis at $447.9m + $561.3m + $543.9m =
+# $1,553.1m; plus the nine months of 2017, $1,675.3m: $2,231.4m. The earlier
+# reading subtracted the $1,661.1m first filed with the business still in it
+# and got $2,123.4m. EBITDA $136.2m after a tagged impairment of $116.2m in the
+# same twelve months.
 s = row("SNYDER")
-eq("Snyder's-Lance: revenue read from SalesRevenueGoodsNet", (s["ltmRevenue"], s["revenueTag"]), (2123.4, "us-gaap:SalesRevenueGoodsNet"))
-eq("Snyder's-Lance: EV $5,969.3m / $2,123.4m = 2.81x", (s["ev"], s["evLtmRev"]), (5969.3, 2.81))
-eq("Snyder's-Lance: $5,969.3m / EBITDA $136.0m = 43.89x, on EBITDA after $116.2m of tagged impairments", (s["evLtmEbitda"], s["ltmImpairment"]), (43.89, 116.2))
+eq("Snyder's-Lance: revenue read from SalesRevenueGoodsNet, the prior months on the year's basis", (s["ltmRevenue"], s["revenueTag"]), (2231.4, "us-gaap:SalesRevenueGoodsNet"))
+eq("Snyder's-Lance: EV $5,969.3m / $2,231.4m = 2.68x", (s["ev"], s["evLtmRev"]), (5969.3, 2.68))
+eq("Snyder's-Lance: $5,969.3m / EBITDA $136.2m = 43.83x, on EBITDA after $116.2m of tagged impairments", (s["evLtmEbitda"], s["ltmImpairment"]), (43.83, 116.2))
 eq("Snyder's-Lance: the impairment is 85% of EBITDA, so the row says so and the EBITDA multiple is in doubt", (any("tagged impairment of 116.2 (85%)" in x for x in s["flags"]), "ebitda" in s["doubt"], "multiples" in s["doubt"]), (True, True, False))
 
 # Delta Natural Gas: $30.50 x 7.124m = $217.3m; + $41.6m = EV $258.9m.
@@ -81,19 +86,27 @@ d = row("DELTA NATURAL")
 eq("Delta Natural Gas: regulated and unregulated operating revenue, $66.5m", (d["ltmRevenue"], d["revenueTag"]), (66.5, "us-gaap:RegulatedAndUnregulatedOperatingRevenue"))
 eq("Delta Natural Gas: EV $258.9m / $66.5m = 3.89x; / EBITDA $19.0m = 13.63x", (d["ev"], d["evLtmRev"], d["evLtmEbitda"]), (258.9, 3.89, 13.63))
 
-# Mead Johnson: $90.00 x 184.723m = $16,625.1m; + $1,184.7m = EV $17,809.8m.
+# Mead Johnson, announced 10 February 2017: its 10-K for 2016 was filed on 21
+# February, after it, so the LTM is to 30 September 2016 as filed by then. Net
+# sales (SalesRevenueGoodsNet): FY2015 $4,071.3m (10-K, February 2016) - 9M
+# 2015 $3,104.3m + 9M 2016 $2,841.1m (10-Q, October 2016) = $3,808.1m.
+# $90.00 x 184.723m = $16,625.1m; + net debt $1,167.0m at 30 September 2016 =
+# EV $17,792.1m.
 m = row("MEAD JOHNSON")
-eq("Mead Johnson: net sales for FY2016, $3,742.7m", (m["ltmRevenue"], m["ltmRevenueEnd"]), (3742.7, "2016-12-31"))
-eq("Mead Johnson: EV $17,809.8m / $3,742.7m = 4.76x", (m["ev"], m["evLtmRev"]), (17809.8, 4.76))
+eq("Mead Johnson: net sales to September 2016, as filed by the announcement, $3,808.1m", (m["ltmRevenue"], m["ltmRevenueEnd"]), (3808.1, "2016-09-30"))
+eq("Mead Johnson: EV $17,792.1m / $3,808.1m = 4.67x", (m["ev"], m["evLtmRev"]), (17792.1, 4.67))
 eq("Mead Johnson: no operating income tagged in the window, so no EBITDA is made up", (m.get("ltmEbitda"), m.get("evLtmEbitda")), (None, None))
 
-# WGL: $88.25 x 51.187m = $4,517.3m; + $1,422.4m = EV $5,939.7m.
-# Operating income to December 2016 + utility D&A to December 2016 = $423.9m.
-# The earlier reading added total D&A to September 2016 and got $420.1m.
+# WGL, announced 25 January 2017: its 10-Q to December 2016 was filed after it,
+# so the twelve months are its fiscal year to 30 September 2016 (10-K, 22
+# November 2016): operating income $300.296m + D&A $132.566m = $432.9m; revenue
+# $2,349.6m from the regulated and unregulated concept. The earlier readings
+# took the December quarter, filed after the deal was public.
+# $88.25 x 51.187m = $4,517.3m; + $1,438.7m = EV $5,956.0m.
 w = row("WGL")
-eq("WGL: revenue $2,345.7m from the regulated and unregulated concept", w["ltmRevenue"], 2345.7)
-eq("WGL: EBITDA $423.9m, both pieces to 31 December 2016", (w["ltmEbitda"], w["ltmEbitdaEnd"], "UtilitiesOperatingExpenseDepreciationAndAmortization" in w["ebitdaBasis"]), (423.9, "2016-12-31", True))
-eq("WGL: EV $5,939.7m / $2,345.7m = 2.53x; / $423.9m = 14.01x", (w["ev"], w["evLtmRev"], w["evLtmEbitda"]), (5939.7, 2.53, 14.01))
+eq("WGL: revenue $2,349.6m from the regulated and unregulated concept, to September 2016", (w["ltmRevenue"], w["ltmRevenueEnd"]), (2349.6, "2016-09-30"))
+eq("WGL: EBITDA $432.9m, both pieces for the fiscal year to 30 September 2016", (w["ltmEbitda"], w["ltmEbitdaEnd"]), (432.9, "2016-09-30"))
+eq("WGL: EV $5,956.0m / $2,349.6m = 2.53x; / $432.9m = 13.76x", (w["ev"], w["evLtmRev"], w["evLtmEbitda"]), (5956.0, 2.53, 13.76))
 
 # The fallback is a fallback: a company that tags its total under a usual
 # concept is never read from a part of it.

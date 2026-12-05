@@ -1,6 +1,8 @@
 """
 Regression: a non-positive enterprise value and a negative LTM revenue are
-flagged on the row and put its multiples in doubt (database.finalize).
+flagged on the row and put its multiples in doubt (database.finalize); from
+November 2026 no multiple is drawn from a non-positive EV, and an EBITDA above
+the revenue beside it is flagged too.
 
     python3 scripts/__tests__/precedent-nonpositive.test.py
 
@@ -67,10 +69,13 @@ r = database.finalize(base())
 check("a positive EV is valued as before", (r["equityValue"], r["ev"], r["evLtmRev"], r["evLtmEbitda"]) == (100.0, 60.0, 3.0, 12.0), r)
 check("and carries no flag and no doubt", r["flags"] == [] and r["doubt"] == [], r["flags"])
 
-# 2. Net cash above the price: 2.00 x 50 = 100; EV 100 - 125 = -25;
-#    EV / revenue -25 / 20 = -1.25x, which no earlier bound caught.
-r = database.finalize(base(netDebt=-125.0))
-check("a negative EV is still computed as the filing gives it", r["ev"] == -25.0 and r["evLtmRev"] == -1.25, r)
+# 2. Net cash above the price: 2.00 x 50 = 100; EV 100 - 125 = -25. The
+#    -1.25x of revenue it would give values nothing, and no earlier bound
+#    caught it, so no multiple is drawn (as on a non-positive revenue or
+#    EBITDA); the EV stands and the flag says why.
+r = database.finalize(base(netDebt=-125.0, ltmEbit=4.0))
+check("a negative EV is still computed as the filing gives it", r["ev"] == -25.0 and r["equityValue"] == 100.0, r)
+check("but no multiple is drawn from it", all(k not in r for k in ("evLtmRev", "evLtmEbitda", "evLtmEbit")), r)
 check("a negative EV is flagged", has(r, "enterprise value of -25.0 is not positive"), r["flags"])
 check("and puts the multiples in doubt", "multiples" in r["doubt"], r["doubt"])
 check("but not the premiums", "premiums" not in r["doubt"], r["doubt"])
@@ -78,6 +83,12 @@ check("but not the premiums", "premiums" not in r["doubt"], r["doubt"])
 # 3. The boundary: EV exactly nil. 100 - 100 = 0.
 r = database.finalize(base(netDebt=-100.0))
 check("an EV of exactly nil is flagged too", r["ev"] == 0.0 and has(r, "is not positive"), r["flags"])
+check("and draws no multiple", "evLtmRev" not in r and "evLtmEbitda" not in r, r)
+
+# 3b. The smallest positive EV still draws its multiples: 100 - 99.9 = 0.1;
+#     0.1 / 20 = 0.005, rounded 0.01x; 0.1 / 5 = 0.02x (below 1x: flagged).
+r = database.finalize(base(netDebt=-99.9))
+check("a positive EV, however small, is valued", (r["ev"], r["evLtmRev"], r["evLtmEbitda"]) == (0.1, 0.01, 0.02) and not has(r, "is not positive"), r)
 
 # 4. Negative LTM revenue: no revenue multiple (as before), now said why.
 r = database.finalize(base(ltmRevenue=-2.0))
@@ -93,6 +104,17 @@ check("nil revenue is not flagged as negative", not has(r, "is negative"), r["fl
 # 6. Rows that are not ok, or have no offer, are untouched by either rule.
 r = database.finalize(base(status="no-offer", netDebt=-500.0, ltmRevenue=-3.0))
 check("a row that is not ok carries no flag", r["flags"] == [] and r["doubt"] == [], r["flags"])
+
+# 6b. EBITDA above revenue: 5 on 4 of revenue. The revenue read is a part of
+#     the total, or operating income carries gains; both multiples are drawn
+#     (60 / 4 = 15.0x, 60 / 5 = 12.0x) and put in doubt.
+r = database.finalize(base(ltmRevenue=4.0))
+check("an EBITDA above revenue is flagged", has(r, "LTM EBITDA of 5.0 exceeds LTM revenue of 4.0"), r["flags"])
+check("and puts the multiples in doubt, not the premiums", r["doubt"] == ["multiples"] and (r["evLtmRev"], r["evLtmEbitda"]) == (15.0, 12.0), r)
+r = database.finalize(base(ltmRevenue=5.0))
+check("an EBITDA equal to revenue is not flagged", r["flags"] == [] and r["doubt"] == [], r["flags"])
+r = database.finalize(base(ltmRevenue=None))
+check("an EBITDA with no revenue beside it is not flagged", r["flags"] == [], r["flags"])
 
 # 7. finalize stays idempotent with the new flags: a second pass adds nothing.
 once = database.finalize(base(netDebt=-125.0, ltmRevenue=-2.0))

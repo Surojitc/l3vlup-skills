@@ -36,8 +36,9 @@ Grocers' Class E at $100.00 beside $200.27). The fee table is a cross-check,
 read for its perimeter first (perimeter.py): Landry's fee table counts only
 the 7,341,052 shares of holders other than Mr. Fertitta, so its raw ratio of
 2.20 is the perimeter, and like for like it is 1.00. The financials reader moves to version 5, so every change is recorded
-by the guard as a revision with its cause, and a row whose only change is the
-version is stamped without asking EDGAR for anything.
+by the guard as a revision with its cause. From version 6 every priced row's
+company facts are read again too, so the rows here are read against each
+target's own company facts (fixtures/precedent-shares-facts.json).
 
 Every figure below is worked by hand from the filing's own words, quoted in
 the comment beside it. The fixtures are the sentences of each deal's real
@@ -81,8 +82,20 @@ def fixture_fetch(url, accept="text/html", tries=3, cap=None):
     return DOCS[url]
 
 
-def no_facts(url):
-    raise AssertionError(f"company facts asked for: {url}")
+#: Each target's company facts as EDGAR serves them, cut to the concepts the
+#: reader reads (fixtures/precedent-shares-facts.json). From FINANCIALS_READER
+#: 6 every priced row has its company facts read again, so a re-read here asks
+#: for them as a run does; a target with a 404 marker is never asked.
+FACTS = json.loads((ROOT / "scripts" / "__tests__" / "fixtures" / "precedent-shares-facts.json").read_text())
+facts_asked: list[str] = []
+
+
+def company_facts(url):
+    cik = url.split("CIK")[1].split(".json")[0]
+    facts_asked.append(cik)
+    if cik not in FACTS:
+        raise AssertionError(f"company facts asked for a target with no fixture: {url}")
+    return FACTS[cik]
 
 
 def stored(key: str) -> dict:
@@ -94,10 +107,10 @@ def stored(key: str) -> dict:
 
 
 def reread(key: str) -> dict:
-    """The stored row's financials read again at this version, from the fixture's documents and never the company facts."""
+    """The stored row's financials read again at this version, from the fixture's documents and the target's company facts as EDGAR serves them."""
     row = stored(key)
     real = filings.fetch, filings.to_text, filings.fetch_json
-    filings.fetch, filings.to_text, filings.fetch_json = fixture_fetch, (lambda raw: raw), no_facts
+    filings.fetch, filings.to_text, filings.fetch_json = fixture_fetch, (lambda raw: raw), company_facts
     try:
         filings.reread_financials(row)
     finally:
@@ -386,7 +399,7 @@ eq("the perimeter tool never changes a row", (rows["CHNG"]["sharesOut"], rows["C
 eq("the counts read, row by row (each excerpt gave the same reading as its whole document when it was cut)", {k: r.get("statedShares") for k, r in rows.items()},
    {"UGRO": 0.611, "NEFF": 23.849, "EDR": 307.864, "PFX": 54.474, "FSIC3": 291.127, "PLUR": 122.729, "SWLL": 55.359,
     "GOMO": 190.039, "PWRD": 248.938, "BBX16": 16.679, "BBX14": None, "QVC16": None, "CHNG": 115.903, "JAXB": 5.801, "CVC": 276.72, "LNY": 16.235})
-eq("every row read is at the financials reader's version, 5", ({k: r["financialsReader"] for k, r in rows.items()}, filings.FINANCIALS_READER), ({k: 5 for k in rows}, 5))
+eq("every row read is at the financials reader's version (5 for share classes, 6 since)", ({k: r["financialsReader"] for k, r in rows.items()}, filings.FINANCIALS_READER >= 5), ({k: filings.FINANCIALS_READER for k in rows}, True))
 eq("a row read at version 4 is due again", filings.needs_financials_reread({**FIX["SWLL"]["stored"], "financialsReader": 4}), True)
 
 # ── the guard ────────────────────────────────────────────────────────────────
@@ -395,9 +408,9 @@ base = {k: {**FIX[k]["stored"]} for k in ("GOMO", "BBX14")}
 cur = {k: copy.deepcopy(rows[k]) for k in ("GOMO", "BBX14")}
 guard.protect(base, cur)
 rev = [(r["from"], r["to"], r["cause"]) for r in cur["GOMO"].get("revisions") or [] if r["field"] == "sharesOut"]
-eq("guard: Sungy's count moving from 80.653m to 190.039m is recorded, caused by the financials reader", rev, [(80.653, 190.039, "financialsReader 4 to 5")])
+eq("guard: Sungy's count moving from 80.653m to 190.039m is recorded, caused by the financials reader", rev, [(80.653, 190.039, f"financialsReader 4 to {filings.FINANCIALS_READER}")])
 rev = [(r["from"], r["to"], r["cause"]) for r in cur["BBX14"].get("revisions") or [] if r["field"] == "sharesOut"]
-eq("guard: BBX's one-class count withdrawn under the reader's version stands, and is recorded", (cur["BBX14"].get("sharesOut"), rev), (None, [(0.195, None, "financialsReader 4 to 5")]))
+eq("guard: BBX's one-class count withdrawn under the reader's version stands, and is recorded", (cur["BBX14"].get("sharesOut"), rev), (None, [(0.195, None, f"financialsReader 4 to {filings.FINANCIALS_READER}")]))
 lost = {"BBX14": {**FIX["BBX14"]["stored"]}}
 now = {"BBX14": {**copy.deepcopy(rows["BBX14"]), "financialsReader": 4}}
 guard.protect(lost, now)

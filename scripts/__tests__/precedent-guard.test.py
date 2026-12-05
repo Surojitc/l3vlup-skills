@@ -183,6 +183,36 @@ eq("100 of 298 (a reader losing a third): refused", refused(*population(298, 100
 eq("100 of 100 lost without a bump: all put back, so nothing refused", refused(*population(100, 100, bump=False)), False)
 eq("48 of 1,724 one-day premiums, the real first run, passes", refused(*population(1724, 48, bump=True)), False)
 
+
+def late_revenue(n: int, lost: int, *, named: bool):
+    """n rows with LTM revenue; `lost` of them read again at a financials bump without it, named as filed after the announcement or not."""
+    base, cur = {}, {}
+    for i in range(n):
+        rid = f"0000000000-26-{i:06d}"
+        r = {**copy.deepcopy(BASE[JNPR]), "id": rid, "financialsReader": 5, "ltmRevenue": 100.0}
+        r["target"] = {**r["target"], "cik": f"{9000000 + i:010d}", "name": f"TARGET {i}"}
+        base[rid] = r
+        c = {**copy.deepcopy(r), "financialsReader": 6}
+        if i < lost:
+            c["ltmRevenue"] = None
+            if named:
+                c["filedAfterAnnouncement"] = ["ltmRevenue"]
+        cur[rid] = c
+    return base, cur
+
+
+# A loss the reader names as first filed after the announcement still counts:
+# the reader that withdraws a figure does not also excuse it. The cutoff alone
+# withdrew 117 of 1,921 LTM revenues (6.1%) on the run of 1 December, each
+# named on its row; that is refused, and the report says how many were named.
+eq("117 of 1,921 revenues withdrawn as filed after the announcement, named so: still refused", refused(*late_revenue(1921, 117, named=True)), True)
+b, c = late_revenue(1921, 117, named=True)
+rep = guard.protect(b, c)
+eq("each withdrawal is recorded with its cause", sum(1 for r in c.values() for x in r.get("revisions") or [] if x["field"] == "ltmRevenue" and x["to"] is None and x["cause"] == "financialsReader 5 to 6"), 117)
+loss = guard.losses(b, c)["ltmRevenue"]
+eq("the report counts all 117 as lost, and says 117 of them were named", (loss["lost"], loss["namedFiledAfterAnnouncement"]), (117, 117))
+eq("86 of 1,921 (4.5%), the final measurement, is written, named or not", (refused(*late_revenue(1921, 86, named=True)), refused(*late_revenue(1921, 86, named=False))), (False, False))
+
 # ── through database.write: a refused write leaves the file as it was ──────
 tmp = Path(tempfile.mkdtemp()) / "precedent-transactions.auto.json"
 database.OUT = tmp
