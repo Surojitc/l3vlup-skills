@@ -69,7 +69,7 @@ import re
 import sys
 import time
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from . import database, filings, parse
 
@@ -211,36 +211,60 @@ def read_quarter(quarter: str, tries: int = 4) -> list[dict]:
     raise RuntimeError(f"{quarter} form index could not be read: {last}")
 
 
-def index(since: int = 2020, refresh: bool = False) -> list[dict]:
+def quarter_end(quarter: str) -> date:
+    """The last day of a quarter such as '2026Q3'."""
+    y, q = int(quarter[:4]), int(quarter[-1])
+    return (date(y + (q == 4), (q * 3) % 12 + 1, 1) - timedelta(days=1))
+
+
+def index(since: int = 2020, refresh: bool = False, today: date | None = None) -> list[dict]:
     """
     Every filing of a form in FORMS since `since`, from the cache where a
     quarter is already there and closed, from EDGAR otherwise. The quarter
-    now running is always re-read, because it grows every day.
+    now running is always re-read, because it grows every day, and a quarter
+    last read while it was still running is read once more after it closes,
+    and only then kept as it is: its later filings were not in the index yet.
+    Read only while open, 2026Q3 lost DoubleVerify's and Finward Bancorp's
+    September proxies for good. `readOn` records the day each quarter was
+    read.
     """
     cache: dict = {}
+    read_on: dict | None = None
     if INDEX.exists():
         try:
-            cache = json.loads(INDEX.read_text()).get("quarters") or {}
+            stored = json.loads(INDEX.read_text())
+            cache = stored.get("quarters") or {}
+            read_on = stored.get("readOn")
         except Exception:  # noqa: BLE001
             cache = {}
-    today = date.today()
+    today = today or date.today()
     current = f"{today.year}Q{(today.month - 1) // 3 + 1}"
+    if read_on is None:
+        # A file from before readOn says nothing of when a quarter was read.
+        # The quarters the monthly runs saw while open are the recent ones, so
+        # every quarter ending in the last year is read once more (a handful of
+        # requests), and the older ones, first read long after they closed,
+        # stand.
+        horizon = (today - timedelta(days=366)).isoformat()
+        read_on = {q: quarter_end(q).isoformat() + "+" for q in cache if quarter_end(q).isoformat() < horizon}
     rows: list[dict] = []
     changed = False
     for quarter in quarters(since, today):
-        if quarter in cache and quarter != current and not refresh:
+        final = quarter in read_on and read_on[quarter] > quarter_end(quarter).isoformat()
+        if quarter in cache and quarter != current and final and not refresh:
             rows.extend(cache[quarter])
             continue
         print(f"reading the {quarter} form index ...", file=sys.stderr, flush=True)
         got = read_quarter(quarter)
         cache[quarter] = got
+        read_on[quarter] = today.isoformat()
         changed = True
         rows.extend(got)
         print(f"  {quarter}: {len(got)} filings", file=sys.stderr, flush=True)
     if changed:
         INDEX.parent.mkdir(parents=True, exist_ok=True)
         generated = datetime.now(timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
-        INDEX.write_text(json.dumps({"generatedAt": generated, "source": f"{FULL_INDEX}/<year>/QTR<n>/form.idx, {' and '.join(FORMS)} rows only", "quarters": dict(sorted(cache.items()))}, indent=1) + "\n")
+        INDEX.write_text(json.dumps({"generatedAt": generated, "source": f"{FULL_INDEX}/<year>/QTR<n>/form.idx, {' and '.join(FORMS)} rows only", "readOn": dict(sorted(read_on.items())), "quarters": dict(sorted(cache.items()))}, indent=1) + "\n")
     rows.sort(key=lambda r: (r["filed"], r["accession"]))
     return rows
 

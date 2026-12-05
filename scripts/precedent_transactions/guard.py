@@ -201,6 +201,11 @@ def protect(baseline: dict[str, dict], rows: dict[str, dict]) -> dict:
             if before != after and (field == "target.name" or (_advanced(prev, cur, TARGET_READER) and after in ("no-consideration", "rejected"))):
                 _revise(cur, field, before, after, (f"{TARGET_READER} {prev.get(TARGET_READER) or 1} to {cur.get(TARGET_READER)}" if _advanced(prev, cur, TARGET_READER) else _cause(prev, cur, None) or "read again"))
                 report["revised"] += 1
+            elif field == "status" and before != after and after == "rejected" and cur.get("cashoutBasis"):
+                # A reverse split's cash-out, read from this row's documents or
+                # shown by another reading of the same transaction (cashoutOf).
+                _revise(cur, field, before, after, f"reverse-split cash-out{', the same transaction as ' + cur['cashoutOf'] if cur.get('cashoutOf') else ''} (offerReader {prev.get('offerReader') or 1} to {cur.get('offerReader') or 1})")
+                report["revised"] += 1
         for field, reader in SOURCED.items():
             before, after = prev.get(field), cur.get(field)
             if before == after:

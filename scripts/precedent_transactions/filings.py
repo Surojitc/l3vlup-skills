@@ -221,7 +221,7 @@ def read_documents(row: dict, docs: list[dict], *, cap: int | None = None, on_te
                 row["announced"], row["announcedBasis"] = agreed, "merger agreement"
         resolve_announcement(row, [text])
         if row["offerPrice"] is None:
-            offer, basis = parse.parse_offer(text)
+            offer, basis = parse.parse_offer(text, row["target"].get("name"))
             if offer is not None:
                 row["offerPrice"], row["offerBasis"] = offer, basis
         if parse.mixed_consideration(text):
@@ -245,6 +245,8 @@ def read_documents(row: dict, docs: list[dict], *, cap: int | None = None, on_te
         resolve_offer(row, urls, texts)
         statements, aside = tied_statements(row, urls, texts)
     apply_premiums(row, statements, aside, texts)
+    if set_aside_cashout(row, texts):
+        return row
     reason = parse.not_control_reason(row.get("securitiesSought"))
     if reason:
         # A tender for warrants, notes or a dividend-bearing preferred is not a
@@ -376,7 +378,24 @@ def reread_stale_securities(rows: dict[str, dict], ids: list[str], write, *, min
 #: (premiumTie). 6: a premium that prices another instrument's terms (a capped
 #: call's cap, a conversion, exercise or strike price) is set aside: TESCO's
 #: 75% is the cap on Nabors' capped calls, and its own premium is 19%.
-PREMIUM_READER = 6
+#: 7: a proposal's premium is the deal's only where it names the agreed offer
+#: or is measured to the price the filing calls unaffected
+#: (parse.premium_eligible): CIBC's $47.00 proposal, Party C REIT's 15%,
+#: Redfin's proposals had stood as the premium. A statement naming a proposal
+#: by its defined term ("the “Party A May 2025 Proposal”": Axalta's 15%) is a
+#: proposal's; an unaffected close the clause also calls the 52-week high is
+#: a close (Exact Sciences' 51%, which a proposal's 66% had displaced); and a
+#: proposal named only as the day a reference ends ("the 30 trading days
+#: prior to its receipt of the going-private proposal"), one whose stated
+#: reference price makes the agreed offer (Trean's 80.1% over $3.42 is $6.15)
+#: and one whose only proposal word is the filing's preliminary proxy
+#: (Leafly) are the deal's own. An average over 52 weeks is not the 52-week
+#: high (NTS Realty's 129%). Only the rows read under 6 whose
+#: stored premiums show it are read again (premium_symptoms).
+PREMIUM_READER = 7
+
+#: the premium reader whose stored statements carry the flags premium_symptoms reads
+_FLAGGED_PREMIUM_READER = 6
 
 
 #: The offer reading the stored rows were made with. 2: the whole offer
@@ -417,7 +436,25 @@ PREMIUM_READER = 6
 #: sign. Where every passage of the figure stated most often is refused, the
 #: price is the one the sentences paying the holders state, and with none the
 #: stored price is withdrawn with the reason (offerWithdrawn) rather than kept.
-OFFER_READER = 6
+#: 7: a tender offer's own words for its price are read ("$0.91 per Share,
+#: net to the seller in cash"), and two more
+#: figures are refused: the company's own sale of shares in a placement or an
+#: offering (Satsuma stood at its 2021 placement's $5.68, not the $0.91 and a
+#: CVR its tender offer paid) and a payment per $1,000 of a debt security's
+#: principal (The GEO Group at a notes tender's $1,043.45). A sentence pays
+#: the holders where the payee named before the figure is them, whatever the
+#: rest of the package after it ("$4.04 per share ..., plus (ii) one ...
+#: contingent value right": Monogram, which had no price). And a ratio of
+#: shares makes the consideration cash and stock only where it is the
+#: holders' consideration, not a convertible's conversion rate, an exercise,
+#: a holding with a fraction of a share or a section number
+#: (parse.mixed_consideration): Integer Holdings' $127.00 is all cash.
+#: Only the rows read under 6 that show what 7 reads differently are due
+#: again (offer_symptoms); every row read before 6 is due as it was.
+OFFER_READER = 7
+
+#: the first offer reader that read the whole offer, against which premiums are tied (offer_ties)
+WHOLE_OFFER_READER = 6
 
 #: the fields the offer reader owns, cleared before each reading
 OFFER_FIELDS = ("offerComponents", "offerImplied", "offerImpliedMethod", "offerImpliedDate", "offerImpliedBasis", "adsRatio", "offerPerAds", "offerUnresolved", "offerWithdrawn")
@@ -444,17 +481,24 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
     refused = None
     if reread:
         for text in texts:
-            offer, basis = parse.parse_offer(text)
+            offer, basis = parse.parse_offer(text, (row.get("target") or {}).get("name"))
             if offer is not None:
                 if offer != row.get("offerPrice"):
                     row["offerPrice"], row["offerBasis"] = offer, basis
+                # A row left with no price by an earlier reader stands as a
+                # deal again once one is read where its holders are paid
+                # (Monogram's $4.04), and its financials are read at the
+                # announcement by the financials pass, as a new row's are.
+                if row.get("status") == "no-offer":
+                    row["status"] = "ok"
+                    row.pop("financialsReader", None)
                 break
         else:
             # Nothing read. The stored figure stands where this reader cannot
             # see it at all, and is withdrawn where every passage it is stated
             # in is one the reader now refuses: a price is never kept because
             # an earlier reader took it from the wrong sentence.
-            refused = parse.refused_offer(texts, row.get("offerPrice"))
+            refused = parse.refused_offer(texts, row.get("offerPrice"), (row.get("target") or {}).get("name"))
     # Cash and stock is the offer reader's own call where no document says
     # the consideration is mixed: on a re-read it is made again, so a
     # correction that finds no stock puts the cash back.
@@ -500,9 +544,28 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
     return row
 
 
+def set_aside_cashout(row: dict, texts: list[str]) -> bool:
+    """
+    A going-private by reverse stock split is rejected, as a tender for
+    another security is: its price is a cash-out of fractional holdings, and
+    no company is sold (parse.reverse_split_cashout). The price stays on the
+    row with the sentence it was read from (cashoutBasis), so the call can be
+    checked against the filing. From offerReader 7.
+    """
+    if row.get("status") not in ("ok", "no-offer"):
+        return False
+    found = parse.reverse_split_cashout(texts, row.get("offerPrice"))
+    if not found:
+        return False
+    row["status"] = "rejected"
+    row["error"] = "a reverse-split cash-out: holders left with a fraction of a share are paid for it and the company continues, owned by its larger holders; no sale of control"
+    row["cashoutBasis"] = found["excerpt"]
+    return True
+
+
 def offer_ties(row: dict) -> list[tuple[float, str]] | None:
     """What a premium is tied to: the whole offer per share and per ADS, [] where it is unresolved, None for a row read before the offer reader."""
-    if not row.get("offerReader") or (row.get("offerReader") or 1) < OFFER_READER:
+    if not row.get("offerReader") or (row.get("offerReader") or 1) < WHOLE_OFFER_READER:
         return None
     if row.get("offerImplied") is None:
         # Quoted per ADS with no ratio stated: the ADS price alone.
@@ -556,7 +619,7 @@ def apply_premiums(row: dict, statements: list[dict], aside: list[dict], texts: 
             row["premiumTie"] = "tied to the whole offer"
     for k in ("premium1Day", "premium30DayVwap", "premium52WeekHigh", "unaffectedPriceStated", "unaffectedPricePer", "unaffectedDate", "unaffectedPriceBasis", "premiumBasis", "premiumPreAnnouncement", "premiumPreAnnouncementDate"):
         row[k] = chosen[k]
-    keep = ("basis", "window", "premium", "price", "date", "unaffected", "proposal", "namesOffer", "sharesReference", "excerpt", "document")
+    keep = ("basis", "window", "premium", "price", "date", "unaffected", "proposal", "proposalReference", "proposalDocument", "fitsOffer", "namesOffer", "sharesReference", "excerpt", "document")
     row["premiumStatements"] = [{**{k: s.get(k) for k in keep}, **({"untied": s["untied"]} if s.get("untied") else {})} for s in statements][:12]
     row["premiumsSetAside"] = [{k: s.get(k) for k in ("reason", "excerpt", "document")} for s in aside][:8]
     row["premiumReader"] = PREMIUM_READER
@@ -654,7 +717,15 @@ def set_aside_buyer(row: dict, found: dict | None) -> dict:
 #: last 13E-3 amendment was stored under Tripadvisor, its buyer). A row judged
 #: before this version is judged again from its first document, and the guard
 #: records each change under this version.
-TARGET_READER = 2
+#: 3: a registrant whose own holders receive only shares of its successor
+#: formed for the deal ("New Medtronic", "New ARRIS", "the new holding
+#: company") is not paid by anyone; the other company's holders, paid in that
+#: successor's shares, are (parse._into_successor). Medtronic's proxy stood as
+#: a deal for Medtronic at Covidien's $35.19, ARRIS's at Pace's cash, Endo's
+#: at Paladin's, Charter's at Time Warner Cable's. Only a row whose reading
+#: has stock in it can be such a buyer, so only those judged under 2 are
+#: judged again (target_due).
+TARGET_READER = 3
 
 
 def set_aside_target(row: dict, split: dict | None, paid: dict | None) -> dict:
@@ -740,9 +811,28 @@ def reidentify_target(row: dict, target: dict, basis: str) -> dict:
     return row
 
 
+def target_due(row: dict) -> bool:
+    """
+    Whether a row's target is judged again: every row judged before rule 2,
+    and one judged under 2 whose reading has stock in it, the only kind rule 3
+    can set aside. A buyer whose holders are exchanged into its successor
+    pays the target's holders in that successor's shares, so its proxy's
+    reading always has stock: a consideration of stock or cash and stock, or
+    a part of the offer in stock. On the 7 November 2026 file this makes 960
+    rows judged under 2 due again, of some 1,800; judged again, the all-cash
+    rest would not change.
+    """
+    v = row.get("targetReader") or 1
+    if v >= TARGET_READER:
+        return False
+    if v < 2:
+        return True
+    return row.get("consideration") in ("stock", "cash and stock") or any(c.get("part") == "stock" for c in row.get("offerComponents") or [])
+
+
 def needs_target_reread(row: dict) -> bool:
-    """A merger proxy still standing as a reading of a deal (a duplicate on its own reading) whose target was judged under an earlier rule."""
-    return (row.get("targetReader") or 1) < TARGET_READER and (row.get("source") or "SC 13E3") in ("DEFM14A", "DEFM14C") and _reading_status(row) in ("ok", "no-offer") and bool(row.get("documentsRead"))
+    """A merger proxy still standing as a reading of a deal (a duplicate on its own reading) whose target was judged under an earlier rule (target_due)."""
+    return target_due(row) and (row.get("source") or "SC 13E3") in ("DEFM14A", "DEFM14C") and _reading_status(row) in ("ok", "no-offer") and bool(row.get("documentsRead"))
 
 
 def reread_stale_targets(rows: dict[str, dict], ids: list[str], write, *, filed: dict[str, str] | None = None, cap: int | None = None, minutes: float = 15) -> int:
@@ -798,8 +888,10 @@ def reread_premiums(row: dict, *, cap: int | None = None, filed: str | None = No
     # A row dated by its filing, or by an agreement since revised, is dated
     # by the agreement it records before any premium is measured against it.
     resolve_announcement(row, texts)
-    if (row.get("offerReader") or 1) < OFFER_READER:
+    if offer_due(row):
         resolve_offer(row, urls, texts, reread=True)
+        if set_aside_cashout(row, texts):
+            return row
     statements, aside = tied_statements(row, urls, texts)
     row = apply_premiums(row, statements, aside, texts)
     # A stored merger proxy read again is asked the joint-proxy question too
@@ -838,8 +930,118 @@ def reread_stale_premiums(rows: dict[str, dict], ids: list[str], write, *, cap: 
 
 def needs_premium_reread(row: dict) -> bool:
     """A stored row with documents read and premiums, its date or its offer from an earlier reading."""
-    stale = (row.get("premiumReader") or 1) < PREMIUM_READER or (row.get("announcedReader") or 1) < ANNOUNCED_READER or (row.get("offerReader") or 1) < OFFER_READER
+    stale = premium_due(row) or (row.get("announcedReader") or 1) < ANNOUNCED_READER or offer_due(row)
     return stale and bool(row.get("documentsRead")) and row.get("status") in ("ok", "no-offer")
+
+
+#: an unaffected close a stored statement goes on to call the period's high
+_CLOSE_THEN_HIGH = re.compile(r"\b(?:unaffected|undisturbed)\s+(?:closing\s+)?(?:share\s+|stock\s+|trading\s+)?(?:price|clos)[^%]{0,240}?(?:highest|52[\s-]*week|\bhigh\b)", re.I)
+
+
+def premium_symptoms(row: dict) -> list[str]:
+    """
+    What, on a row whose premiums premium reader 6 chose, reader 7 chooses
+    differently, from the stored statements alone and with no request:
+
+      - a premium chosen from a statement flagged a proposal's that neither
+        names the agreed offer nor is measured to the unaffected price;
+      - one chosen from a statement naming a proposal by its defined term,
+        or saying what was proposed, which 6 did not flag;
+      - a statement read as a premium to the 52-week high whose clause is a
+        premium to the unaffected close that it also calls the high.
+
+    A row with none of them chooses the same premiums under 7.
+    """
+    out: list[str] = []
+    stmts = row.get("premiumStatements") or []
+    chosen = []
+    for field, basis in (("premium1Day", "close"), ("premium30DayVwap", "vwap"), ("premium52WeekHigh", "high")):
+        v = row.get(field)
+        if v is None:
+            continue
+        chosen += [x for x in stmts if x.get("basis") == basis and x.get("premium") == v and (basis != "close" or x.get("date") == row.get("unaffectedDate"))]
+    if any(not parse.premium_eligible(x) for x in chosen):
+        out.append("a premium chosen from another proposal's statement")
+    if any(not x.get("proposal") and (parse._NAMED_PROPOSAL.search(x.get("excerpt") or "") or re.search(r"\bpropos(?:ed|es|ing)\s+(?:that|to)\b", x.get("excerpt") or "", re.I)) for x in chosen):
+        out.append("a premium chosen from a statement naming a proposal")
+    if any(x.get("basis") == "high" and _CLOSE_THEN_HIGH.search(x.get("excerpt") or "") for x in stmts):
+        out.append("an unaffected close read as the 52-week high")
+    return out
+
+
+def premium_due(row: dict) -> bool:
+    """Whether a row's premiums are read again: every row read before reader 6, and one read under 6 with a symptom of what 7 chooses differently (premium_symptoms)."""
+    v = row.get("premiumReader") or 1
+    if v >= PREMIUM_READER:
+        return False
+    if v < _FLAGGED_PREMIUM_READER:
+        return True
+    return bool(premium_symptoms(row))
+
+
+def offer_symptoms(row: dict) -> list[str]:
+    """
+    What, on a row read by offer reader 6, reader 7 reads differently, from
+    the stored reading alone and with no request. Each correction 7 makes
+    leaves a mark on the row it was wrong on:
+
+      - a consideration called cash and stock where no part of the offer read
+        is stock: the label came from a count of ratios that 7 no longer
+        makes (a conversion rate, a fractional holding, a section number);
+      - a price withdrawn, or left unresolved, because no sentence paying the
+        holders stated one: 7 reads a sentence that pays them a price and a
+        CVR, or an option, after it;
+      - two readings filed the same day stating different prices (the
+        placement's $5.68 beside the tender offer's $0.91);
+      - a price above $1,000 a share, which a debt security's payment per
+        $1,000 of principal reads as;
+      - a part in stock whose passage names shares or holders the target's
+        name does not plainly cover: in a joint proxy for two mergers it may
+        be the other merger's ratio (Medley Management stood at Medley
+        Capital's 0.8050). Many such names are the target's own ticker, and
+        a re-read leaves those as they were.
+
+    A row with none of them reads the same under 7, so it is not read again.
+    On the 7 November 2026 file these make 312 rows due that were not, where
+    a plain bump would have made every row read under 6 due (2,265 of the ok
+    rows alone) and changed nothing on almost all of them.
+    """
+    out: list[str] = []
+    parts = row.get("offerComponents") or []
+    if row.get("consideration") == "cash and stock" and not any(c.get("part") not in ("cash", None) for c in parts):
+        out.append("cash and stock with no part of the offer read in stock")
+    reason = row.get("offerWithdrawn") or row.get("offerUnresolved") or ""
+    if reason.startswith("no per-share price is stated where the holders are paid"):
+        out.append("no price where the holders are paid")
+    same_day: dict[str, set] = {}
+    for o in row.get("offerHistory") or []:
+        same_day.setdefault(o.get("filed"), set()).add(o.get("offerPrice"))
+    if any(len(v) > 1 for v in same_day.values()):
+        out.append("readings filed the same day state different prices")
+    if (row.get("offerPrice") or 0) > 1000:
+        out.append("a price above $1,000 a share")
+    # A reverse split's cash-out (set_aside_cashout), or a price for a block
+    # of shares, leaves its mark on what is derived from it: a going-private
+    # statement that names no buyer, or an equity value far out of line with
+    # the company's revenue or its own fee table.
+    if row.get("source") in ("SC 13E3", "DEFM14C") and row.get("offerPrice") is not None and not row.get("acquirer") and not (row.get("buyers") or []):
+        out.append("a going-private statement naming no buyer")
+    if any("above 60x" in f or "fee-table value" in f for f in row.get("flags") or []):
+        out.append("an equity value out of line with revenue or the fee table")
+    name = (row.get("target") or {}).get("name")
+    if any(c.get("part") == "stock" and parse.names_another_party(c.get("excerpt") or "", name) for c in parts):
+        out.append("a stock part whose passage may pay another company's holders")
+    return out
+
+
+def offer_due(row: dict) -> bool:
+    """Whether a row's offer is read again: every row read before reader 6, and a row read under 6 with a symptom of what 7 corrects (offer_symptoms)."""
+    v = row.get("offerReader") or 1
+    if v >= OFFER_READER:
+        return False
+    if v < WHOLE_OFFER_READER:
+        return True
+    return bool(offer_symptoms(row))
 
 
 # ── XBRL company facts ───────────────────────────────────────────────────────
