@@ -4,6 +4,7 @@
 //   node scripts/__tests__/decks.test.mjs
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   acquirerType,
   capSize,
@@ -14,6 +15,7 @@ import {
   findCoverDate,
   findProjectName,
   parseHeader,
+  parseIndexPage,
   parseTransactionValue,
   rate,
   sectorOf,
@@ -357,6 +359,46 @@ test('a header naming no subject keeps the index line\'s CIK and says so with a 
   assert.equal(got.target.name, 'Target Inc');
   assert.equal(got.subjectCik, null);
   assert.deepEqual(got.filers, ['Acme Holdings LLC']);
+});
+
+// ── Before 2014: the filing index page stands in for the submission header ──
+// Whole pages as EDGAR served them on 5 December 2026: two filings from
+// before 2014, which have no -index-headers.html, and one from 2020, which
+// has both, to hold the two readers to the same answer.
+const page = (name) => readFileSync(new URL(`./fixtures/decks-pre2014/${name}`, import.meta.url), 'utf8');
+
+test('a 2010 13E-3 read from its index page: the target, and its four adviser exhibits', () => {
+  const h = parseIndexPage(page('sport-supply-2010-index.htm'));
+  assert.deepEqual(h.subjects, [{ name: 'SPORT SUPPLY GROUP, INC.', cik: '0000828747', sic: '5961', sicDescription: 'RETAIL-CATALOG & MAIL-ORDER HOUSES', state: 'DE' }]);
+  assert.deepEqual(h.documents.filter((d) => classifyExhibit(d.type) === 'adviser').map((d) => [d.type, d.file]), [
+    ['EX-99.(C)(2)', 'v180340_ex99-c2.htm'],
+    ['EX-99.(C)(3)', 'v180340_ex99-c3.htm'],
+    ['EX-99.(C)(4)', 'v180340_ex99-c4.htm'],
+    ['EX-99.(C)(5)', 'v180340_ex99-c5.htm'],
+  ]);
+  assert.equal(subjectOf(h, '0000828747').target.name, 'SPORT SUPPLY GROUP, INC.');
+});
+
+test('the page\'s run-together group members are not guessed at', () => {
+  assert.deepEqual(parseIndexPage(page('sport-supply-2010-index.htm')).groupMembers, []);
+});
+
+test('a 2011 13E-3 with no exhibit but its schedule: no deck, and the complete submission file is not a document', () => {
+  const h = parseIndexPage(page('china-fire-2011-index.htm'));
+  assert.equal(h.subjects[0].cik, '0001271940');
+  assert.equal(h.documents.filter((d) => d.type !== 'GRAPHIC').map((d) => d.type).join(), 'SC 13E3');
+  assert.ok(!h.documents.some((d) => /\.txt$/.test(d.file)));
+  assert.equal(h.documents.filter((d) => classifyExhibit(d.type) === 'adviser').length, 0);
+});
+
+test('where EDGAR serves both, the index page and the submission header agree', () => {
+  const a = parseHeader(page('westell-2020-index-headers.html'));
+  const b = parseIndexPage(page('westell-2020-index.htm'));
+  const parties = (h) => ({ s: h.subjects, f: h.filers.map((p) => [p.name, p.cik]) });
+  const docs = (h) => h.documents.filter((d) => !/^(XML|JSON|ZIP|EX-101\.|GRAPHIC$)/.test(d.type)).map((d) => [d.type, d.file, d.isPdf, classifyExhibit(d.type)]).sort();
+  assert.deepEqual(parties(b), parties(a));
+  assert.deepEqual(docs(b), docs(a));
+  assert.ok(docs(a).some((d) => d[3] === 'adviser'));
 });
 
 console.log(`${passed} passed`);

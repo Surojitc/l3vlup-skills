@@ -51,6 +51,7 @@ import {
   detectAnalyses,
   extractCoverTitle,
   parseHeader,
+  parseIndexPage,
   parseTransactionValue,
   rate,
   sectorOf,
@@ -184,9 +185,15 @@ async function resolve(f) {
     sec(`${base}/${f.accession}-index-headers.html`, { asText: true, allow404: true }),
     sec(`${base}/index.json`, { allow404: true }),
   ]);
-  if (!headerHtml) return { skip: true, accession: f.accession, cik: f.cik, reason: 'No submission header on file.' };
-
-  const header = parseHeader(headerHtml);
+  // Before 2014 EDGAR serves no -index-headers.html: the filing index page
+  // carries the parties and every document's declared type instead
+  // (parseIndexPage in lib/decks.mjs).
+  let header = headerHtml ? parseHeader(headerHtml) : null;
+  if (!header) {
+    const page = await sec(`${base}/${f.accession}-index.htm`, { asText: true, allow404: true });
+    if (page) header = parseIndexPage(page);
+  }
+  if (!header) return { skip: true, accession: f.accession, cik: f.cik, reason: 'No submission header on file.' };
   const sizes = new Map();
   for (const it of idx?.directory?.item ?? []) sizes.set(it.name, Number(it.size ?? 0) || 0);
 
@@ -419,9 +426,11 @@ async function reresolveSubjects(filings) {
   let moved = 0;
   await pool(todo, CONCURRENCY, async (f) => {
     const cik = f.filingUrl.match(/edgar\/data\/(\d+)\//)?.[1]?.padStart(10, '0') ?? f.target.cik;
-    const headerHtml = await sec(`${ARCHIVES}/data/${Number(cik)}/${f.accession.replace(/-/g, '')}/${f.accession}-index-headers.html`, { asText: true, allow404: true }).catch(() => null);
-    if (!headerHtml) return;
-    const got = subjectOf(parseHeader(headerHtml), cik, f.target.name);
+    const base = `${ARCHIVES}/data/${Number(cik)}/${f.accession.replace(/-/g, '')}/${f.accession}`;
+    const headerHtml = await sec(`${base}-index-headers.html`, { asText: true, allow404: true }).catch(() => null);
+    const page = headerHtml ? null : await sec(`${base}-index.htm`, { asText: true, allow404: true }).catch(() => null);
+    if (!headerHtml && !page) return;
+    const got = subjectOf(headerHtml ? parseHeader(headerHtml) : parseIndexPage(page), cik, f.target.name);
     if (got.target.cik !== f.target.cik) moved += 1;
     f.target = got.target;
     f.filers = got.filers;
