@@ -196,14 +196,14 @@ rows = {base["id"]: cur}
 rep = guard.protect({base["id"]: base}, rows)
 revs = {v["field"]: v for v in rows[base["id"]]["revisions"]}
 eq("the price withdrawn stays withdrawn: the row was set aside", rows[base["id"]]["offerPrice"], None)
-eq("and the revision names the rule", revs["offerPrice"]["cause"], "reclassified ok/public merger to no-consideration/public merger under targetReader 1 to 2")
-eq("the status change is recorded too", (revs["status"]["from"], revs["status"]["to"], revs["status"]["cause"]), ("ok", "no-consideration", "targetReader 1 to 2"))
+eq("and the revision names the rule", revs["offerPrice"]["cause"], f"reclassified ok/public merger to no-consideration/public merger under targetReader 1 to {filings.TARGET_READER}")
+eq("the status change is recorded too", (revs["status"]["from"], revs["status"]["to"], revs["status"]["cause"]), ("ok", "no-consideration", f"targetReader 1 to {filings.TARGET_READER}"))
 base = row("MDP")
 cur = filings.judge_target(copy.deepcopy(base), text("MDP"), "MEREDITH CORP")
 rows = {base["id"]: cur}
 guard.protect({base["id"]: base}, rows)
 revs = {v["field"]: v for v in rows[base["id"]]["revisions"]}
-eq("a rename is recorded with the rule that made it", (revs["target.name"]["from"], revs["target.name"]["to"], revs["target.name"]["cause"]), ("Hawkeye Acquisition, Inc.", "MEREDITH CORP", "targetReader 1 to 2"))
+eq("a rename is recorded with the rule that made it", (revs["target.name"]["from"], revs["target.name"]["to"], revs["target.name"]["cause"]), ("Hawkeye Acquisition, Inc.", "MEREDITH CORP", f"targetReader 1 to {filings.TARGET_READER}"))
 base = row("MDP", targetReader=filings.TARGET_READER, premiumReader=filings.PREMIUM_READER)
 cur = {**copy.deepcopy(base), "offerPrice": None}
 rows = {base["id"]: cur}
@@ -233,7 +233,7 @@ base = copy.deepcopy(o["rows"][0])
 rows = {base["id"]: takeprivates.filings.reidentify_target(copy.deepcopy(base), o["deal"]["target"], "x")}
 guard.protect({base["id"]: base}, rows)
 causes = {v["field"]: v["cause"] for v in rows[base["id"]]["revisions"]}
-eq("the guard lets Tripadvisor's figures go, as a re-identified target, and records each under the rule", (causes.get("sharesOut"), causes.get("ltmRevenue")), ("target re-identified under targetReader 1 to 2", "target re-identified under targetReader 1 to 2"))
+eq("the guard lets Tripadvisor's figures go, as a re-identified target, and records each under the rule", (causes.get("sharesOut"), causes.get("ltmRevenue")), (f"target re-identified under targetReader 1 to {filings.TARGET_READER}", f"target re-identified under targetReader 1 to {filings.TARGET_READER}"))
 
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

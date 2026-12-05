@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-26T17:13:36.775Z",
-  "weekEnding": "2026-11-27",
+  "generatedAt": "2026-12-04T06:45:10.055Z",
+  "weekEnding": "2026-12-04",
   "status": "draft",
   "modelStage": "failed",
   "failure": "call_failed: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the \"X-Api-Key\" or \"Authorization\" headers to be explicitly omitted",
@@ -8,24 +8,24 @@
     "promptVersion": "this-week-draft-v1",
     "model": "claude-sonnet-5",
     "budgetUsd": 0.5,
-    "estimatedUsd": 0.092008,
+    "estimatedUsd": 0.094592,
     "actualUsd": null,
-    "inputTokensApprox": 16004,
+    "inputTokensApprox": 17296,
     "hardStopUsd": 1
   },
   "feeds": {
-    "newsflow": "2026-11-26T15:55:33.409Z",
-    "deals": "2026-11-26T15:55:09.361Z"
+    "newsflow": "2026-12-04T06:29:16.864Z",
+    "deals": "2026-12-04T06:28:51.919Z"
   },
   "shortlist": {
     "headlines": [
       {
         "item": {
-          "title": "What JLL Sees This Holiday Season",
-          "link": "https://www.bloomberg.com/news/videos/2026-11-26/what-jll-sees-this-holiday-season-video",
+          "title": "RBI Hikes Rate by 50 bps to 6%, Flags Global Risks",
+          "link": "https://www.bloomberg.com/news/videos/2026-12-04/rbi-hikes-rate-by-50-bps-to-6-flags-global-risks-video",
           "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-11-26T15:25:16.000Z",
+          "date": "2026-12-04T06:09:49.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -35,25 +35,25 @@
       },
       {
         "item": {
-          "title": "How an ex-McKinsey partner reverse engineered a $500bn wealth manager",
-          "link": "https://www.ft.com/content/2a40938d-d3c8-47dd-a5e9-b728b685a5ed?syn-25a6b1a6=1",
-          "source": "FT",
-          "vertical": "ma",
-          "date": "2026-11-25T05:00:04.000Z",
-          "dealValue": "$500B",
-          "valueUsdB": 500,
-          "value": 500,
+          "title": "Emerging private equity managers outperform established rivals as fundraising hits $530bn",
+          "link": "https://privateequitywire.com/news/nvidia-ceo-acknowledges-ai-chip-diversion-to-china",
+          "source": "Private Equity Wire",
+          "vertical": "pe",
+          "date": "2026-12-03T10:28:00.000Z",
+          "dealValue": "$530B",
+          "valueUsdB": 530,
+          "value": 530,
           "alsoReportedBy": []
         },
-        "why": "largest disclosed value ($500B)"
+        "why": "largest disclosed value ($530B)"
       },
       {
         "item": {
-          "title": "VC investors dump old funds at steep discounts to chase AI riches",
-          "link": "https://www.ft.com/content/0278cbea-a0b6-4a30-80f2-f31ac6657f11?syn-25a6b1a6=1",
-          "source": "FT",
-          "vertical": "pe",
-          "date": "2026-11-26T11:00:06.000Z",
+          "title": "EU Revamps Merger Guidelines to Allow More Big Deals to Rival US, China",
+          "link": "https://www.bloomberg.com/news/articles/2026-12-04/eu-revamps-merger-guidelines-to-allow-more-big-deals-to-rival-us-china",
+          "source": "Bloomberg",
+          "vertical": "ma",
+          "date": "2026-12-04T05:30:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -65,41 +65,40 @@
     "deals": [
       {
         "item": {
-          "title": "Middle East private capital investment falls to $2.4bn",
-          "link": "https://privateequitywire.com/news/middle-east-private-capital-investment-falls-to-2-4bn",
+          "title": "PSG leads $370m funding round in Aikido at $4bn valuation",
+          "link": "https://privateequitywire.com/news/psg-leads-370m-funding-round-in-aikido-at-4bn-valuation",
           "source": "Private Equity Wire",
           "vertical": "pe",
-          "date": "2026-11-26T10:37:00.000Z",
-          "dealValue": "$2.4B",
-          "valueUsdB": 2.4,
-          "value": 2.4,
+          "date": "2026-12-03T10:34:00.000Z",
+          "dealValue": "$370M",
+          "valueUsdB": 0.37,
+          "value": 0.37,
           "alsoReportedBy": []
         },
         "why": "most recent with a disclosed value"
       },
       {
         "item": {
-          "title": "Blackstone, Warburg Pincus and Apollo in talks to back GTCR’s $50bn Global Payments bid",
-          "link": "https://privateequitywire.com/news/blackstone-warburg-pincus-and-apollo-in-talks-to-back-gtcrs-50bn-global-payments-bid",
-          "source": "Private Equity Wire",
-          "vertical": "pe",
-          "date": "2026-11-25T10:14:00.000Z",
-          "dealValue": "$50B",
-          "valueUsdB": 50,
-          "value": 50,
+          "title": "Elliott wants Northern Star to open $26bn takeover talks with Gold Fields",
+          "link": "https://www.ft.com/content/2f7a77f4-6c4b-4c5d-9d7f-44bf60311958?syn-25a6b1a6=1",
+          "source": "FT",
+          "vertical": "ma",
+          "date": "2026-12-03T07:30:37.000Z",
+          "dealValue": "$26B",
+          "valueUsdB": 26,
+          "value": 26,
           "alsoReportedBy": []
         },
-        "why": "largest disclosed value ($50B)"
+        "why": "largest disclosed value ($26B)"
       },
       {
         "item": {
-          "title": "UniCredit to propose Orcel as chair of Commerzbank",
-          "link": "https://www.ft.com/content/d10e7600-2f98-42d6-8262-19f0a57d1112?syn-25a6b1a6=1",
-          "source": "FT",
-          "vertical": "ma",
-          "date": "2026-11-26T09:24:06.000Z",
+          "title": "Avatar Capital Partners Acquires 1,300-Unit Japan Multifamily Portfolio Backed by Mizuho Bank and Tokyu Land Capital Management Partnership",
+          "link": "https://www.prnewswire.com/news-releases/avatar-capital-partners-acquires-1-300-unit-japan-multifamily-portfolio-backed-by-mizuho-bank-and-tokyu-land-capital-management-partnership-302957045.html",
+          "source": "PR Newswire",
+          "date": "2026-12-04T02:00:00.000Z",
           "dealValue": null,
-          "valueUsdB": null,
+          "vertical": "tape",
           "value": null,
           "alsoReportedBy": []
         },
@@ -109,11 +108,11 @@
     "moves": [
       {
         "item": {
-          "title": "BCG on What’s Keeping CEOs Up at Night",
-          "link": "https://www.bloomberg.com/news/videos/2026-11-26/bcg-on-what-s-keeping-ceos-up-at-night-video",
+          "title": "Helena Kennedy on UK’s Weinstein Moment",
+          "link": "https://www.bloomberg.com/news/videos/2026-12-04/helena-kennedy-on-uk-s-weinstein-moment",
           "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-11-26T15:20:01.000Z",
+          "date": "2026-12-04T06:02:18.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -123,39 +122,11 @@
       },
       {
         "item": {
-          "title": "Gordon Brothers-backed Poundland enters administration",
-          "link": "https://privateequitywire.com/news/gordon-brothers-backed-poundland-enters-administration",
-          "source": "Private Equity Wire",
-          "vertical": "pe",
-          "date": "2026-11-26T10:30:00.000Z",
-          "dealValue": null,
-          "valueUsdB": null,
-          "value": null,
-          "alsoReportedBy": []
-        },
-        "why": "most recent in Private equity"
-      },
-      {
-        "item": {
-          "title": "XEBO.ai raises $10.5 million in Series A funding from Emirates Growth Fund",
-          "link": "https://www.prnewswire.com/news-releases/xeboai-raises-10-5-million-in-series-a-funding-from-emirates-growth-fund-302951035.html",
-          "source": "PR Newswire",
-          "vertical": "vc",
-          "date": "2026-11-26T05:59:00.000Z",
-          "dealValue": "$11M",
-          "valueUsdB": 0.0105,
-          "value": 0.0105,
-          "alsoReportedBy": []
-        },
-        "why": "most recent in vc"
-      },
-      {
-        "item": {
-          "title": "The debtlike deals beating buyouts",
-          "link": "https://www.ft.com/content/0d0a770d-39d6-45cd-89e4-7877d2448cf1?syn-25a6b1a6=1",
+          "title": "Wall Street’s new cops: ‘We’re always playing catch-up’",
+          "link": "https://www.ft.com/content/7c9279a5-b9dc-4d53-ac09-b2d5e135cc7b?syn-25a6b1a6=1",
           "source": "FT",
           "vertical": "ma",
-          "date": "2026-11-26T05:00:29.000Z",
+          "date": "2026-12-04T05:00:23.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -165,63 +136,91 @@
       },
       {
         "item": {
-          "title": "CirCode Biomed Closes Series A+ Financing to Advance the World's Leading Circular RNA Therapeutics Pipeline",
-          "link": "https://www.prnewswire.com/news-releases/circode-biomed-closes-series-a-financing-to-advance-the-worlds-leading-circular-rna-therapeutics-pipeline-302950525.html",
+          "title": "Invest Seoul and Snowflake Wrap Up Eight-Month Global Growth Program for Six \"Core20\" Bio and Digital Healthcare Startups",
+          "link": "https://www.prnewswire.com/news-releases/invest-seoul-and-snowflake-wrap-up-eight-month-global-growth-program-for-six-core20-bio-and-digital-healthcare-startups-302956853.html",
           "source": "PR Newswire",
-          "vertical": "capital-raises",
-          "date": "2026-11-25T14:00:00.000Z",
+          "vertical": "vc",
+          "date": "2026-12-03T23:00:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
+          "alsoReportedBy": []
+        },
+        "why": "most recent in vc"
+      },
+      {
+        "item": {
+          "title": "Kennedy Funding Closes $5.69 Million Land Loan on 1500+ Acres in Brownwood, Texas",
+          "link": "https://www.prnewswire.com/news-releases/kennedy-funding-closes-5-69-million-land-loan-on-1500-acres-in-brownwood-texas-302956280.html",
+          "source": "PR Newswire",
+          "vertical": "capital-raises",
+          "date": "2026-12-03T13:12:00.000Z",
+          "dealValue": "$6M",
+          "valueUsdB": 0.005690000000000001,
+          "value": 0.005690000000000001,
           "alsoReportedBy": []
         },
         "why": "most recent in capital-raises"
       },
       {
         "item": {
-          "title": "QRT to merge $2bn crypto hedge fund into flagship Qube strategy",
-          "link": "https://hedgeweek.com/news/qrt-to-merge-2bn-crypto-hedge-fund-into-flagship-qube-strategy",
-          "source": "Hedgeweek",
+          "title": "Entries Open: Private Equity Wire® European Awards 2027",
+          "link": "https://privateequitywire.com/news/private-equity-wire-european-awards-2027",
+          "source": "Private Equity Wire",
+          "vertical": "pe",
+          "date": "2026-12-03T11:00:00.000Z",
+          "dealValue": null,
+          "valueUsdB": null,
+          "value": null,
+          "alsoReportedBy": []
+        },
+        "why": "most recent in Private equity"
+      },
+      {
+        "item": {
+          "title": "Aggressive RBI Policy to Lift Rupee",
+          "link": "https://www.bloomberg.com/news/videos/2026-12-04/aggressive-rbi-policy-to-lift-rupee-video",
+          "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-11-26T15:10:00.000Z",
-          "dealValue": "$2B",
-          "valueUsdB": 2,
-          "value": 2,
+          "date": "2026-12-04T05:43:16.000Z",
+          "dealValue": null,
+          "valueUsdB": null,
+          "value": null,
           "alsoReportedBy": []
         },
         "why": "next in Hedge funds"
       },
       {
         "item": {
-          "title": "New York pension weighs $4bn financing backed by private credit stakes",
-          "link": "https://privateequitywire.com/news/new-york-pension-weighs-4bn-financing-backed-by-private-credit-stakes",
-          "source": "Private Equity Wire",
-          "vertical": "pe",
-          "date": "2026-11-26T10:27:00.000Z",
-          "dealValue": "$4B",
-          "valueUsdB": 4,
-          "value": 4,
-          "alsoReportedBy": []
-        },
-        "why": "next in Private equity"
-      },
-      {
-        "item": {
-          "title": "TVM Capital Healthcare Invests in HiRO, the Global CRO Redefining Cross-Border Clinical Research, to Accelerate Southeast Asia Expansion",
-          "link": "https://www.prnewswire.com/news-releases/tvm-capital-healthcare-invests-in-hiro-the-global-cro-redefining-cross-border-clinical-research-to-accelerate-southeast-asia-expansion-302951004.html",
-          "source": "PR Newswire",
-          "vertical": "vc",
-          "date": "2026-11-26T03:47:00.000Z",
+          "title": "Gold Fields goes against the commodity M&A rule book",
+          "link": "https://www.ft.com/content/9ddc4b05-6764-4531-ad43-59b526780e92?syn-25a6b1a6=1",
+          "source": "FT",
+          "vertical": "ma",
+          "date": "2026-12-04T05:00:13.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
+          "alsoReportedBy": []
+        },
+        "why": "next in M&A"
+      },
+      {
+        "item": {
+          "title": "Kos Biotechnology Partners Invests in CatalYm €140.8M ($153M) Series E",
+          "link": "https://www.prnewswire.com/news-releases/kos-biotechnology-partners-invests-in-catalym-140-8m-153m-series-e-302957136.html",
+          "source": "PR Newswire",
+          "vertical": "vc",
+          "date": "2026-12-03T16:59:00.000Z",
+          "dealValue": "€141M",
+          "valueUsdB": 0.1408,
+          "value": 0.1408,
           "alsoReportedBy": []
         },
         "why": "next in vc"
       }
     ],
     "counts": {
-      "newsInWindow": 127,
+      "newsInWindow": 133,
       "dealsInWindow": 95,
       "days": 7
     }
@@ -229,10 +228,10 @@
   "sources": [
     {
       "index": 0,
-      "url": "https://www.bloomberg.com/news/videos/2026-11-26/what-jll-sees-this-holiday-season-video",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-04/rbi-hikes-rate-by-50-bps-to-6-flags-global-risks-video",
       "name": "Bloomberg",
-      "date": "2026-11-26",
-      "title": "What JLL Sees This Holiday Season",
+      "date": "2026-12-04",
+      "title": "RBI Hikes Rate by 50 bps to 6%, Flags Global Risks",
       "area": "Hedge funds",
       "dealValue": null,
       "alsoReportedBy": [],
@@ -241,68 +240,67 @@
     },
     {
       "index": 1,
-      "url": "https://www.ft.com/content/2a40938d-d3c8-47dd-a5e9-b728b685a5ed?syn-25a6b1a6=1",
-      "name": "FT",
-      "date": "2026-11-25",
-      "title": "How an ex-McKinsey partner reverse engineered a $500bn wealth manager",
-      "area": "M&A",
-      "dealValue": "$500B",
+      "url": "https://privateequitywire.com/news/nvidia-ceo-acknowledges-ai-chip-diversion-to-china",
+      "name": "Private Equity Wire",
+      "date": "2026-12-03",
+      "title": "Private Equity Wire | Emerging private equity managers outperform…",
+      "area": "Private equity",
+      "dealValue": "$530B",
       "alsoReportedBy": [],
-      "fetched": false,
-      "error": "HTTP 403"
+      "fetched": true
     },
     {
       "index": 2,
-      "url": "https://www.ft.com/content/0278cbea-a0b6-4a30-80f2-f31ac6657f11?syn-25a6b1a6=1",
-      "name": "FT",
-      "date": "2026-11-26",
-      "title": "VC investors dump old funds at steep discounts to chase AI riches",
-      "area": "Private equity",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-04/eu-revamps-merger-guidelines-to-allow-more-big-deals-to-rival-us-china",
+      "name": "Bloomberg",
+      "date": "2026-12-04",
+      "title": "EU Revamps Merger Guidelines to Allow More Big Deals to Rival US, China",
+      "area": "M&A",
       "dealValue": null,
       "alsoReportedBy": [],
       "fetched": false,
-      "error": "HTTP 403"
+      "error": "restricted source: headline only, read it at the publisher"
     },
     {
       "index": 3,
-      "url": "https://privateequitywire.com/news/middle-east-private-capital-investment-falls-to-2-4bn",
+      "url": "https://privateequitywire.com/news/psg-leads-370m-funding-round-in-aikido-at-4bn-valuation",
       "name": "Private Equity Wire",
-      "date": "2026-11-26",
-      "title": "Private Equity Wire | Middle East private capital investment falls to…",
+      "date": "2026-12-03",
+      "title": "Private Equity Wire | PSG leads $370m funding round in Aikido at $4bn…",
       "area": "Private equity",
-      "dealValue": "$2.4B",
+      "dealValue": "$370M",
       "alsoReportedBy": [],
       "fetched": true
     },
     {
       "index": 4,
-      "url": "https://privateequitywire.com/news/blackstone-warburg-pincus-and-apollo-in-talks-to-back-gtcrs-50bn-global-payments-bid",
-      "name": "Private Equity Wire",
-      "date": "2026-11-25",
-      "title": "Private Equity Wire | Blackstone, Warburg Pincus and Apollo in talks…",
-      "area": "Private equity",
-      "dealValue": "$50B",
-      "alsoReportedBy": [],
-      "fetched": true
-    },
-    {
-      "index": 5,
-      "url": "https://www.ft.com/content/d10e7600-2f98-42d6-8262-19f0a57d1112?syn-25a6b1a6=1",
+      "url": "https://www.ft.com/content/2f7a77f4-6c4b-4c5d-9d7f-44bf60311958?syn-25a6b1a6=1",
       "name": "FT",
-      "date": "2026-11-26",
-      "title": "UniCredit to propose Orcel as chair of Commerzbank",
+      "date": "2026-12-03",
+      "title": "Elliott wants Northern Star to open $26bn takeover talks with Gold Fields",
       "area": "M&A",
-      "dealValue": null,
+      "dealValue": "$26B",
       "alsoReportedBy": [],
       "fetched": false,
       "error": "HTTP 403"
     },
     {
+      "index": 5,
+      "url": "https://www.prnewswire.com/news-releases/avatar-capital-partners-acquires-1-300-unit-japan-multifamily-portfolio-backed-by-mizuho-bank-and-tokyu-land-capital-management-partnership-302957045.html",
+      "name": "PR Newswire",
+      "date": "2026-12-04",
+      "title": "Avatar Capital Partners Acquires 1,300-Unit Japan Multifamily Portfolio Backed by Mizuho Bank and Tokyu Land Capital Management Partnership",
+      "area": "Deal tape",
+      "dealValue": null,
+      "alsoReportedBy": [],
+      "fetched": true
+    },
+    {
       "index": 6,
-      "url": "https://www.bloomberg.com/news/videos/2026-11-26/bcg-on-what-s-keeping-ceos-up-at-night-video",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-04/helena-kennedy-on-uk-s-weinstein-moment",
       "name": "Bloomberg",
-      "date": "2026-11-26",
-      "title": "BCG on What’s Keeping CEOs Up at Night",
+      "date": "2026-12-04",
+      "title": "Helena Kennedy on UK’s Weinstein Moment",
       "area": "Hedge funds",
       "dealValue": null,
       "alsoReportedBy": [],
@@ -311,37 +309,37 @@
     },
     {
       "index": 7,
-      "url": "https://privateequitywire.com/news/gordon-brothers-backed-poundland-enters-administration",
-      "name": "Private Equity Wire",
-      "date": "2026-11-26",
-      "title": "Private Equity Wire | Gordon Brothers-backed Poundland enters…",
-      "area": "Private equity",
-      "dealValue": null,
-      "alsoReportedBy": [],
-      "fetched": true
-    },
-    {
-      "index": 8,
-      "url": "https://www.prnewswire.com/news-releases/xeboai-raises-10-5-million-in-series-a-funding-from-emirates-growth-fund-302951035.html",
-      "name": "PR Newswire",
-      "date": "2026-11-26",
-      "title": "XEBO.ai raises $10.5 million in Series A funding from Emirates Growth Fund",
-      "area": "vc",
-      "dealValue": "$11M",
-      "alsoReportedBy": [],
-      "fetched": true
-    },
-    {
-      "index": 9,
-      "url": "https://www.ft.com/content/0d0a770d-39d6-45cd-89e4-7877d2448cf1?syn-25a6b1a6=1",
+      "url": "https://www.ft.com/content/7c9279a5-b9dc-4d53-ac09-b2d5e135cc7b?syn-25a6b1a6=1",
       "name": "FT",
-      "date": "2026-11-26",
-      "title": "The debtlike deals beating buyouts",
+      "date": "2026-12-04",
+      "title": "Wall Street’s new cops: ‘We’re always playing catch-up’",
       "area": "M&A",
       "dealValue": null,
       "alsoReportedBy": [],
       "fetched": false,
       "error": "HTTP 403"
+    },
+    {
+      "index": 8,
+      "url": "https://www.prnewswire.com/news-releases/invest-seoul-and-snowflake-wrap-up-eight-month-global-growth-program-for-six-core20-bio-and-digital-healthcare-startups-302956853.html",
+      "name": "PR Newswire",
+      "date": "2026-12-03",
+      "title": "Invest Seoul and Snowflake Wrap Up Eight-Month Global Growth Program for Six &quot;Core20&quot; Bio and Digital Healthcare Startups",
+      "area": "vc",
+      "dealValue": null,
+      "alsoReportedBy": [],
+      "fetched": true
+    },
+    {
+      "index": 9,
+      "url": "https://www.prnewswire.com/news-releases/kennedy-funding-closes-5-69-million-land-loan-on-1500-acres-in-brownwood-texas-302956280.html",
+      "name": "PR Newswire",
+      "date": "2026-12-03",
+      "title": "Kennedy Funding Closes $5.69 Million Land Loan on 1500+ Acres in Brownwood, Texas",
+      "area": "capital-raises",
+      "dealValue": "$6M",
+      "alsoReportedBy": [],
+      "fetched": true
     }
   ],
   "edition": null,

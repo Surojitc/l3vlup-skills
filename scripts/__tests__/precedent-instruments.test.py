@@ -129,7 +129,9 @@ eq("Alcentra: a name with Cap in it is not a cap", [x["premium"] for x in k], [0
 
 # ── the version ──────────────────────────────────────────────────────────────
 
-eq("the premium reader is version 6", filings.PREMIUM_READER, 6)
+# 7 sets aside a proposal's premium that names neither the offer nor the
+# unaffected price, and reads only rows whose stored premiums show it again.
+eq("the premium reader is version 7", filings.PREMIUM_READER, 7)
 eq("a row read under version 5 is due a re-read", filings.needs_premium_reread({"premiumReader": 5, "announcedReader": filings.ANNOUNCED_READER, "offerReader": filings.OFFER_READER, "documentsRead": ["x"], "status": "ok"}), True)
 
 print(f"\n{passed} passed, {failed} failed")
