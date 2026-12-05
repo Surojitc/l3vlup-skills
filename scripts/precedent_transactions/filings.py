@@ -1258,7 +1258,8 @@ class Filings:
         Revenues in its 10-K for 2009: as filed by then, SalesRevenueNet has
         no year and Revenues gives the twelve months to March 2010. So each
         usual concept is read on its own and one ending later than the first
-        reading (by more than a week) takes over; the fallback concepts only
+        reading (by more than a week) takes over, if it is not a part of the
+        first (_not_a_part); the fallback concepts only
         where no usual one ends within fifteen months (Wright Medical: net
         sales to March 2019 beside a Revenues year last tagged for 2014). A
         tie keeps the first reading, so a total chosen over its part (Wheeler)
@@ -1270,9 +1271,26 @@ class Filings:
         if not any(f.end >= floor for f in usual):
             usual += [f for f in (self._ltm("revenue", [t]) for t in FALLBACK["revenue"]) if f]
         for f in usual:
-            if best is None or (date.fromisoformat(f.end) - date.fromisoformat(best.end)).days > 7:
+            if best is None or ((date.fromisoformat(f.end) - date.fromisoformat(best.end)).days > 7 and (first is None or self._not_a_part(f, first))):
                 best = f
         return best
+
+    def _not_a_part(self, cand: Fact, first: Fact) -> bool:
+        """
+        Whether a revenue concept may take over from the first reading: on
+        the latest period both tag, it is not more than a tenth below it. A
+        part (contract revenue beside a Revenues total, goods beside goods and
+        services) can run to a later quarter than the total, which may have
+        fallen back to its fiscal year, and must never replace it. With no
+        period in common nothing shows it is the whole, and it does not.
+        """
+        mine = {(r.get("start"), r["end"]): float(r["val"]) for r in self.observations(cand.tag.split(":")[1], "USD") if r.get("start")}
+        theirs = {(r.get("start"), r["end"]): float(r["val"]) for r in self.observations(first.tag.split(":")[1], "USD") if r.get("start")}
+        common = [k for k in mine if k in theirs and theirs[k] > 0]
+        if not common:
+            return False
+        k = max(common, key=lambda k: (k[1], k[0] or ""))
+        return mine[k] >= 0.9 * theirs[k]
 
     def _ltm(self, key: str, only: list[str] | None = None) -> Fact | None:
         """

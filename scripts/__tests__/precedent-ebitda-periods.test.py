@@ -165,11 +165,11 @@ def facts(**tags) -> dict:
     return {"entityName": "Made Up Inc", "facts": {"us-gaap": {t: {"units": {"USD": [{"start": "2023-01-01", "end": "2023-12-31", "val": v * 1e6, "form": "10-K", "filed": "2024-02-01", "fy": 2023, "fp": "FY", "accn": "a"}]}} for t, v in tags.items()}}}
 
 
-def made_up(cf: dict) -> dict:
+def made_up(cf: dict, asof: str = "2024-03-01") -> dict:
     real = filings.fetch_json
     filings.fetch_json = lambda url: cf
     try:
-        return filings.financials_at("0000000097", "2024-03-01")
+        return filings.financials_at("0000000097", asof)
     finally:
         filings.fetch_json = real
 
@@ -178,6 +178,35 @@ def made_up(cf: dict) -> dict:
 # concept is a fallback, never read before a usual one for the same year.
 f = made_up(facts(OperatingIncomeLoss=100.0, Depreciation=50.0, UtilitiesOperatingExpenseDepreciationAndAmortization=30.0))
 eq("a utility segment's D&A is never read before Depreciation: $100m + $50m", (f["ltmEbitda"], f["ebitdaBasis"].endswith("+ Depreciation)")), (150.0, True))
+# A part of revenue that runs to a later quarter never replaces the total.
+# Revenues: the year 2023 $100m, the first quarter of 2024 $27m, with no first
+# quarter of 2023 beside it, so its twelve months fall back to the year.
+# Contract revenue, a part: $30m, $9m and $8m, twelve months to March 2024 of
+# $31m, later, but $9m against $27m for the quarter both tag.
+def obs(start, end, v, form="10-Q", filed="2024-05-01"):
+    return {"start": start, "end": end, "val": v * 1e6, "form": form, "filed": filed, "accn": form + end}
+cf = {"entityName": "Part Inc", "facts": {"us-gaap": {
+    "Revenues": {"units": {"USD": [obs("2023-01-01", "2023-12-31", 100.0, "10-K", "2024-02-01"), obs("2024-01-01", "2024-03-31", 27.0)]}},
+    "RevenueFromContractWithCustomerExcludingAssessedTax": {"units": {"USD": [obs("2023-01-01", "2023-12-31", 30.0, "10-K", "2024-02-01"), obs("2023-01-01", "2023-03-31", 8.0, "10-Q", "2023-05-01"), obs("2024-01-01", "2024-03-31", 9.0)]}},
+}}}
+f = made_up(cf, "2024-06-01")
+eq("a part with a later twelve months never replaces the total: Revenues' $100m for 2023", (f["ltmRevenue"], f["ltmRevenueEnd"], f["revenueTag"]), (100.0, "2023-12-31", "us-gaap:Revenues"))
+
+# The doubled branch of the debt check. LongTermDebt of $50m, which by its
+# definition holds current maturities, read beside LongTermDebtCurrent of $10m
+# at the same balance sheet, with no non-current concept tagged: net debt is
+# read as $60m less cash, and the $10m may be counted twice.
+def bs(v, end="2023-12-31"):
+    return {"units": {"USD": [{"end": end, "val": v * 1e6, "form": "10-K", "filed": "2024-02-01", "accn": "k"}]}}
+cf = facts(OperatingIncomeLoss=10.0)
+cf["facts"]["us-gaap"].update(LongTermDebt=bs(50.0), LongTermDebtCurrent=bs(10.0), CashAndCashEquivalentsAtCarryingValue=bs(5.0))
+f = made_up(cf)
+eq("doubled: net debt as read, $50m + $10m - $5m = $55m", f["netDebt"], 55.0)
+eq("doubled: the current piece LongTermDebt may already hold is recorded", f["netDebtCheck"], {"kind": "doubled", "tag": "LongTermDebtCurrent", "value": 10.0, "read": 60.0, "end": "2023-12-31"})
+cf["facts"]["us-gaap"]["LongTermDebtNoncurrent"] = bs(40.0)
+f = made_up(cf)
+eq("with the non-current concept tagged, LongTermDebtNoncurrent is read and nothing is doubled", (f["netDebt"], f["netDebtCheck"]), (45.0, None))
+
 # EBITDA above revenue on different twelve months says so.
 r = database.finalize({"id": "y", "status": "ok", "offerPrice": 10.0, "consideration": "cash", "sharesOut": 10.0, "netDebt": 50.0, "target": {"name": "Y Inc", "cik": "1"}, "filed": "2024-02-01", "announced": "2024-01-01", "acquirerBasis": "x",
                        "ltmRevenue": 40.0, "ltmRevenueEnd": "2023-09-30", "ltmEbitda": 45.0, "ltmEbitdaEnd": "2022-12-31"})

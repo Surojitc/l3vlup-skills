@@ -433,7 +433,7 @@ def finalize(row: dict) -> dict:
     late = [k for k in (row.get("filedAfterAnnouncement") or []) if row.get(k) is None]
     if late:
         names = {"ltmRevenue": "LTM revenue", "ltmEbitda": "LTM EBITDA", "ltmEbit": "LTM EBIT", "netDebt": "net debt", "sharesOut": "the share count"}
-        flags.append(f"not filed by the announcement: {', '.join(names[k] for k in late)} first filed after the deal was public, so not used")
+        flags.append(f"not filed by the announcement: {', '.join(names.get(k, k) for k in late)} first filed after the deal was public, so not used")
     chk = row.get("netDebtCheck")
     if chk and row.get("ev") is not None:
         gap = (chk["value"] - chk["read"]) if chk["kind"] == "larger" else chk["value"]

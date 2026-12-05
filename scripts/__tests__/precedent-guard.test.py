@@ -201,14 +201,17 @@ def late_revenue(n: int, lost: int, *, named: bool):
     return base, cur
 
 
-# The point-in-time reading of December 2026 withdrew 117 of 1,921 LTM revenues
-# (6.1%) in a full re-read of the 1 December run: each first filed after its
-# deal was public, and named as such on the row.
-eq("117 of 1,921 revenues withdrawn as filed after the announcement, and named so: written", refused(*late_revenue(1921, 117, named=True)), False)
+# A loss the reader names as first filed after the announcement still counts:
+# the reader that withdraws a figure does not also excuse it. The cutoff alone
+# withdrew 117 of 1,921 LTM revenues (6.1%) on the run of 1 December, each
+# named on its row; that is refused, and the report says how many were named.
+eq("117 of 1,921 revenues withdrawn as filed after the announcement, named so: still refused", refused(*late_revenue(1921, 117, named=True)), True)
 b, c = late_revenue(1921, 117, named=True)
 rep = guard.protect(b, c)
-eq("and each withdrawal is still recorded with its cause", sum(1 for r in c.values() for x in r.get("revisions") or [] if x["field"] == "ltmRevenue" and x["to"] is None and x["cause"] == "financialsReader 5 to 6"), 117)
-eq("the same 117 withdrawn with no such reason: refused", refused(*late_revenue(1921, 117, named=False)), True)
+eq("each withdrawal is recorded with its cause", sum(1 for r in c.values() for x in r.get("revisions") or [] if x["field"] == "ltmRevenue" and x["to"] is None and x["cause"] == "financialsReader 5 to 6"), 117)
+loss = guard.losses(b, c)["ltmRevenue"]
+eq("the report counts all 117 as lost, and says 117 of them were named", (loss["lost"], loss["namedFiledAfterAnnouncement"]), (117, 117))
+eq("86 of 1,921 (4.5%), the final measurement, is written, named or not", (refused(*late_revenue(1921, 86, named=True)), refused(*late_revenue(1921, 86, named=False))), (False, False))
 
 # ── through database.write: a refused write leaves the file as it was ──────
 tmp = Path(tempfile.mkdtemp()) / "precedent-transactions.auto.json"
