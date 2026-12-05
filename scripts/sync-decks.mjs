@@ -14,7 +14,10 @@
 //
 // Everything here is public and needs no key:
 //
-//   1. The quarterly form index lists every SC 13E3 and SC 13E3/A.
+//   1. The quarterly form index lists every SC 13E3 and SC 13E3/A. Where
+//      EDGAR serves it with no rows (2012 Q2 to Q4 on 5 December 2026), the
+//      quarter's daily indexes are read instead, and a closed quarter with
+//      no rows in either stops the run rather than being recorded as empty.
 //   2. The submission header carries the subject company with its industry
 //      code, the filing persons (the buyer), and the SGML <TYPE> of every
 //      document, which is the only reliable exhibit classification.
@@ -32,6 +35,13 @@
 // re-read, and a steady-state run is one index read plus a handful of requests
 // per new filing. FULL_REBUILD=1 starts over.
 //
+// A filing EDGAR would not serve (a 504, a dropped connection, three times
+// over) is kept on the file as unresolved, with the error and the number of
+// tries, and is tried again on every later run until it resolves. Without
+// that it was dropped: its quarter closes behind the run and is never read
+// again, which in a 2010 to 2013 trial lost ten filings, Dell's 2013
+// going-private statement among them.
+//
 //   node scripts/sync-decks.mjs
 //   FULL_REBUILD=1 node scripts/sync-decks.mjs
 //   SINCE_YEAR=2018 node scripts/sync-decks.mjs
@@ -44,19 +54,23 @@ import { fileURLToPath } from 'node:url';
 import {
   ANALYSES,
   ADVISERS,
+  DECK_FORMS,
   acquirerType,
   capSize,
   classifyExhibit,
   detectAdvisers,
   detectAnalyses,
   extractCoverTitle,
+  indexOutcome,
   parseHeader,
+  parseFormIndex,
   parseIndexPage,
   parseTransactionValue,
   rate,
   sectorOf,
   stripHtml,
   subjectOf,
+  uniqueFilings,
 } from '../lib/decks.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,7 +84,6 @@ const LIMIT = Number(process.env.LIMIT) || Infinity;
 /** Re-read filings on file that have no stated value, after a parser change. */
 const REFRESH_VALUES = process.env.REFRESH_VALUES === '1';
 const CONCURRENCY = 4;
-const FORMS = new Set(['SC 13E3', 'SC 13E3/A']);
 
 /** A (c) exhibit smaller than this is a cover letter or a consent, not a deck. */
 const MIN_DECK_BYTES = 10_000;
@@ -157,22 +170,30 @@ function quartersFrom(year) {
 const quarterKey = ([y, q]) => `${y}Q${q}`;
 
 async function filingsIn(year, quarter) {
+  const today = new Date().toISOString().slice(0, 10);
   const text = await sec(`${ARCHIVES}/full-index/${year}/QTR${quarter}/form.idx`, { asText: true, allow404: true });
-  if (!text) return [];
-  const out = [];
-  for (const line of text.split('\n')) {
-    const form = line.slice(0, 12).trim().toUpperCase();
-    if (!FORMS.has(form)) continue;
-    const filed = line.match(/\d{4}-\d{2}-\d{2}/)?.[0];
-    const path = line.match(/edgar\/data\/\d+\/\S+/)?.[0];
-    if (!filed || !path) continue;
-    const cik = path.match(/edgar\/data\/(\d+)\//)?.[1];
-    const accession = path.split('/').pop()?.replace(/\.txt$/, '');
-    if (!cik || !accession) continue;
-    const fallbackName = line.slice(12, line.indexOf(filed) > 12 ? line.indexOf(filed) : 74).replace(/\s+\d+\s*$/, '').trim();
-    out.push({ form, cik: cik.padStart(10, '0'), filed, accession, fallbackName });
+  const quarterly = parseFormIndex(text, DECK_FORMS);
+  if (indexOutcome({ year, quarter, quarterlyRows: quarterly.rows, today }) === 'quarterly') return quarterly.filings;
+
+  // The quarterly index came back with no rows: read the quarter day by day.
+  const listing = await sec(`${ARCHIVES}/daily-index/${year}/QTR${quarter}/index.json`, { allow404: true });
+  const days = (listing?.directory?.item ?? []).map((i) => i.name).filter((n) => /^form\.\d{8}\.idx$/.test(n)).sort();
+  let dailyRows = 0;
+  const daily = [];
+  for (const day of days) {
+    const got = parseFormIndex(await sec(`${ARCHIVES}/daily-index/${year}/QTR${quarter}/${day}`, { asText: true, allow404: true }), DECK_FORMS);
+    dailyRows += got.rows;
+    daily.push(...got.filings);
   }
-  return out;
+  const outcome = indexOutcome({ year, quarter, quarterlyRows: 0, dailyRows, today });
+  if (outcome === 'daily') {
+    console.log(`::warning::EDGAR's ${year}Q${quarter} quarterly form index came back empty; read from its ${days.length} daily indexes instead (${daily.length} rows).`);
+    return daily;
+  }
+  if (outcome === 'refuse') {
+    throw new Error(`EDGAR served no filings at all for ${year}Q${quarter}, quarterly or daily. A closed quarter is never empty, so nothing is recorded for it; run again later.`);
+  }
+  return [];
 }
 
 // ── One filing ──────────────────────────────────────────────────────────────
@@ -203,7 +224,7 @@ async function resolve(f) {
   // The subject company block is the target, its CIK included: the index
   // line this filing was found under may be the buyer's (subjectOf).
   // Filing persons other than the target are the buyer side.
-  const { target, filers, subjectCik } = subjectOf(header, f.cik, f.fallbackName);
+  const { target, filers, subjectCik } = subjectOf(header, f.ciks ?? f.cik, f.fallbackName);
   const groupMembers = header.groupMembers;
 
   let transactionValue = null;
@@ -442,17 +463,18 @@ async function reresolveSubjects(filings) {
 // ── Run ─────────────────────────────────────────────────────────────────────
 
 function readExisting() {
-  if (FULL_REBUILD || !existsSync(OUT)) return { filings: [], skipped: [], indexedThrough: null };
+  if (FULL_REBUILD || !existsSync(OUT)) return { filings: [], skipped: [], unresolved: [], indexedThrough: null };
   try {
     const parsed = JSON.parse(readFileSync(OUT, 'utf8'));
     return {
       filings: Array.isArray(parsed.filings) ? parsed.filings : [],
       skipped: Array.isArray(parsed.skipped) ? parsed.skipped : [],
+      unresolved: Array.isArray(parsed.unresolved) ? parsed.unresolved : [],
       indexedThrough: typeof parsed.indexedThrough === 'string' ? parsed.indexedThrough : null,
     };
   } catch {
     console.warn('Existing index could not be read; rebuilding from scratch.');
-    return { filings: [], skipped: [], indexedThrough: null };
+    return { filings: [], skipped: [], unresolved: [], indexedThrough: null };
   }
 }
 
@@ -460,18 +482,23 @@ async function main() {
   const existing = readExisting();
   const known = new Map(existing.filings.map((r) => [r.accession, r]));
   const skipped = new Map(existing.skipped.map((s) => [s.accession, s]));
-  console.log(`${known.size} filings already on file, ${skipped.size} previously found unusable.`);
+  const unresolved = new Map(existing.unresolved.map((u) => [u.accession, u]));
+  console.log(`${known.size} filings already on file, ${skipped.size} previously found unusable, ${unresolved.size} to try again.`);
 
   const all = quartersFrom(SINCE_YEAR);
   const from = existing.indexedThrough;
   const quarters = from && !REFRESH_VALUES ? all.filter((q) => quarterKey(q) >= from) : all;
 
-  const lists = [];
-  for (const [y, q] of quarters) lists.push(...(await filingsIn(y, q)));
-  console.log(`${lists.length} Schedule 13E-3 filings and amendments across ${quarters.length} quarters.`);
+  const rows = [];
+  for (const [y, q] of quarters) rows.push(...(await filingsIn(y, q)));
+  // The filings the last runs could not resolve come first, whatever quarter
+  // they were filed in.
+  const lists = uniqueFilings([...unresolved.values()].map(({ error, tries, ...f }) => f).concat(rows));
+  console.log(`${lists.length} Schedule 13E-3 filings and amendments across ${quarters.length} quarters (${rows.length} index rows).`);
 
   const stale = (f) => REFRESH_VALUES && known.get(f.accession)?.transactionValue == null && f.form === 'SC 13E3';
   const fresh = lists.filter((f) => (!known.has(f.accession) || stale(f)) && !skipped.has(f.accession)).slice(0, LIMIT);
+  for (const f of lists) if (known.has(f.accession) || skipped.has(f.accession)) unresolved.delete(f.accession);
   console.log(`${fresh.length} to resolve.`);
 
   let done = 0;
@@ -480,8 +507,11 @@ async function main() {
     let row = null;
     try {
       row = await resolve(f);
+      unresolved.delete(f.accession);
     } catch (err) {
       console.warn(`  ${f.accession} (${f.fallbackName}): ${err.message}`);
+      const before = unresolved.get(f.accession);
+      unresolved.set(f.accession, { ...f, error: err.message, tries: (before?.tries ?? 0) + 1 });
     }
     done += 1;
     if (done % 50 === 0) {
@@ -501,6 +531,7 @@ async function main() {
   await backfillCovers(filings);
   const transactions = groupTransactions(filings).sort((a, b) => (a.announced < b.announced ? 1 : -1));
   const skipList = [...skipped.values()].sort((a, b) => (a.accession < b.accession ? -1 : 1));
+  const unresolvedList = [...unresolved.values()].filter((u) => !known.has(u.accession)).sort((a, b) => (a.accession < b.accession ? -1 : 1));
   const indexedThrough = quarters.length > 0 ? quarterKey(quarters[quarters.length - 1]) : existing.indexedThrough;
 
   const withDecks = transactions.filter((t) => t.hasDecks).length;
@@ -525,10 +556,11 @@ async function main() {
           analyses: ANALYSES.map((a) => a.key),
           advisers: ADVISERS.map((a) => a.name),
         },
-        counts: { transactions: transactions.length, withDecks, decks: deckCount, valued, titled, filings: filings.length },
+        counts: { transactions: transactions.length, withDecks, decks: deckCount, valued, titled, filings: filings.length, unresolved: unresolvedList.length },
         transactions,
         filings,
         skipped: skipList,
+        unresolved: unresolvedList,
       },
       null,
       0,
@@ -539,6 +571,9 @@ async function main() {
     `Wrote ${transactions.length} transactions (${withDecks} with adviser decks, ${deckCount} decks, ${titled} named from their cover, ${valued} with a stated value) ` +
     `from ${filings.length} filings, ${skipList.length} skipped, in ${requests} requests and ${(bytes / 1e6).toFixed(0)} MB.`,
   );
+  if (unresolvedList.length > 0) {
+    console.log(`::warning::${unresolvedList.length} filings EDGAR would not serve are kept as unresolved and will be tried again next run: ${unresolvedList.slice(0, 10).map((u) => u.accession).join(', ')}${unresolvedList.length > 10 ? ', …' : ''}`);
+  }
 
   if (filings.length < existing.filings.length) {
     console.error('The index shrank, which should not happen on an incremental run.');
