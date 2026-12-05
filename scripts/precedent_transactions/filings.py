@@ -74,9 +74,11 @@ FALLBACK: dict[str, list[str]] = {
     "dAndA": ["UtilitiesOperatingExpenseDepreciationAndAmortization", "DepreciationAndAmortizationExcludingNuclearFuel"],
 }
 
-#: the D&A concepts that are the whole line, in the order they are read; the
-#: rest of the dAndA list (Depreciation) is a part of it (Filings._da_to)
-DA_WHOLE = [t for t in CONCEPTS["dAndA"][2] if t != "Depreciation"] + FALLBACK["dAndA"]
+#: the usual D&A concepts that are the whole line, in the order they are read;
+#: the rest of the dAndA list (Depreciation) is a part of it, and the utility
+#: concepts of FALLBACK are read only where no usual concept, Depreciation
+#: included, gives the twelve months (Filings._da_to)
+DA_WHOLE = [t for t in CONCEPTS["dAndA"][2] if t != "Depreciation"]
 #: what Depreciation leaves out, added for the same twelve months where tagged
 DA_PARTS = ["AmortizationOfIntangibleAssets", "DepletionOfOilAndGasProperties"]
 
@@ -1092,6 +1094,19 @@ class Filings:
         concept reached the latest period, and 324 of 1,818 EBITDA figures on
         file were operating income plus depreciation alone.
 
+        No guard against a filer that tags its whole D&A line as Depreciation
+        is applied, because none that the company facts allow is sound. The
+        test tried in review, Depreciation at or above a whole-line concept
+        for some other period, fired on 31 of the 207 rows this path reaches
+        in the run of 1 December 2026, and all 11 of them checked against the
+        10-K (Exact Sciences, Stericycle, Everi's quarter, PAE, HMS, Intersil,
+        Axiall, Callidus, Catalyst, Adesto, DigitalGlobe) present
+        depreciation and the amortisation of intangibles as separate lines:
+        the filer had put the whole-line concept on its depreciation alone,
+        and the sum is right. 36 of the 207 tag a whole-line figure equal to
+        depreciation plus amortisation for some period, which confirms it;
+        none shows the reverse.
+
         A D&A that reads negative is no D&A: a sign or scale slip in the
         filing (Greystone tagged its $174,289 as negative; Belo its $30,103
         thousand as $30,103), and the twelve months built from it are passed
@@ -1102,13 +1117,21 @@ class Filings:
             if f and _within_week(f.end, end) and f.value >= 0:
                 return f
         dep = self.ltm("dAndA", ["Depreciation"])
-        if not (dep and _within_week(dep.end, end) and dep.value >= 0):
-            return None
-        parts = [f for f in (self.ltm("dAndA", [t]) for t in DA_PARTS) if f and _within_week(f.end, end) and f.value > 0]
-        if not parts:
-            return dep
-        tag = "+".join([dep.tag] + [f.tag.split(":")[1] for f in parts])
-        return Fact(**{**asdict(dep), "value": dep.value + sum(f.value for f in parts), "tag": tag})
+        if dep and _within_week(dep.end, end) and dep.value >= 0:
+            parts = [f for f in (self.ltm("dAndA", [t]) for t in DA_PARTS) if f and _within_week(f.end, end) and f.value > 0]
+            if not parts:
+                return dep
+            tag = "+".join([dep.tag] + [f.tag.split(":")[1] for f in parts])
+            return Fact(**{**asdict(dep), "value": dep.value + sum(f.value for f in parts), "tag": tag})
+        # The utility concepts, as FALLBACK has them, only where no usual one
+        # gives the twelve months: WGL tags utility D&A to the quarter and its
+        # total D&A only to the year. A filer that tags Depreciation for the
+        # period never has a segment's D&A read before it.
+        for t in FALLBACK["dAndA"]:
+            f = self.ltm("dAndA", [t])
+            if f and _within_week(f.end, end) and f.value >= 0:
+                return f
+        return None
 
     @staticmethod
     def _prior_ytd(fy: Fact, cur: dict, prior: list[dict], rows: list[dict]) -> dict:
@@ -1432,7 +1455,10 @@ def financials_at(cik: str, asof: str) -> dict:
             out["netDebt"] = round(nd / 1e6, 1)
             out["balanceSheetDate"] = newest
             out["netDebtBasis"] = " + ".join(k for k in ("shortTermDebt", "longTermDebt") if k in parts) + " - " + " - ".join(k for k in ("cash", "shortTermInvestments") if k in parts)
-            out["netDebtCheck"] = _debt_check(fl, {k: v for k, v in parts.items() if k in ("shortTermDebt", "longTermDebt")}, newest)
+            # Checked at the date of the debt read, which can be up to 100 days
+            # before the newest part (cash); with no debt read, at the newest.
+            debt = {k: v for k, v in parts.items() if k in ("shortTermDebt", "longTermDebt")}
+            out["netDebtCheck"] = _debt_check(fl, debt, max((v.end for v in debt.values()), default=newest))
     shares, meta = _shares_at(fl, asof, floor)
     if shares and meta:
         out["sharesOut"] = round(shares, 3)

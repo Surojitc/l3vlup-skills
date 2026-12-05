@@ -23,8 +23,11 @@ holding or a sub-clause (parse.outstanding_count), and reads the count the
 documents state for the shares themselves. Where they state none, there is
 no count and no equity value: nothing is made up. The financials reader moves
 to version 4, so every change is recorded by the guard as a revision with its
-cause, and a row whose only change is the version is stamped without asking
-EDGAR for anything.
+cause. At that version a row whose only change was the version was stamped
+without asking EDGAR for anything; from version 6 every priced row's company
+facts are read again, so the rows here are read against each target's own
+company facts (fixtures/precedent-shares-facts.json), and the share counts
+asserted are the same.
 
 Every figure below is worked by hand from the filing's own words, quoted in
 the comment beside it. The fixtures are the passages of each deal's real
@@ -94,7 +97,7 @@ def stored(key: str) -> dict:
 
 
 def reread(key: str) -> dict:
-    """The stored row's financials read again at this version, from the fixture's documents and never the company facts."""
+    """The stored row's financials read again at this version, from the fixture's documents and the target's company facts as EDGAR serves them."""
     row = stored(key)
     real = filings.fetch, filings.to_text, filings.fetch_json
     filings.fetch, filings.to_text, filings.fetch_json = fixture_fetch, (lambda raw: raw), company_facts
@@ -253,7 +256,7 @@ eq("a document that cannot be fetched leaves the row as it was, at its version, 
 eq("every row read is at the financials reader's version", {k: r["financialsReader"] for k, r in rows.items()}, {k: filings.FINANCIALS_READER for k in rows})
 eq("a row read at this version is not due again", any(filings.needs_financials_reread(r) for r in rows.values()), False)
 eq("a row read at version 3 is due", filings.needs_financials_reread({**FIX["VRNA"]["stored"], "financialsReader": 3}), True)
-eq("the version moved from 3 to 4 and on to 5 (share classes), and the company facts' reading did not", (filings.SHARES_READER, filings.FACTS_CONCEPTS >= 3), (5, True))
+eq("the stated share count's reading last moved at 5 (share classes); the company facts' reading at 6", (filings.SHARES_READER, filings.FACTS_CONCEPTS), (5, 6))
 eq("at version 6 a row read at 5 is asked for its company facts again", filings._facts_due({**rows["VRNA"], "financialsReader": 5}), True)
 eq("but one with a fresh 404 marker is not, and is stamped (SKY-MOBI)", filings._facts_due({**rows["MOBI"], "financialsReader": 5}), False)
 eq("and a row read at 5 has no document read again for its stated count", filings._shares_due({**FIX["TEDU"]["stored"], "financialsReader": 5}), False)

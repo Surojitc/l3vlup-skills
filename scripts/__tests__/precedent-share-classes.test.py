@@ -36,8 +36,9 @@ Grocers' Class E at $100.00 beside $200.27). The fee table is a cross-check,
 read for its perimeter first (perimeter.py): Landry's fee table counts only
 the 7,341,052 shares of holders other than Mr. Fertitta, so its raw ratio of
 2.20 is the perimeter, and like for like it is 1.00. The financials reader moves to version 5, so every change is recorded
-by the guard as a revision with its cause, and a row whose only change is the
-version is stamped without asking EDGAR for anything.
+by the guard as a revision with its cause. From version 6 every priced row's
+company facts are read again too, so the rows here are read against each
+target's own company facts (fixtures/precedent-shares-facts.json).
 
 Every figure below is worked by hand from the filing's own words, quoted in
 the comment beside it. The fixtures are the sentences of each deal's real
@@ -106,7 +107,7 @@ def stored(key: str) -> dict:
 
 
 def reread(key: str) -> dict:
-    """The stored row's financials read again at this version, from the fixture's documents and never the company facts."""
+    """The stored row's financials read again at this version, from the fixture's documents and the target's company facts as EDGAR serves them."""
     row = stored(key)
     real = filings.fetch, filings.to_text, filings.fetch_json
     filings.fetch, filings.to_text, filings.fetch_json = fixture_fetch, (lambda raw: raw), company_facts

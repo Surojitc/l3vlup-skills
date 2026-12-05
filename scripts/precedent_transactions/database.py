@@ -384,8 +384,13 @@ def finalize(row: dict) -> dict:
     # carries gains on sales (Duke Realty, Forestar): either way neither
     # multiple is a multiple of the business. Eight ok rows in November 2026,
     # three of them clean.
+    # The two can be for different twelve months (an EBITDA for the fiscal
+    # year beside revenue to a later quarter), and the flag says so.
     if (row.get("ltmRevenue") or 0) > 0 and (row.get("ltmEbitda") or 0) > row["ltmRevenue"]:
-        flag(f"LTM EBITDA of {row['ltmEbitda']:,.1f} exceeds LTM revenue of {row['ltmRevenue']:,.1f}: the revenue read is a part of the total, or operating income includes gains", "multiples")
+        ee, re_ = row.get("ltmEbitdaEnd"), row.get("ltmRevenueEnd")
+        apart = bool(ee and re_ and abs((date.fromisoformat(ee) - date.fromisoformat(re_)).days) > 7)
+        when = f" (EBITDA to {ee}, revenue to {re_}: the periods differ)" if apart else ""
+        flag(f"LTM EBITDA of {row['ltmEbitda']:,.1f} exceeds LTM revenue of {row['ltmRevenue']:,.1f}{when}: the revenue read is a part of the total, or operating income includes gains", "multiples")
     # The debt read for net debt, against what else the company facts tag at
     # the same balance sheet date (filings._debt_check). Where a larger debt
     # liability goes unread, or the current debt may be counted twice, by

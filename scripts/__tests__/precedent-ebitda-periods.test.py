@@ -133,6 +133,29 @@ f = fin("GREYSTONE")
 eq("Greystone: the negative D&A is passed over: $3.068m + $1.388m = $4.5m, not $2.9m", ebitda(f), (4.5, "2013-05-31"))
 eq("Greystone: read from the concept that is positive", "DepreciationAndAmortization)" in f["ebitdaBasis"], True)
 
+# Two filers made up to show the guards, one fiscal year each.
+def facts(**tags) -> dict:
+    return {"entityName": "Made Up Inc", "facts": {"us-gaap": {t: {"units": {"USD": [{"start": "2023-01-01", "end": "2023-12-31", "val": v * 1e6, "form": "10-K", "filed": "2024-02-01", "fy": 2023, "fp": "FY", "accn": "a"}]}} for t, v in tags.items()}}}
+
+
+def made_up(cf: dict) -> dict:
+    real = filings.fetch_json
+    filings.fetch_json = lambda url: cf
+    try:
+        return filings.financials_at("0000000097", "2024-03-01")
+    finally:
+        filings.fetch_json = real
+
+
+# Depreciation of $50m beside a utility segment's D&A of $30m: the segment's
+# concept is a fallback, never read before a usual one for the same year.
+f = made_up(facts(OperatingIncomeLoss=100.0, Depreciation=50.0, UtilitiesOperatingExpenseDepreciationAndAmortization=30.0))
+eq("a utility segment's D&A is never read before Depreciation: $100m + $50m", (f["ltmEbitda"], f["ebitdaBasis"].endswith("+ Depreciation)")), (150.0, True))
+# EBITDA above revenue on different twelve months says so.
+r = database.finalize({"id": "y", "status": "ok", "offerPrice": 10.0, "consideration": "cash", "sharesOut": 10.0, "netDebt": 50.0, "target": {"name": "Y Inc", "cik": "1"}, "filed": "2024-02-01", "announced": "2024-01-01", "acquirerBasis": "x",
+                       "ltmRevenue": 40.0, "ltmRevenueEnd": "2023-09-30", "ltmEbitda": 45.0, "ltmEbitdaEnd": "2022-12-31"})
+eq("EBITDA above revenue on different periods: the flag names both", any("(EBITDA to 2022-12-31, revenue to 2023-09-30: the periods differ)" in x for x in r["flags"]), True)
+
 # ── a share count with three zeros too many ─────────────────────────────────
 
 # Platinum's 10-Q cover (0001171500-14-000039) tags 24,827,245,000 shares; the
@@ -215,17 +238,18 @@ eq("Sanara: $7.305m + $4.427m - $3.313m = $8.4m, not $13.8m", (f["ltmEbit"], f["
 
 # ── the debt read for net debt, against what else the facts tag ─────────────
 
-# New Senior at 31 March 2021: net debt was read from a LongTermDebt of $116.7m
-# (a footnote figure, at 31 December 2020) less cash of $24.7m, $92.0m. The
-# 10-Q for the quarter (0001610114-21-000019) tags NotesPayable of $1,484,996
-# thousand at that date: its mortgage notes.
+# New Senior: net debt was read from a LongTermDebt of $116.7m (a footnote
+# figure, at 31 December 2020) less cash of $24.7m at 31 March 2021, $92.0m.
+# The check is made at the date of the debt read: the 10-K for 2020
+# (0001610114-21-000011) tags NotesPayable of $1,486,164 thousand at 31
+# December 2020, its mortgage notes.
 f = fin("NEW SENIOR")
 eq("New Senior: net debt as read is unchanged, $92.0m", f["netDebt"], 92.0)
-eq("New Senior: the larger debt tagged at the date is recorded", f["netDebtCheck"], {"kind": "larger", "tag": "NotesPayable", "value": 1485.0, "read": 116.7, "end": "2021-03-31"})
+eq("New Senior: the larger debt tagged at the date of the debt read is recorded", f["netDebtCheck"], {"kind": "larger", "tag": "NotesPayable", "value": 1486.2, "read": 116.7, "end": "2020-12-31"})
 n = database.finalize({**copy.deepcopy(FIX["NEW SENIOR"]["stored"]), **{k: f.get(k) for k in filings.FINANCIAL_FIELDS}})
-# EV $9.10 x 83.82m = $762.8m + $92.0m = $854.8m; the gap, $1,485.0m - $116.7m
-# = $1,368.3m, is 160% of it.
-eq("New Senior: its EV is flagged as uncertain, multiples in doubt", (any(x.startswith("net debt may be partial: NotesPayable of 1,485.0") for x in n["flags"]), "multiples" in n["doubt"], n["ev"]), (True, True, 854.8))
+# EV $9.10 x 83.82m = $762.8m + $92.0m = $854.8m; the gap, $1,486.2m - $116.7m
+# = $1,369.5m, is 160% of it.
+eq("New Senior: its EV is flagged as uncertain, multiples in doubt", (any(x.startswith("net debt may be partial: NotesPayable of 1,486.2") for x in n["flags"]), "multiples" in n["doubt"], n["ev"]), (True, True, 854.8))
 
 # Farmer Brothers at 31 December 2025: no debt read at the date (net debt is
 # cash alone, -$4.2m), beside LongTermLineOfCredit of $21.3m.
