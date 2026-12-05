@@ -340,7 +340,12 @@ jobs:
           NUMBER: ${{ steps.pr.outputs.number }}
           REF: ${{ github.ref }}
           BRANCH: ${{ steps.contract.outputs.branch }}
-        run: echo "::notice::data pull request #$NUMBER was collected by $REF for review, on $BRANCH; it is a draft for a person and will not be merged automatically"
+        # A block scalar, not a plain one: in a plain scalar " #" opens a YAML
+        # comment, which cut this line at "request" and left the shell an
+        # unclosed quote, so every review run ended red after its pull
+        # request had opened.
+        run: |
+          echo "::notice::data pull request #$NUMBER was collected by $REF for review, on $BRANCH; it is a draft for a person and will not be merged automatically"
 
       # Three conditions, any one of which keeps a review pull request out:
       # the caller's ref, the contract's verdict, and, inside the step, the

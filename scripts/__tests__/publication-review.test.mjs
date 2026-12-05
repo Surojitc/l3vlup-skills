@@ -79,7 +79,14 @@ function step(name) {
     for (let i = runAt + 1; i < body.length && (body[i].trim() === '' || indentOf(body[i]) >= 10); i += 1) script.push(body[i].slice(10));
     script = script.join('\n');
   } else {
-    script = body[runAt].replace(/^ {8}run: /, '');
+    // A plain scalar, read as YAML reads it: " #" opens a comment and the
+    // value ends there. Reading the line verbatim instead hid a notice step
+    // that the runner received as `echo "::notice::data pull request`, an
+    // unclosed quote that failed every review run after its pull request had
+    // opened (run 47472801329, 5 December 2026).
+    const raw = body[runAt].replace(/^ {8}run: /, '');
+    if (/^["']/.test(raw)) throw new Error(`step ${name}: this harness does not read a quoted run: scalar`);
+    script = raw.replace(/\s+#.*$/, '');
   }
   return { if: ifLine ? ifLine.replace(/^ {8}if: /, '') : null, env, script };
 }
