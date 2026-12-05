@@ -160,6 +160,7 @@ if (sub === 'list') {
     console.log(JSON.stringify({ commits }));
   } else if (json === 'number' && opt('--jq') === '.number') console.log(pr.number);
   else if (json === 'headRefName' && opt('--jq') === '.headRefName') console.log(pr.head);
+  else if (json === 'state' && opt('--jq') === '.state') console.log(pr.state === 'merged' ? 'MERGED' : pr.state.toUpperCase());
   else { console.error('stand-in gh: unsupported view ' + a.join(' ')); process.exit(9); }
 } else if (sub === 'create') {
   const head = opt('--head');
@@ -172,11 +173,14 @@ if (sub === 'list') {
   pr.title = opt('--title'); pr.body = fs.readFileSync(opt('--body-file'), 'utf8'); pr.sha = g('rev-parse', 'refs/heads/' + pr.head); pr.edits = (pr.edits ?? 0) + 1; save();
 } else if (sub === 'merge') {
   const pr = find(a[2]);
+  // FAKE_GH_MERGE_FLAKES: how many merges answer a transient error first; FAKE_GH_MERGE_LOST: the merge is made and its answer lost.
+  if (Number(s.flakes ?? process.env.FAKE_GH_MERGE_FLAKES ?? 0) > 0) { s.flakes = Number(s.flakes ?? process.env.FAKE_GH_MERGE_FLAKES) - 1; save(); console.error('GraphQL: Something went wrong while executing your query.'); process.exit(1); }
   if (pr.draft) { console.error('pull request is still a draft'); process.exit(1); }
   const tree = g('rev-parse', 'refs/heads/' + pr.head + '^{tree}');
   const sha = g('-c', 'user.name=github', '-c', 'user.email=github@example.invalid', 'commit-tree', tree, '-p', 'main', '-m', pr.title);
   g('update-ref', 'refs/heads/main', sha);
-  pr.state = 'merged'; pr.mergedSha = g('rev-parse', 'refs/heads/' + pr.head); save();
+  pr.state = 'merged'; pr.mergedSha = g('rev-parse', 'refs/heads/' + pr.head); pr.merges = (pr.merges ?? 0) + 1; save();
+  if (process.env.FAKE_GH_MERGE_LOST) { console.error('HTTP 502: Bad Gateway'); process.exit(1); }
 } else { console.error('stand-in gh: unsupported ' + a.join(' ')); process.exit(9); }
 `);
 chmodSync(join(bin, 'gh'), 0o755);
@@ -357,6 +361,30 @@ try {
     const r2 = spawnSync('bash', [...BASH, MERGE.script], { env: { PATH: `${bin}:/usr/bin:/bin`, NUMBER: String(a.number), BRANCH: SCHED, GH_TOKEN: 'x', RUNNER_TEMP: world, GITHUB_OUTPUT: join(world, 'm.out'), FAKE_GH_STATE: state, FAKE_GH_ORIGIN: origin, FAKE_GH_LOG: ghLog }, encoding: 'utf8' });
     check('...and a pull request whose head is not the scheduled branch', r2.status !== 0 && /not the scheduled branch/.test(r2.stdout + r2.stderr), r2.stdout + r2.stderr);
     eq('...so review run 81 is still open', pr(a.number).state, 'open');
+  }
+
+  // ── 8b. the merge step meets GitHub's transient errors (25 November 2026) ──
+  {
+    const mergeAlone = (number, extra = {}) => {
+      const st = JSON.parse(readFileSync(state, 'utf8')); delete st.flakes; writeFileSync(state, JSON.stringify(st));
+      const before = ghCalls().length;
+      const r = spawnSync('bash', [...BASH, MERGE.script], { env: { PATH: `${bin}:${dirname(process.execPath)}:/usr/bin:/bin`, NUMBER: String(number), BRANCH: SCHED, GH_TOKEN: 'x', RUNNER_TEMP: world, GITHUB_OUTPUT: join(world, 'm.out'), FAKE_GH_STATE: state, FAKE_GH_ORIGIN: origin, FAKE_GH_LOG: ghLog, MERGE_RETRY_SECONDS: '0', ...extra }, encoding: 'utf8' });
+      return { code: r.status, log: r.stdout + r.stderr, merges: ghCalls().slice(before).filter((c) => c[1] === 'merge').length };
+    };
+    const openOne = (runId) => { const s = JSON.parse(readFileSync(state, 'utf8')); s.prs.filter((p) => p.head === SCHED && p.state === 'open').forEach((p) => { p.state = 'closed'; }); writeFileSync(state, JSON.stringify(s)); return publish({ ref: MAIN, runId, by: `scheduled run ${runId}`, merge: false }).number; };
+    const n1 = openOne(91);
+    const t1 = mergeAlone(n1, { FAKE_GH_MERGE_FLAKES: '1' });
+    eq('one transient error, then the merge: published, with a warning', [t1.code, pr(n1).state, t1.merges, /transient error \(attempt 1 of 3\)/.test(t1.log)], [0, 'merged', 2, true]);
+    const n2 = openOne(92);
+    const t2 = mergeAlone(n2, { FAKE_GH_MERGE_FLAKES: '5' });
+    eq('three transient errors: it stops, red, the pull request open for a person', [t2.code !== 0, pr(n2).state, t2.merges, /could not be merged/.test(t2.log)], [true, 'open', 3, true]);
+    const t2b = mergeAlone(n2, { FAKE_GH_MERGE_LOST: '1' });
+    eq('a merge whose answer was lost is recognised, and not made twice', [t2b.code, pr(n2).state, pr(n2).merges, /answer was lost/.test(t2b.log)], [0, 'merged', 1, true]);
+    const n3 = openOne(93);
+    { const s = JSON.parse(readFileSync(state, 'utf8')); s.prs.find((p) => p.number === n3).draft = true; writeFileSync(state, JSON.stringify(s)); }
+    const t3 = mergeAlone(n3);
+    eq('a refusal that is not transient is final: one attempt, red', [t3.code !== 0, t3.merges, pr(n3).state], [true, 1, 'open']);
+    { const s = JSON.parse(readFileSync(state, 'utf8')); s.prs.find((p) => p.number === n3).state = 'closed'; writeFileSync(state, JSON.stringify(s)); }
   }
 
   // ── 9. a review run started from a seed (22 October 2026) ──
