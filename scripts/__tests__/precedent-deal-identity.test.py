@@ -479,6 +479,77 @@ with tempfile.TemporaryDirectory() as tmp:
 formindex.read_quarter, formindex.INDEX = real_read, real_index
 eq("a quarter ends on its last day", (formindex.quarter_end("2026Q3"), formindex.quarter_end("2026Q4")), (date(2026, 9, 30), date(2026, 12, 31)))
 
+# ── 15b. an index EDGAR serves empty, or short, never replaces one read before ─
+
+# The real answer for 2012 Q4 on 5 December 2026: a 200, the header, no rows.
+EMPTY_2012Q4 = (Path(__file__).parent / "fixtures" / "edgar-index" / "2012-QTR4-form.idx").read_bytes()
+
+
+class _Answer:
+    def __init__(self, body: bytes):
+        self.body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self, n=-1):
+        out, self.body = (self.body, b"") if n < 0 else (self.body[:n], self.body[n:])
+        return out
+
+
+real_urlopen, real_sleep = formindex.urllib.request.urlopen, formindex.time.sleep
+formindex.time.sleep = lambda s: None
+formindex.urllib.request.urlopen = lambda req, timeout=None: _Answer(EMPTY_2012Q4)
+try:
+    formindex.read_quarter("2012Q4")
+    eq("a header with no rows is not read as a quarter without deals", "returned", "raised")
+except formindex.EmptyIndex:
+    eq("a header with no rows is not read as a quarter without deals", "raised", "raised")
+full = EMPTY_2012Q4 + (
+    b"10-K             ACME CORP                                                     1234567     2012-11-01  edgar/data/1234567/0001234567-12-000001.txt\n"
+    b"SC 13E3          BIRCH BRANCH INC                                              857872      2012-10-05  edgar/data/857872/0001144204-12-054964.txt\n"
+)
+formindex.urllib.request.urlopen = lambda req, timeout=None: _Answer(full)
+eq("and a whole one still reads", [r["accession"] for r in formindex.read_quarter("2012Q4")], ["0001144204-12-054964"])
+formindex.urllib.request.urlopen, formindex.time.sleep = real_urlopen, real_sleep
+
+reads.clear()
+HELD = {"2012Q3": [{"accession": "q3-1", "filed": "2012-08-01", "form": "SC 13E3"}, {"accession": "q3-2", "filed": "2012-09-01", "form": "DEFM14A"}],
+        "2012Q4": [{"accession": "q4-1", "filed": "2012-10-05", "form": "SC 13E3"}, {"accession": "q4-2", "filed": "2012-11-01", "form": "DEFM14A"}]}
+
+
+def _edgar_2012(q, tries=4):
+    reads.append(q)
+    if q == "2012Q4":
+        raise formindex.EmptyIndex("2012Q4 form index came back with no rows")
+    if q == "2012Q3":
+        return [copy.deepcopy(HELD["2012Q3"][1]), {"accession": "q3-3", "filed": "2012-09-20", "form": "DEFM14A"}]
+    return []
+
+
+formindex.read_quarter = _edgar_2012
+with tempfile.TemporaryDirectory() as tmp:
+    formindex.INDEX = Path(tmp) / "merger-index.auto.json"
+    formindex.INDEX.write_text(json.dumps({"quarters": copy.deepcopy(HELD), "readOn": {"2012Q3": "2013-01-02", "2012Q4": "2013-01-02"}}))
+    got = {r["accession"] for r in formindex.index(since=2012, today=date(2026, 12, 5), refresh=True)}
+    stored = json.loads(formindex.INDEX.read_text())
+    eq("a forced re-read that EDGAR answers empty keeps the quarter read before", {"q4-1", "q4-2"} <= got and len(stored["quarters"]["2012Q4"]) == 2, True)
+    eq("a short answer keeps every filing either read saw", sorted(a["accession"] for a in stored["quarters"]["2012Q3"]), ["q3-1", "q3-2", "q3-3"])
+    eq("and neither is counted as read today", (stored["readOn"]["2012Q3"], stored["readOn"]["2012Q4"]), ("2013-01-02", "2013-01-02"))
+    formindex.INDEX.write_text(json.dumps({"quarters": {}, "readOn": {}}))
+    try:
+        formindex.index(since=2012, today=date(2026, 12, 5))
+        eq("a closed quarter never read, and served empty, stops the run", "carried on", "stopped")
+    except formindex.EmptyIndex:
+        eq("a closed quarter never read, and served empty, stops the run", "stopped", "stopped")
+    formindex.read_quarter = lambda q, tries=4: (_ for _ in ()).throw(formindex.EmptyIndex(f"{q} empty"))
+    formindex.INDEX.write_text(json.dumps({"quarters": {}, "readOn": {}}))
+    eq("the first day of a quarter, before its index has a row, is an empty quarter and no error", formindex.index(since=2027, today=date(2027, 1, 1)), [])
+formindex.read_quarter, formindex.INDEX = real_read, real_index
+
 # ── 16. only the rows that show a symptom are read again ─────────────────────
 
 plain = {"premiumReader": filings.PREMIUM_READER, "announcedReader": filings.ANNOUNCED_READER, "offerReader": 6, "documentsRead": ["x"], "status": "ok", "consideration": "cash", "offerPrice": 20.0}
