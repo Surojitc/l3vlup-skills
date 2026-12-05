@@ -3134,17 +3134,22 @@ _SUBSIDIARY_OF = re.compile(r"^[^()]{0,12}?(?:\([^()]{0,80}\))?\s*,\s*(?:an?\s+[
 def acquirer_in_sentence(sentence: str, acquirer: str | None, target_name: str) -> tuple[bool, str | None]:
     """
     Whether a stored acquirer is wrong on the agreement sentence's own words,
-    and who the buyer is then: (wrong, buyer). The acquirer is wrong where
-    the sentence says it is the party acquired ('by and among Farmer Bros.
-    Co., Royal Cup, Inc., and BP I Brew Merger Sub Inc., pursuant to which
-    Farmer Bros. would be acquired ... and become a wholly-owned subsidiary of
-    Royal Cup, Inc.'), or calls it a wholly owned subsidiary of another
-    party ('Rome Wildlife, Inc., a Delaware corporation and a wholly owned
-    subsidiary of Real (“New Wildlife”)': RE/MAX's buyer is Real, not its
-    holding company). The buyer is then the parent where the sentence names
-    it as a company, the next named party where the stored one was the
-    target, and nobody where it is only a defined term ('Real'): an acquirer
-    left empty is better than a vehicle's or the target's own name.
+    and who the buyer is then: (wrong, buyer).
+
+      - The sentence says the stored party is the one acquired ('by and among
+        Farmer Bros. Co., Royal Cup, Inc., and BP I Brew Merger Sub Inc.,
+        pursuant to which Farmer Bros. would be acquired'): the buyer is the
+        next named party that is neither it nor the target, or nobody.
+      - The sentence calls the stored party a wholly owned subsidiary of
+        another: the buyer is that parent where the sentence names it as a
+        company ('Zeneca Inc., ... a wholly owned subsidiary of AstraZeneca
+        PLC'), compared by whole name with the stored party and the target.
+        With no such parent, a merger vehicle ('Comet Acquisition Corp.',
+        'Falcon Sub Inc.') gives way to nobody, and any other subsidiary is
+        not wrong and stays the buyer: 'BATUS Holdings, Inc., an indirect
+        wholly owned subsidiary of BAT', 'Delek Holdco, Inc.', and RE/MAX's
+        'Rome Wildlife, Inc.', the holding company Real forms, where Real is
+        only a defined term in the sentence. A real company is never blanked.
     """
     if not acquirer or not sentence:
         return False, acquirer

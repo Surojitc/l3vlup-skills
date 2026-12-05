@@ -176,8 +176,10 @@ def _year_before(iso: str) -> str:
 #: lost reading, one made under a newer version is the reader's correction.
 #: 3: the agreement sentence's own words overrule the party picked from it
 #: (parse.acquirer_in_sentence): the company it says is acquired is never the
-#: buyer, nor is a party it calls another's wholly owned subsidiary. Applied
-#: by finalize to every row on the next write, with no request.
+#: buyer; a party it calls another's wholly owned subsidiary gives way to the
+#: parent where the sentence names it as a company, and otherwise only a
+#: merger vehicle gives way (to nobody), every other subsidiary staying the
+#: buyer. Applied by finalize to every row on the next write, with no request.
 ACQUIRER_READER = 3
 
 #: an unaffected date more than this many days before the announcement is flagged long-unaffected-window
@@ -217,10 +219,13 @@ def finalize(row: dict) -> dict:
         # as the buyer. The stored sentence says who its parent is.
         row["acquirer"] = parse.vehicle_parent(row["acquirerBasis"], row["acquirer"], (row.get("target") or {}).get("name") or "")
     # A stored acquirer the agreement sentence itself says is the company
-    # acquired (Farmer Bros. for Royal Cup's purchase of it), or another
-    # party's wholly owned subsidiary (RE/MAX's "Rome Wildlife, Inc.", Real's
-    # holding company; a buyer's "Comet Acquisition Corp."), gives way to the
-    # buyer the sentence names, or to none (acquirerReader 3).
+    # acquired (Farmer Bros. for Royal Cup's purchase of it) gives way to the
+    # buyer the sentence names, or to none. One it calls another party's
+    # wholly owned subsidiary gives way to that parent where the sentence
+    # names it as a company (Zeneca Inc. to AstraZeneca PLC); with no such
+    # parent, a merger vehicle ("Comet Acquisition Corp.") gives way to none,
+    # and any other subsidiary stays ("BATUS Holdings, Inc.", RE/MAX's "Rome
+    # Wildlife, Inc.") (acquirerReader 3).
     if row.get("acquirer") and row.get("acquirerBasis"):
         wrong, buyer = parse.acquirer_in_sentence(row["acquirerBasis"], row["acquirer"], (row.get("target") or {}).get("name") or "")
         if wrong:
@@ -796,7 +801,7 @@ def line(row: dict) -> str:
 
 METHOD = {
     "source": "SEC EDGAR: Schedule 13E-3 transaction statements and the proxy statements attached to or filed with them (dealType take-private), and DEFM14A / DEFM14C definitive merger proxies found through the quarterly form index (dealType public merger); XBRL company facts for the target's financials",
-    "acquirer": "for a take-private, the buyer a page names from the 13E-3 filer list; for a merger proxy, the first named party of the merger agreement sentence that is neither the target nor a merger vehicle (acquirerBasis is the sentence), null where the parties are named only by defined term or the reading names no one (a sentence fragment such as 'Inc.', the merger vehicle, the target's own general partner, a party the sentence itself says is acquired, or one it calls another party's wholly owned subsidiary, which gives way to that parent where the sentence names it as a company); the primary then takes the buyer the latest reading of the deal names (filledFrom.acquirer). acquirerReader is the version of this rule",
+    "acquirer": "for a take-private, the buyer a page names from the 13E-3 filer list; for a merger proxy, the first named party of the merger agreement sentence that is neither the target nor a merger vehicle (acquirerBasis is the sentence), null where the parties are named only by defined term or the reading names no one (a sentence fragment such as 'Inc.', the merger vehicle, the target's own general partner, a party the sentence itself says is acquired, or a merger vehicle the sentence calls another party's wholly owned subsidiary; a subsidiary whose parent the sentence names as a company gives way to that parent, and any other subsidiary that is not a merger vehicle stays the buyer); the primary then takes the buyer the latest reading of the deal names (filledFrom.acquirer). acquirerReader is the version of this rule",
     "target": "the company whose holders are paid: for a merger proxy, the registrant, under the name it filed under (the form index; currentName is EDGAR's name today, where the company has since been renamed, often for the vehicle merged into it), unless the proxy pays another company's holders in the registrant's own stock (its own holders exchanged only into its successor, 'New Medtronic', count as paid by no one) or puts a split-off to its own holders, when the row is set aside (status) with targetBasis the sentences; for a take-private, the subject company the deck index or the 13E-3 filer list names, and a statement the deck index files under another deal takes that deal's subject. targetReader is this rule's version",
     "dealId": "one transaction: the target's CIK and the date of its earliest reading. A deal read from several filings (a 13E-3 and its proxy, a proxy and its supplement) has one primary row, the latest filing to state an offer; the others are status 'duplicate' with duplicateOf the primary and their own reading kept under readStatus. readings lists every filing of the deal, offerHistory the offers they state where they differ, filledFrom the reading each borrowed field came from. Two buyers each named by the filings are two deals, unless each is a party to the other's agreement; a second deal for one target that starts on the same day carries its buyer after the date",
     "status": "ok, duplicate (another reading of a deal on file under duplicateOf), no-offer (read, no per-share cash figure stated), no-consideration (an acquirer-side vote: the filer's own holders voted on issuing shares, or a joint proxy whose registrant issues the shares and so is the buyer, acquirerSideBasis the sentences that say so, or a proxy that pays another company's holders in the registrant's own stock, targetBasis the sentences), rejected (a blank-check shell, a fund reorganisation, a split-off the registrant puts to its own holders (targetBasis), a tender offer for warrants, notes or dividend-bearing preferred stock rather than the company's equity, or a reverse-split cash-out of fractional holdings with no sale of the company (cashoutBasis the sentence; every other reading of the same transaction with it, cashoutOf naming the reading that showed it): not a precedent transaction; error says which, and securitiesSought the class the 13E-3 cover names) or error",
