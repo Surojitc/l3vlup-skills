@@ -22,9 +22,9 @@ freshness horizon, and checks what the live site serves.
 | Publish collected data (`publish-data.yml`) | called by the two above | the one writer to `main`: a branch, a pull request, a squash merge | the data pull request could not be opened or merged |
 | Data health (`data-health.yml`) | daily 17:41 | nothing | something on `main` is past its horizon, or the site serves something else |
 | Market reference prices (`market-reference.yml`) | Tue to Sat 11:40 and 17:40 | `market-reference.auto.json`, `market-history/` | IEX HIST could not be read |
-| Exchange rates (`fx-rates.yml`) | Monday 17:17 | `fx.auto.json` | the ECB feed could not be read |
-| Letters, weekly check (`letters-discover.yml`) | Tuesday 09:17 | nothing (read-only) | a source could not be listed |
-| This Week draft (`this-week-draft.yml`) | Thursday 06:30 | the draft | the draft could not be built |
+| Exchange rates (`fx-rates.yml`) | Monday 17:17 | `fx.auto.json` | the run failed; the file's header says what it checks |
+| Letters, weekly check (`letters-discover.yml`) | Tuesday 09:17 | nothing (read-only) | the run failed; see the file's header |
+| This Week draft (`this-week-draft.yml`) | Thursday 06:30 | the draft | the run failed; see the file's header |
 | Discover ATS, Letters parse, Thesis pilot | manual only | see each file's header | n/a |
 | Collector tests (`tests.yml`) | every pull request | nothing | a suite failed |
 
