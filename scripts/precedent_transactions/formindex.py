@@ -151,6 +151,10 @@ def parse_index_line(line: str) -> dict | None:
     return {"form": form, "name": name.strip(), "cik": cik.zfill(10), "filed": filed, "accession": accession, "file": file_name}
 
 
+class EmptyIndex(RuntimeError):
+    """EDGAR answered with the index's header and no rows under it."""
+
+
 def read_quarter(quarter: str, tries: int = 4) -> list[dict]:
     """
     The FORMS rows of one quarterly form index, streamed.
@@ -163,6 +167,11 @@ def read_quarter(quarter: str, tries: int = 4) -> list[dict]:
     past the last of FORMS there is nothing left to find; the ordering is
     checked as it goes and the shortcut is dropped if the file ever comes back
     unsorted.
+
+    A file with no rows of any form at all is no index: on 5 December 2026
+    EDGAR answered 200 for 2012 Q2, Q3 and Q4 with the header alone. That is
+    read again like a cut-off transfer and, if it stays empty, raised as
+    EmptyIndex rather than returned as a quarter without deals.
     """
     year, q = quarter.split("Q")
     url = f"{FULL_INDEX}/{year}/QTR{q}/form.idx"
@@ -173,7 +182,7 @@ def read_quarter(quarter: str, tries: int = 4) -> list[dict]:
         time.sleep(0.15 + 2.0 * attempt)
         req = urllib.request.Request(url, headers={"User-Agent": filings.UA, "Accept": "text/plain"})
         out: list[dict] = []
-        prev, ordered, seen = "", True, False
+        prev, ordered, seen, listed = "", True, False, 0
         buf = b""
         try:
             with urllib.request.urlopen(req, timeout=300) as res:
@@ -190,6 +199,8 @@ def read_quarter(quarter: str, tries: int = 4) -> list[dict]:
                         form = _form_of(line)
                         if not form or form.startswith("-"):
                             continue
+                        if "edgar/data/" in line:
+                            listed += 1
                         if form < prev:
                             ordered = False
                         prev = form
@@ -207,7 +218,13 @@ def read_quarter(quarter: str, tries: int = 4) -> list[dict]:
             last = e
             print(f"  {quarter}: {type(e).__name__}, reading it again", file=sys.stderr, flush=True)
             continue
+        if listed == 0:
+            last = EmptyIndex(f"{quarter} form index came back with no rows")
+            print(f"  {quarter}: the index came back with no rows, reading it again", file=sys.stderr, flush=True)
+            continue
         return out
+    if isinstance(last, EmptyIndex):
+        raise last
     raise RuntimeError(f"{quarter} form index could not be read: {last}")
 
 
@@ -255,7 +272,33 @@ def index(since: int = 2020, refresh: bool = False, today: date | None = None) -
             rows.extend(cache[quarter])
             continue
         print(f"reading the {quarter} form index ...", file=sys.stderr, flush=True)
-        got = read_quarter(quarter)
+        held = cache.get(quarter)
+        try:
+            got = read_quarter(quarter)
+        except EmptyIndex as e:
+            # A quarter's index only grows, so an empty answer is EDGAR's
+            # fault, not news. What was read before stands, and is read again
+            # next time; a quarter never read, and closed, stops the run.
+            if held is not None:
+                print(f"::warning::{e}; the {len(held)} filings read before are kept and the quarter will be read again", flush=True)
+                rows.extend(held)
+                continue
+            if quarter_end(quarter) >= today:
+                got = []
+            else:
+                raise
+        seen = {r["accession"] for r in got}
+        dropped = [r for r in (held or []) if r["accession"] not in seen]
+        if dropped:
+            # A filing read before is missing from this answer. An index only
+            # grows, so keep every filing either read saw, and do not count the
+            # quarter as read: a short answer from EDGAR never replaces a whole one.
+            got = got + dropped
+            print(f"::warning::{quarter} form index came back without {len(dropped)} filings read before; both reads are kept and the quarter will be read again", flush=True)
+            cache[quarter] = got
+            changed = True
+            rows.extend(got)
+            continue
         cache[quarter] = got
         read_on[quarter] = today.isoformat()
         changed = True

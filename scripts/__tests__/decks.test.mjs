@@ -4,6 +4,7 @@
 //   node scripts/__tests__/decks.test.mjs
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   acquirerType,
   capSize,
@@ -13,12 +14,16 @@ import {
   extractCoverTitle,
   findCoverDate,
   findProjectName,
+  indexOutcome,
+  parseFormIndex,
   parseHeader,
+  parseIndexPage,
   parseTransactionValue,
   rate,
   sectorOf,
   stripHtml,
   subjectOf,
+  uniqueFilings,
 } from '../../lib/decks.mjs';
 
 let passed = 0;
@@ -357,6 +362,108 @@ test('a header naming no subject keeps the index line\'s CIK and says so with a 
   assert.equal(got.target.name, 'Target Inc');
   assert.equal(got.subjectCik, null);
   assert.deepEqual(got.filers, ['Acme Holdings LLC']);
+});
+
+// ── Before 2014: the filing index page stands in for the submission header ──
+// Whole pages as EDGAR served them on 5 December 2026: two filings from
+// before 2014, which have no -index-headers.html, and one from 2020, which
+// has both, to hold the two readers to the same answer.
+const page = (name) => readFileSync(new URL(`./fixtures/decks-pre2014/${name}`, import.meta.url), 'utf8');
+
+test('a 2010 13E-3 read from its index page: the target, and its four adviser exhibits', () => {
+  const h = parseIndexPage(page('sport-supply-2010-index.htm'));
+  assert.deepEqual(h.subjects, [{ name: 'SPORT SUPPLY GROUP, INC.', cik: '0000828747', sic: '5961', sicDescription: 'RETAIL-CATALOG & MAIL-ORDER HOUSES', state: 'DE' }]);
+  assert.deepEqual(h.documents.filter((d) => classifyExhibit(d.type) === 'adviser').map((d) => [d.type, d.file]), [
+    ['EX-99.(C)(2)', 'v180340_ex99-c2.htm'],
+    ['EX-99.(C)(3)', 'v180340_ex99-c3.htm'],
+    ['EX-99.(C)(4)', 'v180340_ex99-c4.htm'],
+    ['EX-99.(C)(5)', 'v180340_ex99-c5.htm'],
+  ]);
+  assert.equal(subjectOf(h, '0000828747').target.name, 'SPORT SUPPLY GROUP, INC.');
+});
+
+test('the page\'s run-together group members are not guessed at', () => {
+  assert.deepEqual(parseIndexPage(page('sport-supply-2010-index.htm')).groupMembers, []);
+});
+
+test('a 2011 13E-3 with no exhibit but its schedule: no deck, and the complete submission file is not a document', () => {
+  const h = parseIndexPage(page('china-fire-2011-index.htm'));
+  assert.equal(h.subjects[0].cik, '0001271940');
+  assert.equal(h.documents.filter((d) => d.type !== 'GRAPHIC').map((d) => d.type).join(), 'SC 13E3');
+  assert.ok(!h.documents.some((d) => /\.txt$/.test(d.file)));
+  assert.equal(h.documents.filter((d) => classifyExhibit(d.type) === 'adviser').length, 0);
+});
+
+test('where EDGAR serves both, the index page and the submission header agree', () => {
+  const a = parseHeader(page('westell-2020-index-headers.html'));
+  const b = parseIndexPage(page('westell-2020-index.htm'));
+  const parties = (h) => ({ s: h.subjects, f: h.filers.map((p) => [p.name, p.cik]) });
+  const docs = (h) => h.documents.filter((d) => !/^(XML|JSON|ZIP|EX-101\.|GRAPHIC$)/.test(d.type)).map((d) => [d.type, d.file, d.isPdf, classifyExhibit(d.type)]).sort();
+  assert.deepEqual(parties(b), parties(a));
+  assert.deepEqual(docs(b), docs(a));
+  assert.ok(docs(a).some((d) => d[3] === 'adviser'));
+});
+
+// ── The form index ──────────────────────────────────────────────────────────
+
+const edgarIndex = (name) => readFileSync(new URL(`./fixtures/edgar-index/${name}`, import.meta.url), 'utf8');
+
+test('a quarterly form index: every row counted, the 13E-3 rows kept with their dates', () => {
+  const { rows, filings } = parseFormIndex(edgarIndex('2012-QTR1-form-excerpt.idx'));
+  assert.equal(rows, 10);
+  assert.equal(filings.length, 8);
+  const befut = filings.find((f) => f.accession === '0001144204-12-011159');
+  assert.deepEqual(befut, { form: 'SC 13E3', cik: '0001328888', filed: '2012-02-27', accession: '0001144204-12-011159', fallbackName: 'BEFUT International Co., Ltd.' });
+  assert.ok(!filings.some((f) => /13G|13D/.test(f.form)));
+});
+
+test('a daily form index, dated 20121005, reads the same way', () => {
+  const { rows, filings } = parseFormIndex(edgarIndex('2012-10-05-daily-excerpt.idx'));
+  assert.equal(rows, 11);
+  assert.deepEqual(filings.map((f) => f.form), ['SC 13E3', 'SC 13E3/A', 'SC 13E3/A', 'SC 13E3/A', 'SC 13E3/A', 'SC 13E3/A', 'SC 13E3/A']);
+  assert.ok(filings.every((f) => f.filed === '2012-10-05'));
+  assert.equal(filings.find((f) => f.fallbackName === 'Venoco, Inc.').cik, '0001313024');
+});
+
+test('the 2012 Q4 index EDGAR served on 5 December 2026 lists nothing, which is not the same as no deals', () => {
+  const got = parseFormIndex(edgarIndex('2012-QTR4-form.idx'));
+  assert.deepEqual(got, { rows: 0, filings: [] });
+  assert.deepEqual(parseFormIndex(null), { rows: 0, filings: [] });
+});
+
+test('a quarter is taken from the quarterly index, else the daily ones, and a closed empty quarter is refused', () => {
+  const at = (o) => indexOutcome({ year: 2012, quarter: 4, today: '2026-12-05', ...o });
+  assert.equal(at({ quarterlyRows: 712_000 }), 'quarterly');
+  assert.equal(at({ quarterlyRows: 0 }), 'read-daily');
+  assert.equal(at({ quarterlyRows: 0, dailyRows: 640_000 }), 'daily');
+  assert.equal(at({ quarterlyRows: 0, dailyRows: 0 }), 'refuse');
+  // The last day of a quarter is still inside it; the first day after is not.
+  assert.equal(indexOutcome({ year: 2026, quarter: 4, quarterlyRows: 0, dailyRows: 0, today: '2026-12-31' }), 'open-and-empty');
+  assert.equal(indexOutcome({ year: 2026, quarter: 4, quarterlyRows: 0, dailyRows: 0, today: '2027-01-01' }), 'refuse');
+  assert.equal(indexOutcome({ year: 2027, quarter: 1, quarterlyRows: 0, dailyRows: 0, today: '2027-01-01' }), 'open-and-empty');
+  assert.equal(indexOutcome({ year: 2026, quarter: 3, quarterlyRows: 0, dailyRows: 0, today: '2026-10-01' }), 'refuse');
+});
+
+test('one statement filed jointly is one filing, read once, under every CIK it was listed with', () => {
+  const daily = parseFormIndex(edgarIndex('2012-10-05-daily-excerpt.idx')).filings;
+  const quarterly = parseFormIndex(edgarIndex('2012-QTR1-form-excerpt.idx')).filings;
+  const daily1 = uniqueFilings(daily);
+  assert.equal(daily1.length, 6);
+  assert.deepEqual(daily1.find((f) => f.accession === '0001213900-12-005532').ciks, ['0001554959', '0001495898']);
+  const q = uniqueFilings(quarterly);
+  assert.equal(q.length, 7);
+  assert.deepEqual(q.find((f) => f.accession === '0001104659-12-002032').ciks, ['0001472353', '0001405658']);
+  // A filing carried over from a failed run keeps its CIKs and gains none twice.
+  assert.deepEqual(uniqueFilings([{ ...daily1[2] }, ...daily]).find((f) => f.accession === '0001213900-12-005532').ciks, ['0001554959', '0001495898']);
+});
+
+test('the subject is the same whichever of its rows the filing was found under', () => {
+  const header = { subjects: [{ name: 'E-HOUSE (CHINA) HOLDINGS LTD', cik: '0001405658', sic: null, sicDescription: null, state: null }, { name: 'China Real Estate Information Corp', cik: '0001472353', sic: null, sicDescription: null, state: null }], filers: [] };
+  assert.equal(subjectOf(header, ['0001472353', '0001405658']).target.cik, '0001472353');
+  assert.equal(subjectOf(header, '0001405658').target.cik, '0001405658');
+  // No subject block: the first CIK listed stands, as a single one did.
+  assert.equal(subjectOf({ subjects: [], filers: [] }, ['0001554959', '0001495898'], 'Lucose Corp').target.cik, '0001554959');
+  assert.equal(subjectOf({ subjects: [], filers: [] }, '0001554959', 'Lucose Corp').target.cik, '0001554959');
 });
 
 console.log(`${passed} passed`);
