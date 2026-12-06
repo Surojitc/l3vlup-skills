@@ -45,6 +45,7 @@ export const SUITES = [
   'classify-vertical',
   'workday-paginate',
   'workday-detail',
+  'host-throttle',
   'deadline-ledger',
   'oracle-paginate',
   'talnet',

@@ -344,8 +344,10 @@ eq('complete read: 30 s per page, two retries after 5 s then 15 s',
     { firm: { firm: 'KeywordPartial' }, status: 'partial', why: 'failures' },
     { firm: { firm: 'Ceiling' }, status: 'partial', why: 'ceiling', walk: walk('complete') },
   ];
-  eq('carried: failed boards, and complete reads that stopped part way; nothing else',
-     firmsToCarry(checks), ['Failed', 'Stopped', 'Capped', 'Replayed']);
+  eq('carried: failed boards, complete reads that stopped part way, and keyword walks a failed search left partial; nothing else',
+     firmsToCarry(checks), ['Failed', 'Stopped', 'Capped', 'Replayed', 'KeywordPartial']);
+  eq('a keyword walk our own budget or ceiling ended is not carried: the board answered every request',
+     firmsToCarry([{ firm: { firm: 'KwBudget' }, status: 'partial', why: 'budget' }, { firm: { firm: 'KwCeiling' }, status: 'partial', why: 'ceiling' }]), []);
   eq('readWasIncomplete needs a complete-board walk', [readWasIncomplete(undefined), readWasIncomplete({ verdict: 'failures' })], [false, false]);
 }
 
