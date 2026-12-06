@@ -25,6 +25,8 @@ from __future__ import annotations
 import csv
 import io
 import json
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -97,15 +99,58 @@ def match_tax(name: str, table: dict[str, float]) -> tuple[float | None, str | N
     return hits[0] if len(hits) == 1 else (None, None)
 
 
-def get(url: str, *, retries: int = 3) -> bytes:
+#: Answers worth asking again. 404 is here on evidence, not by habit: from 20
+#: to 22 November 2026 the IMF Datamapper answered 404 for NGDP_RPCH, an
+#: indicator it has always served, and then 429; the economic backdrop missed
+#: three days. Anything else (401, 403, 410, 451, a malformed request) is final.
+TRANSIENT = {404, 408, 425, 429, 500, 502, 503, 504}
+
+
+def _wait(attempt: int, retry_after: str | None) -> float:
+    """Seconds before the next attempt: the server's Retry-After if it gave
+    one in seconds (capped at two minutes), else 5, 10, 20, ... up to 60."""
+    if retry_after and retry_after.strip().isdigit():
+        return min(120.0, float(retry_after.strip()))
+    return float(min(60, 5 * 2 ** attempt))
+
+
+#: Seconds this whole run may spend waiting between attempts, across every
+#: URL. The script runs inside the tracker's collection job (a 45-minute
+#: limit), so a source answering 429 with a long Retry-After on every request
+#: must cost the economic backdrop, never the job: six URLs each waiting out
+#: three two-minute pauses would be 36 minutes and cancel the day's tracker.
+WAIT_BUDGET = 180.0
+_waited = [0.0]
+
+
+def get(url: str, *, retries: int = 4, sleep=time.sleep) -> bytes:
+    """GET with a pause between attempts. The old loop asked three times
+    back to back, so a source that was briefly unwell (or asking us to slow
+    down, with a 429) had the whole budget spent on it inside a second.
+    Once WAIT_BUDGET is spent, a failure is final at once."""
     last = None
     for attempt in range(retries):
+        retry_after = None
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
                 return r.read()
-        except Exception as e:
+        except urllib.error.HTTPError as e:
+            last = e
+            print(f"  attempt {attempt + 1}: HTTP {e.code}")
+            if e.code not in TRANSIENT:
+                break
+            retry_after = e.headers.get("Retry-After") if e.headers else None
+        except Exception as e:  # network: reset, timeout, DNS
             last = e
             print(f"  attempt {attempt + 1}: {type(e).__name__}: {e}")
+        if attempt < retries - 1:
+            left = WAIT_BUDGET - _waited[0]
+            if left <= 0:
+                print("  the run's waiting budget is spent; not asking again")
+                break
+            pause = min(_wait(attempt, retry_after), left)
+            _waited[0] += pause
+            sleep(pause)
     raise RuntimeError(f"{url} failed: {last}")
 
 
