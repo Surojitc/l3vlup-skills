@@ -94,6 +94,9 @@ export const CONTRACTS = {
       // Which Workday shards refused, and when each Workday board was last
       // read in full: the next run's cool-off and rotation (lib/workday-plan.mjs).
       // Bookkeeping, rendered nowhere.
+      // Why a day has no board-check file, read from the Actions record
+      // (lib/gap-evidence.mjs). Written only when a new gap is explained.
+      { path: 'data/board-check-gaps.json', freshness: { cadence: 'manual' }, label: 'the board-check gap evidence', shapeOnly: true, optional: true },
       { path: 'data/workday-shards.json', freshness: { cadence: 'daily', from: 'updatedAt' }, label: 'the Workday shard record', shapeOnly: true, optional: true },
       // Employer descriptions, published only under an employer's written
       // permission (lib/sources/description-permissions.json). The index is

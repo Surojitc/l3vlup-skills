@@ -128,8 +128,8 @@ eq('a null row is skipped', retainRoles([null, role()], ['Nomura'], TODAY).lengt
   const legacy = role({ lastConfirmedAt: '2026-08-31' });
   eq('a legacy row takes the previous run\'s time when that run saw it',
      retainRoles([legacy], ['Nomura'], TODAY, { fallbackVerifiedAt: STAMP })[0].lastVerifiedAt, STAMP);
-  eq('  …and only the day when it was seen earlier than that run',
-     retainRoles([role({ lastConfirmedAt: '2026-08-28' })], ['Nomura'], TODAY, { fallbackVerifiedAt: STAMP })[0].lastVerifiedAt, '2026-08-28');
+  eq('  …and the start of the day when it was seen earlier than that run (never fresher than it can be)',
+     retainRoles([role({ lastConfirmedAt: '2026-08-28' })], ['Nomura'], TODAY, { fallbackVerifiedAt: STAMP })[0].lastVerifiedAt, '2026-08-28T00:00:00.000Z');
 
   // Leaving the open list: unverified, never closed.
   const expired = [];
@@ -141,8 +141,8 @@ eq('a null row is skipped', retainRoles([null, role()], ['Nomura'], TODAY).lengt
   );
   eq('an unconfirmed role past the window, or past its own closing date, leaves the open list', out.map((r) => r.id), ['fresh']);
   eq('  …and each is named with why, as unverified, with its lastVerifiedAt',
-     expired.map((e) => [e.id, e.why, e.lastVerifiedAt]),
-     [['old', 'unverified for 22 days', '2026-08-10T07:00:00.000Z'], ['past', 'its closing date 2026-08-30 has passed', '2026-08-31']]);
+     expired.map((e) => [e.id, e.why, e.lastVerifiedAt]),  // slug travels too, for the archive's `expired`
+     [['old', 'unverified for 22 days', '2026-08-10T07:00:00.000Z'], ['past', 'its closing date 2026-08-30 has passed', '2026-08-31T00:00:00.000Z']]);
   eq('  …and nothing in the record calls it closed', JSON.stringify(expired).includes('closed'), false);
 
   const v = verificationSummary([seen, carried, again, role({ verification: 'unconfirmed', lastConfirmedAt: '2026-08-20' })], TODAY);

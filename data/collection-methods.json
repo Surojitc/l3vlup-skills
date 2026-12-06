@@ -111,6 +111,11 @@
       "method": "2026-11-27g",
       "note": "Workday: one refusal ends a shard for the run; a cross-run cool-off (data/workday-shards.json) and, for a week after a refusal, a third of a shard's boards a run. A board not asked is failed with deferred and its roles carried. A board that is read yields the same roles; rows carry verification and lastVerifiedAt; unconfirmed rows leave after 14 days (was 7). Cloudflare challenge on shared shards from 2 Dec 2026.",
       "recorded": "2026-12-06"
+    },
+    "80f3bf2df60569f0": {
+      "method": "2026-11-27g",
+      "note": "Archive marks a role that left the open list unverified as verification: expired; a legacy row's lastVerifiedAt is the start of its last confirmed day. Collection unchanged.",
+      "recorded": "2026-12-06"
     }
   }
 }
