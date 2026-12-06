@@ -5,8 +5,9 @@
  *   node scripts/__tests__/board-check-health.test.mjs
  *
  * Pure: lib/board-check-health.mjs over invented days, then over the real
- * history on file, where the one collapse (14 November 2026) must be the only
- * day the coverage rule flags and every gap must be acknowledged.
+ * history on file, where the two collapses (14 November and 2 December 2026)
+ * must be the only days the coverage rule flags and every gap must be
+ * acknowledged.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { KNOWN_GAPS, STALE_HOURS, boardCheckHealth, coverageVerdict, healthSummary, median } from '../../lib/board-check-health.mjs';
@@ -70,7 +71,11 @@ eq('--through rubbish is refused', resolveThrough('soon'), null);
     const v = coverageVerdict(days.slice(0, i));
     if (v?.flagged) flagged.push(v.date);
   }
-  eq('over the real history the coverage rule flags 14 November 2026 and nothing else', flagged, ['2026-11-14']);
+  // 2 December 2026 is the second real collapse: run 46802133637 (03:22Z, the
+  // first run after the 1 Dec gap) read 150 boards completely, 53 partially and
+  // 49 not at all, against 246 the run before. It published; the rule is right
+  // to flag it, and the record says so rather than the threshold moving.
+  eq('over the real history the coverage rule flags 14 November and 2 December 2026 and nothing else', flagged, ['2026-11-14', '2026-12-02']);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
