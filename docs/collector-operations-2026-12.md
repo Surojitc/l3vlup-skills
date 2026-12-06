@@ -126,6 +126,7 @@ single requests.
 | 47063344073, 47362880656, 47538745996, 47579549389 | 3 Dec 08:04, 4 Dec 15:15, 5 Dec 15:52, 5 Dec 22:55 | none | failed in the collector suites before reading a board; no Workday evidence |
 | 47617760867 | 6 Dec 06:25 | 160 / 63 / 29 (the day file on main) | wd1 1/25/15, wd3 0/13/8, wd5 2/18/4, wd103 0/3/1; wd108, wd501, wd10, wd12 all ok |
 | 47644813745 | 6 Dec 11:40 | 158 / 12 / 82 | wd1 21 requests / 15 refused, wd3 43/16, wd5 40/19, wd103 23/17, each given up; wd501 33/3 |
+| 47682834765 | 6 Dec 18:03 (cool-off and rotation) | 155 / 6 / 91, of which 61 deferred | wd1, wd3, wd103 1 request each, challenged on the first; wd5 5 requests, 4 answered; wd501 9/9, wd108 58/58, wd12 111/111, wd10 9/9. Collect job 9 minutes (24 at 11:40) |
 
 1. **It is Cloudflare, and it is a challenge.** A refused request carries
    `server: cloudflare`, `cf-mitigated: challenge`, an HTML interstitial
@@ -149,11 +150,17 @@ single requests.
    (each shard waited 210 to 235 s on 6 Dec and was refused again).
 4. **No time-of-day pattern.** Runs at 03:22, 06:25 and 11:40 UTC were
    all refused; the four runs between them did not reach the collection.
-5. **Unknown until the next runs.** Whether the first request of a run
-   from a fresh runner is ever challenged. From 7 December 2026 every run
-   logs, per shard, its first answer, the request number and time of its
-   first refusal, and whether the refusal was a challenge, so this is
-   read off the log rather than inferred.
+5. **First request refused, from a runner too (run 47682834765, 6 Dec
+   18:03, the first with per-shard evidence).** wd1, wd3 and wd103 each
+   answered their very first request with the challenge (one request each,
+   then not asked again); wd5 answered 4 and challenged the 5th; wd501
+   answered 9 of 9, and wd108, wd10 and wd12 every request. So the
+   challenge is now an address or reputation decision about the client, not
+   a volume threshold: asking less keeps the cost to one request a shard,
+   but does not get the shard read. Coverage on those shards will come back
+   only if Workday or Cloudflare lets this kind of client through again, or
+   from an address and arrangement the owner decides on (see "Considered
+   and not done").
 
 The agent requests above were five pairs of single requests. The
 restricted-hosts list (`lib/restricted-hosts.mjs`) marks Workday hosts
