@@ -10,7 +10,7 @@
  * run within a bounded wait, leaves other hosts and other errors alone, and
  * that a board refused for a while is still read in full.
  */
-import { HttpError, WORKDAY_THROTTLE, createHostLimiter, retryAfterMs, workdayShard } from '../../lib/host-throttle.mjs';
+import { HttpError, POLITE_THROTTLE, WORKDAY_THROTTLE, createHostLimiter, isChallenge, retryAfterMs, serverOf, workdayShard } from '../../lib/host-throttle.mjs';
 import { paginateWorkday } from '../sync-ats.mjs';
 import { checkVerdict, firmsToCarry, newRequestStats } from '../../lib/board-checks.mjs';
 
@@ -66,8 +66,8 @@ eq('a Workday host keys on its shard', [workdayShard('intel.wd1.myworkdayjobs.co
     return 'ok';
   });
   await Promise.all(Array.from({ length: 8 }, job));
-  eq(`never more than ${WORKDAY_THROTTLE.concurrency} requests in flight to one shard`, peak <= WORKDAY_THROTTLE.concurrency, true);
-  eq(`each start at least ${WORKDAY_THROTTLE.minIntervalMs}ms after the last`, starts.slice(1).every((s, i) => s - starts[i] >= WORKDAY_THROTTLE.minIntervalMs), true);
+  eq(`never more than ${POLITE_THROTTLE.concurrency} requests in flight to one shard`, peak <= POLITE_THROTTLE.concurrency, true);
+  eq(`each start at least ${POLITE_THROTTLE.minIntervalMs}ms after the last`, starts.slice(1).every((s, i) => s - starts[i] >= POLITE_THROTTLE.minIntervalMs), true);
 }
 
 // ── a 429 pauses the shard, honours Retry-After, and the request succeeds ──
@@ -96,7 +96,7 @@ eq('a Workday host keys on its shard', [workdayShard('intel.wd1.myworkdayjobs.co
   let n3 = 0;
   const s3 = c3.t;
   await L3.run('wd1', async () => { n3 += 1; if (n3 === 1) throw new HttpError(429, 3_600_000); });
-  eq(`a Retry-After of an hour waits at most ${WORKDAY_THROTTLE.maxWaitMs / 1000}s`, c3.t - s3 <= WORKDAY_THROTTLE.maxWaitMs + 1, true);
+  eq(`a Retry-After of an hour waits at most ${POLITE_THROTTLE.maxWaitMs / 1000}s`, c3.t - s3 <= POLITE_THROTTLE.maxWaitMs + 1, true);
 }
 
 // ── a shard that keeps refusing is given up on, within a bounded wait ────
@@ -110,9 +110,9 @@ eq('a Workday host keys on its shard', [workdayShard('intel.wd1.myworkdayjobs.co
     try { await L.run('wd3', async () => { calls += 1; throw new HttpError(429, null); }); results.push('ok'); } catch (e) { results.push(e.circuitOpen ? 'open' : String(e.status)); }
   }
   eq('every read of a refusing shard fails', results.every((r) => r !== 'ok'), true);
-  eq(`it is asked at most ${WORKDAY_THROTTLE.openAfter} times, then not again this run`, calls, WORKDAY_THROTTLE.openAfter);
+  eq(`it is asked at most ${POLITE_THROTTLE.openAfter} times, then not again this run`, calls, POLITE_THROTTLE.openAfter);
   eq('the reads after it gives up fail at once', results.slice(-10).every((r) => r === 'open'), true);
-  eq(`and the whole shard costs the run at most ${WORKDAY_THROTTLE.budgetMs / 60000} minutes`, c.t - start <= WORKDAY_THROTTLE.budgetMs, true);
+  eq(`and the whole shard costs the run at most ${POLITE_THROTTLE.budgetMs / 60000} minutes`, c.t - start <= POLITE_THROTTLE.budgetMs, true);
   eq('the state says so', L.state('wd3').open, true);
   // Other hosts are their own.
   eq('another shard is still asked', await L.run('wd5', async () => 'fine'), 'fine');
@@ -166,6 +166,58 @@ eq('a Workday host keys on its shard', [workdayShard('intel.wd1.myworkdayjobs.co
   const v2 = checkVerdict({ settled: 'fulfilled', stats: stats2 });
   eq('a keyword walk some of whose searches were refused is partial', [v2.status, v2.why], ['partial', 'failures']);
   eq('...and its published roles are carried, never read as closed', firmsToCarry([{ firm: { firm: 'Wells Fargo' }, status: v2.status, why: v2.why }]), ['Wells Fargo']);
+}
+
+// ── Workday from 6 December 2026: a Cloudflare challenge, not a rate limit ─
+{
+  // The headers Cloudflare sent on 6 December 2026 to wd1, wd3, wd5 and wd103.
+  const challenged = new Headers({ server: 'cloudflare', 'cf-mitigated': 'challenge', 'content-type': 'text/html; charset=UTF-8' });
+  const workday = new Headers({ server: 'WebServer', 'content-type': 'application/json' });
+  eq('a Cloudflare managed challenge is recognised as one', [isChallenge(challenged), isChallenge(workday), isChallenge({ 'cf-mitigated': 'Challenge' }), isChallenge(null)], [true, false, true, false]);
+  eq('and what served it is kept for the log', [serverOf(challenged), serverOf(workday), serverOf(null)], ['cloudflare', 'WebServer', null]);
+  eq('the Workday policy asks once and never again in the run', [WORKDAY_THROTTLE.retries, WORKDAY_THROTTLE.openAfter], [0, 1]);
+  eq('...and keeps the polite spacing and concurrency', [WORKDAY_THROTTLE.concurrency, WORKDAY_THROTTLE.minIntervalMs], [POLITE_THROTTLE.concurrency, POLITE_THROTTLE.minIntervalMs]);
+
+  const c = clock();
+  const L = createHostLimiter({ ...WORKDAY_THROTTLE, now: c.now, sleep: c.sleep });
+  let calls = 0;
+  const t0 = c.t;
+  const outcomes = [];
+  // Three answers, then the challenge, then whatever else the run wanted.
+  for (let i = 0; i < 12; i += 1) {
+    try {
+      await L.run('wd1', async () => {
+        calls += 1;
+        if (calls >= 4) throw new HttpError(429, null, { challenge: true, server: 'cloudflare' });
+        return 'page';
+      });
+      outcomes.push('ok');
+    } catch (e) {
+      outcomes.push(e.circuitOpen ? 'open' : String(e.status));
+    }
+  }
+  eq('the first refusal ends the shard for the run: one refused request, never a second', [calls, outcomes.slice(3, 5)], [4, ['open', 'open']]);
+  eq('...without waiting at all', c.t - t0 <= 3 * WORKDAY_THROTTLE.minIntervalMs + 1, true);
+  const st = L.state('wd1');
+  eq('the shard\'s record: answered first, refused at request 4, by a cloudflare challenge',
+     [st.firstOutcome, st.answered, st.throttled, st.challenged, st.firstRefusalAt, st.server, st.open], ['ok', 3, 1, 1, 4, 'cloudflare', true]);
+
+  // Refused on sight: the evidence for an address-based decision.
+  const L2 = createHostLimiter({ ...WORKDAY_THROTTLE, now: c.now, sleep: c.sleep });
+  try { await L2.run('wd3', async () => { throw new HttpError(429, null, { challenge: true, server: 'cloudflare' }); }); } catch { /* expected */ }
+  eq('a shard refused on its first request says so', [L2.state('wd3').firstOutcome, L2.state('wd3').firstRefusalAt], ['challenge', 1]);
+  eq('...and another shard is still asked', await L2.run('wd108', async () => 'fine'), 'fine');
+
+  // Through the keyword walk: the per-page retry does not sit out a pause
+  // for a shard that will not be asked again.
+  const L3 = createHostLimiter({ ...WORKDAY_THROTTLE, now: c.now, sleep: c.sleep });
+  const stats = newRequestStats();
+  let asked = 0;
+  const t1 = c.t;
+  await paginateWorkday(() => L3.run('wd5', async () => { asked += 1; throw new HttpError(429, null, { challenge: true }); }), { queries: ['spring', 'intern', 'graduate'], stats, retry: { sleep: c.sleep } });
+  eq('a refusing shard costs a whole keyword walk one request', asked, 1);
+  eq('...and no retry pause', c.t - t1, 0);
+  eq('...and the board fails, so its roles are carried', checkVerdict({ settled: 'fulfilled', stats }).status, 'failed');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

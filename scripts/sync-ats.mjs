@@ -34,7 +34,7 @@ import { avatureSearchUrl, parseAvatureSearch, isAvatureEmptyShell, AVATURE_PAGE
 import { successFactorsSearchUrl, parseSuccessFactorsSearch, isSuccessFactorsEmptyShell, SUCCESSFACTORS_PAGE } from '../lib/successfactors.mjs';
 import { eightfoldToJob, eightfoldUrl, paginateEightfold } from '../lib/eightfold.mjs';
 import { parseJaneStreetFeed } from '../lib/janestreet.mjs';
-import { RETENTION_DAYS, retainRoles } from '../lib/role-retention.mjs';
+import { RETENTION_DAYS, markVerified, retainRoles, verificationSummary } from '../lib/role-retention.mjs';
 import { normaliseRoleText } from '../lib/text-normalise.mjs';
 import { serialiseRegistry, updateRegistry } from '../lib/slug-registry.mjs';
 import { isNonRoleTitle, screenRoles } from '../lib/role-screen.mjs';
@@ -49,7 +49,7 @@ import {
   namesNonTargetFunction,
 } from '../lib/seniority.mjs';
 import { COMPLETE_TIMEOUT_MS, walkCompleteBoard, withRetry } from '../lib/complete-board.mjs';
-import { HttpError, createHostLimiter, retryAfterMs, workdayShard } from '../lib/host-throttle.mjs';
+import { HttpError, WORKDAY_THROTTLE, createHostLimiter, isChallenge, retryAfterMs, serverOf, workdayShard } from '../lib/host-throttle.mjs';
 import {
   boardRecord,
   buildCheckFile,
@@ -78,6 +78,7 @@ import { recruiteeToJobs, recruiteeUrl } from '../lib/recruitee.mjs';
 import { pinpointToJobs, pinpointUrl } from '../lib/pinpoint.mjs';
 import { workableToJobs, workableUrl } from '../lib/workable.mjs';
 import { employerListings } from '../lib/employer-listings.mjs';
+import { STATE_PATH as WORKDAY_STATE_PATH, emptyState, normaliseState, planLines, planWorkday, shardOf, updateState, workdayHost } from '../lib/workday-plan.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -96,6 +97,7 @@ const LEDGER = join(ROOT, 'data/deadlines.learned.json');
 const SLUGS = join(ROOT, 'data/tracker-slugs.json');
 const ARCHIVE = join(ROOT, 'data/tracker-archive.json');
 const EMPLOYER_LISTINGS = join(ROOT, 'data/opportunities.employer.json');
+const WORKDAY_STATE = join(ROOT, WORKDAY_STATE_PATH);
 const TAXONOMY = join(ROOT, 'data/taxonomy.json');
 const TIMEOUT_MS = 12000;
 
@@ -1331,18 +1333,27 @@ async function getJson(url, init, timeoutMs = TIMEOUT_MS) {
   // The status and the Retry-After travel with the error, so a host limiter
   // (lib/host-throttle.mjs) can tell "slow down" from "this request is wrong".
   // The message is the bare status, as it always was.
-  if (!res.ok) throw new HttpError(res.status, retryAfterMs(res.headers.get('retry-after')));
+  // Whether the refusal is a bot-management challenge (Cloudflare's
+  // `cf-mitigated: challenge`) and what served it travel too: the log's
+  // evidence for an access decision against a rate limit.
+  if (!res.ok) {
+    throw new HttpError(res.status, retryAfterMs(res.headers.get('retry-after')), {
+      challenge: isChallenge(res.headers),
+      server: serverOf(res.headers),
+    });
+  }
   return res.json();
 }
 
 /**
  * Every Workday request in the run, the board walks and the detail pass alike,
  * goes through one limiter per Workday shard (wd1, wd3, wd5...): a few at a
- * time, spaced, Retry-After honoured, a shard that keeps refusing given up on
- * for the run. From 2 December 2026 Workday answered 429 to most of every run
- * on its shared shards; see lib/host-throttle.mjs.
+ * time, spaced, and a shard that refuses once is not asked again this run
+ * (WORKDAY_THROTTLE). From 2 December 2026 the shared shards answer a
+ * Cloudflare challenge; see lib/host-throttle.mjs, and lib/workday-plan.mjs
+ * for which shards and boards a run asks at all.
  */
-const WORKDAY_LIMITER = createHostLimiter();
+const WORKDAY_LIMITER = createHostLimiter(WORKDAY_THROTTLE);
 
 async function fetchGreenhouse(f) {
   // content=true costs a larger payload and buys the posting body, which is
@@ -1992,7 +2003,12 @@ export function stampFirstSeen(rows, archived) {
  */
 export function updateArchive(previous, records, slugs, day) {
   const roles = { ...previous };
-  const KEEP = ['id', 'firm', 'role', 'vertical', 'programmeType', 'tier', 'division', 'location', 'region', 'level', 'applicationUrl', 'recommendedPrepSlug'];
+  // `verification` and `lastVerifiedAt` too: a role that leaves the feed
+  // keeps the state it was last published in, so the site can tell one that
+  // left the board (verified, then gone) from one that stopped being
+  // verifiable (unconfirmed, then past its window), and never calls the
+  // second closed (lib/role-retention.mjs).
+  const KEEP = ['id', 'firm', 'role', 'vertical', 'programmeType', 'tier', 'division', 'location', 'region', 'level', 'applicationUrl', 'recommendedPrepSlug', 'verification', 'lastVerifiedAt'];
 
   for (const record of records) {
     const slug = slugs.get(String(record.id));
@@ -2094,8 +2110,33 @@ async function main() {
   const ENRICH_BUDGET_MS = 12 * 60 * 1000;
   const enrichStartedAt = Date.now();
   const outOfTime = () => Date.now() - enrichStartedAt > ENRICH_BUDGET_MS;
-  for (let i = 0; i < firms.length; i += POOL) {
-    const batch = firms.slice(i, i + POOL);
+  // ---------------------------------------------------------------------
+  // Which Workday boards this run asks at all (lib/workday-plan.mjs): a
+  // shard that refused recently is left alone for a cool-off, then read a
+  // third at a time, longest-unconfirmed first, until it has gone a week
+  // without refusing. A board not asked is recorded as such and its roles
+  // are carried, never closed.
+  // ---------------------------------------------------------------------
+  let workdayState = emptyState();
+  try {
+    workdayState = normaliseState(JSON.parse(await readFile(WORKDAY_STATE, 'utf8')));
+  } catch {
+    /* first run, or no record: every shard is read whole */
+  }
+  const workdayPlan = planWorkday(firms, workdayState, new Date(stamp));
+  console.log('workday plan:');
+  for (const line of planLines(workdayPlan)) console.log(`  ${line}`);
+  for (const f of firms) {
+    const d = workdayPlan.deferred.get(f.firm);
+    if (!d) continue;
+    const reason = d.deferred === 'cool-off'
+      ? `deferred: ${d.shard} cooling off after refusals until ${d.until}`
+      : `deferred: rotation, ${d.shard} is read a slice a run while it refuses`;
+    checks[f.firm] = { firm: f, status: 'failed', roles: [], reason, deferred: d.deferred };
+  }
+  const readNow = firms.filter((f) => !workdayPlan.deferred.has(f.firm));
+  for (let i = 0; i < readNow.length; i += POOL) {
+    const batch = readNow.slice(i, i + POOL);
     const batchStats = batch.map(() => newRequestStats());
     const results = await Promise.allSettled(
       batch.map(async (f, k) => {
@@ -2183,10 +2224,12 @@ async function main() {
   // per-firm delta report at the end needs to know which roles were dated.
   let previousRoles = [];
   let previousGeneratedAt;
+  let previousStamp;
   try {
     const prev = JSON.parse(await readFile(OUT, 'utf8'));
     previousRoles = prev.opportunities ?? [];
     previousGeneratedAt = typeof prev.generatedAt === 'string' ? prev.generatedAt.slice(0, 10) : undefined;
+    previousStamp = typeof prev.generatedAt === 'string' ? prev.generatedAt : undefined;
   } catch {
     /* first run — nothing to protect */
   }
@@ -2199,11 +2242,23 @@ async function main() {
   // How each Workday shard answered: requests, refusals, time waited, and
   // whether the run gave up on it. A shard given up on is a warning, so the
   // run's summary page names it; its boards' roles are carried, not closed.
+  // The first answer each shard gave, and after how many requests it first
+  // refused, are the evidence for an address-based refusal (refused on
+  // sight) against a volume-based one (refused after N); `challenge` says
+  // the refusal was Cloudflare's, not Workday's (lib/host-throttle.mjs).
   for (const key of WORKDAY_LIMITER.keys()) {
     const st = WORKDAY_LIMITER.state(key);
-    if (!st.throttled) continue;
-    const line = `${key}: ${st.requests} request(s), ${st.throttled} refused (429/503), waited ${Math.round(st.waitedMs / 1000)}s${st.open ? ', given up on for the rest of the run' : ''}`;
-    console.log(st.open ? `::warning title=Workday shard refusing::${line}` : `workday throttling: ${line}`);
+    const first = `first answer ${st.firstOutcome ?? 'none'}`;
+    if (!st.throttled) {
+      console.log(`workday shard ${key}: ${st.requests} request(s), all answered (${first})`);
+      continue;
+    }
+    const line =
+      `${key}: ${st.requests} request(s), ${st.answered} answered, ${st.throttled} refused (429/503` +
+      `${st.challenged ? `, ${st.challenged} a ${st.server ?? 'proxy'} challenge` : ''}); ${first}; ` +
+      `first refusal at request ${st.firstRefusalAt} after ${Math.round((st.firstRefusalAfterMs ?? 0) / 1000)}s` +
+      `${st.open ? '; not asked again this run' : ''}`;
+    console.log(`::warning title=Workday shard refusing::${line}`);
   }
 
   if (failedFirms.length) {
@@ -2211,9 +2266,12 @@ async function main() {
     for (const f of failedFirms) console.log(`  ${f.firm}: ${f.reason}`);
   }
 
-  // Everything collated above was seen on a board just now.
+  // Everything collated above was seen on a board just now. `verification`
+  // and `lastVerifiedAt` are what the site and the Weekly read to tell a row
+  // confirmed this run from one carried (lib/role-retention.mjs);
+  // `lastConfirmedAt` is the same day, kept for readers that predate them.
   const runDay = stamp.slice(0, 10);
-  for (const o of all) o.lastConfirmedAt = runDay;
+  for (const o of all) markVerified(o, stamp);
 
   // ---------------------------------------------------------------------
   // Carry forward the roles of boards that failed, and of complete reads that
@@ -2228,9 +2286,12 @@ async function main() {
   // A role collected this run is never carried as well.
   // ---------------------------------------------------------------------
   const carryFor = firmsToCarry(Object.values(checks));
+  const expiredUnverified = [];
   const retained = retainRoles(previousRoles, carryFor, runDay, {
     fallbackConfirmedAt: previousGeneratedAt,
+    fallbackVerifiedAt: previousStamp,
     collected: new Set(all.map((o) => String(o.id))),
+    expired: expiredUnverified,
   });
   if (retained.length) {
     all.push(...retained);
@@ -2239,9 +2300,19 @@ async function main() {
     const how = (f) => (checks[f]?.status === 'partial' ? ' (read stopped part way)' : '');
     console.log(
       `\ncarried forward ${retained.length} role(s) from boards not read in full, marked Unconfirmed ` +
-        `(dropped after ${RETENTION_DAYS} days): ` +
+        `(leave the open list after ${RETENTION_DAYS} days unverified): ` +
         Object.entries(byFirm).map(([f, n]) => `${f} ${n}${how(f)}`).join(', ')
     );
+  }
+
+  {
+    const v = verificationSummary(all, runDay);
+    console.log(
+      `verification: ${v.verified} role(s) verified this run, ${v.unconfirmed} carried unconfirmed` +
+        `${v.unconfirmed ? ` (days since last verified: ${Object.entries(v.ages).map(([k, n]) => `${k} ${n}`).join(', ')})` : ''}` +
+        `; ${expiredUnverified.length} left the open list unverified (past ${RETENTION_DAYS} days or their own closing date)`
+    );
+    for (const e of expiredUnverified.slice(0, 20)) console.log(`  unverified, not listed: ${e.firm}, ${String(e.role).slice(0, 70)} (${e.why}; last verified ${e.lastVerifiedAt})`);
   }
 
   // ---------------------------------------------------------------------
@@ -2256,7 +2327,8 @@ async function main() {
     const file = JSON.parse(await readFile(EMPLOYER_LISTINGS, 'utf8'));
     const taxonomy = JSON.parse(await readFile(TAXONOMY, 'utf8'));
     const { rows, skipped } = employerListings(file.listings, taxonomy, runDay, all);
-    for (const r of rows) r.lastConfirmedAt = runDay;
+    // The employer's own approved listing confirms it each run.
+    for (const r of rows) markVerified(r, stamp);
     all.push(...rows);
     if (rows.length || skipped.length) {
       console.log(`\nemployer listings: ${rows.length} published, ${skipped.length} left out`);
@@ -2636,6 +2708,7 @@ async function main() {
       reason: c.reason,
       screened: collected.screened + carried.screened,
       walk: c.walk,
+      deferred: c.deferred,
     });
   }
   // The method is read off the code that ran, not a constant someone had to
@@ -2669,7 +2742,27 @@ async function main() {
   const whys = {};
   for (const b of Object.values(boards)) if (b.why) whys[b.why] = (whys[b.why] ?? 0) + 1;
   const whyText = Object.keys(whys).length ? ` (${Object.entries(whys).map(([k, v]) => `${k} ${v}`).join(', ')})` : '';
-  console.log(`board checks: ${okN} ok, ${partialN} partial${whyText}, ${failedN} failed, method ${method} -> ${CHECKS}`);
+  const deferredN = Object.values(boards).filter((b) => b.deferred).length;
+  console.log(`board checks: ${okN} ok, ${partialN} partial${whyText}, ${failedN} failed${deferredN ? ` (${deferredN} of them deferred, not asked)` : ''}, method ${method} -> ${CHECKS}`);
+
+  // The Workday record for the next run (lib/workday-plan.mjs): which shards
+  // refused, and which boards were confirmed. Boards this run did not ask
+  // keep their old stamps.
+  {
+    const boardOutcomes = {};
+    for (const c of Object.values(checks)) {
+      if (c.firm?.ats !== 'workday' || c.deferred) continue;
+      boardOutcomes[c.firm.firm] = { shard: shardOf(workdayHost(c.firm)), status: c.status, why: c.why };
+    }
+    // Read again here, after the detail pass, which asks the same shards.
+    const shardsNow = Object.fromEntries(WORKDAY_LIMITER.keys().map((k) => [k, WORKDAY_LIMITER.state(k)]));
+    const nextState = updateState(workdayState, { shards: shardsNow, boards: boardOutcomes }, new Date(stamp));
+    await writeAtomic(WORKDAY_STATE, JSON.stringify(nextState, null, 1) + '\n');
+    const cooling = Object.entries(nextState.shards).filter(([, e]) => e.coolOffUntil && Date.parse(e.coolOffUntil) > Date.parse(stamp));
+    console.log(
+      `workday record: ${cooling.length ? cooling.map(([k, e]) => `${k} cools off until ${e.coolOffUntil} (${e.refusedRuns} refused run(s) in a row)`).join('; ') : 'no shard cooling off'} -> ${WORKDAY_STATE}`
+    );
+  }
 
   // ---------------------------------------------------------------------
   // Canonical URLs.
@@ -2772,7 +2865,8 @@ async function main() {
   const xpPublished = all.filter(isExperiencedRow).length;
   console.log(
     `\n${all.length - xpPublished} early-career roles and ${xpPublished} experienced ` +
-      `(${experiencedCollected} collected today) from ${ok}/${firms.length} boards (${failed} failed) → ${OUT}`
+      `(${experiencedCollected} collected today) from ${ok}/${firms.length} boards (${failed} failed) ` +
+      `[${workdayPlan.deferred.size} deferred, not asked] → ${OUT}`
   );
   console.log(
     `slug registry: ${Object.keys(slugRoles).length} records (${knownBefore} known, ${added} newly assigned) → ${SLUGS}`

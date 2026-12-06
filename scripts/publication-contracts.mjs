@@ -91,6 +91,10 @@ export const CONTRACTS = {
       // favourable of several reads of one day (see immutableProblems).
       { pattern: /^data\/board-checks\/\d{4}-\d{2}-\d{2}\.json$/, label: 'the day\'s board checks', immutable: true },
       { path: 'data/deadlines.learned.json', freshness: { cadence: 'daily', from: 'updatedAt' }, label: 'the deadline ledger', shapeOnly: true },
+      // Which Workday shards refused, and when each Workday board was last
+      // read in full: the next run's cool-off and rotation (lib/workday-plan.mjs).
+      // Bookkeeping, rendered nowhere.
+      { path: 'data/workday-shards.json', freshness: { cadence: 'daily', from: 'updatedAt' }, label: 'the Workday shard record', shapeOnly: true, optional: true },
       // Employer descriptions, published only under an employer's written
       // permission (lib/sources/description-permissions.json). The index is
       // written every run, empty while no permission exists; shards appear

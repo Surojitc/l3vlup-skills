@@ -1,0 +1,448 @@
+{
+ "v": 1,
+ "updatedAt": "2026-12-06T12:01:18.000Z",
+ "shards": {
+  "wd1.myworkdayjobs.com": {
+   "lastRefusedAt": "2026-12-06T12:01:18.000Z",
+   "refusedRuns": 1,
+   "lastRefusal": "429 (run 47644813745; challenge marker not yet logged)",
+   "lastRequests": 21,
+   "lastAnswered": 6,
+   "coolOffUntil": "2026-12-06T18:01:18.000Z"
+  },
+  "wd103.myworkdayjobs.com": {
+   "lastRefusedAt": "2026-12-06T12:01:18.000Z",
+   "refusedRuns": 1,
+   "lastRefusal": "429 (run 47644813745; challenge marker not yet logged)",
+   "lastRequests": 23,
+   "lastAnswered": 6,
+   "coolOffUntil": "2026-12-06T18:01:18.000Z"
+  },
+  "wd3.myworkdayjobs.com": {
+   "lastRefusedAt": "2026-12-06T12:01:18.000Z",
+   "refusedRuns": 1,
+   "lastRefusal": "429 (run 47644813745; challenge marker not yet logged)",
+   "lastRequests": 43,
+   "lastAnswered": 27,
+   "coolOffUntil": "2026-12-06T18:01:18.000Z"
+  },
+  "wd5.myworkdayjobs.com": {
+   "lastRefusedAt": "2026-12-06T12:01:18.000Z",
+   "refusedRuns": 1,
+   "lastRefusal": "429 (run 47644813745; challenge marker not yet logged)",
+   "lastRequests": 40,
+   "lastAnswered": 21,
+   "coolOffUntil": "2026-12-06T18:01:18.000Z"
+  },
+  "wd501.myworkdayjobs.com": {
+   "lastRefusedAt": "2026-12-06T12:01:18.000Z",
+   "refusedRuns": 1,
+   "lastRefusal": "429 (run 47644813745; challenge marker not yet logged)",
+   "lastRequests": 33,
+   "lastAnswered": 30,
+   "coolOffUntil": "2026-12-06T18:01:18.000Z"
+  }
+ },
+ "boards": {
+  "3i": {
+   "shard": "wd103.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Accenture": {
+   "shard": "wd103.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Acrisure": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "AIG": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "AIMCo": {
+   "shard": "wd10.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "Alantra": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "AllianceBernstein": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Allstate": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Ameriprise Financial": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Apollo Global Management": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Ardian": {
+   "shard": "wd103.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Ares Management": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Arrowstreet Capital": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "Assurant": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Aviva": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Bain Capital": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Baird": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Baldwin Group": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Barclays": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Barings": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Berkeley Research Group": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Blackstone": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Blue Owl": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Brookfield": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Cambridge Associates": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Capital Group": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Capital One": {
+   "shard": "wd12.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "Carlyle": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "CIBC": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "CNA Financial": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Compass Lexecon": {
+   "shard": "wd108.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "Corebridge Financial": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Cornerstone Research": {
+   "shard": "wd501.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "Dimensional": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "Everest": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "FactSet": {
+   "shard": "wd108.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "Fidelity Investments": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Frontier Economics": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "FTI Consulting": {
+   "shard": "wd108.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "G-Research": {
+   "shard": "wd103.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Globe Life": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Golub Capital": {
+   "shard": "wd501.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "Guardian Life": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Guggenheim Securities": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Guidehouse": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Hamilton Lane": {
+   "shard": "wd108.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "Harris Williams": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Houlihan Lokey": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "HUB International": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Huron Consulting Group": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "ICG": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "ING": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Intel": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Invesco": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Jackson Financial": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Julius Baer": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "LGT": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Lloyds Banking Group": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Lombard Odier": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "LSEG": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Manulife": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Mastercard": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Morningstar": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "MUFG": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Nasdaq": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "Nationwide": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Neuberger Berman": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "NN Group": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Northern Trust": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Northwestern Mutual": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "NVIDIA": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Oaktree Capital": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "OMERS": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Piper Sandler": {
+   "shard": "wd501.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "PJT Partners": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Prudential Financial": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Prudential plc": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "PSP Investments": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Raymond James": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Robeco": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "S&P Global": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Santander": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "SEI": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Sixth Street": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "State Street": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Sun Life": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "T. Rowe Price": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "TD Bank Group": {
+   "shard": "wd3.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "The Hartford": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "TIAA": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Transamerica": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Travelers": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Trinity Life Sciences": {
+   "shard": "wd108.myworkdayjobs.com",
+   "lastReadAt": "2026-12-06T06:25:40.576Z"
+  },
+  "U.S. Bank": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Unum": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "USAA": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Vanguard": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Visa": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Wellington Management": {
+   "shard": "wd5.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  },
+  "Wells Fargo": {
+   "shard": "wd1.myworkdayjobs.com",
+   "lastReadAt": "2026-11-30T19:40:49.014Z"
+  }
+ }
+}

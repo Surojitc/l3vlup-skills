@@ -5,7 +5,7 @@
  * residential address and refuses datacentre ranges, so Morgan Stanley, Nomura
  * and BlackRock collate perfectly by hand and have never survived a CI run.
  */
-import { RETENTION_DAYS, lastConfirmed, retainRoles } from '../../lib/role-retention.mjs';
+import { RETENTION_DAYS, lastConfirmed, markVerified, retainRoles, verificationSummary } from '../../lib/role-retention.mjs';
 
 let pass = 0, fail = 0;
 const eq = (name, got, want) => {
@@ -56,15 +56,17 @@ eq('a Set works as well as an array',
 }
 
 // --- the window -----------------------------------------------------------
+// Two weeks from December 2026 (it was one): a Cloudflare challenge in front
+// of Workday's shared shards can keep a board unread for days.
 eq('a role confirmed inside the window is kept',
    retainRoles([role({ lastConfirmedAt: '2026-08-26' })], ['Nomura'], TODAY).length, 1);
-eq('a role confirmed exactly at the limit is kept',
-   retainRoles([role({ lastConfirmedAt: '2026-08-25' })], ['Nomura'], TODAY).length, 1);
-eq('a role older than the window is dropped',
-   retainRoles([role({ lastConfirmedAt: '2026-08-24' })], ['Nomura'], TODAY).length, 0);
+eq('a role confirmed exactly at the limit is kept (14 days)',
+   retainRoles([role({ lastConfirmedAt: '2026-08-18' })], ['Nomura'], TODAY).length, 1);
+eq('a role older than the window is dropped (15 days)',
+   retainRoles([role({ lastConfirmedAt: '2026-08-17' })], ['Nomura'], TODAY).length, 0);
 eq('the window is configurable',
-   retainRoles([role({ lastConfirmedAt: '2026-08-24' })], ['Nomura'], TODAY, { retentionDays: 30 }).length, 1);
-eq('the default window is a week', RETENTION_DAYS, 7);
+   retainRoles([role({ lastConfirmedAt: '2026-08-17' })], ['Nomura'], TODAY, { retentionDays: 30 }).length, 1);
+eq('the default window is two weeks', RETENTION_DAYS, 14);
 
 // --- things not worth carrying --------------------------------------------
 eq('a role whose deadline has passed is not carried',
@@ -103,6 +105,49 @@ eq('a null row is skipped', retainRoles([null, role()], ['Nomura'], TODAY).lengt
      retainRoles([role({ id: 7, firm: 'X' })], ['X'], TODAY, { collected: ['7'] }).length, 0);
   eq('without collected, a failed board carries exactly as before',
      retainRoles([seen, unseen], ['JPMorgan Chase'], TODAY).length, 2);
+}
+
+// --- verified and unconfirmed: each row says which, and when ---------------
+{
+  const STAMP = '2026-08-31T06:41:02.000Z';
+  const seen = markVerified(role({ tags: ['Auto-sourced', 'Unconfirmed'], unconfirmedSince: '2026-08-29', unconfirmedDays: 2 }), STAMP);
+  eq('a row seen this run is verified, with the run\'s own time',
+     [seen.verification, seen.lastVerifiedAt, seen.lastConfirmedAt], ['verified', STAMP, '2026-08-31']);
+  eq('  …and loses every trace of having been carried',
+     [seen.tags, seen.unconfirmedSince, seen.unconfirmedDays], [['Auto-sourced'], undefined, undefined]);
+
+  const [carried] = retainRoles([seen], ['Nomura'], TODAY);
+  eq('a carried row is unconfirmed and keeps its own lastVerifiedAt',
+     [carried.verification, carried.lastVerifiedAt, carried.unconfirmedDays], ['unconfirmed', STAMP, 1]);
+  const [again] = retainRoles([carried], ['Nomura'], '2026-09-05');
+  eq('  …through every run it is carried, however many',
+     [again.verification, again.lastVerifiedAt, again.unconfirmedDays], ['unconfirmed', STAMP, 5]);
+
+  // Rows written before lastVerifiedAt existed: the previous file's
+  // generatedAt when it is the same day as the row's last sighting, else the day.
+  const legacy = role({ lastConfirmedAt: '2026-08-31' });
+  eq('a legacy row takes the previous run\'s time when that run saw it',
+     retainRoles([legacy], ['Nomura'], TODAY, { fallbackVerifiedAt: STAMP })[0].lastVerifiedAt, STAMP);
+  eq('  …and only the day when it was seen earlier than that run',
+     retainRoles([role({ lastConfirmedAt: '2026-08-28' })], ['Nomura'], TODAY, { fallbackVerifiedAt: STAMP })[0].lastVerifiedAt, '2026-08-28');
+
+  // Leaving the open list: unverified, never closed.
+  const expired = [];
+  const out = retainRoles(
+    [role({ id: 'old', lastConfirmedAt: '2026-08-10', lastVerifiedAt: '2026-08-10T07:00:00.000Z' }),
+     role({ id: 'past', closingDate: '2026-08-30' }),
+     role({ id: 'fresh' })],
+    ['Nomura'], TODAY, { expired },
+  );
+  eq('an unconfirmed role past the window, or past its own closing date, leaves the open list', out.map((r) => r.id), ['fresh']);
+  eq('  …and each is named with why, as unverified, with its lastVerifiedAt',
+     expired.map((e) => [e.id, e.why, e.lastVerifiedAt]),
+     [['old', 'unverified for 22 days', '2026-08-10T07:00:00.000Z'], ['past', 'its closing date 2026-08-30 has passed', '2026-08-31']]);
+  eq('  …and nothing in the record calls it closed', JSON.stringify(expired).includes('closed'), false);
+
+  const v = verificationSummary([seen, carried, again, role({ verification: 'unconfirmed', lastConfirmedAt: '2026-08-20' })], TODAY);
+  eq('the run\'s count: verified, unconfirmed and their ages',
+     [v.verified, v.unconfirmed, v.ages], [1, 3, { '0-2d': 2, '3-6d': 0, '7-13d': 1, '14d+': 0 }]);
 }
 
 console.log(`\n${pass}/${pass + fail} passed`);
