@@ -340,7 +340,12 @@ jobs:
           NUMBER: ${{ steps.pr.outputs.number }}
           REF: ${{ github.ref }}
           BRANCH: ${{ steps.contract.outputs.branch }}
-        run: echo "::notice::data pull request #$NUMBER was collected by $REF for review, on $BRANCH; it is a draft for a person and will not be merged automatically"
+        # A block scalar, not a plain one: in a plain scalar " #" opens a YAML
+        # comment, which cut this line at "request" and left the shell an
+        # unclosed quote, so every review run ended red after its pull
+        # request had opened.
+        run: |
+          echo "::notice::data pull request #$NUMBER was collected by $REF for review, on $BRANCH; it is a draft for a person and will not be merged automatically"
 
       # Three conditions, any one of which keeps a review pull request out:
       # the caller's ref, the contract's verdict, and, inside the step, the
@@ -371,8 +376,30 @@ jobs:
           # the repository has auto-merge switched off, which is why this is a
           # direct call rather than --auto. A failure here loses nothing: the
           # pull request stays open, validated, and mergeable by hand.
-          if ! gh pr merge "$number" --squash > "$RUNNER_TEMP/merge.txt" 2>&1; then
+          #
+          # A transient answer from GitHub is tried again, twice: on 25
+          # November 2026 one ("GraphQL: Something went wrong while executing
+          # your query", run 45652515730) left a validated day unpublished
+          # until a person merged it. Any other refusal (a draft, a conflict,
+          # a ruleset) is final and not repeated. A merge whose answer was
+          # lost is recognised from the pull request's state and never made
+          # twice.
+          merged=false
+          for attempt in 1 2 3; do
+            if gh pr merge "$number" --squash > "$RUNNER_TEMP/merge.txt" 2>&1; then merged=true; break; fi
             cat "$RUNNER_TEMP/merge.txt"
+            if ! grep -qiE 'something went wrong|HTTP 5[0-9][0-9]|timed? ?out|connection reset|unexpected EOF|bad gateway|service unavailable' "$RUNNER_TEMP/merge.txt"; then break; fi
+            if [ "$(gh pr view "$number" --json state --jq .state 2>/dev/null || true)" = MERGED ]; then
+              echo "the answer was lost, but #$number is merged"
+              merged=true
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::merging #$number met a transient error (attempt $attempt of 3); trying again"
+              sleep $((attempt * ${MERGE_RETRY_SECONDS:-20}))
+            fi
+          done
+          if [ "$merged" != true ]; then
             echo "::error::data pull request #$number is open and passed every check but could not be merged. Merge it by hand, or re-run once the cause is fixed."
             exit 1
           fi
