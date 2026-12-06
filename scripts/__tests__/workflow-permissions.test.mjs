@@ -155,6 +155,7 @@ const allJobs = workflows.flatMap((w) => w.jobs.map((j) => `${w.file}:${j.name}`
 eq('every job is found, and none has been renamed out from under this test', allJobs.sort(), [
   'build-samples.yml:board-checks',
   'build-samples.yml:collect',
+  'build-samples.yml:due',
   'build-samples.yml:health',
   'build-samples.yml:notify',
   'build-samples.yml:publish',
@@ -526,7 +527,7 @@ for (const file of ['build-samples.yml', 'collect.yml']) {
   // build-samples publishes in the same run, so its health job waits for
   // that job too. collect.yml does not publish yet; it gains the second
   // dependency in PR C, when it has something to wait for.
-  check(`${file}:health runs after everything else in its workflow`, /needs: \[collect(, publish)?\]/.test(text));
+  check(`${file}:health runs after everything else in its workflow`, /needs: \[(due, )?collect(, publish)?\]/.test(text));
   check(`${file}:health runs even when publication did not`, /if: always\(\)/.test(text));
   check(`${file}:health fails the run on a stale required source`, /BLOCKING[\s\S]*?= "true"[\s\S]*?exit 1/.test(health.scripts.join('\n')));
   check(`${file}:health publishes nothing and merges nothing`, !/gh pr |git push/.test(health.scripts.join('\n')));
@@ -788,7 +789,7 @@ for (const file of ['discover-ats.yml', 'publish-data.yml']) {
   const w = workflows.find((x) => x.file === 'build-samples.yml');
   const job = w.jobs.find((j) => j.name === 'board-checks');
   eq('build-samples.yml:board-checks holds no token at all', job.permissions, {});
-  check('build-samples.yml:board-checks runs after publication, whatever happened', /needs: \[collect, publish\]/.test(job.body.join('\n')) && /if: always\(\)/.test(job.body.join('\n')));
+  check('build-samples.yml:board-checks runs after publication, whatever happened', /needs: \[(due, )?collect, publish\]/.test(job.body.join('\n')) && /if: always\(\)/.test(job.body.join('\n')));
   check('the collect job checks the record and hands the verdict on', /node scripts\/check-board-checks\.mjs[\s\\]*--running[\s\\]*--through today/.test(w.text) && /board_checks: \$\{\{ steps\.boardchecks\.outputs\.board_checks \}\}/.test(w.text));
   check('the collect job publishes the collection-method registry', /run: node scripts\/collection-method\.mjs --publish/.test(w.text));
   const script = join(mkdtempSync(join(tmpdir(), 'board-checks-')), 'board-checks.sh');
@@ -804,6 +805,45 @@ for (const file of ['discover-ats.yml', 'publish-data.yml']) {
   eq('a record with a problem fails the run', run({ COLLECT: 'success', BOARD_CHECKS: 'problems' }).code, 1);
   eq('a finished collection that wrote no verdict fails the run', run({ COLLECT: 'success', BOARD_CHECKS: '' }).code, 1);
   eq('a collection that did not finish is left to Source health', run({ COLLECT: 'failure', BOARD_CHECKS: '' }).code, 0);
+}
+
+// The tracker's `due` job (5 December 2026): two daily schedules, and whichever
+// GitHub starts first in a UTC day collects. It may stop a run only when main
+// already holds that day's board checks, only on those two schedules, and the
+// reports that follow stand down only when it said so.
+{
+  const w = workflows.find((x) => x.file === 'build-samples.yml');
+  const due = w.jobs.find((j) => j.name === 'due');
+  const body = due ? due.body.join('\n') : '';
+  check('build-samples.yml:due exists', !!due);
+  eq('build-samples.yml:due can only read', due?.permissions, { contents: 'read' });
+  check('...it stops a run only when main holds today\'s board-check file', /if \[ -f "data\/board-checks\/\$today\.json" \]/.test(body) && /today=\$\(date -u \+%F\)/.test(body));
+  check('...and only on the two daily schedules, never a dispatch or the Saturday run', /case "\$SCHEDULE" in\n\s+'30 6 \* \* \*'\|'15 14 \* \* \*'\)/.test(body) && /SCHEDULE: \$\{\{ github\.event\.schedule \}\}/.test(body));
+  check('...and both those schedules exist', /- cron: '30 6 \* \* \*'/.test(readFileSync(join(DIR, 'build-samples.yml'), 'utf8')) && /- cron: '15 14 \* \* \*'/.test(readFileSync(join(DIR, 'build-samples.yml'), 'utf8')));
+  const collect = w.jobs.find((j) => j.name === 'collect').body.join('\n');
+  check('build-samples.yml:collect waits for due and runs only when it says so', /needs: due\n\s+if: needs\.due\.outputs\.run == 'true'/.test(collect));
+  for (const name of ['board-checks', 'health']) {
+    const t = w.jobs.find((j) => j.name === name).body.join('\n');
+    check(`build-samples.yml:${name} stands down only when due said today is collected`, /if: always\(\) && needs\.due\.outputs\.run != 'false'/.test(t));
+  }
+  // And the script itself, run: a day already on main stops only the daily schedules.
+  const dir = mkdtempSync(join(tmpdir(), 'due-'));
+  const dueScript = join(dir, 'due.sh');
+  writeFileSync(dueScript, due.scripts.join('\n'));
+  const decide = (schedule, haveToday) => {
+    const ws = mkdtempSync(join(tmpdir(), 'due-ws-'));
+    execFileSync('mkdir', ['-p', join(ws, 'data/board-checks')]);
+    if (haveToday) writeFileSync(join(ws, 'data/board-checks', `${new Date().toISOString().slice(0, 10)}.json`), '{}');
+    const out = join(ws, 'out');
+    writeFileSync(out, '');
+    execFileSync('bash', ['-eo', 'pipefail', dueScript], { cwd: ws, env: { PATH: process.env.PATH, SCHEDULE: schedule, GITHUB_OUTPUT: out }, encoding: 'utf8' });
+    return readFileSync(out, 'utf8').trim();
+  };
+  eq('the 06:30 schedule with today on main collects nothing', decide('30 6 * * *', true), 'run=false');
+  eq('the 14:15 backstop with today on main collects nothing', decide('15 14 * * *', true), 'run=false');
+  eq('the 14:15 backstop with today missing collects', decide('15 14 * * *', false), 'run=true');
+  eq('the Saturday evening run always collects', decide('0 17 * * 6', true), 'run=true');
+  eq('a dispatch always collects', decide('', true), 'run=true');
 }
 
 // And the two say it the same way. An operator reading two morning emails

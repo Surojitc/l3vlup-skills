@@ -61,6 +61,14 @@ on:
   schedule:
     # Daily for the tracker, which is the one that actually moves day to day.
     - cron: '30 6 * * *'
+    # The same collection again in the afternoon, as a backstop: whichever of
+    # the two GitHub starts first in a UTC day collects, and the other finds
+    # that day's board checks on main and stops in seconds (the `due` job).
+    # From 20 November to 4 December 2026 GitHub started the 06:30 schedule 2
+    # to 21 hours late (median 9), and on 1 December not at all: run
+    # 46497622617 began at 19:39 on 30 November and the next at 03:22 on 2
+    # December. A day with no run is a day the Hiring Pulse can never compare.
+    - cron: '15 14 * * *'
     # And Saturday evening, so the Sunday Weekly (drafted from 07:37 UK on
     # Sunday) always has a feed under a day old even if Sunday's run fails or
     # GitHub starts it late, and a failure shows up the evening before rather
@@ -90,9 +98,46 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Whether this run should collect at all. Only the two daily schedules ask:
+  # if main already holds today's (UTC) board checks, the day is collected and
+  # this run stops here, green, having fetched nothing from any board. The
+  # Saturday evening run and a dispatch always collect. A run that collected
+  # but failed to publish left nothing on main, so the next schedule collects
+  # again; the day file is immutable, so nothing published is rewritten.
+  due:
+    name: Is today collected
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          sparse-checkout: data/board-checks
+      - name: Look for today's board checks on main
+        id: due
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          today=$(date -u +%F)
+          case "$SCHEDULE" in
+            '30 6 * * *'|'15 14 * * *')
+              if [ -f "data/board-checks/$today.json" ]; then
+                echo "main already holds the board checks for $today; this run collects nothing"
+                echo "run=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi ;;
+          esac
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
   # Everything that touches the outside world, with a token that can only read.
   collect:
     name: Collect and validate
+    needs: due
+    if: needs.due.outputs.run == 'true'
     runs-on: ubuntu-latest
     # Runs take 2 to 9 minutes; without a limit a hung board would hold the
     # runner, and the build-samples queue behind it, for GitHub's six hours.
@@ -524,8 +569,9 @@ jobs:
   # owner. The collect job's annotations name the problem.
   board-checks:
     name: Board-check record
-    needs: [collect, publish]
-    if: always()
+    needs: [due, collect, publish]
+    # Not when `due` decided today is already collected: nothing ran to report on.
+    if: always() && needs.due.outputs.run != 'false'
     runs-on: ubuntu-latest
     # Reads one output; seconds.
     timeout-minutes: 10
@@ -565,8 +611,9 @@ jobs:
   # the defect it was written to catch.
   health:
     name: Source health
-    needs: [collect, publish]
-    if: always()
+    needs: [due, collect, publish]
+    # Not when `due` decided today is already collected: nothing ran to report on.
+    if: always() && needs.due.outputs.run != 'false'
     runs-on: ubuntu-latest
     # Reads outputs and prints a verdict; seconds, never minutes.
     timeout-minutes: 10
