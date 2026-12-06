@@ -588,19 +588,19 @@
       "closingDate": "2026-12-11",
       "source": "ledger",
       "firstSeen": "2026-11-27",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-accenture-R00374838": {
       "closingDate": "2026-12-11",
       "source": "ledger",
       "firstSeen": "2026-11-27",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-accenture-R00375344": {
       "closingDate": "2026-12-11",
       "source": "ledger",
       "firstSeen": "2026-11-27",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-aimco-JR100948": {
       "closingDate": "2027-01-05",
@@ -1308,31 +1308,31 @@
       "closingDate": "2027-01-27",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-164871": {
       "closingDate": "2027-01-13",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-164874": {
       "closingDate": "2026-12-16",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-164875": {
       "closingDate": "2027-01-27",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-164877": {
       "closingDate": "2027-01-13",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-164880": {
       "closingDate": "2027-01-13",
@@ -1344,43 +1344,43 @@
       "closingDate": "2027-01-27",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-164894": {
       "closingDate": "2026-12-16",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-164900": {
       "closingDate": "2026-12-16",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-164903": {
       "closingDate": "2026-12-16",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-164906": {
       "closingDate": "2026-12-16",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-164933": {
       "closingDate": "2026-12-30",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-164935": {
       "closingDate": "2027-01-27",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-lbg-165549": {
       "closingDate": "2026-12-16",
@@ -1404,12 +1404,18 @@
       "closingDate": "2026-12-16",
       "source": "ledger",
       "firstSeen": "2026-11-03",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-manulife-JR26071467": {
       "closingDate": "2026-12-14",
       "source": "ledger",
       "firstSeen": "2026-11-25",
+      "lastConfirmed": "2026-12-06"
+    },
+    "workday-manulife-JR26081126": {
+      "closingDate": "2026-12-11",
+      "source": "jsonld",
+      "firstSeen": "2026-12-06",
       "lastConfirmed": "2026-12-06"
     },
     "workday-manulife-JR26081517": {
@@ -1514,10 +1520,28 @@
       "firstSeen": "2026-11-26",
       "lastConfirmed": "2026-12-06"
     },
+    "workday-manulife-JR26111470": {
+      "closingDate": "2026-12-31",
+      "source": "jsonld",
+      "firstSeen": "2026-12-06",
+      "lastConfirmed": "2026-12-06"
+    },
     "workday-manulife-JR26111479": {
       "closingDate": "2027-01-31",
       "source": "ledger",
       "firstSeen": "2026-11-26",
+      "lastConfirmed": "2026-12-06"
+    },
+    "workday-manulife-JR26120306-1": {
+      "closingDate": "2027-01-31",
+      "source": "jsonld",
+      "firstSeen": "2026-12-06",
+      "lastConfirmed": "2026-12-06"
+    },
+    "workday-mastercard-R-285014": {
+      "closingDate": "2026-12-12",
+      "source": "jsonld",
+      "firstSeen": "2026-12-06",
       "lastConfirmed": "2026-12-06"
     },
     "workday-mastercard-R-287598-2": {
@@ -1654,49 +1678,73 @@
     },
     "workday-pipersandler-R-100778": {
       "closingDate": "2026-12-31",
-      "source": "workday-detail",
+      "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-pipersandler-R-100780": {
       "closingDate": "2026-12-31",
-      "source": "workday-detail",
+      "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-pipersandler-R-100781": {
       "closingDate": "2026-12-31",
-      "source": "workday-detail",
+      "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
+    },
+    "workday-pipersandler-R-100782": {
+      "closingDate": "2026-12-31",
+      "source": "jsonld",
+      "firstSeen": "2026-12-06",
+      "lastConfirmed": "2026-12-06"
     },
     "workday-pipersandler-R-100783": {
       "closingDate": "2026-12-31",
-      "source": "workday-detail",
+      "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-pipersandler-R-100784": {
       "closingDate": "2026-12-31",
-      "source": "workday-detail",
+      "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
+    },
+    "workday-pipersandler-R-100785": {
+      "closingDate": "2026-12-31",
+      "source": "jsonld",
+      "firstSeen": "2026-12-06",
+      "lastConfirmed": "2026-12-06"
     },
     "workday-pipersandler-R-100786": {
       "closingDate": "2026-12-31",
-      "source": "workday-detail",
+      "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-pipersandler-R-100787": {
       "closingDate": "2026-12-31",
-      "source": "workday-detail",
+      "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-02"
+      "lastConfirmed": "2026-12-06"
     },
     "workday-pipersandler-R-100811": {
       "closingDate": "2026-12-31",
-      "source": "workday-detail",
+      "source": "ledger",
+      "firstSeen": "2026-12-06",
+      "lastConfirmed": "2026-12-06"
+    },
+    "workday-pipersandler-R-100812": {
+      "closingDate": "2026-12-31",
+      "source": "jsonld",
+      "firstSeen": "2026-12-06",
+      "lastConfirmed": "2026-12-06"
+    },
+    "workday-pipersandler-R-100813": {
+      "closingDate": "2026-12-31",
+      "source": "jsonld",
       "firstSeen": "2026-12-06",
       "lastConfirmed": "2026-12-06"
     },
@@ -2309,12 +2357,12 @@
       "attempts": 3
     },
     "ashby-alan-142ad7db-6962-43d9-90f7-b69f0b66261f|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "ashby-alan-207a6ec4-1831-44a3-af4e-4ec42e7b7528|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "ashby-alan-22f1cd8e-0cff-4a31-8bf6-547c0dba45a7|jsonld": {
       "checkedAt": "2026-11-22",
@@ -2337,8 +2385,8 @@
       "attempts": 4
     },
     "ashby-alan-9c4eb7ab-2297-4981-ac31-ef57a349f9c9|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "ashby-alan-a725479a-de87-45d9-afe6-e3273dc6d704|jsonld": {
       "checkedAt": "2026-11-25",
@@ -2349,12 +2397,12 @@
       "attempts": 2
     },
     "ashby-alan-d457e0f1-2418-4759-b4ed-e41fdff50bf0|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "ashby-alan-d6503250-7e22-45da-bad7-b4c80d8e3401|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "ashby-alan-de4c30ae-698f-43e9-84d1-f458955fd671|jsonld": {
       "checkedAt": "2026-11-02",
@@ -2429,8 +2477,8 @@
       "attempts": 4
     },
     "ashby-lendable-a0ed2d2c-1c24-4d53-8ab4-af7e7ac06e20|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "ashby-lendable-a2214edc-39e3-4c70-8a09-875bb991062f|jsonld": {
       "checkedAt": "2026-12-06",
@@ -2441,8 +2489,8 @@
       "attempts": 4
     },
     "ashby-lendable-e001dc0b-6e0f-46a7-95ba-38a3733db2f4|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "ashby-lendable-eabb1e2a-86c3-48e6-836c-af967e0e71d2|jsonld": {
       "checkedAt": "2026-11-14",
@@ -2501,8 +2549,8 @@
       "attempts": 7
     },
     "ashby-notion-ea6f01b1-dda2-4b0f-b351-d3e7c5e9c9e9|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "ashby-oaknorth-2f8b9cce-94b8-41d9-9575-b18c35b2379f|jsonld": {
       "checkedAt": "2026-11-22",
@@ -2531,6 +2579,10 @@
     "ashby-perplexity-be94e89b-89d5-4f2a-a58b-7929c8d97f92|jsonld": {
       "checkedAt": "2026-11-26",
       "attempts": 7
+    },
+    "ashby-qonto-24f35b79-cbde-4848-9c6d-440c53265128|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
     },
     "ashby-qonto-335426ba-3ab6-4d47-a058-5dbb14137861|jsonld": {
       "checkedAt": "2026-12-06",
@@ -2601,8 +2653,8 @@
       "attempts": 4
     },
     "ashby-ramp-fc971889-db1d-4a20-a25e-f282f9296936|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 6
+      "checkedAt": "2026-12-06",
+      "attempts": 7
     },
     "ashby-ramp-fcf118cc-521a-4a62-9d13-945e5b6e3cb8|jsonld": {
       "checkedAt": "2026-11-26",
@@ -2701,16 +2753,16 @@
       "attempts": 2
     },
     "ashby-trading212-4a95dcf2-673e-411c-99a4-0b9dc19cd4f0|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "ashby-trading212-e03427a7-8ddb-40c3-acfd-1d6f2165c123|jsonld": {
       "checkedAt": "2026-11-13",
       "attempts": 3
     },
     "ashby-trading212-f8d628f4-6093-48bc-942e-6057b44707fc|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "ashby-upvest-17a72c33-8c12-4e1f-a1b8-2385e4af43d3|jsonld": {
       "checkedAt": "2026-12-02",
@@ -2737,8 +2789,8 @@
       "attempts": 3
     },
     "ashby-upvest-ea8c4081-1913-482f-88fc-4a8cdbee6c89|jsonld": {
-      "checkedAt": "2026-11-28",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "ashby-upvest-fe82ad57-73bd-4359-b4e3-904cff54aaa3|jsonld": {
       "checkedAt": "2026-11-22",
@@ -2761,8 +2813,8 @@
       "attempts": 4
     },
     "ashby-voleon-ef2b0892-1772-4240-a535-4043d66d848e|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "ashby-wincent-3f749456-0b82-48e0-ade8-d24bd39d22b1|jsonld": {
       "checkedAt": "2026-11-27",
@@ -2773,72 +2825,76 @@
       "attempts": 5
     },
     "avature-bloomberg-avature-net-45027|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-45092|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-45094|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-45100|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-45126|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-45239|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-45248|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-45689|jsonld": {
       "checkedAt": "2026-11-30",
       "attempts": 2
     },
     "avature-bloomberg-avature-net-45721|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-45738|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-45845|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-45847|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-45857|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "avature-bloomberg-avature-net-46155|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
+    },
+    "avature-bloomberg-avature-net-46434|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
     },
     "greenhouse-addepar1-8756273002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-addepar1-8815241002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-addepar1-8910306002|jsonld": {
-      "checkedAt": "2026-11-24",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "greenhouse-addepar1-8910310002|jsonld": {
       "checkedAt": "2026-12-06",
@@ -2877,12 +2933,12 @@
       "attempts": 2
     },
     "greenhouse-addepar1-8927595002|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "greenhouse-addepar1-8935678002|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "greenhouse-affirm-8008645003|jsonld": {
       "checkedAt": "2026-12-06",
@@ -2912,13 +2968,17 @@
       "checkedAt": "2026-12-06",
       "attempts": 5
     },
+    "greenhouse-affirm-8200669003|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
     "greenhouse-affirm-8205833003|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 3
     },
     "greenhouse-affirm-8206173003|jsonld": {
-      "checkedAt": "2026-11-27",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "greenhouse-airbnb-8372095|jsonld": {
       "checkedAt": "2026-12-06",
@@ -2933,8 +2993,8 @@
       "attempts": 3
     },
     "greenhouse-airbnb-8376005|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "greenhouse-airbnb-8376045|jsonld": {
       "checkedAt": "2026-11-28",
@@ -2945,8 +3005,8 @@
       "attempts": 1
     },
     "greenhouse-airbnb-8376124|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "greenhouse-airbnb-8380007|jsonld": {
       "checkedAt": "2026-11-15",
@@ -3017,16 +3077,16 @@
       "attempts": 3
     },
     "greenhouse-alixpartners-6254480003|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-alixpartners-6574165003|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-alixpartners-7452959003|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-alixpartners-7537505003|jsonld": {
       "checkedAt": "2026-12-06",
@@ -3113,20 +3173,20 @@
       "attempts": 2
     },
     "greenhouse-block-5108007008|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-block-5108009008|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-brex-8864170002|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "greenhouse-brex-8864174002|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "greenhouse-brex-8864176002|jsonld": {
       "checkedAt": "2026-11-14",
@@ -3145,8 +3205,8 @@
       "attempts": 4
     },
     "greenhouse-bridgewater89-8334259002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-bridgewater89-8395041002|jsonld": {
       "checkedAt": "2026-11-01",
@@ -3165,8 +3225,8 @@
       "attempts": 2
     },
     "greenhouse-capco-8402936|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "greenhouse-capco-8412194|jsonld": {
       "checkedAt": "2026-12-06",
@@ -3185,40 +3245,40 @@
       "attempts": 4
     },
     "greenhouse-carta-8213839003|jsonld": {
-      "checkedAt": "2026-11-27",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "greenhouse-charlesriverassociates-4467334|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-charlesriverassociates-5174914|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-charlesriverassociates-7894191|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-charlesriverassociates-8053945|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-charlesriverassociates-8053996|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-charlesriverassociates-8054054|jsonld": {
       "checkedAt": "2026-11-02",
       "attempts": 3
     },
     "greenhouse-charlesriverassociates-8064555|jsonld": {
-      "checkedAt": "2026-11-28",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "greenhouse-charlesriverassociates-8064581|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-charlesriverassociates-8120300|jsonld": {
       "checkedAt": "2026-12-06",
@@ -3277,8 +3337,8 @@
       "attempts": 3
     },
     "greenhouse-clearstreet-8256262|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-cloudflare-7774167|jsonld": {
       "checkedAt": "2026-11-14",
@@ -3425,8 +3485,8 @@
       "attempts": 6
     },
     "greenhouse-coinbase-8376084|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "greenhouse-coinbase-8415869|jsonld": {
       "checkedAt": "2026-12-06",
@@ -3445,16 +3505,16 @@
       "attempts": 4
     },
     "greenhouse-databricks-6866531002|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "greenhouse-databricks-6866534002|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "greenhouse-databricks-6866538002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-databricks-6866549002|jsonld": {
       "checkedAt": "2026-11-12",
@@ -3477,32 +3537,32 @@
       "attempts": 6
     },
     "greenhouse-databricks-7640764002|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "greenhouse-databricks-8133691002|jsonld": {
       "checkedAt": "2026-11-24",
       "attempts": 4
     },
     "greenhouse-databricks-8133710002|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "greenhouse-databricks-8133715002|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "greenhouse-databricks-8133727002|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "greenhouse-databricks-8145776002|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "greenhouse-databricks-8145800002|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "greenhouse-databricks-8787352002|jsonld": {
       "checkedAt": "2026-11-22",
@@ -3561,8 +3621,8 @@
       "attempts": 4
     },
     "greenhouse-datadog-8288916|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "greenhouse-datadog-8386199|jsonld": {
       "checkedAt": "2026-12-02",
@@ -3581,8 +3641,8 @@
       "attempts": 3
     },
     "greenhouse-deliveroo-8236293|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-deliveroo-8331619|jsonld": {
       "checkedAt": "2026-11-24",
@@ -3605,8 +3665,8 @@
       "attempts": 5
     },
     "greenhouse-drweng-7942281|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-drweng-7957243|jsonld": {
       "checkedAt": "2026-12-06",
@@ -3641,8 +3701,8 @@
       "attempts": 5
     },
     "greenhouse-drweng-8020364|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-drweng-8070392|jsonld": {
       "checkedAt": "2026-11-01",
@@ -3857,8 +3917,8 @@
       "attempts": 2
     },
     "greenhouse-exoduspoint-8938482002|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "greenhouse-exoduspoint-8943351002|jsonld": {
       "checkedAt": "2026-12-06",
@@ -4001,8 +4061,8 @@
       "attempts": 4
     },
     "greenhouse-generalatlantic-6274493004|jsonld": {
-      "checkedAt": "2026-12-02",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "greenhouse-genevatrading-5235738007|jsonld": {
       "checkedAt": "2026-12-06",
@@ -4025,8 +4085,8 @@
       "attempts": 5
     },
     "greenhouse-genevatrading-5242246007|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-gsacapital-8518528002|jsonld": {
       "checkedAt": "2026-11-28",
@@ -4369,8 +4429,8 @@
       "attempts": 4
     },
     "greenhouse-keystone-8201221|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-keystone-8204134|jsonld": {
       "checkedAt": "2026-11-02",
@@ -4429,12 +4489,12 @@
       "attempts": 2
     },
     "greenhouse-liontree-5250586007|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-liontree-5254192007|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-lyft-8767534002|jsonld": {
       "checkedAt": "2026-11-18",
@@ -4597,20 +4657,20 @@
       "attempts": 1
     },
     "greenhouse-optiverus-8402079002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-optiverus-8402114002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-optiverus-8402215002|jsonld": {
       "checkedAt": "2026-10-23",
       "attempts": 1
     },
     "greenhouse-optiverus-8450243002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-optiverus-8450282002|jsonld": {
       "checkedAt": "2026-12-06",
@@ -4661,8 +4721,8 @@
       "attempts": 1
     },
     "greenhouse-optiverus-8616003002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-optiverus-8623923002|jsonld": {
       "checkedAt": "2026-12-06",
@@ -4677,8 +4737,8 @@
       "attempts": 5
     },
     "greenhouse-optiverus-8641352002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-optiverus-8642260002|jsonld": {
       "checkedAt": "2026-12-06",
@@ -4713,8 +4773,8 @@
       "attempts": 5
     },
     "greenhouse-optiverus-8713775002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-optiverus-8713898002|jsonld": {
       "checkedAt": "2026-12-06",
@@ -4737,12 +4797,12 @@
       "attempts": 2
     },
     "greenhouse-pdtpartners-8077685|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-pdtpartners-8083292|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-pdtpartners-8263031|jsonld": {
       "checkedAt": "2026-12-06",
@@ -4933,8 +4993,8 @@
       "attempts": 4
     },
     "greenhouse-point72-8929646002|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "greenhouse-point72-8931689002|jsonld": {
       "checkedAt": "2026-11-28",
@@ -4953,8 +5013,8 @@
       "attempts": 2
     },
     "greenhouse-quadraturecapital-4255974|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-quberesearchandtechnologies-8546914002|jsonld": {
       "checkedAt": "2026-11-24",
@@ -5045,16 +5105,16 @@
       "attempts": 3
     },
     "greenhouse-raisin-5044829101|jsonld": {
-      "checkedAt": "2026-11-27",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "greenhouse-raisin-5054820101|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "greenhouse-robinhood-8197614|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "greenhouse-robinhood-8198187|jsonld": {
       "checkedAt": "2026-11-27",
@@ -5077,16 +5137,16 @@
       "attempts": 2
     },
     "greenhouse-robinhood-8421891|jsonld": {
-      "checkedAt": "2026-12-02",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "greenhouse-robinhood-8422091|jsonld": {
-      "checkedAt": "2026-12-02",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "greenhouse-robinhood-8430292|jsonld": {
-      "checkedAt": "2026-12-02",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "greenhouse-samsara-8082091|jsonld": {
       "checkedAt": "2026-11-05",
@@ -5261,8 +5321,8 @@
       "attempts": 6
     },
     "greenhouse-schonfeld-8244307|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "greenhouse-schonfeld-8311595|jsonld": {
       "checkedAt": "2026-11-18",
@@ -5293,8 +5353,8 @@
       "attempts": 3
     },
     "greenhouse-schonfeld-8356741|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "greenhouse-schonfeld-8356747|jsonld": {
       "checkedAt": "2026-12-06",
@@ -5669,8 +5729,8 @@
       "attempts": 5
     },
     "greenhouse-towerresearchcapital-7368106|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-towerresearchcapital-8024128|jsonld": {
       "checkedAt": "2026-12-06",
@@ -5717,16 +5777,16 @@
       "attempts": 5
     },
     "greenhouse-towerresearchcapital-8184771|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-towerresearchcapital-8212179|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 5
     },
     "greenhouse-towerresearchcapital-8239067|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-towerresearchcapital-8245433|jsonld": {
       "checkedAt": "2026-12-06",
@@ -5753,12 +5813,12 @@
       "attempts": 4
     },
     "greenhouse-tpgcareers-8036208003|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-tudorgroup-8103095|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "greenhouse-vaticlabs-7205954|jsonld": {
       "checkedAt": "2026-11-07",
@@ -5781,12 +5841,12 @@
       "attempts": 5
     },
     "greenhouse-veritiongroupllcinternships-5260466007|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-veritiongroupllcinternships-5260594007|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-veritiongroupllcinternships-5260610007|jsonld": {
       "checkedAt": "2026-12-06",
@@ -5809,16 +5869,16 @@
       "attempts": 5
     },
     "greenhouse-virtu-5513756002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-virtu-5827302002|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 1
     },
     "greenhouse-virtu-6329460002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-virtu-7617953002|jsonld": {
       "checkedAt": "2026-12-06",
@@ -5833,16 +5893,16 @@
       "attempts": 4
     },
     "greenhouse-virtu-8551566002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-virtu-8624408002|jsonld": {
       "checkedAt": "2026-11-01",
       "attempts": 3
     },
     "greenhouse-virtu-8624410002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-virtu-8624424002|jsonld": {
       "checkedAt": "2026-12-06",
@@ -5857,8 +5917,8 @@
       "attempts": 3
     },
     "greenhouse-virtu-8657286002|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "greenhouse-virtu-8657500002|jsonld": {
       "checkedAt": "2026-11-19",
@@ -5953,8 +6013,8 @@
       "attempts": 2
     },
     "greenhouse-williamblair-5306910007|jsonld": {
-      "checkedAt": "2026-11-29",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "greenhouse-winton-4986765101|jsonld": {
       "checkedAt": "2026-12-06",
@@ -6284,6 +6344,10 @@
       "checkedAt": "2026-11-02",
       "attempts": 3
     },
+    "lever-ion-0c3afe1b-2d76-40d3-bb66-3269dee1cecd|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
     "lever-ion-22b36afe-e4f2-4523-b8de-c68d4b73e182|jsonld": {
       "checkedAt": "2026-12-02",
       "attempts": 3
@@ -6312,6 +6376,10 @@
       "checkedAt": "2026-12-02",
       "attempts": 3
     },
+    "lever-ion-81e37153-e6bc-4725-9261-f5ed28e15787|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
     "lever-ion-83539ab9-431f-43e3-9179-f891eeb16db9|jsonld": {
       "checkedAt": "2026-12-02",
       "attempts": 3
@@ -6323,6 +6391,10 @@
     "lever-ion-86ec0518-6757-4f06-bb27-c2fdc7e70621|jsonld": {
       "checkedAt": "2026-12-02",
       "attempts": 3
+    },
+    "lever-ion-ab52a1a4-0523-43fc-8b56-d4bad6a83ea8|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
     },
     "lever-ion-b4875cbe-2f8d-40cb-88b8-402a04c42993|jsonld": {
       "checkedAt": "2026-12-02",
@@ -6717,8 +6789,8 @@
       "attempts": 7
     },
     "lever-raine-7ce3c933-b860-4a6f-8c2a-a83d51608972|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "lever-raine-e07652af-67ae-4d64-a2ad-6ba4b203c132|jsonld": {
       "checkedAt": "2026-11-14",
@@ -6933,8 +7005,8 @@
       "attempts": 4
     },
     "oracle-ebqb-fa-us2-oraclecloud-com-14397|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-ebqb-fa-us2-oraclecloud-com-14399|jsonld": {
       "checkedAt": "2026-11-13",
@@ -7113,8 +7185,8 @@
       "attempts": 5
     },
     "oracle-ekbq-fa-em2-oraclecloud-com-1976|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-ekbq-fa-em2-oraclecloud-com-1977|jsonld": {
       "checkedAt": "2026-12-06",
@@ -7129,12 +7201,12 @@
       "attempts": 4
     },
     "oracle-ekbq-fa-em2-oraclecloud-com-2010|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-ekbq-fa-em2-oraclecloud-com-2011|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-ekbq-fa-em2-oraclecloud-com-2046|jsonld": {
       "checkedAt": "2026-10-26",
@@ -7177,16 +7249,16 @@
       "attempts": 2
     },
     "oracle-ekbq-fa-em2-oraclecloud-com-2150|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-ekbq-fa-em2-oraclecloud-com-2155|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-ekbq-fa-em2-oraclecloud-com-2156|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-ekbq-fa-em2-oraclecloud-com-2163|jsonld": {
       "checkedAt": "2026-11-01",
@@ -7297,8 +7369,8 @@
       "attempts": 3
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81235|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81238|jsonld": {
       "checkedAt": "2026-11-13",
@@ -7317,24 +7389,24 @@
       "attempts": 4
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81243|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81245|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81246|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81248|jsonld": {
       "checkedAt": "2026-11-13",
       "attempts": 4
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81250|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81251|jsonld": {
       "checkedAt": "2026-11-13",
@@ -7353,16 +7425,16 @@
       "attempts": 4
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81255|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81256|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81257|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81260|jsonld": {
       "checkedAt": "2026-12-06",
@@ -7373,8 +7445,8 @@
       "attempts": 4
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81263|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81264|jsonld": {
       "checkedAt": "2026-11-13",
@@ -7409,36 +7481,36 @@
       "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81278|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81279|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81282|jsonld": {
       "checkedAt": "2026-10-26",
       "attempts": 2
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81283|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81284|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81285|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81287|jsonld": {
       "checkedAt": "2026-11-13",
       "attempts": 4
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81296|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81297|jsonld": {
       "checkedAt": "2026-12-06",
@@ -7461,8 +7533,8 @@
       "attempts": 4
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81313|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81316|jsonld": {
       "checkedAt": "2026-10-26",
@@ -7481,8 +7553,8 @@
       "attempts": 2
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81321|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81322|jsonld": {
       "checkedAt": "2026-12-06",
@@ -7509,8 +7581,8 @@
       "attempts": 4
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81333|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-81345|jsonld": {
       "checkedAt": "2026-11-01",
@@ -7545,8 +7617,8 @@
       "attempts": 2
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82026|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82153|jsonld": {
       "checkedAt": "2026-11-13",
@@ -7581,28 +7653,28 @@
       "attempts": 4
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82258|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82260|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82261|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82267|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82270|jsonld": {
       "checkedAt": "2026-10-26",
       "attempts": 2
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82271|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82272|jsonld": {
       "checkedAt": "2026-12-06",
@@ -7641,16 +7713,16 @@
       "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82283|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82285|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82286|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82293|jsonld": {
       "checkedAt": "2026-12-06",
@@ -7673,8 +7745,8 @@
       "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82301|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82415|jsonld": {
       "checkedAt": "2026-12-06",
@@ -7697,36 +7769,36 @@
       "attempts": 3
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82540|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82541|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82542|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82544|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82546|jsonld": {
       "checkedAt": "2026-11-01",
       "attempts": 3
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82547|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82641|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82642|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82782|jsonld": {
       "checkedAt": "2026-12-06",
@@ -7745,12 +7817,12 @@
       "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82912|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82919|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-82920|jsonld": {
       "checkedAt": "2026-12-06",
@@ -7773,12 +7845,12 @@
       "attempts": 4
     },
     "oracle-eofe-fa-us2-oraclecloud-com-83148|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-83198|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-eofe-fa-us2-oraclecloud-com-83315|jsonld": {
       "checkedAt": "2026-11-06",
@@ -7813,8 +7885,8 @@
       "attempts": 3
     },
     "oracle-eofe-fa-us2-oraclecloud-com-83756|jsonld": {
-      "checkedAt": "2026-11-24",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "oracle-eofe-fa-us2-oraclecloud-com-84126|jsonld": {
       "checkedAt": "2026-12-02",
@@ -7837,24 +7909,24 @@
       "attempts": 2
     },
     "oracle-eofe-fa-us2-oraclecloud-com-84561|jsonld": {
-      "checkedAt": "2026-12-02",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "oracle-eofe-fa-us2-oraclecloud-com-84562|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 2
     },
     "oracle-eofe-fa-us2-oraclecloud-com-84564|jsonld": {
-      "checkedAt": "2026-12-02",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "oracle-eofe-fa-us2-oraclecloud-com-84567|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 2
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-35919|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-35921|jsonld": {
       "checkedAt": "2026-11-25",
@@ -7881,8 +7953,8 @@
       "attempts": 5
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-36197|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-36542|jsonld": {
       "checkedAt": "2026-12-06",
@@ -7897,24 +7969,24 @@
       "attempts": 3
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-37382|jsonld": {
-      "checkedAt": "2026-11-01",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-37535|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-37536|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-37537|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-37538|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-38049|jsonld": {
       "checkedAt": "2026-11-07",
@@ -7923,6 +7995,10 @@
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-38295|jsonld": {
       "checkedAt": "2026-11-07",
       "attempts": 2
+    },
+    "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-38297|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-38331|jsonld": {
       "checkedAt": "2026-11-14",
@@ -7957,12 +8033,12 @@
       "attempts": 3
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-38861|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "oracle-fa-ewgu-saasfaprod1-fa-ocs-oraclecloud-com-38890|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "oracle-icbpjb-fa-ocs-oraclecloud-com-6370|jsonld": {
       "checkedAt": "2026-11-22",
@@ -8145,8 +8221,8 @@
       "attempts": 1
     },
     "oracle-icbpjb-fa-ocs-oraclecloud-com-6801|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "oracle-icbpjb-fa-ocs-oraclecloud-com-6807|jsonld": {
       "checkedAt": "2026-12-06",
@@ -8159,6 +8235,10 @@
     "oracle-icbpjb-fa-ocs-oraclecloud-com-6878|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 2
+    },
+    "oracle-icbpjb-fa-ocs-oraclecloud-com-6894|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
     },
     "oracle-jpmc-fa-oraclecloud-com-210690282|jsonld": {
       "checkedAt": "2026-11-10",
@@ -8421,8 +8501,8 @@
       "attempts": 3
     },
     "oracle-jpmc-fa-oraclecloud-com-210774454|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 6
+      "checkedAt": "2026-12-06",
+      "attempts": 7
     },
     "oracle-jpmc-fa-oraclecloud-com-210774659|jsonld": {
       "checkedAt": "2026-11-26",
@@ -8741,8 +8821,8 @@
       "attempts": 3
     },
     "oracle-jpmc-fa-oraclecloud-com-210807394|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "oracle-jpmc-fa-oraclecloud-com-210807923|jsonld": {
       "checkedAt": "2026-11-25",
@@ -8789,8 +8869,8 @@
       "attempts": 3
     },
     "oracle-jpmc-fa-oraclecloud-com-210810563|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "oracle-jpmc-fa-oraclecloud-com-210810797|jsonld": {
       "checkedAt": "2026-12-06",
@@ -8817,6 +8897,10 @@
       "attempts": 3
     },
     "oracle-jpmc-fa-oraclecloud-com-210812023|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
+    "oracle-jpmc-fa-oraclecloud-com-210812061|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 1
     },
@@ -8877,88 +8961,88 @@
       "attempts": 1
     },
     "smartrecruiters-rolandberger-743999826778827|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-743999857888407|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-743999864493512|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-743999967527920|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-743999967528133|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-743999989626354|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000045166998|jsonld": {
       "checkedAt": "2026-11-30",
       "attempts": 2
     },
     "smartrecruiters-rolandberger-744000061837691|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000061844985|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000088027155|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000108802175|jsonld": {
       "checkedAt": "2026-11-30",
       "attempts": 2
     },
     "smartrecruiters-rolandberger-744000112094070|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000112094477|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000121932057|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000125062299|jsonld": {
       "checkedAt": "2026-11-25",
       "attempts": 2
     },
     "smartrecruiters-rolandberger-744000127505770|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000128983038|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000129455654|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000132135200|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000132985819|jsonld": {
       "checkedAt": "2026-12-02",
       "attempts": 3
     },
     "smartrecruiters-rolandberger-744000135199239|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000136175065|jsonld": {
       "checkedAt": "2026-12-02",
@@ -8973,8 +9057,8 @@
       "attempts": 3
     },
     "smartrecruiters-rolandberger-744000145701709|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000148170417|jsonld": {
       "checkedAt": "2026-12-02",
@@ -9021,8 +9105,8 @@
       "attempts": 3
     },
     "smartrecruiters-rolandberger-744000155707851|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000155707965|jsonld": {
       "checkedAt": "2026-12-02",
@@ -9033,8 +9117,8 @@
       "attempts": 2
     },
     "smartrecruiters-rolandberger-744000156599006|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000157437571|jsonld": {
       "checkedAt": "2026-12-02",
@@ -9061,16 +9145,16 @@
       "attempts": 2
     },
     "smartrecruiters-rolandberger-744000158046264|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000158322974|jsonld": {
       "checkedAt": "2026-12-02",
       "attempts": 3
     },
     "smartrecruiters-rolandberger-744000158324809|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000158468646|jsonld": {
       "checkedAt": "2026-11-25",
@@ -9081,12 +9165,12 @@
       "attempts": 3
     },
     "smartrecruiters-rolandberger-744000159588023|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000160559750|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000161040784|jsonld": {
       "checkedAt": "2026-12-02",
@@ -9097,304 +9181,336 @@
       "attempts": 1
     },
     "smartrecruiters-rolandberger-744000161062459|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000161062549|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000161218199|jsonld": {
       "checkedAt": "2026-12-02",
       "attempts": 3
     },
     "smartrecruiters-rolandberger-744000161290479|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000161992319|jsonld": {
       "checkedAt": "2026-12-02",
       "attempts": 3
     },
     "smartrecruiters-rolandberger-744000162096189|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000162336234|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000163650310|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000163682900|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000163684929|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "smartrecruiters-rolandberger-744000164380357|jsonld": {
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-06",
+      "attempts": 2
+    },
+    "smartrecruiters-rolandberger-744000164753380|jsonld": {
+      "checkedAt": "2026-12-06",
       "attempts": 1
     },
     "successfactors-careers-ey-com-1080295501|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1119583101|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1219116301|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1225792101|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1258218601|jsonld": {
       "checkedAt": "2026-11-30",
       "attempts": 2
     },
     "successfactors-careers-ey-com-1262765401|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1370327433|jsonld": {
       "checkedAt": "2026-11-27",
       "attempts": 1
     },
     "successfactors-careers-ey-com-1402569333|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1410102833|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1414274933|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1415746933|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1417103933|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1431373333|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1434303133|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1434693933|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1436406533|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1437482033|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1437482733|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1437483233|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1437484233|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1437584933|jsonld": {
       "checkedAt": "2026-11-30",
       "attempts": 2
     },
     "successfactors-careers-ey-com-1437586033|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1437586733|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1437587733|jsonld": {
       "checkedAt": "2026-11-30",
       "attempts": 2
     },
     "successfactors-careers-ey-com-1437588033|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1437841633|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1437859733|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1439069633|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1439275333|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1439330233|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1439951933|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1441930333|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1442213533|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1442423533|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 3
     },
     "successfactors-careers-ey-com-1442948633|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1444261633|jsonld": {
       "checkedAt": "2026-11-27",
       "attempts": 1
     },
     "successfactors-careers-ey-com-1444282833|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1444284233|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1444419233|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1444420033|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1446324533|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1448199233|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1449261433|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1449481133|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1451198733|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1451449533|jsonld": {
       "checkedAt": "2026-11-30",
       "attempts": 2
     },
     "successfactors-careers-ey-com-1451646033|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1452158333|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1452491333|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1454555433|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1454572833|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1454586433|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1454597533|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1454608433|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1454625333|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1454642633|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1458102533|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1458452933|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1460332933|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-ey-com-1461821233|jsonld": {
       "checkedAt": "2026-11-30",
+      "attempts": 1
+    },
+    "successfactors-careers-ey-com-1462022033|jsonld": {
+      "checkedAt": "2026-12-06",
       "attempts": 1
     },
     "successfactors-careers-ey-com-1462688433|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 1
     },
+    "successfactors-careers-ey-com-1462799933|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
+    "successfactors-careers-ey-com-1463448933|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
+    "successfactors-careers-ey-com-1463452333|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
+    "successfactors-careers-ey-com-1463527533|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
+    "successfactors-careers-ey-com-1463536533|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
+    "successfactors-careers-ey-com-1463539433|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
     "successfactors-careers-fitch-group-1413977433|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-fitch-group-1439799633|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "successfactors-careers-fitch-group-1456504733|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "talnet-blackrock-tal-net-11983|jsonld": {
       "checkedAt": "2026-11-27",
@@ -9421,48 +9537,52 @@
       "attempts": 5
     },
     "talnet-blackrock-tal-net-12220|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "talnet-blackrock-tal-net-12222|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "talnet-blackrock-tal-net-12227|jsonld": {
       "checkedAt": "2026-11-27",
       "attempts": 7
     },
     "talnet-blackrock-tal-net-12228|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
+    },
+    "talnet-blackrock-tal-net-12229|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
     },
     "talnet-blackrock-tal-net-12232|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 5
+      "checkedAt": "2026-12-06",
+      "attempts": 6
     },
     "talnet-lek-tal-net-4139|jsonld": {
       "checkedAt": "2026-11-27",
       "attempts": 1
     },
     "talnet-lek-tal-net-4140|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "talnet-lek-tal-net-4160|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "talnet-lek-tal-net-4182|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "talnet-lek-tal-net-4184|jsonld": {
-      "checkedAt": "2026-12-02",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "talnet-lek-tal-net-4185|jsonld": {
-      "checkedAt": "2026-12-02",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "talnet-morganstanley-tal-net-20751|jsonld": {
       "checkedAt": "2026-12-06",
@@ -9561,8 +9681,8 @@
       "attempts": 3
     },
     "talnet-morganstanley-tal-net-21547|jsonld": {
-      "checkedAt": "2026-11-27",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "talnet-morganstanley-tal-net-21549|jsonld": {
       "checkedAt": "2026-11-02",
@@ -9803,6 +9923,10 @@
     "talnet-morganstanley-tal-net-22480|jsonld": {
       "checkedAt": "2026-11-22",
       "attempts": 2
+    },
+    "talnet-morganstanley-tal-net-22499|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
     },
     "workable-capula-investment-management-ltd-41570BAEFB|jsonld": {
       "checkedAt": "2026-12-02",
@@ -10865,8 +10989,8 @@
       "attempts": 4
     },
     "workday-alantra-JR466|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-alantra-JR466|workday-detail": {
       "checkedAt": "2026-11-14",
@@ -10881,8 +11005,8 @@
       "attempts": 4
     },
     "workday-alantra-JR486|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-alantra-JR486|workday-detail": {
       "checkedAt": "2026-11-14",
@@ -12437,8 +12561,8 @@
       "attempts": 1
     },
     "workday-barclays-JR-0000129124|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "workday-barclays-JR-0000129124|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -12453,8 +12577,8 @@
       "attempts": 4
     },
     "workday-barclays-JR-0000129129|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "workday-barclays-JR-0000129129|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -12477,8 +12601,8 @@
       "attempts": 1
     },
     "workday-barclays-JR-0000129145|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "workday-barclays-JR-0000129145|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -12549,16 +12673,16 @@
       "attempts": 1
     },
     "workday-barclays-JR-0000129498|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "workday-barclays-JR-0000129498|workday-detail": {
       "checkedAt": "2026-11-30",
       "attempts": 1
     },
     "workday-barclays-JR-0000129510|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-06",
+      "attempts": 2
     },
     "workday-barclays-JR-0000129510|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -13190,7 +13314,7 @@
     },
     "workday-capitalone-R1004494-1|workday-detail": {
       "checkedAt": "2026-12-06",
-      "attempts": 1
+      "attempts": 2
     },
     "workday-capitalone-R1004597-1|workday-detail": {
       "checkedAt": "2026-11-19",
@@ -13213,8 +13337,8 @@
       "attempts": 4
     },
     "workday-capitalone-R1005144-1|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "workday-capitalone-R1005144-1|workday-detail": {
       "checkedAt": "2026-12-06",
@@ -13226,7 +13350,7 @@
     },
     "workday-capitalone-R1005918-1|workday-detail": {
       "checkedAt": "2026-12-06",
-      "attempts": 13
+      "attempts": 14
     },
     "workday-capitalone-R1006097-1|workday-detail": {
       "checkedAt": "2026-11-28",
@@ -13235,6 +13359,10 @@
     "workday-capitalone-R1006331-1|workday-detail": {
       "checkedAt": "2026-12-06",
       "attempts": 3
+    },
+    "workday-capitalone-R1006509|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
     },
     "workday-capitalone-R1006509|workday-detail": {
       "checkedAt": "2026-12-06",
@@ -13246,7 +13374,7 @@
     },
     "workday-capitalone-R239530|workday-detail": {
       "checkedAt": "2026-12-06",
-      "attempts": 16
+      "attempts": 17
     },
     "workday-capitalone-R242577-1|jsonld": {
       "checkedAt": "2026-11-06",
@@ -13274,7 +13402,7 @@
     },
     "workday-capitalone-R244285-1|workday-detail": {
       "checkedAt": "2026-12-06",
-      "attempts": 2
+      "attempts": 3
     },
     "workday-capitalone-R244287-1|jsonld": {
       "checkedAt": "2026-12-06",
@@ -13282,7 +13410,7 @@
     },
     "workday-capitalone-R244287-1|workday-detail": {
       "checkedAt": "2026-12-06",
-      "attempts": 2
+      "attempts": 3
     },
     "workday-capitalone-R244323-1|jsonld": {
       "checkedAt": "2026-11-22",
@@ -13290,7 +13418,7 @@
     },
     "workday-capitalone-R244323-1|workday-detail": {
       "checkedAt": "2026-12-06",
-      "attempts": 17
+      "attempts": 18
     },
     "workday-capitalone-R244815-1|jsonld": {
       "checkedAt": "2026-10-23",
@@ -13318,7 +13446,7 @@
     },
     "workday-capitalone-R247768-1|workday-detail": {
       "checkedAt": "2026-12-06",
-      "attempts": 16
+      "attempts": 17
     },
     "workday-capitalone-R248249-1|workday-detail": {
       "checkedAt": "2026-11-23",
@@ -13334,7 +13462,7 @@
     },
     "workday-capitalone-R249109-1|workday-detail": {
       "checkedAt": "2026-12-06",
-      "attempts": 17
+      "attempts": 18
     },
     "workday-capitalone-R249110-1|jsonld": {
       "checkedAt": "2026-12-06",
@@ -13342,7 +13470,7 @@
     },
     "workday-capitalone-R249110-1|workday-detail": {
       "checkedAt": "2026-12-06",
-      "attempts": 17
+      "attempts": 18
     },
     "workday-capitalone-R999184-1|workday-detail": {
       "checkedAt": "2026-11-23",
@@ -14821,48 +14949,48 @@
       "attempts": 4
     },
     "workday-factset-R33497|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-factset-R33497|workday-detail": {
       "checkedAt": "2026-12-06",
       "attempts": 3
     },
     "workday-factset-R33500|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-factset-R33500|workday-detail": {
       "checkedAt": "2026-12-06",
       "attempts": 3
     },
     "workday-factset-R33502|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-factset-R33502|workday-detail": {
       "checkedAt": "2026-12-06",
       "attempts": 3
     },
     "workday-factset-R33503|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-factset-R33503|workday-detail": {
       "checkedAt": "2026-12-06",
       "attempts": 3
     },
     "workday-factset-R33518|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-factset-R33518|workday-detail": {
       "checkedAt": "2026-12-06",
       "attempts": 3
     },
     "workday-factset-R33519|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-factset-R33519|workday-detail": {
       "checkedAt": "2026-12-06",
@@ -15157,8 +15285,8 @@
       "attempts": 3
     },
     "workday-golubcapital-R-12173|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-golubcapital-R-12173|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -15330,6 +15458,10 @@
     },
     "workday-guidehouse-45783|workday-detail": {
       "checkedAt": "2026-10-26",
+      "attempts": 1
+    },
+    "workday-hamiltonlane-R003154|jsonld": {
+      "checkedAt": "2026-12-06",
       "attempts": 1
     },
     "workday-hamiltonlane-R003154|workday-detail": {
@@ -15544,7 +15676,23 @@
       "checkedAt": "2026-11-30",
       "attempts": 11
     },
+    "workday-hl-R3801|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
+    "workday-hl-R3803|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
+    "workday-hl-R3805|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
     "workday-hl-R3806|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
+    "workday-hl-R3821|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 1
     },
@@ -15893,8 +16041,8 @@
       "attempts": 6
     },
     "workday-ing-REQ-10115354|jsonld": {
-      "checkedAt": "2026-11-25",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-ing-REQ-10115354|workday-detail": {
       "checkedAt": "2026-11-25",
@@ -16121,8 +16269,8 @@
       "attempts": 4
     },
     "workday-ing-REQ-10123573|jsonld": {
-      "checkedAt": "2026-11-11",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-ing-REQ-10123573|workday-detail": {
       "checkedAt": "2026-11-11",
@@ -16137,8 +16285,8 @@
       "attempts": 2
     },
     "workday-ing-REQ-10123708|jsonld": {
-      "checkedAt": "2026-11-19",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "workday-ing-REQ-10123708|workday-detail": {
       "checkedAt": "2026-11-19",
@@ -16425,8 +16573,8 @@
       "attempts": 1
     },
     "workday-ing-REQ-10125084|jsonld": {
-      "checkedAt": "2026-11-26",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-ing-REQ-10125084|workday-detail": {
       "checkedAt": "2026-11-26",
@@ -16441,8 +16589,8 @@
       "attempts": 1
     },
     "workday-ing-REQ-10125133|jsonld": {
-      "checkedAt": "2026-11-29",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-ing-REQ-10125133|workday-detail": {
       "checkedAt": "2026-11-29",
@@ -16457,8 +16605,8 @@
       "attempts": 1
     },
     "workday-ing-REQ-10125190|jsonld": {
-      "checkedAt": "2026-11-27",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-ing-REQ-10125190|workday-detail": {
       "checkedAt": "2026-11-27",
@@ -16671,6 +16819,10 @@
     "workday-intel-JR0286935|workday-detail": {
       "checkedAt": "2026-11-09",
       "attempts": 6
+    },
+    "workday-intel-JR0286938|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
     },
     "workday-intel-JR0286945|jsonld": {
       "checkedAt": "2026-10-29",
@@ -17313,8 +17465,8 @@
       "attempts": 4
     },
     "workday-intel-JR0288961|jsonld": {
-      "checkedAt": "2026-11-24",
-      "attempts": 3
+      "checkedAt": "2026-12-06",
+      "attempts": 4
     },
     "workday-intel-JR0288961|workday-detail": {
       "checkedAt": "2026-11-24",
@@ -17590,6 +17742,10 @@
     },
     "workday-intel-JR0289615|workday-detail": {
       "checkedAt": "2026-11-30",
+      "attempts": 1
+    },
+    "workday-intel-JR0289659|jsonld": {
+      "checkedAt": "2026-12-06",
       "attempts": 1
     },
     "workday-intel-JR0289687|jsonld": {
@@ -19981,8 +20137,8 @@
       "attempts": 5
     },
     "workday-nvidia-JR2026861|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-nvidia-JR2026861|workday-detail": {
       "checkedAt": "2026-11-13",
@@ -20500,6 +20656,10 @@
       "checkedAt": "2026-11-26",
       "attempts": 2
     },
+    "workday-nvidia-JR2030894|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
     "workday-oaktree-2026-274-1|workday-detail": {
       "checkedAt": "2026-11-25",
       "attempts": 2
@@ -20977,72 +21137,72 @@
       "attempts": 1
     },
     "workday-pipersandler-R-100651|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-pipersandler-R-100651|workday-detail": {
       "checkedAt": "2026-11-13",
       "attempts": 4
     },
     "workday-pipersandler-R-100655|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-pipersandler-R-100655|workday-detail": {
       "checkedAt": "2026-11-13",
       "attempts": 4
     },
     "workday-pipersandler-R-100657|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-pipersandler-R-100657|workday-detail": {
       "checkedAt": "2026-11-13",
       "attempts": 4
     },
     "workday-pipersandler-R-100658|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-pipersandler-R-100658|workday-detail": {
       "checkedAt": "2026-11-13",
       "attempts": 4
     },
     "workday-pipersandler-R-100659|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-pipersandler-R-100659|workday-detail": {
       "checkedAt": "2026-12-06",
       "attempts": 5
     },
     "workday-pipersandler-R-100674|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-pipersandler-R-100674|workday-detail": {
       "checkedAt": "2026-11-13",
       "attempts": 4
     },
     "workday-pipersandler-R-100680|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-pipersandler-R-100680|workday-detail": {
       "checkedAt": "2026-11-13",
       "attempts": 4
     },
     "workday-pipersandler-R-100682|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-pipersandler-R-100682|workday-detail": {
       "checkedAt": "2026-11-13",
       "attempts": 4
     },
     "workday-pipersandler-R-100683|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-pipersandler-R-100683|workday-detail": {
       "checkedAt": "2026-11-13",
@@ -21057,8 +21217,8 @@
       "attempts": 3
     },
     "workday-pipersandler-R-100717|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-pipersandler-R-100717|workday-detail": {
       "checkedAt": "2026-11-13",
@@ -21097,16 +21257,16 @@
       "attempts": 4
     },
     "workday-pipersandler-R-100804|jsonld": {
-      "checkedAt": "2026-11-25",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-pipersandler-R-100804|workday-detail": {
       "checkedAt": "2026-12-02",
       "attempts": 3
     },
     "workday-pipersandler-R-100805|jsonld": {
-      "checkedAt": "2026-11-25",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-pipersandler-R-100805|workday-detail": {
       "checkedAt": "2026-12-02",
@@ -21177,8 +21337,8 @@
       "attempts": 2
     },
     "workday-pru-R-125476-2|jsonld": {
-      "checkedAt": "2026-11-27",
-      "attempts": 2
+      "checkedAt": "2026-12-06",
+      "attempts": 3
     },
     "workday-pru-R-125476-2|workday-detail": {
       "checkedAt": "2026-11-27",
@@ -21768,6 +21928,14 @@
       "checkedAt": "2026-11-30",
       "attempts": 12
     },
+    "workday-raymondjames-R-0013974|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
+    "workday-raymondjames-R-0013981|jsonld": {
+      "checkedAt": "2026-12-06",
+      "attempts": 1
+    },
     "workday-rbc-R-0000187837-1|jsonld": {
       "checkedAt": "2026-11-14",
       "attempts": 4
@@ -21865,8 +22033,8 @@
       "attempts": 4
     },
     "workday-spgi-331833-1|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-06",
+      "attempts": 5
     },
     "workday-spgi-331833-1|workday-detail": {
       "checkedAt": "2026-11-13",
