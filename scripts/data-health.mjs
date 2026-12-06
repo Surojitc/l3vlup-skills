@@ -35,7 +35,8 @@ import { CONTRACTS, freshnessReport } from './publication-contracts.mjs';
 import { productionLag, letterFunnel } from '../lib/data-health.mjs';
 import { readdirSync } from 'node:fs';
 import { buildSourceRegistry, sourceAlerts } from '../lib/source-registry.mjs';
-import { boardCheckHealth } from '../lib/board-check-health.mjs';
+import { boardCheckHealth, coverageState } from '../lib/board-check-health.mjs';
+import { trackerStatus } from '../lib/run-status.mjs';
 import { readRecord, resolveThrough } from './check-board-checks.mjs';
 
 const argv = process.argv.slice(2);
@@ -107,6 +108,14 @@ const pulse = boardCheckHealth({ ...readRecord(process.cwd()), through: resolveT
 lines.push('', `Board checks: newest ${pulse.latest ?? 'none'} (${pulse.ageHours ?? '?'}h)` +
   (pulse.coverage ? ` · ${pulse.coverage.ok} boards read completely, trailing median ${pulse.coverage.median ?? 'n/a'}` : ''));
 for (const p of pulse.problems) failures.push(`board checks: ${p.code}: ${p.detail}`);
+// A known condition persisting no worse (degraded coverage): named, not red.
+for (const d of pulse.degraded) warnings.push(`board checks: ${d.code}: ${d.detail}`);
+for (const g of pulse.gapsExplained) lines.push(`Gap ${g.date} explained by the Actions record (${g.cause}).`);
+{
+  const feed = freshnessReport('tracker', { read, committedAt, expected: [], since: undefined }).sources.find((s) => s.label === 'the tracker feed');
+  const status = trackerStatus({ feedStale: feed?.state === 'stale', coverage: coverageState(pulse) });
+  lines.push('', `Tracker status: \`${status}\``);
+}
 
 // 4. Every tracker source: may it be read, did it answer, is anything coming.
 // lib/source-registry.mjs. Reading a source its terms forbid fails the run;

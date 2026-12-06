@@ -15,7 +15,8 @@
  *
  * Like the freshness sweep, it never fails the step that runs it: the
  * collection publishes first, and its `board-checks` job reads the
- * `board_checks` output and turns the run red after. Every problem is an
+ * `board_checks` output (ok, degraded or problems) and turns the run red
+ * after on problems only. Every problem is an
  * error annotation here, so the run's summary page names it. Exit 2 only on
  * bad arguments.
  */
@@ -24,8 +25,9 @@ import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { methodFingerprint } from '../lib/board-checks.mjs';
-import { boardCheckHealth, healthSummary } from '../lib/board-check-health.mjs';
+import { boardCheckHealth, coverageState, healthSummary } from '../lib/board-check-health.mjs';
 import { PUBLISHED_PATH, REGISTRY_PATH } from '../lib/collection-methods.mjs';
+import { GAPS_PATH } from '../lib/gap-evidence.mjs';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const argv = process.argv.slice(2);
@@ -52,8 +54,16 @@ export function readRecord(root = ROOT, { running = false } = {}) {
     : [];
   const registryText = readFileSync(join(root, REGISTRY_PATH), 'utf8');
   const publishedText = existsSync(join(root, PUBLISHED_PATH)) ? readFileSync(join(root, PUBLISHED_PATH), 'utf8') : null;
+  // Gaps the Actions record explains (scripts/explain-gaps.mjs), if any.
+  let explained = {};
+  try {
+    explained = JSON.parse(readFileSync(join(root, GAPS_PATH), 'utf8')).gaps ?? {};
+  } catch {
+    /* none on record: every gap is judged by KNOWN_GAPS alone */
+  }
   return {
     days,
+    explained,
     registry: JSON.parse(registryText),
     publishedMatches: publishedText === registryText,
     currentFingerprint: running ? methodFingerprint((f) => readFileSync(join(root, f), 'utf8')) : undefined,
@@ -81,10 +91,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(`board-check record through ${through}: newest ${result.latest} (${result.ageHours}h), ` +
     `${result.coverage ? `${result.coverage.ok} boards ok against a median of ${result.coverage.median}` : 'no coverage baseline'}`);
   for (const p of result.problems) console.log(`::error title=Board-check record: ${p.code}::${p.detail.replace(/[\r\n%]/g, ' ')}`);
-  if (!result.problems.length) console.log('the board-check record is whole');
+  // A known condition, persisting no worse: named every run, never red.
+  for (const d of result.degraded) console.log(`::warning title=Board-check record: ${d.code}::${d.detail.replace(/[\r\n%]/g, ' ')}`);
+  for (const g of result.gapsExplained) console.log(`gap ${g.date} explained by the Actions record (${g.cause}): ${g.detail}`);
+  if (!result.problems.length) console.log(result.degraded.length ? 'the board-check record is whole; coverage is degraded, as before' : 'the board-check record is whole');
 
   const summary = arg('summary');
   if (summary) appendFileSync(summary, healthSummary(result));
   const output = arg('output');
-  if (output) appendFileSync(output, `board_checks=${result.problems.length ? 'problems' : 'ok'}\n`);
+  // `degraded`: whole, but coverage is the same known collapse as the day
+  // before. The run's status reads it as published-degraded-coverage, not red.
+  if (output) {
+    appendFileSync(output, `board_checks=${result.problems.length ? 'problems' : result.degraded.length ? 'degraded' : 'ok'}\n`);
+    // Coverage on its own, for the run's status (lib/run-status.mjs).
+    appendFileSync(output, `coverage=${coverageState(result)}\n`);
+  }
 }

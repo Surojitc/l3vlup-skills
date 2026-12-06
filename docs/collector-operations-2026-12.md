@@ -45,16 +45,34 @@ same conditions after publication), so a failure here is a code regression:
 fix it in a pull request. Never edit a test to accept today's data.
 
 **Board checks: `missing-day`.** A UTC date has no `data/board-checks/` file.
-Day files are immutable and never reconstructed. Find the day's run in the
-Actions history. If an artefact of that run holds the file, recover it from
-there. Otherwise add the date to `KNOWN_GAPS` in `lib/board-check-health.mjs`
-with the run ids and the cause, in a reviewed pull request. Since #392 a gap
-turns the run red after publication; it no longer stops the next collection.
+Day files are immutable and never reconstructed. Since December 2026 the
+collection explains a gap itself: its `due` job reads the Actions record
+(`scripts/explain-gaps.mjs`, `lib/gap-evidence.mjs`) and the collect job
+publishes what it found in `data/board-check-gaps.json`. A day with no run
+(`no-run`), whose every run failed before the sync (`failed-before-collection`)
+or whose run collected and did not publish (`collected-not-published`) is
+reported in the summary and is not red. An entry is never rewritten. Only an
+`unexplained` day (a run published, yet no file; or the record could not be
+read) stays red: find the run, recover the file from a genuine artefact if
+one exists, otherwise add the date to `KNOWN_GAPS` in a reviewed pull request.
+
+**Board checks: coverage.** The newest day's `ok` count is judged against the
+median of earlier *healthy* days, so a collapse that lasts stays visible. A new
+collapse (`coverage-drop`) is red; the same collapse the next day, no worse by
+10 or more boards, is `coverage-degraded`: a warning on every run and in Data
+health, never red; worse again is red again.
+
+**The run's status.** Each tracker run's summary (the Board-check record job)
+and Data health end with one word: `collection-failure` (nothing new reached
+main), `stale-feed` (a required source past its horizon),
+`published-degraded-coverage`, or `published-healthy` (`lib/run-status.mjs`).
+Whether the run is red is separate: see above.
 
 **Board checks: `coverage-drop`.** Far fewer boards were read completely than
 the trailing median. This is usually an ATS outage (Workday on 2 December,
 64 boards on 14 November). The day is recorded and flagged; nothing to
-recover. If it persists, read Source health for the failing provider.
+recover. Red the day it starts or worsens; while it persists no worse it is
+`coverage-degraded` (above). Read Source health for the failing provider.
 
 **Data pull request "could not be merged".** The collection validated and
 the pull request is open. Merge it by hand (squash), or re-run the

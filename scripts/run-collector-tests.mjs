@@ -72,6 +72,7 @@ export const SUITES = [
   'board-checks',
   'collection-method',
   'board-check-health',
+  'gap-evidence',
   'board-check-record',
   'complete-board',
   'ats-discover',

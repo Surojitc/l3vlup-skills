@@ -824,6 +824,16 @@ for (const file of ['discover-ats.yml', 'publish-data.yml']) {
   eq('a record with a problem fails the run', run({ COLLECT: 'success', BOARD_CHECKS: 'problems' }).code, 1);
   eq('a finished collection that wrote no verdict fails the run', run({ COLLECT: 'success', BOARD_CHECKS: '' }).code, 1);
   eq('a collection that did not finish is left to Source health', run({ COLLECT: 'failure', BOARD_CHECKS: '' }).code, 0);
+  // December 2026: a collapse that persists, no worse, is reported, not red.
+  const known = run({ COLLECT: 'success', PUBLISH: 'success', BLOCKING: 'false', BOARD_CHECKS: 'degraded', COVERAGE: 'degraded' });
+  eq('a known degraded coverage, no worse than the day before, passes with a warning', [known.code, /::warning::coverage is degraded/.test(known.out)], [0, true]);
+  eq('...and the run says published-degraded-coverage', /tracker status: published-degraded-coverage/.test(known.out), true);
+  const dropped = run({ COLLECT: 'success', PUBLISH: 'success', BLOCKING: 'false', BOARD_CHECKS: 'problems', COVERAGE: 'dropped' });
+  eq('a new or worsening drop fails the run', [dropped.code, /tracker status: published-degraded-coverage/.test(dropped.out)], [1, true]);
+  eq('a healthy morning says published-healthy', /tracker status: published-healthy/.test(run({ COLLECT: 'success', PUBLISH: 'success', BLOCKING: 'false', BOARD_CHECKS: 'ok', COVERAGE: 'ok' }).out), true);
+  eq('a stale required source says stale-feed', /tracker status: stale-feed/.test(run({ COLLECT: 'success', PUBLISH: 'success', BLOCKING: 'true', BOARD_CHECKS: 'ok', COVERAGE: 'ok' }).out), true);
+  eq('a collection that did not finish says collection-failure', /tracker status: collection-failure/.test(run({ COLLECT: 'failure', PUBLISH: 'skipped', BOARD_CHECKS: '' }).out), true);
+  eq('...and so does one whose publication failed', /tracker status: collection-failure/.test(run({ COLLECT: 'success', PUBLISH: 'failure', BLOCKING: 'false', BOARD_CHECKS: 'ok' }).out), true);
 }
 
 // The tracker's `due` job (5 December 2026): two daily schedules, and whichever
@@ -835,7 +845,19 @@ for (const file of ['discover-ats.yml', 'publish-data.yml']) {
   const due = w.jobs.find((j) => j.name === 'due');
   const body = due ? due.body.join('\n') : '';
   check('build-samples.yml:due exists', !!due);
-  eq('build-samples.yml:due can only read', due?.permissions, { contents: 'read' });
+  // `actions: read` since December 2026: it reads why a day has no board-check
+  // file from the run history (scripts/explain-gaps.mjs). Read-only, and in
+  // the one job that fetches nothing from the outside world but GitHub.
+  eq('build-samples.yml:due can only read', due?.permissions, { contents: 'read', actions: 'read' });
+  check('build-samples.yml:due reads nothing from the outside world', !READS_THE_WORLD.some((r) => r.test(body)));
+  const dueScripts = due ? due.scripts.join('\n') : '';
+  check('build-samples.yml:due runs nothing but its own check and the gap evidence', (dueScripts.match(/\bnode\s+(\S+)/g) ?? []).every((m) => m === 'node scripts/explain-gaps.mjs'));
+  {
+    // One vocabulary for the tracker's state, in the run and in Data health.
+    const { TRACKER_STATUSES } = await import('../../lib/run-status.mjs');
+    const said = [...new Set([...w.text.matchAll(/status=([a-z-]+)/g)].map((m) => m[1]))].sort();
+    eq('build-samples.yml says the tracker\'s state in lib/run-status.mjs\'s words', said, [...TRACKER_STATUSES].sort());
+  }
   check('...it stops a run only when main holds today\'s board-check file', /if \[ -f "data\/board-checks\/\$today\.json" \]/.test(body) && /today=\$\(date -u \+%F\)/.test(body));
   check('...and only on the two daily schedules, never a dispatch or the Saturday run', /case "\$SCHEDULE" in\n\s+'30 6 \* \* \*'\|'15 14 \* \* \*'\)/.test(body) && /SCHEDULE: \$\{\{ github\.event\.schedule \}\}/.test(body));
   check('...and both those schedules exist', /- cron: '30 6 \* \* \*'/.test(readFileSync(join(DIR, 'build-samples.yml'), 'utf8')) && /- cron: '15 14 \* \* \*'/.test(readFileSync(join(DIR, 'build-samples.yml'), 'utf8')));

@@ -104,18 +104,30 @@ jobs:
   # Saturday evening run and a dispatch always collect. A run that collected
   # but failed to publish left nothing on main, so the next schedule collects
   # again; the day file is immutable, so nothing published is rewritten.
+  #
+  # It also reads why any earlier day has no board-check file, from the
+  # Actions record (scripts/explain-gaps.mjs, lib/gap-evidence.mjs): no run
+  # that day, or every run failed before the sync. That needs `actions: read`
+  # and nothing else; this job reads nothing from the outside world but
+  # GitHub's own API, so the token that can read run history is never in a
+  # job that parses a careers page. The collect job publishes what it found.
   due:
     name: Is today collected
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
+      actions: read
     outputs:
       run: ${{ steps.due.outputs.run }}
+      gaps: ${{ steps.gaps.outputs.gaps }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          sparse-checkout: data/board-checks
+          sparse-checkout: |
+            data/board-checks
+            lib
+            scripts
       - name: Look for today's board checks on main
         id: due
         env:
@@ -132,6 +144,16 @@ jobs:
               fi ;;
           esac
           echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - name: Explain missing days from the Actions record
+        id: gaps
+        if: steps.due.outputs.run == 'true'
+        # Evidence, never a gate: an API that cannot be read leaves the gaps
+        # unexplained and the board-check record says so.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/explain-gaps.mjs --explain --output "$GITHUB_OUTPUT"
 
   # Everything that touches the outside world, with a token that can only read.
   collect:
@@ -150,6 +172,7 @@ jobs:
       changed: ${{ steps.stage.outputs.changed }}
       tracker: ${{ steps.stage.outputs.tracker }}
       board_checks: ${{ steps.boardchecks.outputs.board_checks }}
+      coverage: ${{ steps.boardchecks.outputs.coverage }}
       held_back: ${{ steps.holdback.outputs.held_back }}
       workbooks: ${{ steps.workbooks.outputs.count }}
     steps:
@@ -315,6 +338,16 @@ jobs:
             --producer tracker \
             --summary "$GITHUB_STEP_SUMMARY" \
             --output "$GITHUB_OUTPUT"
+
+      # Why earlier days have no file, as the `due` job read it from the
+      # Actions record: kept in data/board-check-gaps.json (published with
+      # the day's data) before the record is judged, so a day with no run,
+      # or whose runs all failed before collecting, needs no code change.
+      - name: Record the evidence for missing days
+        continue-on-error: true
+        env:
+          GAPS: ${{ needs.due.outputs.gaps }}
+        run: node scripts/explain-gaps.mjs --merge "${GAPS:-}"
 
       # Whether the Hiring Pulse's record is whole: no day missing, every
       # fingerprint labelled (the code that just ran included) and the
@@ -593,6 +626,35 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
+      # One word for the morning, on the summary page: what the run left on
+      # main, as distinct from whether it is red. The same four words as
+      # Data health (scripts/data-health.mjs, lib/run-status.mjs). Here, not
+      # in Source health, whose script is word for word collect.yml's:
+      #   collection-failure           nothing new reached main
+      #   stale-feed                   it did, but a required source is past its horizon
+      #   published-degraded-coverage  published, with fewer boards read in full than usual
+      #   published-healthy            published, every source fresh, coverage normal
+      - name: Say the run's status
+        if: always()
+        env:
+          COLLECT: ${{ needs.collect.result }}
+          PUBLISH: ${{ needs.publish.result }}
+          BLOCKING: ${{ needs.collect.outputs.blocking }}
+          COVERAGE: ${{ needs.collect.outputs.coverage }}
+        run: |
+          set -euo pipefail
+          if [ "${COLLECT:-}" != "success" ] || { [ "${PUBLISH:-}" != "success" ] && [ "${PUBLISH:-}" != "skipped" ]; } || [ -z "${BLOCKING:-}" ]; then
+            status=collection-failure
+          elif [ "${BLOCKING}" = "true" ]; then
+            status=stale-feed
+          elif [ "${COVERAGE:-}" = "degraded" ] || [ "${COVERAGE:-}" = "dropped" ]; then
+            status=published-degraded-coverage
+          else
+            status=published-healthy
+          fi
+          echo "tracker status: $status (coverage ${COVERAGE:-unknown})"
+          { echo "### Tracker status: \`$status\`"; echo ""; echo "Coverage: \`${COVERAGE:-unknown}\` (ok, degraded: a known collapse no worse than the day before, dropped: new or worse)."; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+
       - name: Say whether the record is whole
         env:
           COLLECT: ${{ needs.collect.result }}
@@ -608,6 +670,12 @@ jobs:
           if [ "${BOARD_CHECKS:-}" = "problems" ]; then
             echo "::error::the board-check record is not whole; see this run's summary and the collect job's annotations"
             exit 1
+          fi
+          # A known collapse in coverage, the same as the day before and no
+          # worse: named on every run, red only when it is new or worsens.
+          if [ "${BOARD_CHECKS:-}" = "degraded" ]; then
+            echo "::warning::coverage is degraded, the same condition as the day before and no worse; see this run's summary"
+            exit 0
           fi
           if [ "${BOARD_CHECKS:-}" != "ok" ]; then
             echo "::error::the collection finished but the board-check record was not checked"
@@ -729,3 +797,4 @@ jobs:
             echo "::warning::an optional source is degraded; publication went ahead"
           fi
           echo "the collection finished and every required source is within its horizon"
+

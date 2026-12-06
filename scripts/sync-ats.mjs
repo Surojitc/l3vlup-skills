@@ -2836,6 +2836,15 @@ async function main() {
   // day a slug was seen, so a role that drops off a board for a day and
   // returns is not new again. A row without a slug has no archive entry and
   // carries no date rather than a guessed one.
+  // A role that left the open list unverified this run is `expired` in the
+  // archive: not verified, not closed (lib/role-retention.mjs).
+  for (const e of expiredUnverified) {
+    const entry = e.slug ? archived[e.slug] : undefined;
+    if (entry && !all.some((o) => o.slug === e.slug)) {
+      entry.verification = 'expired';
+      if (e.lastVerifiedAt) entry.lastVerifiedAt = e.lastVerifiedAt;
+    }
+  }
   stampFirstSeen(all, archived);
 
   await writeAtomic(
