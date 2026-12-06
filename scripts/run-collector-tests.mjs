@@ -71,11 +71,14 @@ export const SUITES = [
   'board-checks',
   'collection-method',
   'board-check-health',
+  'board-check-record',
   'complete-board',
   'ats-discover',
   'slug-registry',
   'validate-publication',
   'publication-contracts',
+  'side-datasets',
+  'collection-watchdog',
   'publication-freshness',
   'publication-persistence',
   'publication-review',
@@ -113,9 +116,18 @@ export const DATA_OWNERS = {
  * its board-check file, which is the one thing that can never be recovered;
  * so there the collection runs, labels the day `unacknowledged:<fp>`, and
  * scripts/check-board-checks.mjs turns the run red after publication.
+ *
+ * board-check-record asserts the real history in data/board-checks/: every
+ * gap explained, every collapse named. History is a diagnostic, never an
+ * execution gate. From 2 to 4 December 2026 the same assertions, run before
+ * collection, refused every run after one correctly flagged day, and each
+ * refused run became a new permanent gap. On a branch it must fail; in the
+ * collection the same conditions are reported by scripts/check-board-checks.mjs
+ * and the `board-checks` job turns the run red after publication.
  */
 export const BRANCH_ONLY = {
   'collection-method': 'scripts/check-board-checks.mjs',
+  'board-check-record': 'scripts/check-board-checks.mjs',
 };
 
 /** The suites a producer's collection gates on: all of them, less another producer's data checks and the branch-only ones. */

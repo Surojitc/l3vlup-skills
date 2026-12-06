@@ -52,9 +52,27 @@ eq('and every pushed branch still runs the whole list, unscoped', /run: node scr
 // by the collection only because the collection reports the same condition
 // through a script of its own. That script has to be in the collection.
 const branchOnly = Object.fromEntries([...src.matchAll(/^\s+'([a-z0-9-]+)': '(scripts\/[a-z0-9./-]+)',$/gm)].map((m) => [m[1], m[2]]));
-eq('the unlabelled-method suite gates every branch and reports through the board-check record in the collection', branchOnly, { 'collection-method': 'scripts/check-board-checks.mjs' });
+eq('the unlabelled-method and real-history suites gate every branch and report through the board-check record in the collection', branchOnly, { 'collection-method': 'scripts/check-board-checks.mjs', 'board-check-record': 'scripts/check-board-checks.mjs' });
 eq('every branch-only suite is in the shared list', Object.keys(branchOnly).filter((n) => !listed.includes(n)), []);
 eq('every branch-only suite\'s stand-in runs in the tracker collection', Object.values(branchOnly).filter((p) => !build.includes(`node ${p}`)), []);
+
+// History is a diagnostic, never an execution gate (2 to 5 December 2026). No
+// suite the tracker runs before it collects may read the real board-check
+// record: a gap, a collapse or a stale day there must never refuse the next
+// collection. The suites that do are branch-only, reported after publication.
+// (The runner is a script, not a module, so its tracker list is rebuilt here
+// from the same two tables it reads.)
+{
+  const readsHistory = (n) => {
+    const f = `scripts/__tests__/${n}.test.mjs`;
+    if (!existsSync(f)) return false;
+    const code = readFileSync(f, 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\*)/.test(l)).join('\n');
+    return /readRecord\(\)/.test(code) || /readdirSync\(['"`]data\/board-checks/.test(code);
+  };
+  const pre = listed.filter((n) => !branchOnly[n] && !(owners[n] && owners[n] !== 'tracker'));
+  eq('no suite run before the tracker collects reads the real board-check history', pre.filter(readsHistory), []);
+  eq('...and the suites that do are still run on every branch', listed.filter(readsHistory).sort(), ['board-check-record']);
+}
 
 const workflows = readdirSync('.github/workflows').map((f) => readFileSync(`.github/workflows/${f}`, 'utf8')).join('\n');
 const all = readdirSync('scripts/__tests__').filter((f) => f.endsWith('.test.mjs')).map((f) => f.replace(/\.test\.mjs$/, ''));

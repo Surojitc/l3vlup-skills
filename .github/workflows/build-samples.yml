@@ -150,6 +150,8 @@ jobs:
       changed: ${{ steps.stage.outputs.changed }}
       tracker: ${{ steps.stage.outputs.tracker }}
       board_checks: ${{ steps.boardchecks.outputs.board_checks }}
+      held_back: ${{ steps.holdback.outputs.held_back }}
+      workbooks: ${{ steps.workbooks.outputs.count }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
@@ -245,41 +247,49 @@ jobs:
             --peers "${{ github.event.inputs.comps_peers || 'AMD,AVGO,MRVL,INTC' }}" \
             --out samples/
 
+      # The tracker feed's own floor. Its full gate (the 200-row floor, the
+      # band, the per-vertical collapse check) is the publication gate below;
+      # this is the early, loud version of the worst case.
       - name: Verify the collected data is intact
         run: |
           python3 - <<'PY'
-          import json, sys, datetime
-          fails = []
+          import json, sys
           with open('data/opportunities.auto.json') as f:
               trk = json.load(f)
           roles = len(trk.get('opportunities') or [])
           print(f"tracker: {roles} roles, generated {trk.get('generatedAt')}")
           if roles < 20:
-              fails.append(f"tracker collapsed to {roles} roles")
-          with open('data/econ.auto.json') as f:
-              econ = json.load(f)
-          print(f"econ: SOFR {econ['sofr']['rate']}% as at {econ['sofr']['asOf']}, "
-                f"{len(econ.get('countries') or [])} countries")
-          if not econ.get('sofr', {}).get('rate'):
-              fails.append('SOFR missing')
-          with open('data/erp.auto.json') as f:
-              erp = json.load(f)
-          print(f"erp: {len(erp.get('countries') or [])} countries, "
-                f"S&P500 implied {erp.get('sp500ImpliedErp')}%")
-          if len(erp.get('countries') or []) < 100:
-              fails.append('country premium table looks truncated')
-          if fails:
-              sys.exit('::error::' + '; '.join(fails))
+              sys.exit(f"::error::tracker collapsed to {roles} roles")
           PY
 
-      - name: Verify something was produced
+      # The economic backdrop and the risk premiums ride along with the
+      # tracker; they are not the tracker. Until December 2026 they were
+      # checked in the step above, and a SOFR missing or a truncated country
+      # table refused the whole run, feed and board checks included (the same
+      # weakness that cost 20 and 21 November to an IMF outage). Now one that
+      # fails its checks goes back to main's copy, is named in `held_back`,
+      # and the `health` job turns the run red for it after publication.
+      # Before the freshness sweep, so the sweep judges what will be published.
+      - name: Hold back a side dataset that fails its checks
+        id: holdback
+        # If this step itself breaks, the publication gate still judges the
+        # file as before: no worse than without it.
+        continue-on-error: true
+        run: node scripts/hold-back-side-datasets.mjs --producer tracker --output "$GITHUB_OUTPUT"
+
+      # The sample workbooks come from EDGAR, in continue-on-error steps. None
+      # built means EDGAR or a builder is down: worth a red run, never worth
+      # withholding the day's jobs. So this records the count and the
+      # `workbooks` job fails the run on zero after publication.
+      - name: Count the workbooks produced
+        id: workbooks
         run: |
           ls -la samples/ || true
           count=$(ls samples/*.xlsx 2>/dev/null | wc -l)
           echo "workbooks built: $count"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
           if [ "$count" -eq 0 ]; then
-            echo "::error::no workbooks produced — EDGAR fetch or build failed"
-            exit 1
+            echo "::warning::no workbooks produced (EDGAR fetch or build failed); the tracker publishes, and the Sample workbooks job fails the run"
           fi
 
       # ── freshness ──────────────────────────────────────────────────────
@@ -296,6 +306,9 @@ jobs:
       # visibly not fine.
       - name: Check how fresh every source is
         id: freshness
+        # A diagnostic, never a gate: if the sweep itself breaks, `blocking`
+        # is empty and the `health` job fails the run after publication.
+        continue-on-error: true
         run: |
           set -euo pipefail
           node scripts/check-freshness.mjs \
@@ -312,6 +325,9 @@ jobs:
       # thresholds.
       - name: Check the board-check record
         id: boardchecks
+        # A diagnostic, never a gate: if the check itself breaks, the output
+        # is empty and the `board-checks` job fails the run after publication.
+        continue-on-error: true
         run: |
           set -euo pipefail
           node scripts/check-board-checks.mjs \
@@ -598,6 +614,30 @@ jobs:
             exit 1
           fi
           echo "the board-check record is whole"
+
+  # The sample workbooks, judged after publication. They are built from EDGAR
+  # in continue-on-error steps; none built means EDGAR or a builder is down,
+  # which is worth a red run and never worth withholding the day's jobs. Until
+  # December 2026 "Verify something was produced" failed the collect job on
+  # zero, so an EDGAR outage would have frozen the tracker.
+  workbooks:
+    name: Sample workbooks
+    needs: [due, collect, publish]
+    if: always() && needs.due.outputs.run != 'false' && needs.collect.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - name: Say whether any workbook was built
+        env:
+          WORKBOOKS: ${{ needs.collect.outputs.workbooks }}
+        run: |
+          set -euo pipefail
+          if [ "${WORKBOOKS:-0}" = "0" ]; then
+            echo "::error::no sample workbook was built (EDGAR fetch or build failed); the tracker published regardless"
+            exit 1
+          fi
+          echo "${WORKBOOKS} workbook(s) built"
 
   # The run's conclusion, set after publication rather than before it.
   #
