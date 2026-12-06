@@ -1,25 +1,21 @@
 /**
- * The Hiring Pulse's record is whole, and the check that says so says the
- * right thing.
+ * The board-check record's rules say the right thing, and what a missed or
+ * degraded day causes never stops the next collection.
  *
  *   node scripts/__tests__/board-check-health.test.mjs
  *
- * Pure: lib/board-check-health.mjs over invented days, then over the real
- * history on file. This suite runs before the tracker collects, so what a
- * missed or degraded day causes (a gap, staleness, a collapse) is asserted only
- * over the record as reviewed, through REVIEWED_THROUGH: a day that goes wrong
- * after it is the post-publication `board-checks` job's to report, and
- * data-health's, and never stops the next collection (2 to 4 December 2026,
- * when it did, and each stopped run became a new gap). Over that record the
- * known collapses (14 November 2026; 2 December
- * 2026, when Workday's endpoints failed for the run: 47 Workday boards with
- * every request failed and 50 partial, against 100 of 100 read on 30 November)
- * must be the only days the coverage rule flags and every gap must be
- * acknowledged.
+ * Pure: lib/board-check-health.mjs over invented days only. The tracker
+ * collection runs this suite before it reads a board, so it must not read the
+ * real history in data/board-checks/: a gap, a stale record or a collapse
+ * there is the post-publication `board-checks` job's to report, and Data
+ * health's, and never a reason to refuse the next collection (2 to 4 December
+ * 2026, when a suite here did, and each refused run became a new gap). The
+ * real record is held by board-check-record.test.mjs, which every pushed
+ * branch runs and the collection leaves to scripts/check-board-checks.mjs.
  */
-import { readFileSync, readdirSync } from 'node:fs';
-import { DEGRADED_DAY_CODES, KNOWN_GAPS, STALE_HOURS, boardCheckHealth, coverageVerdict, gateProblems, healthSummary, median } from '../../lib/board-check-health.mjs';
-import { readRecord, resolveThrough } from '../check-board-checks.mjs';
+import { readFileSync } from 'node:fs';
+import { DEGRADED_DAY_CODES, STALE_HOURS, boardCheckHealth, coverageVerdict, gateProblems, healthSummary, median } from '../../lib/board-check-health.mjs';
+import { resolveThrough } from '../check-board-checks.mjs';
 
 let pass = 0;
 let fail = 0;
@@ -75,31 +71,40 @@ eq('--through rubbish is refused', resolveThrough('soon'), null);
   eq('the degraded-day codes are exactly the three a missed day causes', [...DEGRADED_DAY_CODES].sort(), ['coverage-drop', 'missing-day', 'stale']);
 }
 
-// ── the real record ──────────────────────────────────────────────────────
-// Reviewed through this date: every gap to it is in KNOWN_GAPS and every collapse to it is named below. Move it
-// forward in a reviewed diff that records what happened since; never to make a red run green.
-const REVIEWED_THROUGH = '2026-12-04';
+// ── the next collection: a missed, partial or stale record never stops it ──
+// Regression for 2 to 5 December 2026. Each case is reported (the post-publication `board-checks` job and Data
+// health read boardCheckHealth's problems) and none is in gateProblems, which is all a collection may stop on.
 {
-  const record = readRecord();
-  const files = readdirSync('data/board-checks').filter((f) => f.endsWith('.json')).sort();
-  const reviewed = files.filter((f) => f.slice(0, 10) <= REVIEWED_THROUGH);
-  const last = reviewed.at(-1).slice(0, 10);
-  const asReviewed = boardCheckHealth({ ...record, days: record.days.filter((d) => d.date <= REVIEWED_THROUGH), through: REVIEWED_THROUGH, now: new Date(`${last}T23:00:00Z`) });
-  eq('the record as reviewed has no unexplained gap, no unlabelled fingerprint and a published registry', asReviewed.problems.filter((p) => p.code !== 'coverage-drop').map((p) => p.detail), []);
-  // The whole record as it stands, today included: only what the code or the registry can cause.
-  const live = boardCheckHealth({ ...record, through: files.at(-1).slice(0, 10), now: new Date() });
-  eq('the whole record on file has nothing that stops a collection', gateProblems(live).map((p) => p.detail), []);
-  eq('every acknowledged gap is a day with no file', Object.keys(KNOWN_GAPS).filter((d) => files.includes(`${d}.json`)), []);
-  eq('every acknowledged gap says why', Object.values(KNOWN_GAPS).every((why) => why.length > 40), true);
-  const days = reviewed.map((f) => ({ date: f.slice(0, 10), file: JSON.parse(readFileSync(`data/board-checks/${f}`, 'utf8')) }));
-  const flagged = [];
-  for (let i = 1; i <= days.length; i += 1) {
-    const v = coverageVerdict(days.slice(0, i));
-    if (v?.flagged) flagged.push(v.date);
-  }
-  // 2 December 2026: run 46802133637 read 150 boards completely against a median of about 246. Workday's endpoints
-  // failed for the run (47 boards with every request failed, 50 partial); the rule flagged it, as it should.
-  eq('over the reviewed history the coverage rule flags 14 November and 2 December 2026 and nothing else', flagged, ['2026-11-14', '2026-12-02']);
+  const through = (d) => ({ through: d, now: new Date(`${d}T20:00:00Z`) });
+  const days8 = tenDays.slice(0, 8);
+  // A missing day: no run on 9 November, the collection on 10 November goes ahead.
+  const missing = run([...days8, day('2026-11-10')], through('2026-11-10'));
+  eq('a missing day is reported', codes(missing), ['missing-day']);
+  eq('...and the next collection is not stopped by it', gateProblems(missing), []);
+  // Partial coverage: 10 November read far fewer boards completely (an ATS outage).
+  const partial = run([...tenDays.slice(0, 9), day('2026-11-10', 55)], through('2026-11-10'));
+  eq('partial coverage is reported', codes(partial), ['coverage-drop']);
+  eq('...and the next collection is not stopped by it', gateProblems(partial), []);
+  // A stale record: nothing has been collected since 8 November; it is the 12th.
+  const stale = run(days8, { through: '2026-11-12', now: new Date('2026-11-12T20:00:00Z') });
+  eq('a stale record is reported, with every day it missed', codes(stale), ['missing-day', 'missing-day', 'missing-day', 'missing-day', 'stale']);
+  eq('...and the next collection is not stopped by it', gateProblems(stale), []);
+  // Recovery: the collection on the 13th runs after the outage and writes its day.
+  const recovered = run([...days8, day('2026-11-13')], { through: '2026-11-13', now: new Date('2026-11-13T20:00:00Z') });
+  eq('after recovery the record is fresh again and coverage is normal', codes(recovered).filter((c) => c !== 'missing-day'), []);
+  eq('...the missed days stay reported until someone explains them', recovered.problems.filter((p) => p.code === 'missing-day').length, 4);
+  eq('...and once acknowledged the record is whole', codes(run([...days8, day('2026-11-13')], { through: '2026-11-13', now: new Date('2026-11-13T20:00:00Z'), gaps: { '2026-11-09': 'why', '2026-11-10': 'why', '2026-11-11': 'why', '2026-11-12': 'why' } })), []);
+  // All four at once, the shape of 2 to 5 December: a collapse, then days with no run, then a stale record.
+  const december = run([...days8, day('2026-11-09', 50)], { through: '2026-11-12', now: new Date('2026-11-12T20:00:00Z') });
+  eq('a collapse, a run of missed days and a stale record together are each reported', [...new Set(codes(december))].sort(), ['coverage-drop', 'missing-day', 'stale']);
+  eq('...and together they still stop nothing', gateProblems(december), []);
+}
+
+// The real record is board-check-record.test.mjs: a branch-only suite, never run before a collection.
+{
+  const src = readFileSync(new URL(import.meta.url), 'utf8');
+  const code = src.split('\n').filter((l) => !l.trim().startsWith('//') && !l.trim().startsWith('*')).join('\n');
+  eq('this suite runs before every collection, so it reads no real history', [/readRecord\(/.test(code), /readdirSync\(/.test(code)], [false, false]);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

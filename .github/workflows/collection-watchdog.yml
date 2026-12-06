@@ -1,0 +1,89 @@
+name: Tracker watchdog
+
+# Starts the tracker collection (build-samples.yml) when GitHub has not, and
+# fails, so GitHub tells the owner, when starting it has not been enough.
+#
+# GitHub does not promise a schedule: on 1 December 2026 the tracker's 06:30
+# schedule did not start at all, and that fortnight it started 2 to 21 hours
+# late. build-samples.yml has two daily schedules (#397); this is the third
+# line, for when both are dropped or a run that started failed. The decision
+# is a pure function with its own suite (scripts/collection-watchdog.mjs,
+# scripts/__tests__/collection-watchdog.test.mjs):
+#
+#   - nothing, while the feed on main is under 28 hours old or main already
+#     holds today's board checks;
+#   - wait, while a collection is queued or running, or started in the last
+#     150 minutes;
+#   - start one from main, at most three times a UTC day;
+#   - fail, when three starts today have not refreshed the feed.
+#
+# It cannot double-collect: it never dispatches while a collection is queued
+# or running or once today's board checks are on main, and build-samples.yml
+# is one concurrency group that never cancels. A dispatched collection is the
+# same as a scheduled one: it runs from main, publishes through the shared
+# publisher and is judged by main's gate.
+#
+# The token can do two things: read this repository, and start a workflow
+# (`actions: write`). It cannot write code or data, open a pull request or
+# merge; workflow-permissions.test.mjs holds it to that.
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collection-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Is the tracker collected
+    if: github.repository == 'Surojitc/l3vlup-skills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts/collection-watchdog.mjs
+            data/opportunities.auto.json
+            data/board-checks
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 20
+
+      - name: Decide
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/actions/workflows/build-samples.yml/runs?per_page=50" > "$RUNNER_TEMP/runs.json"
+          node scripts/collection-watchdog.mjs --runs "$RUNNER_TEMP/runs.json" --output "$GITHUB_OUTPUT"
+
+      - name: Start the collection
+        if: steps.decide.outputs.action == 'dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api -X POST "repos/$REPO/actions/workflows/build-samples.yml/dispatches" -f ref=main
+          echo "build-samples.yml started on main"
+
+      - name: Give up for today
+        if: steps.decide.outputs.action == 'give-up'
+        run: |
+          echo "::error::the tracker feed is stale and today's collections have not refreshed it; read the Collect and build runs"
+          exit 1

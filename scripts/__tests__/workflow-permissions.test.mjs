@@ -140,6 +140,7 @@ const workflows = files.map(readWorkflow);
 eq('every workflow in the directory is read', files, [
   'build-samples.yml',
   'collect.yml',
+  'collection-watchdog.yml',
   'data-health.yml',
   'discover-ats.yml',
   'fx-rates.yml',
@@ -159,10 +160,12 @@ eq('every job is found, and none has been renamed out from under this test', all
   'build-samples.yml:health',
   'build-samples.yml:notify',
   'build-samples.yml:publish',
+  'build-samples.yml:workbooks',
   'collect.yml:collect',
   'collect.yml:health',
   'collect.yml:notify',
   'collect.yml:publish',
+  'collection-watchdog.yml:watch',
   'data-health.yml:check',
   'discover-ats.yml:discover',
   'discover-ats.yml:publish',
@@ -248,6 +251,22 @@ for (const id of ['build-samples.yml:publish', 'collect.yml:publish', 'discover-
 // extractor and the weekly draft (docs/this-week-draft-2026-10.md). Neither
 // can write to the repository; each has its own federation rule.
 eq('only the thesis extractor and the weekly draft may ask GitHub who it is', holding('id-token'), ['thesis-pilot.yml:extract', 'this-week-draft.yml:draft']);
+
+// The tracker watchdog (collection-watchdog.yml) is the one job that may
+// start a workflow. It reads nothing from the outside world, can write no code
+// or data, and starts exactly one thing: build-samples.yml, from main.
+eq('only the tracker watchdog may start a workflow', holding('actions'), ['collection-watchdog.yml:watch']);
+{
+  const job = workflows.find((w) => w.file === 'collection-watchdog.yml').jobs.find((j) => j.name === 'watch');
+  eq('...and it holds exactly that and a read-only token', job.permissions, { contents: 'read', actions: 'write' });
+  const dispatches = job.scripts.join('\n').split('\n').filter((l) => /dispatches/.test(l)).map((l) => l.trim());
+  eq('...and dispatches build-samples.yml on main and nothing else', dispatches, ['gh api -X POST "repos/$REPO/actions/workflows/build-samples.yml/dispatches" -f ref=main']);
+}
+{
+  const job = workflows.find((w) => w.file === 'build-samples.yml').jobs.find((j) => j.name === 'workbooks');
+  eq('build-samples.yml:workbooks holds no token at all', job.permissions, {});
+  check('build-samples.yml:workbooks runs after publication', /needs: \[due, collect, publish\]/.test(job.body.join('\n')));
+}
 
 // ── 3. nothing that reads the outside world may open a pull request ──────
 // The jobs that fetch a careers board, a filing or a letter, and the one that

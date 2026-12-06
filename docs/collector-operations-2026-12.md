@@ -27,6 +27,7 @@ freshness horizon, and checks what the live site serves.
 | This Week draft (`this-week-draft.yml`) | Thursday 06:30 | the draft | the run failed; see the file's header |
 | Discover ATS, Letters parse, Thesis pilot | manual only | see each file's header | n/a |
 | Collector tests (`tests.yml`) | every pull request | nothing | a suite failed |
+| Tracker watchdog (`collection-watchdog.yml`) | every 3 hours | nothing; may start Collect and build | the feed on main is over 28h old and three collections it started today have not refreshed it |
 
 GitHub starts schedules late. Over the audit fortnight the 06:30 tracker
 schedule started 2 to 21 hours late (median 9h), the 06:00 open-data
@@ -37,10 +38,11 @@ cron time, or on its cron day.
 ## Recovery, by symptom
 
 **The tracker is red at "Test the collector's classifiers and pagination".**
-A suite failed before anything was collected. Read the annotation. If it is
-`board-check-health`, see the next item. Any other suite is a code
-regression: fix it in a pull request. Never edit a test to accept today's
-data.
+A suite failed before anything was collected. Read the annotation. Since
+December 2026 no suite in this step reads the real board-check history
+(`board-check-record` runs on every branch and the collection reports the
+same conditions after publication), so a failure here is a code regression:
+fix it in a pull request. Never edit a test to accept today's data.
 
 **Board checks: `missing-day`.** A UTC date has no `data/board-checks/` file.
 Day files are immutable and never reconstructed. Find the day's run in the
@@ -102,4 +104,6 @@ someone decides one of three things:
 | Econ backdrop missed 20 to 22 Nov | three immediate retries against an IMF 404/429 | #398: backoff and Retry-After |
 | Data health red every day | IEX outage (above), and the tracker deadlock | decision needed on IEX; #392 for the tracker |
 | Open data, FX, ATS registry, This Week | fresh on 5 Dec | none needed |
-
+| Workday boards failed or partial from 2 Dec (87 of 100 on 6 Dec) | Workday rate-limits its shared shards (wd1, wd3, wd5) with HTTP 429; the collector read 8 boards at once with one 1.5 s retry. A keyword walk with a refused search closed the roles it could not read | #405: a per-shard limiter (2 in flight, spaced, Retry-After, given up on after 8 refusals), and such walks carried rather than closed |
+| A missed or failed day waits for the next schedule | two schedules can both be dropped, or a started run fail | the tracker watchdog starts a collection when the feed is over 28h old, at most 3 a day, then fails red |
+| A bad econ or premium file, or no EDGAR workbook, refused the whole tracker run | the integrity steps failed the collect job on side datasets | a failing side dataset goes back to main's copy and is named in `held_back`; no workbook fails the run after publication |
