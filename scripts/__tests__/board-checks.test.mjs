@@ -63,7 +63,7 @@ eq('everyRequestFailed: nothing asked', everyRequestFailed({ attempts: 0, failur
   const seen = await paginateWorkday(async () => { throw new Error('503'); }, { queries: ['intern', 'graduate'], stats, retry: { delayMs: 0 } });
   eq('workday: a board refusing every query yields nothing', seen.size, 0);
   // Each refused page is retried once before it counts (retries), and still counts.
-  eq('workday: and every attempt is counted as failed', stats, { attempts: 2, failures: 2, retries: 2 });
+  eq('workday: and every attempt is counted as failed', stats, { attempts: 2, failures: 2, retries: 2, lastError: '503' });
   eq('workday: which classifies as failed, not as empty', classifyCheck({ settled: 'fulfilled', stats }), 'failed');
 }
 {
@@ -73,7 +73,7 @@ eq('everyRequestFailed: nothing asked', everyRequestFailed({ attempts: 0, failur
     if (q === 'graduate') throw new Error('timeout');
     return page(30, offset);
   }, { queries: ['intern', 'graduate'], stats, retry: { delayMs: 0 } });
-  eq('workday: one query refused is counted', stats, { attempts: 3, failures: 1, retries: 1 });
+  eq('workday: one query refused is counted', stats, { attempts: 3, failures: 1, retries: 1, lastError: 'timeout' });
   eq('workday: which classifies as partial', classifyCheck({ settled: 'fulfilled', stats }), 'partial');
 }
 {

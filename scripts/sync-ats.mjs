@@ -49,6 +49,7 @@ import {
   namesNonTargetFunction,
 } from '../lib/seniority.mjs';
 import { COMPLETE_TIMEOUT_MS, walkCompleteBoard, withRetry } from '../lib/complete-board.mjs';
+import { HttpError, createHostLimiter, retryAfterMs, workdayShard } from '../lib/host-throttle.mjs';
 import {
   boardRecord,
   buildCheckFile,
@@ -1327,9 +1328,21 @@ async function getJson(url, init, timeoutMs = TIMEOUT_MS) {
     headers: { 'User-Agent': UA, Accept: 'application/json', ...(init?.headers || {}) },
     signal: AbortSignal.timeout(timeoutMs),
   });
-  if (!res.ok) throw new Error(`${res.status}`);
+  // The status and the Retry-After travel with the error, so a host limiter
+  // (lib/host-throttle.mjs) can tell "slow down" from "this request is wrong".
+  // The message is the bare status, as it always was.
+  if (!res.ok) throw new HttpError(res.status, retryAfterMs(res.headers.get('retry-after')));
   return res.json();
 }
+
+/**
+ * Every Workday request in the run, the board walks and the detail pass alike,
+ * goes through one limiter per Workday shard (wd1, wd3, wd5...): a few at a
+ * time, spaced, Retry-After honoured, a shard that keeps refusing given up on
+ * for the run. From 2 December 2026 Workday answered 429 to most of every run
+ * on its shared shards; see lib/host-throttle.mjs.
+ */
+const WORKDAY_LIMITER = createHostLimiter();
 
 async function fetchGreenhouse(f) {
   // content=true costs a larger payload and buys the posting body, which is
@@ -1445,7 +1458,10 @@ export async function paginateWorkday(fetchPage, opts = {}) {
       const res = await withRetry(() => fetchPage(q, offset, PAGE), acc, retry);
       if (stats) stats.retries = (stats.retries ?? 0) + (acc.retries ?? 0);
       if (!res.ok) {
-        if (stats) stats.failures++;
+        if (stats) {
+          stats.failures++;
+          stats.lastError = String(res.error?.message ?? res.error).slice(0, 120);
+        }
         finished = true; // counted as a failure, not as a budget
         break; // this query failed; move to the next one
       }
@@ -1502,7 +1518,8 @@ async function fetchWorkday(f, stats = newRequestStats()) {
   // A complete read waits longer for each page (COMPLETE_TIMEOUT_MS); a keyword
   // walk keeps the ordinary timeout.
   const timeout = f.collect === 'complete' ? COMPLETE_TIMEOUT_MS : TIMEOUT_MS;
-  const search = (searchText, offset, limit) =>
+  const shard = workdayShard(host);
+  const search = (searchText, offset, limit) => WORKDAY_LIMITER.run(shard, () =>
     getJson(`https://${host}/wday/cxs/${f.tenant}/${f.site}/jobs`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1511,7 +1528,7 @@ async function fetchWorkday(f, stats = newRequestStats()) {
       // would. Marsh McLennan's board is read through its Consulting job family
       // only (Oliver Wyman, NERA and Mercer), not its insurance broking.
       body: JSON.stringify({ appliedFacets: f.appliedFacets ?? {}, limit, offset, searchText }),
-    }, timeout);
+    }, timeout));
   // Registry `collect: "complete"`: the whole board, empty search, walked to
   // the board's own total and classified locally (lib/complete-board.mjs).
   // Workday serves at most 20 a page.
@@ -1536,7 +1553,8 @@ async function fetchWorkday(f, stats = newRequestStats()) {
         { pageSize: WORKDAY_PAGE, idOf: (jp) => jp?.externalPath, stats }
       )).postings
     : await paginateWorkday(search, { stats });
-  if (everyRequestFailed(stats)) throw new Error(`every Workday request failed (${stats.failures})`);
+  // With the last error, so a run's log says 429 from a timeout from a 404.
+  if (everyRequestFailed(stats)) throw new Error(`every Workday request failed (${stats.failures})${stats.lastError ? `: ${stats.lastError}` : ''}`);
 
   return [...seen.values()].map((jp) => ({
     id: jp.externalPath.split('_').pop() || jp.externalPath,
@@ -1611,7 +1629,10 @@ export async function paginateOracle(fetchPage, opts = {}) {
       const res = await withRetry(() => fetchPage(q, offset, PAGE), acc, retry);
       if (stats) stats.retries = (stats.retries ?? 0) + (acc.retries ?? 0);
       if (!res.ok) {
-        if (stats) stats.failures++;
+        if (stats) {
+          stats.failures++;
+          stats.lastError = String(res.error?.message ?? res.error).slice(0, 120);
+        }
         finished = true; // counted as a failure, not as a budget
         break; // this query failed; move to the next one
       }
@@ -2175,6 +2196,16 @@ async function main() {
   // rise.
   const previousCount = previousRoles.filter((o) => !isExperiencedRow(o)).length;
 
+  // How each Workday shard answered: requests, refusals, time waited, and
+  // whether the run gave up on it. A shard given up on is a warning, so the
+  // run's summary page names it; its boards' roles are carried, not closed.
+  for (const key of WORKDAY_LIMITER.keys()) {
+    const st = WORKDAY_LIMITER.state(key);
+    if (!st.throttled) continue;
+    const line = `${key}: ${st.requests} request(s), ${st.throttled} refused (429/503), waited ${Math.round(st.waitedMs / 1000)}s${st.open ? ', given up on for the rest of the run' : ''}`;
+    console.log(st.open ? `::warning title=Workday shard refusing::${line}` : `workday throttling: ${line}`);
+  }
+
   if (failedFirms.length) {
     console.log(`\n${failedFirms.length} board(s) failed to answer:`);
     for (const f of failedFirms) console.log(`  ${f.firm}: ${f.reason}`);
@@ -2363,12 +2394,15 @@ async function main() {
           const d = o._workdayDetail;
           const url = detailUrl(d.host, d.tenant, d.site, d.externalPath);
           if (!url) return;
-          const res = await fetch(url, {
-            headers: { 'User-Agent': UA, Accept: 'application/json' },
-            signal: AbortSignal.timeout(TIMEOUT_MS),
-          });
-          if (!res.ok) return;
-          const parsed = parseWorkdayDetail(await res.json());
+          // Through the shard's limiter, like the board walks: a refusal here
+          // is a row left for the next run, never a reason to keep asking.
+          let body;
+          try {
+            body = await WORKDAY_LIMITER.run(workdayShard(d.host), () => getJson(url));
+          } catch {
+            return;
+          }
+          const parsed = parseWorkdayDetail(body);
           if (parsed.closingDate && !o.closingDate) {
             o.closingDate = parsed.closingDate;
             o.deadlineSource = 'workday-detail';

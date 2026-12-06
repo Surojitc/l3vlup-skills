@@ -101,6 +101,11 @@
       "method": "2026-11-27g",
       "note": "Precision audit of the fund and research verticals (leveraged finance at banks, real estate debt, research titles by employer, fund support seats) and Roland Berger corporate functions, on top of 2026-11-27f. Vertical counts across this date do not compare.",
       "recorded": "2026-11-27"
+    },
+    "f5b13d2c100e9d53": {
+      "method": "2026-11-27g",
+      "note": "Workday read through a per-shard limiter (two in flight, spaced, Retry-After honoured, a refusing shard given up on for the run) and a keyword walk left partial by a failed search carried rather than closed. A healthy board yields the same roles; only how a refused read recovers changes (Workday 429s from 2 Dec 2026).",
+      "recorded": "2026-12-06"
     }
   }
 }
