@@ -17,7 +17,7 @@ freshness horizon, and checks what the live site serves.
 
 | Workflow | When (UTC) | Writes | Red means |
 |---|---|---|---|
-| Collect and build (`build-samples.yml`) | daily 06:30; Saturday 17:00 | the tracker feed, board checks, slug registry, archive, deadline ledger, econ backdrop, risk premiums | collection failed, a required source is stale, or the board-check record is not whole |
+| Collect and build (`build-samples.yml`) | daily 06:30 and 14:15 (whichever starts first); Saturday 17:00 | the tracker feed, board checks, slug registry, archive, deadline ledger, Workday shard record, econ backdrop, risk premiums | collection failed, a required source is stale, or the board-check record is not whole |
 | Collect open data (`collect.yml`) | daily 06:00; Monday 07:00 adds the macro chartbook | calendar, deal tape, 13F, precedents and merger index (monthly) | a source is stale or publication failed |
 | Publish collected data (`publish-data.yml`) | called by the two above | the one writer to `main`: a branch, a pull request, a squash merge | the data pull request could not be opened or merged |
 | Data health (`data-health.yml`) | daily 17:41 | nothing | something on `main` is past its horizon, or the site serves something else |
@@ -93,6 +93,107 @@ someone decides one of three things:
 - acknowledge the outage in a reviewed change, so that Data health reports
   it as a known outage rather than a new failure.
 
+## Workday since 2 December 2026: a Cloudflare challenge, not a rate limit
+
+### What the evidence says
+
+Investigated 6 December 2026 from the Actions logs of every tracker run
+since 30 November, the published board-check files, and a handful of
+single requests.
+
+| Run | Started (UTC) | Board checks | Workday by shard (ok / partial / failed) |
+|---|---|---|---|
+| 46497622617 | 30 Nov 19:39 | 246 / 5 / 1 | every shard ok (wd1 41, wd3 21, wd5 24, wd103 4, wd501 3, wd108 5, wd10 1, wd12 1) |
+| 46802133637 | 2 Dec 03:22 | 150 / 53 / 49 | wd1 0/25/16, wd3 0/6/15, wd5 0/10/14, wd103 0/2/2; even wd108 0/5/0 and wd12 0/1/0 |
+| 47063344073, 47362880656, 47538745996, 47579549389 | 3 Dec 08:04, 4 Dec 15:15, 5 Dec 15:52, 5 Dec 22:55 | none | failed in the collector suites before reading a board; no Workday evidence |
+| 47617760867 | 6 Dec 06:25 | 160 / 63 / 29 (the day file on main) | wd1 1/25/15, wd3 0/13/8, wd5 2/18/4, wd103 0/3/1; wd108, wd501, wd10, wd12 all ok |
+| 47644813745 | 6 Dec 11:40 | 158 / 12 / 82 | wd1 21 requests / 15 refused, wd3 43/16, wd5 40/19, wd103 23/17, each given up; wd501 33/3 |
+
+1. **It is Cloudflare, and it is a challenge.** A refused request carries
+   `server: cloudflare`, `cf-mitigated: challenge`, an HTML interstitial
+   and no `Retry-After`. The shards that refuse (wd1, wd3, wd5, wd103, and
+   wd501 intermittently) are now behind Cloudflare; the dedicated shards
+   that read in full (wd108, wd10, wd12) answer from Workday's own
+   `WebServer` with no Cloudflare in front. Before 2 December nothing
+   refused, so the change is Workday putting bot management in front of
+   its shared shards, not a new application rate limit.
+2. **The JSON search and the careers page are treated alike.** Single
+   requests to the `/wday/cxs/.../jobs` search and to the board's HTML
+   page on the same host got the same challenge.
+3. **Volume, from the runners; address, from busier networks.** From
+   GitHub's runners the first requests of a run are answered and the
+   challenge comes later: on 6 Dec 11:40 Barclays read 18 pages of wd3
+   before it, and every refusing shard answered some requests first
+   (wd3 27 of 43). From a cloud sandbox with a shared egress the very
+   first request to each of wd1, wd3, wd5 and wd103 was challenged. So it
+   is a per-client score that volume raises and that some addresses start
+   with, not a per-request rate limit. Retrying after a wait does not help
+   (each shard waited 210 to 235 s on 6 Dec and was refused again).
+4. **No time-of-day pattern.** Runs at 03:22, 06:25 and 11:40 UTC were
+   all refused; the four runs between them did not reach the collection.
+5. **Unknown until the next runs.** Whether the first request of a run
+   from a fresh runner is ever challenged. From 7 December 2026 every run
+   logs, per shard, its first answer, the request number and time of its
+   first refusal, and whether the refusal was a challenge, so this is
+   read off the log rather than inferred.
+
+The agent requests above were five pairs of single requests. The
+restricted-hosts list (`lib/restricted-hosts.mjs`) marks Workday hosts
+`ask` for agents; future checks should be read from the collector's own
+run logs instead.
+
+### What the collector does about it
+
+All in `lib/host-throttle.mjs` and `lib/workday-plan.mjs`:
+
+- **One refusal ends a shard for the run** (`WORKDAY_THROTTLE`: no retry,
+  no wait). The rest of that shard's reads fail at once; their boards are
+  `failed` and their roles carried.
+- **A cool-off across runs**, in `data/workday-shards.json` (published with
+  the feed): a shard that refused is not asked for 6 h, then 12 h, 24 h and
+  at most 48 h as it keeps refusing run after run. A shard in cool-off gets
+  no request at all.
+- **A rotating slice while a shard is recovering**: for a week after its
+  last refusal a shard is read a third of its boards per run, those
+  confirmed longest ago first, so the load per run is a third and every
+  board is refreshed within three runs that are answered. After a clean
+  week it is read whole again.
+- **A board not asked is recorded as such**: `failed` in the day's checks
+  with `deferred: "cool-off"` or `"rotation"`, roles carried, never closed.
+
+Considered and not done:
+
+- **Firecrawl** (`FIRECRAWL_API_KEY`, used by `collect.yml` for career-page
+  change detection) would fetch Workday through a third-party scraping
+  service from other addresses. That is a way around a challenge Workday
+  serves on purpose, it would spend credits, and Workday is an `ask` host.
+  Not used.
+- **Another execution environment** (a self-hosted runner on a residential
+  line) would cost nothing in money but is a decision for the owner, and
+  changes whose address Workday sees. Not done.
+- **Fewer keyword searches per board** (one listing read instead of nine
+  searches): a whole-board read costs more requests on the large boards
+  that dominate the shards, and testing a combined search needs agent
+  requests to Workday. The slice achieves the same reduction in load.
+
+### What a carried role looks like now
+
+Every published row has `verification` (`verified` this run, or
+`unconfirmed`) and `lastVerifiedAt` (the run that last saw it on its
+board). An unconfirmed row leaves the open list after 14 days without a
+confirmation, or once its own closing date has passed; the archive keeps it
+with `verification: "unconfirmed"`, so it reads as unverified, never as
+closed (`lib/role-retention.mjs`). Each run's log says how many rows are
+verified, how many unconfirmed and how old, and which left unverified.
+
+### Recovery
+
+If Workday stays refused, nothing needs doing: the shards are asked once a
+day or two at one or two requests, the boards rotate, and their roles stay
+visible as unconfirmed for two weeks. To force a whole read of a shard
+(after Workday confirms access, say), delete its entry from
+`data/workday-shards.json` in a reviewed pull request.
+
 ## Audit findings, 20 November to 5 December 2026
 
 | Finding | Cause | Fix |
@@ -104,6 +205,6 @@ someone decides one of three things:
 | Econ backdrop missed 20 to 22 Nov | three immediate retries against an IMF 404/429 | #398: backoff and Retry-After |
 | Data health red every day | IEX outage (above), and the tracker deadlock | decision needed on IEX; #392 for the tracker |
 | Open data, FX, ATS registry, This Week | fresh on 5 Dec | none needed |
-| Workday boards failed or partial from 2 Dec (87 of 100 on 6 Dec) | Workday rate-limits its shared shards (wd1, wd3, wd5) with HTTP 429; the collector read 8 boards at once with one 1.5 s retry. A keyword walk with a refused search closed the roles it could not read | #405: a per-shard limiter (2 in flight, spaced, Retry-After, given up on after 8 refusals), and such walks carried rather than closed |
+| Workday boards failed or partial from 2 Dec (87 of 100 on 6 Dec) | a Cloudflare challenge in front of Workday's shared shards (wd1, wd3, wd5, wd103; see the Workday section); the collector read 8 boards at once with one 1.5 s retry. A keyword walk with a refused search closed the roles it could not read | #405: a per-shard limiter and such walks carried rather than closed; then one refusal ends a shard for the run, a cool-off across runs, a rotating slice, and `verification`/`lastVerifiedAt` on every row |
 | A missed or failed day waits for the next schedule | two schedules can both be dropped, or a started run fail | the tracker watchdog starts a collection when the feed is over 28h old, at most 3 a day, then fails red |
 | A bad econ or premium file, or no EDGAR workbook, refused the whole tracker run | the integrity steps failed the collect job on side datasets | a failing side dataset goes back to main's copy and is named in `held_back`; no workbook fails the run after publication |

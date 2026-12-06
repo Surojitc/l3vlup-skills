@@ -411,8 +411,10 @@ async function day(fetchPage, previous) {
   // Carry expiry: a role last seen more than RETENTION_DAYS ago is dropped
   // even when the read stopped part way, so a board that keeps stopping cannot
   // keep a closed role alive.
-  const stale = pub('R-19', { lastConfirmedAt: '2026-09-21' });
-  const edge = pub('R-17', { lastConfirmedAt: '2026-09-22' });
+  // Dated from the window itself, so the rule holds whatever the window is.
+  const daysBefore = (n) => new Date(Date.parse(`${TODAY}T00:00:00Z`) - n * 86400000).toISOString().slice(0, 10);
+  const stale = pub('R-19', { lastConfirmedAt: daysBefore(RETENTION_DAYS + 1) });
+  const edge = pub('R-17', { lastConfirmedAt: daysBefore(RETENTION_DAYS) });
   const stuck = async (o, l) => { if (o >= 20) throw new Error('timeout'); return board(everything)(o, l); };
   const d = await day(stuck, [stale, edge]);
   eq(`carry expiry: ${RETENTION_DAYS} days old is carried, ${RETENTION_DAYS + 1} is dropped`, d.carried.map((r) => r.role), ['R-17']);
