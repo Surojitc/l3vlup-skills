@@ -339,13 +339,6 @@ jobs:
             --summary "$GITHUB_STEP_SUMMARY" \
             --output "$GITHUB_OUTPUT"
 
-      # Whether the Hiring Pulse's record is whole: no day missing, every
-      # fingerprint labelled (the code that just ran included) and the
-      # registry published, the record fresh, and no collapse in the boards
-      # read completely. Never fails here, for the same reason as the sweep
-      # above: today's checks publish first, and the `board-checks` job turns
-      # the run red after. lib/board-check-health.mjs has the rules and the
-      # thresholds.
       # Why earlier days have no file, as the `due` job read it from the
       # Actions record: kept in data/board-check-gaps.json (published with
       # the day's data) before the record is judged, so a day with no run,
@@ -356,6 +349,13 @@ jobs:
           GAPS: ${{ needs.due.outputs.gaps }}
         run: node scripts/explain-gaps.mjs --merge "${GAPS:-}"
 
+      # Whether the Hiring Pulse's record is whole: no day missing, every
+      # fingerprint labelled (the code that just ran included) and the
+      # registry published, the record fresh, and no collapse in the boards
+      # read completely. Never fails here, for the same reason as the sweep
+      # above: today's checks publish first, and the `board-checks` job turns
+      # the run red after. lib/board-check-health.mjs has the rules and the
+      # thresholds.
       - name: Check the board-check record
         id: boardchecks
         # A diagnostic, never a gate: if the check itself breaks, the output
