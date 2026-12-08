@@ -572,8 +572,11 @@ jobs:
       )
     runs-on: ubuntu-latest
     # Two HTTP calls after a fifteen-minute settle; a hung one should not hold
-    # a runner.
-    timeout-minutes: 35
+    # a runner. 45 = the 15-minute settle, the regenerate step's own 20-minute
+    # cap, the detector's worst case (three tries of 120 s) and a margin, so
+    # the regenerate step's retries can never time the job out before the
+    # detector runs.
+    timeout-minutes: 45
     permissions: {}
     steps:
       # WHY THE SITE IS TOLD FIFTEEN MINUTES AFTER THE MERGE, NOT AT ONCE
@@ -602,6 +605,9 @@ jobs:
       # process list or the log; only the signature leaves the step.
       - name: Ask the site to regenerate the pages that moved
         continue-on-error: true
+        # Ten attempts of up to 90 s plus a 60 s wait could run 25 minutes;
+        # capped here so the detector below always has its time.
+        timeout-minutes: 20
         env:
           TRACKER_REVALIDATE_SECRET: ${{ secrets.TRACKER_REVALIDATE_SECRET }}
           REPO: ${{ github.repository }}
