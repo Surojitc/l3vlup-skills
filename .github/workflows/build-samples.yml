@@ -571,10 +571,77 @@ jobs:
         github.event.inputs.indexnow_force == 'true'
       )
     runs-on: ubuntu-latest
-    # One HTTP call; a hung one should not hold a runner.
-    timeout-minutes: 10
+    # Two HTTP calls after a fifteen-minute settle; a hung one should not hold
+    # a runner.
+    timeout-minutes: 35
     permissions: {}
     steps:
+      # WHY THE SITE IS TOLD FIFTEEN MINUTES AFTER THE MERGE, NOT AT ONCE
+      # -----------------------------------------------------------------
+      # The tracker's pages now keep their copy for a day and are regenerated
+      # on demand when the board moves (the site's
+      # docs/tracker-revalidation-2026-12.md). A page regenerated from an old
+      # copy of the feed would then show yesterday's board for a day, and there
+      # are three five-minute layers between this merge and a render: the CDN
+      # in front of raw.githubusercontent.com (max-age 300), the site's
+      # per-instance copy of a large file, and its per-instance board. After
+      # fifteen minutes every one of them holds this merge. The site also
+      # checks for itself: it refuses (425) to work from a feed older than the
+      # generatedAt named here, and the call is repeated a minute later.
+      - name: Let the published feed settle
+        run: sleep 900
+
+      # The site works out what changed itself, against the last board it saw,
+      # so a missed call loses nothing: the site's 20:00 UTC cron does the same
+      # pass. Not worth failing a data collection over either.
+      #
+      # The request is signed, not bearer-authenticated: HMAC-SHA256 of
+      # "<unix seconds>.<body>" under TRACKER_REVALIDATE_SECRET, refused by the
+      # site after five minutes or on a second use. The secret is read by
+      # Python from the environment, so it never reaches a command line, the
+      # process list or the log; only the signature leaves the step.
+      - name: Ask the site to regenerate the pages that moved
+        continue-on-error: true
+        env:
+          TRACKER_REVALIDATE_SECRET: ${{ secrets.TRACKER_REVALIDATE_SECRET }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TRACKER_REVALIDATE_SECRET:-}" ]; then
+            echo "TRACKER_REVALIDATE_SECRET is not set in this repository; the site's 20:00 UTC cron covers it."
+            exit 0
+          fi
+
+          # The feed's own stamp, read at the commit main now points to: a URL
+          # unique to the commit, so no CDN can hand back the previous file.
+          sha=$(git ls-remote "https://github.com/${REPO}" refs/heads/main | cut -f1)
+          generated=$(curl -sS --max-time 60 "https://raw.githubusercontent.com/${REPO}/${sha}/data/opportunities.auto.json" \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin).get("generatedAt") or "")') || generated=""
+          body=$(GENERATED="$generated" python3 -c 'import json,os; g=os.environ["GENERATED"]; print(json.dumps({"generatedAt": g} if g else {}, separators=(",", ":")))')
+          echo "feed generatedAt at ${sha:0:7}: ${generated:-unknown}"
+
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            ts=$(date +%s)
+            sig=$(TS="$ts" BODY="$body" python3 -c 'import hmac,hashlib,os; print("v1=" + hmac.new(os.environ["TRACKER_REVALIDATE_SECRET"].encode(), (os.environ["TS"] + "." + os.environ["BODY"]).encode(), hashlib.sha256).hexdigest())')
+            code=$(curl -sS -o response.json -w '%{http_code}' --max-time 90 \
+              -X POST 'https://www.l3vlup.com/api/revalidate/tracker' \
+              -H 'content-type: application/json' \
+              -H "x-l3vlup-timestamp: $ts" \
+              -H "x-l3vlup-signature: $sig" \
+              --data-raw "$body") || code=000
+            echo "attempt $attempt: the site answered HTTP $code"
+            # Counts and the feed timestamp. No secret, no slug list.
+            head -c 600 response.json || true
+            echo
+            case "$code" in
+              200) echo "::notice::tracker pages regenerated"; exit 0 ;;
+              425|000|502|503|504) sleep 60 ;;
+              401) echo "::error::TRACKER_REVALIDATE_SECRET here does not match the site's, or the runner's clock is off"; exit 0 ;;
+              *) echo "::warning::unexpected response $code; the site's 20:00 UTC cron will catch up"; exit 0 ;;
+            esac
+          done
+          echo "::warning::the site did not take the call after ten attempts; its 20:00 UTC cron will catch up"
+
       # A recrawl hint is not worth failing a data collection over, and there
       # is nothing downstream of this.
       - name: Call the detector
