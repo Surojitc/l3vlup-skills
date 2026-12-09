@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T03:36:09.021Z",
-  "count": 7594,
+  "generatedAt": "2026-12-09T00:47:11.390Z",
+  "count": 7618,
   "roles": {
     "ashby-airwallex-39651124-122a-4033-91a2-af2687b83441": {
       "slug": "airwallex-software-engineer-intern-jan-to-jun-2027",
@@ -492,6 +492,10 @@
       "slug": "trading-212-aml-oversight-working-student",
       "since": "2026-10-23"
     },
+    "ashby-trading212-754e09db-fb4d-4016-886d-b3e465749721": {
+      "slug": "trading-212-graduate-transfer-operations-analyst",
+      "since": "2026-12-09"
+    },
     "ashby-trading212-e03427a7-8ddb-40c3-acfd-1d6f2165c123": {
       "slug": "trading-212-graduate-operations-analyst",
       "since": "2026-11-04"
@@ -644,6 +648,10 @@
       "slug": "wincent-quantitative-researcher-bratislava",
       "since": "2026-10-24"
     },
+    "ashby-wincent-84911913-45bc-4263-aa01-9035ed87a3a6": {
+      "slug": "wincent-quantitative-research-internship-quant-research-trading-starting-summer-2027-europe",
+      "since": "2026-12-09"
+    },
     "ashby-wincent-984bf12c-8d80-431f-9789-04a9739cfc99": {
       "slug": "wincent-quantitative-research-internship-quant-research-trading-starting-summer-2027",
       "since": "2026-10-24"
@@ -660,6 +668,10 @@
       "slug": "wincent-quantitative-trader-bratislava",
       "since": "2026-10-24"
     },
+    "ashby-wincent-c5b4a974-5cbb-498b-bd9e-3fd6cfbe357b": {
+      "slug": "wincent-engineering-incubator-for-final-year-students-and-fresh-graduates",
+      "since": "2026-12-09"
+    },
     "ashby-wincent-cdd47d4d-8dac-4e95-9e5f-9717b5618d14": {
       "slug": "wincent-senior-power-trader",
       "since": "2026-10-24"
@@ -671,6 +683,10 @@
     "ashby-wincent-e807be94-fe85-47ed-b813-b9ceaae943c3": {
       "slug": "wincent-quantitative-trader-hong-kong",
       "since": "2026-10-24"
+    },
+    "avature-apply-deloitte-com-360510": {
+      "slug": "deloitte-tax-tax-consultant-accounting-summer-2027-winter-2028",
+      "since": "2026-12-09"
     },
     "avature-apply-deloitte-com-361864": {
       "slug": "deloitte-audit-and-assurance-intern-financial-statement-audit-japanese-services-group-summer-2027",
@@ -2868,6 +2884,10 @@
       "slug": "dv-trading-junior-trading-operations-analyst-us",
       "since": "2026-11-24"
     },
+    "greenhouse-dvtrading-4761840005": {
+      "slug": "dv-trading-accounting-intern-summer-2027",
+      "since": "2026-12-09"
+    },
     "greenhouse-ebury-4990911101": {
       "slug": "ebury-treasury-intern",
       "since": "2026-10-23"
@@ -2943,6 +2963,10 @@
     "greenhouse-eqtpartners-4852704101": {
       "slug": "eqt-investment-professional-associate-community",
       "since": "2026-11-27"
+    },
+    "greenhouse-eqtpartners-4934419101": {
+      "slug": "eqt-investment-intern-life-sciences-dementia-team-amsterdam",
+      "since": "2026-12-09"
     },
     "greenhouse-exoduspoint-8806119002": {
       "slug": "exoduspoint-quant-credit-intern-pa-hybrid-december-2026",
@@ -4936,6 +4960,18 @@
       "slug": "mongodb-2027-finance-intern-san-francisco",
       "since": "2026-11-22"
     },
+    "greenhouse-mongodb-8462940": {
+      "slug": "mongodb-2027-ai-and-people-transformation-intern-nyc-us",
+      "since": "2026-12-09"
+    },
+    "greenhouse-mongodb-8462946": {
+      "slug": "mongodb-2027-finance-intern-san-francisco-us",
+      "since": "2026-12-09"
+    },
+    "greenhouse-mongodb-8462947": {
+      "slug": "mongodb-2027-tax-intern-new-york-city-us",
+      "since": "2026-12-09"
+    },
     "greenhouse-monzo-8156261": {
       "slug": "monzo-associate-software-engineer-intern",
       "since": "2026-10-23"
@@ -6245,6 +6281,10 @@
     "greenhouse-quberesearchandtechnologies-8623977002": {
       "slug": "qube-research-and-technologies-talent-acquisition-campus-paris",
       "since": "2026-09-18"
+    },
+    "greenhouse-quberesearchandtechnologies-8626234002": {
+      "slug": "qube-research-and-technologies-senior-data-engineer",
+      "since": "2026-12-09"
     },
     "greenhouse-quberesearchandtechnologies-8636762002": {
       "slug": "qube-research-and-technologies-quantitative-developer-python-europe",
@@ -7865,6 +7905,10 @@
       "slug": "tower-research-capital-quantitative-analyst",
       "since": "2026-12-06"
     },
+    "greenhouse-towerresearchcapital-8446984": {
+      "slug": "tower-research-capital-ai-data-engineer",
+      "since": "2026-12-09"
+    },
     "greenhouse-tpgcareers-7790754003": {
       "slug": "tpg-capital-markets-associate-cross-platform",
       "since": "2026-10-23"
@@ -8853,6 +8897,10 @@
       "slug": "worldquant-software-engineer-java-python-asia",
       "since": "2026-12-06"
     },
+    "greenhouse-worldquant-4734410006": {
+      "slug": "worldquant-ai-engineer",
+      "since": "2026-12-09"
+    },
     "greenhouse-xai-5252108007": {
       "slug": "xai-spring-2027-software-engineering-internship-co-op",
       "since": "2026-11-22"
@@ -9299,6 +9347,10 @@
     "lever-ion-3bc8d3d8-b422-4a2b-8b2d-554eb3a91b49": {
       "slug": "ion-group-product-designer-graduate-development-program-italy",
       "since": "2026-11-22"
+    },
+    "lever-ion-3ce4e48e-ad33-4492-8109-25b34f34ee41": {
+      "slug": "ion-group-software-developer-2027-leadership-development-program-houston",
+      "since": "2026-12-09"
     },
     "lever-ion-4f035685-b326-4aa3-88fb-3a78fd5f6306": {
       "slug": "ion-group-software-developer-2027-leadership-development-program-tokyo",
@@ -9972,6 +10024,10 @@
       "slug": "bdo-usa-tax-intern-transfer-pricing-summer-2027-dallas",
       "since": "2026-10-23"
     },
+    "oracle-ebqb-fa-us2-oraclecloud-com-13963": {
+      "slug": "bdo-usa-tax-intern-international-tax-services-summer-2028-dallas",
+      "since": "2026-12-09"
+    },
     "oracle-ebqb-fa-us2-oraclecloud-com-13972": {
       "slug": "bdo-usa-assurance-intern-technology-risk-assurance-summer-2027-san-jose",
       "since": "2026-12-06"
@@ -10163,6 +10219,10 @@
     "oracle-ebqb-fa-us2-oraclecloud-com-14477": {
       "slug": "bdo-usa-assurance-intern-risk-advisory-services-summer-2027-miami",
       "since": "2026-10-30"
+    },
+    "oracle-ebqb-fa-us2-oraclecloud-com-14512": {
+      "slug": "bdo-usa-tax-associate-state-and-local-tax-summer-2027-los-angeles",
+      "since": "2026-12-09"
     },
     "oracle-ebqb-fa-us2-oraclecloud-com-14600": {
       "slug": "bdo-usa-assurance-intern-summer-2027-baltimore",
@@ -14073,6 +14133,10 @@
       "slug": "jpmorgan-chase-trading-service-analyst-asia",
       "since": "2026-11-23"
     },
+    "oracle-jpmc-fa-oraclecloud-com-210809158": {
+      "slug": "jpmorgan-chase-macro-credit-trading-desk-analyst-us",
+      "since": "2026-12-09"
+    },
     "oracle-jpmc-fa-oraclecloud-com-210809247": {
       "slug": "jpmorgan-chase-algorithmic-trading-execution-consulting-vice-president-us",
       "since": "2026-11-23"
@@ -14189,6 +14253,10 @@
       "slug": "jpmorgan-chase-emea-equity-research-oil-and-gas-oil-services-and-exploration-and-production-sector-analyst-or-associate",
       "since": "2026-11-30"
     },
+    "oracle-jpmc-fa-oraclecloud-com-210811926": {
+      "slug": "jpmorgan-chase-trading-services-associate-uk",
+      "since": "2026-12-09"
+    },
     "oracle-jpmc-fa-oraclecloud-com-210812023": {
       "slug": "jpmorgan-chase-2027-corporate-tax-internship-emerging-talent-program",
       "since": "2026-12-06"
@@ -14233,9 +14301,17 @@
       "slug": "jpmorgan-chase-2027-firmwide-switzerland-working-student-asset-management-sales-support-geneva",
       "since": "2026-12-06"
     },
+    "oracle-jpmc-fa-oraclecloud-com-210813508": {
+      "slug": "jpmorgan-chase-2027-equity-research-off-cycle-internship-program-london-march-may",
+      "since": "2026-12-09"
+    },
     "oracle-jpmc-fa-oraclecloud-com-210813829": {
       "slug": "jpmorgan-chase-equity-research-retail-and-consumer-analyst-associate-sydney",
       "since": "2026-12-06"
+    },
+    "oracle-jpmc-fa-oraclecloud-com-210813942": {
+      "slug": "jpmorgan-chase-quantitative-research-multiple-positions-available-us",
+      "since": "2026-12-09"
     },
     "oracle-jpmc-fa-oraclecloud-com-210814383": {
       "slug": "jpmorgan-chase-payments-sponsor-private-equity-backed-portfolio-company-payments-executive-director",
@@ -14569,6 +14645,18 @@
       "slug": "roland-berger-junior-consultant-all-genders-bewirb-dich-bis-zum-15-januar-2027-europe",
       "since": "2026-12-07"
     },
+    "smartrecruiters-rolandberger-744000165919999": {
+      "slug": "roland-berger-london-career-forum-2027-junior-consultant",
+      "since": "2026-12-09"
+    },
+    "smartrecruiters-rolandberger-744000165920299": {
+      "slug": "roland-berger-london-career-forum-2027-japan-office-mba-summer-associate-2027-class-of-2028",
+      "since": "2026-12-09"
+    },
+    "smartrecruiters-rolandberger-744000165951490": {
+      "slug": "roland-berger-praktikant-recruiting-und-personalbetreuung-all-genders",
+      "since": "2026-12-09"
+    },
     "successfactors-careers-ey-com-1080295501": {
       "slug": "ey-consultant-technology-risk-emeia-financial-services-in-geneva-graduate",
       "since": "2026-11-27"
@@ -14848,6 +14936,10 @@
     "successfactors-careers-ey-com-1463919133": {
       "slug": "ey-ey-gds-poland-nextgen-talent-internship-junior-servicenow-consultant",
       "since": "2026-12-07"
+    },
+    "successfactors-careers-ey-com-1464249033": {
+      "slug": "ey-ey-gds-poland-nextgen-talent-internship-junior-finance-transformation-consultant",
+      "since": "2026-12-09"
     },
     "successfactors-careers-fitch-group-1413977433": {
       "slug": "fitch-ratings-intern",
@@ -27569,6 +27661,10 @@
     "workday-pipersandler-R-100813": {
       "slug": "piper-sandler-campus-recruiting-2028-investment-banking-summer-analyst-capital-solutions",
       "since": "2026-12-02"
+    },
+    "workday-pipersandler-R-100819": {
+      "slug": "piper-sandler-campus-recruiting-2027-investment-banking-analyst-debt-capital-markets",
+      "since": "2026-12-09"
     },
     "workday-pjtpartners-R0003456": {
       "slug": "pjt-partners-associate-campus-recruiter",
