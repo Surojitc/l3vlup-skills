@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T06:45:10.055Z",
-  "weekEnding": "2026-12-04",
+  "generatedAt": "2026-12-10T23:20:26.439Z",
+  "weekEnding": "2026-12-11",
   "status": "draft",
   "modelStage": "failed",
   "failure": "call_failed: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the \"X-Api-Key\" or \"Authorization\" headers to be explicitly omitted",
@@ -8,24 +8,24 @@
     "promptVersion": "this-week-draft-v1",
     "model": "claude-sonnet-5",
     "budgetUsd": 0.5,
-    "estimatedUsd": 0.094592,
+    "estimatedUsd": 0.097578,
     "actualUsd": null,
-    "inputTokensApprox": 17296,
+    "inputTokensApprox": 18789,
     "hardStopUsd": 1
   },
   "feeds": {
-    "newsflow": "2026-12-04T06:29:16.864Z",
-    "deals": "2026-12-04T06:28:51.919Z"
+    "newsflow": "2026-12-10T21:32:03.748Z",
+    "deals": "2026-12-10T21:31:41.012Z"
   },
   "shortlist": {
     "headlines": [
       {
         "item": {
-          "title": "RBI Hikes Rate by 50 bps to 6%, Flags Global Risks",
-          "link": "https://www.bloomberg.com/news/videos/2026-12-04/rbi-hikes-rate-by-50-bps-to-6-flags-global-risks-video",
+          "title": "Nvidia’s Huang Voices Regret for ‘Poor Judgment’ on Security",
+          "link": "https://www.bloomberg.com/news/videos/2026-12-10/nvidia-s-huang-voices-regret-for-poor-judgment-video",
           "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-12-04T06:09:49.000Z",
+          "date": "2026-12-10T21:23:51.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -35,25 +35,25 @@
       },
       {
         "item": {
-          "title": "Emerging private equity managers outperform established rivals as fundraising hits $530bn",
-          "link": "https://privateequitywire.com/news/nvidia-ceo-acknowledges-ai-chip-diversion-to-china",
-          "source": "Private Equity Wire",
-          "vertical": "pe",
-          "date": "2026-12-03T10:28:00.000Z",
-          "dealValue": "$530B",
-          "valueUsdB": 530,
-          "value": 530,
+          "title": "Wall Street Sees Record Muni Sales Above $600B in 2027",
+          "link": "https://www.bloomberg.com/news/videos/2026-12-10/wall-street-sees-record-muni-sales-above-600b-in-2027-video",
+          "source": "Bloomberg",
+          "vertical": "hf",
+          "date": "2026-12-10T20:06:56.000Z",
+          "dealValue": "$600B",
+          "valueUsdB": 600,
+          "value": 600,
           "alsoReportedBy": []
         },
-        "why": "largest disclosed value ($530B)"
+        "why": "largest disclosed value ($600B)"
       },
       {
         "item": {
-          "title": "EU Revamps Merger Guidelines to Allow More Big Deals to Rival US, China",
-          "link": "https://www.bloomberg.com/news/articles/2026-12-04/eu-revamps-merger-guidelines-to-allow-more-big-deals-to-rival-us-china",
-          "source": "Bloomberg",
+          "title": "Future Standard Announces Proposed Merger of FS Credit Opportunities Corp. and FS Specialty Lending Fund",
+          "link": "https://www.prnewswire.com/news-releases/future-standard-announces-proposed-merger-of-fs-credit-opportunities-corp-and-fs-specialty-lending-fund-302963912.html",
+          "source": "PR Newswire",
           "vertical": "ma",
-          "date": "2026-12-04T05:30:00.000Z",
+          "date": "2026-12-10T21:15:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -65,40 +65,40 @@
     "deals": [
       {
         "item": {
-          "title": "PSG leads $370m funding round in Aikido at $4bn valuation",
-          "link": "https://privateequitywire.com/news/psg-leads-370m-funding-round-in-aikido-at-4bn-valuation",
-          "source": "Private Equity Wire",
-          "vertical": "pe",
-          "date": "2026-12-03T10:34:00.000Z",
-          "dealValue": "$370M",
-          "valueUsdB": 0.37,
-          "value": 0.37,
+          "title": "Bell Canada announces sale of minority ownership stake in Northwestel to Sixty North Unity, financed in partnership with Canada Growth Fund",
+          "link": "https://www.prnewswire.com/news-releases/bell-canada-announces-sale-of-minority-ownership-stake-in-northwestel-to-sixty-north-unity-financed-in-partnership-with-canada-growth-fund-302962857.html",
+          "source": "PR Newswire",
+          "date": "2026-12-10T14:00:00.000Z",
+          "dealValue": "$125M",
+          "vertical": "tape",
+          "value": 0.125,
           "alsoReportedBy": []
         },
         "why": "most recent with a disclosed value"
       },
       {
         "item": {
-          "title": "Elliott wants Northern Star to open $26bn takeover talks with Gold Fields",
-          "link": "https://www.ft.com/content/2f7a77f4-6c4b-4c5d-9d7f-44bf60311958?syn-25a6b1a6=1",
-          "source": "FT",
-          "vertical": "ma",
-          "date": "2026-12-03T07:30:37.000Z",
-          "dealValue": "$26B",
-          "valueUsdB": 26,
-          "value": 26,
+          "title": "Goldman Sachs to lead ClickHouse funding round at $25bn valuation",
+          "link": "https://privateequitywire.com/news/goldman-sachs-to-lead-clickhouse-funding-round-at-25bn-valuation",
+          "source": "Private Equity Wire",
+          "vertical": "pe",
+          "date": "2026-12-09T10:18:00.000Z",
+          "dealValue": "$25B",
+          "valueUsdB": 25,
+          "value": 25,
           "alsoReportedBy": []
         },
-        "why": "largest disclosed value ($26B)"
+        "why": "largest disclosed value ($25B)"
       },
       {
         "item": {
-          "title": "Avatar Capital Partners Acquires 1,300-Unit Japan Multifamily Portfolio Backed by Mizuho Bank and Tokyu Land Capital Management Partnership",
-          "link": "https://www.prnewswire.com/news-releases/avatar-capital-partners-acquires-1-300-unit-japan-multifamily-portfolio-backed-by-mizuho-bank-and-tokyu-land-capital-management-partnership-302957045.html",
-          "source": "PR Newswire",
-          "date": "2026-12-04T02:00:00.000Z",
+          "title": "Mike Ashley’s Frasers Group plans multibillion retail property spin-off",
+          "link": "https://www.ft.com/content/70ac6453-1743-4696-80c4-63adda57d17c?syn-25a6b1a6=1",
+          "source": "FT",
+          "vertical": "ma",
+          "date": "2026-12-10T10:38:09.000Z",
           "dealValue": null,
-          "vertical": "tape",
+          "valueUsdB": null,
           "value": null,
           "alsoReportedBy": []
         },
@@ -108,11 +108,11 @@
     "moves": [
       {
         "item": {
-          "title": "Helena Kennedy on UK’s Weinstein Moment",
-          "link": "https://www.bloomberg.com/news/videos/2026-12-04/helena-kennedy-on-uk-s-weinstein-moment",
+          "title": "Markets Rattled By Fed, CPI; Credit Fears Worsen",
+          "link": "https://www.bloomberg.com/news/videos/2026-12-10/real-yield-12-10-2026-video",
           "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-12-04T06:02:18.000Z",
+          "date": "2026-12-10T20:45:39.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -122,25 +122,11 @@
       },
       {
         "item": {
-          "title": "Wall Street’s new cops: ‘We’re always playing catch-up’",
-          "link": "https://www.ft.com/content/7c9279a5-b9dc-4d53-ac09-b2d5e135cc7b?syn-25a6b1a6=1",
-          "source": "FT",
-          "vertical": "ma",
-          "date": "2026-12-04T05:00:23.000Z",
-          "dealValue": null,
-          "valueUsdB": null,
-          "value": null,
-          "alsoReportedBy": []
-        },
-        "why": "most recent in M&A"
-      },
-      {
-        "item": {
-          "title": "Invest Seoul and Snowflake Wrap Up Eight-Month Global Growth Program for Six \"Core20\" Bio and Digital Healthcare Startups",
-          "link": "https://www.prnewswire.com/news-releases/invest-seoul-and-snowflake-wrap-up-eight-month-global-growth-program-for-six-core20-bio-and-digital-healthcare-startups-302956853.html",
+          "title": "Insight Partners erweitert seine globale Präsenz im Nahen Osten mit einem neuen ADGM-Büro",
+          "link": "https://www.prnewswire.com/news-releases/insight-partners-erweitert-seine-globale-prasenz-im-nahen-osten-mit-einem-neuen-adgm-buro-302963903.html",
           "source": "PR Newswire",
           "vertical": "vc",
-          "date": "2026-12-03T23:00:00.000Z",
+          "date": "2026-12-10T20:44:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -150,25 +136,25 @@
       },
       {
         "item": {
-          "title": "Kennedy Funding Closes $5.69 Million Land Loan on 1500+ Acres in Brownwood, Texas",
-          "link": "https://www.prnewswire.com/news-releases/kennedy-funding-closes-5-69-million-land-loan-on-1500-acres-in-brownwood-texas-302956280.html",
+          "title": "Tree Care Partners Announces Three Strategic Acquisitions and Successful Refinancing to Support Continued Growth",
+          "link": "https://www.prnewswire.com/news-releases/tree-care-partners-announces-three-strategic-acquisitions-and-successful-refinancing-to-support-continued-growth-302963826.html",
           "source": "PR Newswire",
-          "vertical": "capital-raises",
-          "date": "2026-12-03T13:12:00.000Z",
-          "dealValue": "$6M",
-          "valueUsdB": 0.005690000000000001,
-          "value": 0.005690000000000001,
+          "vertical": "ma",
+          "date": "2026-12-10T19:16:00.000Z",
+          "dealValue": null,
+          "valueUsdB": null,
+          "value": null,
           "alsoReportedBy": []
         },
-        "why": "most recent in capital-raises"
+        "why": "most recent in M&A"
       },
       {
         "item": {
-          "title": "Entries Open: Private Equity Wire® European Awards 2027",
-          "link": "https://privateequitywire.com/news/private-equity-wire-european-awards-2027",
+          "title": "U.S. Bank launches investor-accounting platform for private markets funds",
+          "link": "https://privateequitywire.com/news/u-s-bank-launches-investor-accounting-platform-for-private-markets-funds",
           "source": "Private Equity Wire",
           "vertical": "pe",
-          "date": "2026-12-03T11:00:00.000Z",
+          "date": "2026-12-10T17:23:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -178,11 +164,25 @@
       },
       {
         "item": {
-          "title": "Aggressive RBI Policy to Lift Rupee",
-          "link": "https://www.bloomberg.com/news/videos/2026-12-04/aggressive-rbi-policy-to-lift-rupee-video",
+          "title": "OPEC Fund approves record US$1.85 billion in fourth quarter financing",
+          "link": "https://www.prnewswire.com/news-releases/opec-fund-approves-record-us1-85-billion-in-fourth-quarter-financing-302963493.html",
+          "source": "PR Newswire",
+          "vertical": "capital-raises",
+          "date": "2026-12-10T14:23:00.000Z",
+          "dealValue": "$1.9B",
+          "valueUsdB": 1.85,
+          "value": 1.85,
+          "alsoReportedBy": []
+        },
+        "why": "most recent in capital-raises"
+      },
+      {
+        "item": {
+          "title": "NYC Rich Bristle at Mamdani, Hochul Wealth Taxes",
+          "link": "https://www.bloomberg.com/news/videos/2026-12-10/nyc-rich-bristle-at-mamdani-hochul-wealth-taxes-video",
           "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-12-04T05:43:16.000Z",
+          "date": "2026-12-10T20:02:51.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -192,46 +192,46 @@
       },
       {
         "item": {
-          "title": "Gold Fields goes against the commodity M&A rule book",
-          "link": "https://www.ft.com/content/9ddc4b05-6764-4531-ad43-59b526780e92?syn-25a6b1a6=1",
-          "source": "FT",
+          "title": "Insight Partners étend sa présence mondiale au Moyen-Orient avec l'ouverture d'un nouveau bureau à l'ADGM",
+          "link": "https://www.prnewswire.com/news-releases/insight-partners-etend-sa-presence-mondiale-au-moyen-orient-avec-louverture-dun-nouveau-bureau-a-ladgm-302963899.html",
+          "source": "PR Newswire",
+          "vertical": "vc",
+          "date": "2026-12-10T20:41:00.000Z",
+          "dealValue": null,
+          "valueUsdB": null,
+          "value": null,
+          "alsoReportedBy": []
+        },
+        "why": "next in vc"
+      },
+      {
+        "item": {
+          "title": "Curaleaf Acquires Option to Purchase Treevana Remedy's Medical Cannabis License in Georgia",
+          "link": "https://www.prnewswire.com/news-releases/curaleaf-acquires-option-to-purchase-treevana-remedys-medical-cannabis-license-in-georgia-302963775.html",
+          "source": "PR Newswire",
           "vertical": "ma",
-          "date": "2026-12-04T05:00:13.000Z",
+          "date": "2026-12-10T18:27:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
           "alsoReportedBy": []
         },
         "why": "next in M&A"
-      },
-      {
-        "item": {
-          "title": "Kos Biotechnology Partners Invests in CatalYm €140.8M ($153M) Series E",
-          "link": "https://www.prnewswire.com/news-releases/kos-biotechnology-partners-invests-in-catalym-140-8m-153m-series-e-302957136.html",
-          "source": "PR Newswire",
-          "vertical": "vc",
-          "date": "2026-12-03T16:59:00.000Z",
-          "dealValue": "€141M",
-          "valueUsdB": 0.1408,
-          "value": 0.1408,
-          "alsoReportedBy": []
-        },
-        "why": "next in vc"
       }
     ],
     "counts": {
-      "newsInWindow": 133,
-      "dealsInWindow": 95,
+      "newsInWindow": 136,
+      "dealsInWindow": 104,
       "days": 7
     }
   },
   "sources": [
     {
       "index": 0,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-04/rbi-hikes-rate-by-50-bps-to-6-flags-global-risks-video",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-10/nvidia-s-huang-voices-regret-for-poor-judgment-video",
       "name": "Bloomberg",
-      "date": "2026-12-04",
-      "title": "RBI Hikes Rate by 50 bps to 6%, Flags Global Risks",
+      "date": "2026-12-10",
+      "title": "Nvidia’s Huang Voices Regret for ‘Poor Judgment’ on Security",
       "area": "Hedge funds",
       "dealValue": null,
       "alsoReportedBy": [],
@@ -240,67 +240,67 @@
     },
     {
       "index": 1,
-      "url": "https://privateequitywire.com/news/nvidia-ceo-acknowledges-ai-chip-diversion-to-china",
-      "name": "Private Equity Wire",
-      "date": "2026-12-03",
-      "title": "Private Equity Wire | Emerging private equity managers outperform…",
-      "area": "Private equity",
-      "dealValue": "$530B",
-      "alsoReportedBy": [],
-      "fetched": true
-    },
-    {
-      "index": 2,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-04/eu-revamps-merger-guidelines-to-allow-more-big-deals-to-rival-us-china",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-10/wall-street-sees-record-muni-sales-above-600b-in-2027-video",
       "name": "Bloomberg",
-      "date": "2026-12-04",
-      "title": "EU Revamps Merger Guidelines to Allow More Big Deals to Rival US, China",
-      "area": "M&A",
-      "dealValue": null,
+      "date": "2026-12-10",
+      "title": "Wall Street Sees Record Muni Sales Above $600B in 2027",
+      "area": "Hedge funds",
+      "dealValue": "$600B",
       "alsoReportedBy": [],
       "fetched": false,
       "error": "restricted source: headline only, read it at the publisher"
     },
     {
-      "index": 3,
-      "url": "https://privateequitywire.com/news/psg-leads-370m-funding-round-in-aikido-at-4bn-valuation",
-      "name": "Private Equity Wire",
-      "date": "2026-12-03",
-      "title": "Private Equity Wire | PSG leads $370m funding round in Aikido at $4bn…",
-      "area": "Private equity",
-      "dealValue": "$370M",
-      "alsoReportedBy": [],
-      "fetched": true
-    },
-    {
-      "index": 4,
-      "url": "https://www.ft.com/content/2f7a77f4-6c4b-4c5d-9d7f-44bf60311958?syn-25a6b1a6=1",
-      "name": "FT",
-      "date": "2026-12-03",
-      "title": "Elliott wants Northern Star to open $26bn takeover talks with Gold Fields",
-      "area": "M&A",
-      "dealValue": "$26B",
-      "alsoReportedBy": [],
-      "fetched": false,
-      "error": "HTTP 403"
-    },
-    {
-      "index": 5,
-      "url": "https://www.prnewswire.com/news-releases/avatar-capital-partners-acquires-1-300-unit-japan-multifamily-portfolio-backed-by-mizuho-bank-and-tokyu-land-capital-management-partnership-302957045.html",
+      "index": 2,
+      "url": "https://www.prnewswire.com/news-releases/future-standard-announces-proposed-merger-of-fs-credit-opportunities-corp-and-fs-specialty-lending-fund-302963912.html",
       "name": "PR Newswire",
-      "date": "2026-12-04",
-      "title": "Avatar Capital Partners Acquires 1,300-Unit Japan Multifamily Portfolio Backed by Mizuho Bank and Tokyu Land Capital Management Partnership",
-      "area": "Deal tape",
+      "date": "2026-12-10",
+      "title": "Future Standard Announces Proposed Merger of FS Credit Opportunities Corp. and FS Specialty Lending Fund",
+      "area": "M&A",
       "dealValue": null,
       "alsoReportedBy": [],
       "fetched": true
     },
     {
+      "index": 3,
+      "url": "https://www.prnewswire.com/news-releases/bell-canada-announces-sale-of-minority-ownership-stake-in-northwestel-to-sixty-north-unity-financed-in-partnership-with-canada-growth-fund-302962857.html",
+      "name": "PR Newswire",
+      "date": "2026-12-10",
+      "title": "Bell Canada announces sale of minority ownership stake in Northwestel to Sixty North Unity, financed in partnership with Canada Growth Fund",
+      "area": "Deal tape",
+      "dealValue": "$125M",
+      "alsoReportedBy": [],
+      "fetched": true
+    },
+    {
+      "index": 4,
+      "url": "https://privateequitywire.com/news/goldman-sachs-to-lead-clickhouse-funding-round-at-25bn-valuation",
+      "name": "Private Equity Wire",
+      "date": "2026-12-09",
+      "title": "Private Equity Wire | Goldman Sachs to lead ClickHouse funding round…",
+      "area": "Private equity",
+      "dealValue": "$25B",
+      "alsoReportedBy": [],
+      "fetched": true
+    },
+    {
+      "index": 5,
+      "url": "https://www.ft.com/content/70ac6453-1743-4696-80c4-63adda57d17c?syn-25a6b1a6=1",
+      "name": "FT",
+      "date": "2026-12-10",
+      "title": "Mike Ashley’s Frasers Group plans multibillion retail property spin-off",
+      "area": "M&A",
+      "dealValue": null,
+      "alsoReportedBy": [],
+      "fetched": false,
+      "error": "HTTP 403"
+    },
+    {
       "index": 6,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-04/helena-kennedy-on-uk-s-weinstein-moment",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-10/real-yield-12-10-2026-video",
       "name": "Bloomberg",
-      "date": "2026-12-04",
-      "title": "Helena Kennedy on UK’s Weinstein Moment",
+      "date": "2026-12-10",
+      "title": "Markets Rattled By Fed, CPI; Credit Fears Worsen",
       "area": "Hedge funds",
       "dealValue": null,
       "alsoReportedBy": [],
@@ -309,35 +309,34 @@
     },
     {
       "index": 7,
-      "url": "https://www.ft.com/content/7c9279a5-b9dc-4d53-ac09-b2d5e135cc7b?syn-25a6b1a6=1",
-      "name": "FT",
-      "date": "2026-12-04",
-      "title": "Wall Street’s new cops: ‘We’re always playing catch-up’",
-      "area": "M&A",
-      "dealValue": null,
-      "alsoReportedBy": [],
-      "fetched": false,
-      "error": "HTTP 403"
-    },
-    {
-      "index": 8,
-      "url": "https://www.prnewswire.com/news-releases/invest-seoul-and-snowflake-wrap-up-eight-month-global-growth-program-for-six-core20-bio-and-digital-healthcare-startups-302956853.html",
+      "url": "https://www.prnewswire.com/news-releases/insight-partners-erweitert-seine-globale-prasenz-im-nahen-osten-mit-einem-neuen-adgm-buro-302963903.html",
       "name": "PR Newswire",
-      "date": "2026-12-03",
-      "title": "Invest Seoul and Snowflake Wrap Up Eight-Month Global Growth Program for Six &quot;Core20&quot; Bio and Digital Healthcare Startups",
+      "date": "2026-12-10",
+      "title": "Insight Partners erweitert seine globale Präsenz im Nahen Osten mit einem neuen ADGM-Büro",
       "area": "vc",
       "dealValue": null,
       "alsoReportedBy": [],
       "fetched": true
     },
     {
-      "index": 9,
-      "url": "https://www.prnewswire.com/news-releases/kennedy-funding-closes-5-69-million-land-loan-on-1500-acres-in-brownwood-texas-302956280.html",
+      "index": 8,
+      "url": "https://www.prnewswire.com/news-releases/tree-care-partners-announces-three-strategic-acquisitions-and-successful-refinancing-to-support-continued-growth-302963826.html",
       "name": "PR Newswire",
-      "date": "2026-12-03",
-      "title": "Kennedy Funding Closes $5.69 Million Land Loan on 1500+ Acres in Brownwood, Texas",
-      "area": "capital-raises",
-      "dealValue": "$6M",
+      "date": "2026-12-10",
+      "title": "Tree Care Partners Announces Three Strategic Acquisitions and Successful Refinancing to Support Continued Growth",
+      "area": "M&A",
+      "dealValue": null,
+      "alsoReportedBy": [],
+      "fetched": true
+    },
+    {
+      "index": 9,
+      "url": "https://privateequitywire.com/news/u-s-bank-launches-investor-accounting-platform-for-private-markets-funds",
+      "name": "Private Equity Wire",
+      "date": "2026-12-10",
+      "title": "Private Equity Wire | U.S. Bank launches investor-accounting platform…",
+      "area": "Private equity",
+      "dealValue": null,
       "alsoReportedBy": [],
       "fetched": true
     }
