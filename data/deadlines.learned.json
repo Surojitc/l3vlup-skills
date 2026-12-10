@@ -2,6 +2,12 @@
   "version": 1,
   "updatedAt": "2026-12-10",
   "entries": {
+    "avature-apply-deloitte-com-359120": {
+      "closingDate": "2026-12-11",
+      "source": "jsonld",
+      "firstSeen": "2026-12-10",
+      "lastConfirmed": "2026-12-10"
+    },
     "avature-apply-deloitte-com-364072": {
       "closingDate": "2027-01-31",
       "source": "jsonld",
@@ -1626,73 +1632,73 @@
       "closingDate": "2026-12-31",
       "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pipersandler-R-100780": {
       "closingDate": "2026-12-31",
       "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pipersandler-R-100781": {
       "closingDate": "2026-12-31",
       "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pipersandler-R-100782": {
       "closingDate": "2026-12-31",
-      "source": "jsonld",
+      "source": "ledger",
       "firstSeen": "2026-12-06",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pipersandler-R-100783": {
       "closingDate": "2026-12-31",
       "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pipersandler-R-100784": {
       "closingDate": "2026-12-31",
       "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pipersandler-R-100785": {
       "closingDate": "2026-12-31",
-      "source": "jsonld",
+      "source": "ledger",
       "firstSeen": "2026-12-06",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pipersandler-R-100786": {
       "closingDate": "2026-12-31",
       "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pipersandler-R-100787": {
       "closingDate": "2026-12-31",
       "source": "ledger",
       "firstSeen": "2026-12-02",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pipersandler-R-100811": {
       "closingDate": "2026-12-31",
       "source": "ledger",
       "firstSeen": "2026-12-06",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pipersandler-R-100812": {
       "closingDate": "2026-12-31",
-      "source": "jsonld",
+      "source": "ledger",
       "firstSeen": "2026-12-06",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pipersandler-R-100813": {
       "closingDate": "2026-12-31",
-      "source": "jsonld",
+      "source": "ledger",
       "firstSeen": "2026-12-06",
-      "lastConfirmed": "2026-12-08"
+      "lastConfirmed": "2026-12-10"
     },
     "workday-pnc-R243263": {
       "closingDate": "2027-01-02",
@@ -1710,6 +1716,12 @@
       "closingDate": "2027-01-02",
       "source": "jsonld",
       "firstSeen": "2026-12-09",
+      "lastConfirmed": "2026-12-10"
+    },
+    "workday-pnc-R243374": {
+      "closingDate": "2027-01-02",
+      "source": "jsonld",
+      "firstSeen": "2026-12-10",
       "lastConfirmed": "2026-12-10"
     },
     "workday-rbc-R-0000190141-1": {
@@ -2274,6 +2286,30 @@
       "closingDate": "2027-02-09",
       "source": "ledger",
       "firstSeen": "2026-11-12",
+      "lastConfirmed": "2026-12-10"
+    },
+    "workday-wf-R-588577": {
+      "closingDate": "2027-01-25",
+      "source": "jsonld",
+      "firstSeen": "2026-12-10",
+      "lastConfirmed": "2026-12-10"
+    },
+    "workday-wf-R-588587": {
+      "closingDate": "2027-01-25",
+      "source": "jsonld",
+      "firstSeen": "2026-12-10",
+      "lastConfirmed": "2026-12-10"
+    },
+    "workday-wf-R-588594-1": {
+      "closingDate": "2027-01-25",
+      "source": "jsonld",
+      "firstSeen": "2026-12-10",
+      "lastConfirmed": "2026-12-10"
+    },
+    "workday-wf-R-589770": {
+      "closingDate": "2027-01-25",
+      "source": "jsonld",
+      "firstSeen": "2026-12-10",
       "lastConfirmed": "2026-12-10"
     },
     "workday-wf-R-590554": {
@@ -4404,6 +4440,10 @@
       "checkedAt": "2026-12-09",
       "attempts": 6
     },
+    "greenhouse-lincolninternational-8293683|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
     "greenhouse-lincolninternational-8324552|jsonld": {
       "checkedAt": "2026-11-13",
       "attempts": 1
@@ -5611,6 +5651,10 @@
     "greenhouse-teneo-8197760003|jsonld": {
       "checkedAt": "2026-11-12",
       "attempts": 2
+    },
+    "greenhouse-teneo-8231473003|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
     },
     "greenhouse-thebrattlegroup-4735518005|jsonld": {
       "checkedAt": "2026-12-06",
@@ -8188,6 +8232,10 @@
       "checkedAt": "2026-10-27",
       "attempts": 5
     },
+    "oracle-jpmc-fa-oraclecloud-com-210739544|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
     "oracle-jpmc-fa-oraclecloud-com-210741915|jsonld": {
       "checkedAt": "2026-12-09",
       "attempts": 1
@@ -9036,6 +9084,14 @@
       "checkedAt": "2026-12-09",
       "attempts": 1
     },
+    "smartrecruiters-rolandberger-744000166397692|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
+    "smartrecruiters-rolandberger-744000166403199|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
     "successfactors-careers-ey-com-1080295501|jsonld": {
       "checkedAt": "2026-12-06",
       "attempts": 3
@@ -9329,6 +9385,10 @@
       "attempts": 1
     },
     "successfactors-careers-ey-com-1464784533|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
+    "successfactors-careers-ey-com-1465074433|jsonld": {
       "checkedAt": "2026-12-10",
       "attempts": 1
     },
@@ -10644,6 +10704,10 @@
       "checkedAt": "2026-11-26",
       "attempts": 1
     },
+    "workday-accenture-R00377033|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
     "workday-acrisure-JR114671|jsonld": {
       "checkedAt": "2026-11-22",
       "attempts": 4
@@ -10765,8 +10829,8 @@
       "attempts": 4
     },
     "workday-alantra-JR43|jsonld": {
-      "checkedAt": "2026-11-14",
-      "attempts": 4
+      "checkedAt": "2026-12-10",
+      "attempts": 5
     },
     "workday-alantra-JR43|workday-detail": {
       "checkedAt": "2026-11-14",
@@ -11209,16 +11273,16 @@
       "attempts": 2
     },
     "workday-arrowstreetcapital-R1505|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-arrowstreetcapital-R1505|workday-detail": {
       "checkedAt": "2026-11-30",
       "attempts": 2
     },
     "workday-arrowstreetcapital-R1506|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-arrowstreetcapital-R1506|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -11805,8 +11869,8 @@
       "attempts": 2
     },
     "workday-baird-R20261290-1|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-10",
+      "attempts": 4
     },
     "workday-baird-R20261290-1|workday-detail": {
       "checkedAt": "2026-12-06",
@@ -11989,8 +12053,8 @@
       "attempts": 2
     },
     "workday-barclays-JR-0000123420-1|jsonld": {
-      "checkedAt": "2026-11-26",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-barclays-JR-0000123420-1|workday-detail": {
       "checkedAt": "2026-11-26",
@@ -12125,8 +12189,8 @@
       "attempts": 6
     },
     "workday-barclays-JR-0000124444|jsonld": {
-      "checkedAt": "2026-11-18",
-      "attempts": 5
+      "checkedAt": "2026-12-10",
+      "attempts": 6
     },
     "workday-barclays-JR-0000124444|workday-detail": {
       "checkedAt": "2026-11-18",
@@ -12369,8 +12433,8 @@
       "attempts": 1
     },
     "workday-barclays-JR-0000129131|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-10",
+      "attempts": 2
     },
     "workday-barclays-JR-0000129131|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -12417,8 +12481,8 @@
       "attempts": 1
     },
     "workday-barclays-JR-0000129381|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-10",
+      "attempts": 2
     },
     "workday-barclays-JR-0000129381|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -12433,8 +12497,8 @@
       "attempts": 1
     },
     "workday-barclays-JR-0000129419|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-10",
+      "attempts": 2
     },
     "workday-barclays-JR-0000129419|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -12449,8 +12513,8 @@
       "attempts": 1
     },
     "workday-barclays-JR-0000129447|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 1
+      "checkedAt": "2026-12-10",
+      "attempts": 2
     },
     "workday-barclays-JR-0000129447|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -12689,8 +12753,8 @@
       "attempts": 2
     },
     "workday-barclays-JR-0000139046|jsonld": {
-      "checkedAt": "2026-11-26",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-barclays-JR-0000139046|workday-detail": {
       "checkedAt": "2026-11-26",
@@ -12713,8 +12777,8 @@
       "attempts": 2
     },
     "workday-barclays-JR-0000139050|jsonld": {
-      "checkedAt": "2026-11-26",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-barclays-JR-0000139050|workday-detail": {
       "checkedAt": "2026-11-26",
@@ -12729,8 +12793,8 @@
       "attempts": 2
     },
     "workday-barclays-JR-0000140266|jsonld": {
-      "checkedAt": "2026-11-25",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-barclays-JR-0000140266|workday-detail": {
       "checkedAt": "2026-11-25",
@@ -13064,6 +13128,14 @@
       "checkedAt": "2026-11-23",
       "attempts": 5
     },
+    "workday-capitalone-R1002165-1|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
+    "workday-capitalone-R1002165-1|workday-detail": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
     "workday-capitalone-R1002858-1|workday-detail": {
       "checkedAt": "2026-11-04",
       "attempts": 4
@@ -13082,7 +13154,7 @@
     },
     "workday-capitalone-R1004494-1|workday-detail": {
       "checkedAt": "2026-12-10",
-      "attempts": 6
+      "attempts": 7
     },
     "workday-capitalone-R1004597-1|workday-detail": {
       "checkedAt": "2026-12-10",
@@ -13136,6 +13208,14 @@
       "checkedAt": "2026-12-09",
       "attempts": 2
     },
+    "workday-capitalone-R1006563-1|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
+    "workday-capitalone-R1006563-1|workday-detail": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
     "workday-capitalone-R1006748-1|jsonld": {
       "checkedAt": "2026-12-10",
       "attempts": 2
@@ -13170,7 +13250,7 @@
     },
     "workday-capitalone-R1006810-1|workday-detail": {
       "checkedAt": "2026-12-10",
-      "attempts": 4
+      "attempts": 5
     },
     "workday-capitalone-R1006983-2|workday-detail": {
       "checkedAt": "2026-12-10",
@@ -13178,7 +13258,7 @@
     },
     "workday-capitalone-R239530|workday-detail": {
       "checkedAt": "2026-12-10",
-      "attempts": 21
+      "attempts": 22
     },
     "workday-capitalone-R242577-1|jsonld": {
       "checkedAt": "2026-11-06",
@@ -13206,7 +13286,7 @@
     },
     "workday-capitalone-R244285-1|workday-detail": {
       "checkedAt": "2026-12-10",
-      "attempts": 7
+      "attempts": 8
     },
     "workday-capitalone-R244287-1|jsonld": {
       "checkedAt": "2026-12-06",
@@ -13214,7 +13294,7 @@
     },
     "workday-capitalone-R244287-1|workday-detail": {
       "checkedAt": "2026-12-10",
-      "attempts": 7
+      "attempts": 8
     },
     "workday-capitalone-R244323-1|jsonld": {
       "checkedAt": "2026-11-22",
@@ -13222,7 +13302,7 @@
     },
     "workday-capitalone-R244323-1|workday-detail": {
       "checkedAt": "2026-12-10",
-      "attempts": 22
+      "attempts": 23
     },
     "workday-capitalone-R245935-1|jsonld": {
       "checkedAt": "2026-11-24",
@@ -13242,7 +13322,7 @@
     },
     "workday-capitalone-R247768-1|workday-detail": {
       "checkedAt": "2026-12-10",
-      "attempts": 21
+      "attempts": 22
     },
     "workday-capitalone-R248249-1|workday-detail": {
       "checkedAt": "2026-11-23",
@@ -13258,7 +13338,7 @@
     },
     "workday-capitalone-R249109-1|workday-detail": {
       "checkedAt": "2026-12-10",
-      "attempts": 22
+      "attempts": 23
     },
     "workday-capitalone-R249110-1|jsonld": {
       "checkedAt": "2026-12-06",
@@ -13266,7 +13346,7 @@
     },
     "workday-capitalone-R249110-1|workday-detail": {
       "checkedAt": "2026-12-10",
-      "attempts": 22
+      "attempts": 23
     },
     "workday-capitalone-R999184-1|workday-detail": {
       "checkedAt": "2026-11-23",
@@ -15200,6 +15280,10 @@
       "checkedAt": "2026-11-30",
       "attempts": 2
     },
+    "workday-guggenheim-14972|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
     "workday-guidehouse-43498|jsonld": {
       "checkedAt": "2026-11-28",
       "attempts": 4
@@ -15393,8 +15477,8 @@
       "attempts": 13
     },
     "workday-hl-R3773-1|jsonld": {
-      "checkedAt": "2026-11-28",
-      "attempts": 3
+      "checkedAt": "2026-12-10",
+      "attempts": 4
     },
     "workday-hl-R3773-1|workday-detail": {
       "checkedAt": "2026-11-28",
@@ -15409,16 +15493,24 @@
       "attempts": 3
     },
     "workday-hl-R3792|jsonld": {
-      "checkedAt": "2026-11-27",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-hl-R3792|workday-detail": {
       "checkedAt": "2026-11-30",
       "attempts": 11
     },
+    "workday-hl-R3798|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
     "workday-hl-R3801|jsonld": {
       "checkedAt": "2026-12-10",
       "attempts": 2
+    },
+    "workday-hl-R3802|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
     },
     "workday-hl-R3803|jsonld": {
       "checkedAt": "2026-12-10",
@@ -15435,6 +15527,10 @@
     "workday-hl-R3821|jsonld": {
       "checkedAt": "2026-12-10",
       "attempts": 2
+    },
+    "workday-hl-R3827|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
     },
     "workday-hubinternational-R0038663|jsonld": {
       "checkedAt": "2026-11-22",
@@ -15837,8 +15933,8 @@
       "attempts": 16
     },
     "workday-ing-REQ-10121282-2|jsonld": {
-      "checkedAt": "2026-11-11",
-      "attempts": 6
+      "checkedAt": "2026-12-10",
+      "attempts": 7
     },
     "workday-ing-REQ-10121282-2|workday-detail": {
       "checkedAt": "2026-11-11",
@@ -15929,8 +16025,8 @@
       "attempts": 4
     },
     "workday-ing-REQ-10123555|jsonld": {
-      "checkedAt": "2026-11-18",
-      "attempts": 4
+      "checkedAt": "2026-12-10",
+      "attempts": 5
     },
     "workday-ing-REQ-10123555|workday-detail": {
       "checkedAt": "2026-11-18",
@@ -16033,8 +16129,8 @@
       "attempts": 3
     },
     "workday-ing-REQ-10123964|jsonld": {
-      "checkedAt": "2026-11-28",
-      "attempts": 3
+      "checkedAt": "2026-12-10",
+      "attempts": 4
     },
     "workday-ing-REQ-10123964|workday-detail": {
       "checkedAt": "2026-11-28",
@@ -16321,8 +16417,8 @@
       "attempts": 2
     },
     "workday-ing-REQ-10125366|jsonld": {
-      "checkedAt": "2026-11-29",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-ing-REQ-10125366|workday-detail": {
       "checkedAt": "2026-11-29",
@@ -16469,8 +16565,8 @@
       "attempts": 3
     },
     "workday-intel-JR0286923|jsonld": {
-      "checkedAt": "2026-11-10",
-      "attempts": 4
+      "checkedAt": "2026-12-10",
+      "attempts": 5
     },
     "workday-intel-JR0286923|workday-detail": {
       "checkedAt": "2026-11-10",
@@ -18489,8 +18585,8 @@
       "attempts": 1
     },
     "workday-morningstar-REQ-059247|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-morningstar-REQ-059247|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -19425,8 +19521,8 @@
       "attempts": 6
     },
     "workday-nvidia-JR2023856|jsonld": {
-      "checkedAt": "2026-11-18",
-      "attempts": 6
+      "checkedAt": "2026-12-10",
+      "attempts": 7
     },
     "workday-nvidia-JR2023856|workday-detail": {
       "checkedAt": "2026-11-18",
@@ -19789,8 +19885,8 @@
       "attempts": 5
     },
     "workday-nvidia-JR2027335|jsonld": {
-      "checkedAt": "2026-11-13",
-      "attempts": 4
+      "checkedAt": "2026-12-10",
+      "attempts": 5
     },
     "workday-nvidia-JR2027335|workday-detail": {
       "checkedAt": "2026-11-13",
@@ -19843,6 +19939,10 @@
     "workday-nvidia-JR2027612|workday-detail": {
       "checkedAt": "2026-11-30",
       "attempts": 15
+    },
+    "workday-nvidia-JR2027661|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
     },
     "workday-nvidia-JR2027711|jsonld": {
       "checkedAt": "2026-11-19",
@@ -20117,8 +20217,8 @@
       "attempts": 3
     },
     "workday-nvidia-JR2029532-1|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-10",
+      "attempts": 4
     },
     "workday-nvidia-JR2029532-1|workday-detail": {
       "checkedAt": "2026-11-22",
@@ -20133,8 +20233,8 @@
       "attempts": 3
     },
     "workday-nvidia-JR2029575|jsonld": {
-      "checkedAt": "2026-11-22",
-      "attempts": 3
+      "checkedAt": "2026-12-10",
+      "attempts": 4
     },
     "workday-nvidia-JR2029575|workday-detail": {
       "checkedAt": "2026-11-22",
@@ -20221,8 +20321,8 @@
       "attempts": 12
     },
     "workday-nvidia-JR2030233|jsonld": {
-      "checkedAt": "2026-11-26",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-nvidia-JR2030233|workday-detail": {
       "checkedAt": "2026-11-26",
@@ -20234,6 +20334,14 @@
     },
     "workday-nvidia-JR2030742|jsonld": {
       "checkedAt": "2026-12-09",
+      "attempts": 1
+    },
+    "workday-nvidia-JR2030766|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
+    },
+    "workday-nvidia-JR2030813|jsonld": {
+      "checkedAt": "2026-12-10",
       "attempts": 1
     },
     "workday-nvidia-JR2030894|jsonld": {
@@ -20261,8 +20369,8 @@
       "attempts": 2
     },
     "workday-oaktree-2026-580-1|jsonld": {
-      "checkedAt": "2026-11-25",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-oaktree-2026-580-1|workday-detail": {
       "checkedAt": "2026-11-25",
@@ -21337,8 +21445,8 @@
       "attempts": 3
     },
     "workday-prudential-26110249|jsonld": {
-      "checkedAt": "2026-11-25",
-      "attempts": 3
+      "checkedAt": "2026-12-10",
+      "attempts": 4
     },
     "workday-prudential-26110249|workday-detail": {
       "checkedAt": "2026-11-25",
@@ -21369,8 +21477,8 @@
       "attempts": 2
     },
     "workday-prudential-26110320|jsonld": {
-      "checkedAt": "2026-11-30",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-prudential-26110320|workday-detail": {
       "checkedAt": "2026-11-30",
@@ -21385,16 +21493,16 @@
       "attempts": 2
     },
     "workday-prudential-26110361|jsonld": {
-      "checkedAt": "2026-11-26",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-prudential-26110361|workday-detail": {
       "checkedAt": "2026-11-26",
       "attempts": 2
     },
     "workday-prudential-26110373|jsonld": {
-      "checkedAt": "2026-11-29",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-prudential-26110373|workday-detail": {
       "checkedAt": "2026-11-29",
@@ -21511,6 +21619,10 @@
     "workday-raymondjames-R-0013981|jsonld": {
       "checkedAt": "2026-12-09",
       "attempts": 2
+    },
+    "workday-raymondjames-R-0014000|jsonld": {
+      "checkedAt": "2026-12-10",
+      "attempts": 1
     },
     "workday-rbc-R-0000187837-1|jsonld": {
       "checkedAt": "2026-11-14",
@@ -22617,8 +22729,8 @@
       "attempts": 14
     },
     "workday-troweprice-84641|jsonld": {
-      "checkedAt": "2026-11-28",
-      "attempts": 2
+      "checkedAt": "2026-12-10",
+      "attempts": 3
     },
     "workday-troweprice-84641|workday-detail": {
       "checkedAt": "2026-11-28",
