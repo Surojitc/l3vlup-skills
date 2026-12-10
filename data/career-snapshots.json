@@ -7,15 +7,16 @@
       "Students",
       "Work Placement Programme"
     ],
-    "updatedAt": "2026-12-09T19:32:19.046Z",
-    "count": 5
+    "updatedAt": "2026-12-10T21:32:03.797Z",
+    "count": 5,
+    "error": "firecrawl 410"
   },
   "Jane Street": {
     "titles": [
       "INTERNSHIPS",
       "Students and new grads"
     ],
-    "updatedAt": "2026-12-09T19:32:19.046Z",
+    "updatedAt": "2026-12-10T21:32:03.797Z",
     "count": 2
   },
   "Rothschild & Co": {
@@ -24,9 +25,10 @@
       "Internships",
       "Students and Graduates"
     ],
-    "updatedAt": "2026-12-09T19:32:19.046Z",
+    "updatedAt": "2026-12-10T21:32:03.797Z",
     "count": 3,
-    "emptySince": "2026-10-28T11:45:49.373Z"
+    "emptySince": "2026-10-28T11:45:49.373Z",
+    "error": "firecrawl 410"
   },
   "Point72": {
     "titles": [
@@ -49,7 +51,8 @@
       "Quantitative Software Developer Intern",
       "Summer 2027 Quantitative Researcher Internship"
     ],
-    "updatedAt": "2026-12-09T19:32:19.046Z",
-    "count": 18
+    "updatedAt": "2026-12-10T21:32:03.797Z",
+    "count": 18,
+    "error": "firecrawl 410"
   }
 }
