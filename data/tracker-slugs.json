@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T16:16:40.487Z",
-  "count": 7645,
+  "generatedAt": "2026-12-11T07:11:32.431Z",
+  "count": 7664,
   "roles": {
     "ashby-airwallex-39651124-122a-4033-91a2-af2687b83441": {
       "slug": "airwallex-software-engineer-intern-jan-to-jun-2027",
@@ -607,6 +607,10 @@
     "ashby-voleon-a1ec1649-963a-40a4-b2c7-606518a64c62": {
       "slug": "voleon-associate-member-of-trading-staff-uk",
       "since": "2026-10-23"
+    },
+    "ashby-voleon-b1fbc357-5aa5-4e82-a967-1c1ed778ba58": {
+      "slug": "voleon-software-engineer-finops-automation-engineering",
+      "since": "2026-12-11"
     },
     "ashby-voleon-bf365c64-d49d-48e0-8a31-4e1fd680bd6f": {
       "slug": "voleon-staff-software-engineer-batch-and-realtime-streaming",
@@ -1616,9 +1620,25 @@
       "slug": "aqr-capital-management-research-and-portfolio-management-engineering-analyst",
       "since": "2026-10-21"
     },
+    "greenhouse-aqr-8373646": {
+      "slug": "aqr-capital-management-quantitative-researcher",
+      "since": "2026-12-11"
+    },
     "greenhouse-aqr-8432928": {
       "slug": "aqr-capital-management-engineering-quant-research-development-pi-analytics-analyst",
       "since": "2026-12-02"
+    },
+    "greenhouse-asana-8443370": {
+      "slug": "asana-software-engineer-intern",
+      "since": "2026-12-11"
+    },
+    "greenhouse-asana-8443383": {
+      "slug": "asana-software-engineer-intern-europe",
+      "since": "2026-12-11"
+    },
+    "greenhouse-asana-8443434": {
+      "slug": "asana-software-engineer-intern-us",
+      "since": "2026-12-11"
     },
     "greenhouse-bitpanda-4940716101": {
       "slug": "bitpanda-intern-frontend-qa-engineering",
@@ -2247,6 +2267,10 @@
     "greenhouse-dropbox-8106224": {
       "slug": "dropbox-software-engineering-intern-summer-2027",
       "since": "2026-09-18"
+    },
+    "greenhouse-dropbox-8471857": {
+      "slug": "dropbox-global-collections-analyst-intern",
+      "since": "2026-12-11"
     },
     "greenhouse-drweng-5851712": {
       "slug": "drw-senior-fpga-engineer",
@@ -6743,6 +6767,10 @@
       "slug": "roblox-2027-applied-scientist-phd-intern",
       "since": "2026-10-09"
     },
+    "greenhouse-roblox-8379556": {
+      "slug": "roblox-2027-data-scientist-phd-early-career-economy",
+      "since": "2026-12-11"
+    },
     "greenhouse-roblox-8384186": {
       "slug": "roblox-2027-data-scientist-phd-early-career-safety",
       "since": "2026-11-18"
@@ -7156,6 +7184,10 @@
     "greenhouse-schonfeld-8430252": {
       "slug": "schonfeld-software-engineer-us",
       "since": "2026-12-06"
+    },
+    "greenhouse-schonfeld-8473439": {
+      "slug": "schonfeld-trader",
+      "since": "2026-12-11"
     },
     "greenhouse-squarepointcapital-1163559": {
       "slug": "squarepoint-capital-senior-quant-researcher-fixed-income",
@@ -8660,6 +8692,10 @@
     "greenhouse-williamblair-5280570007": {
       "slug": "william-blair-2028-investment-banking-summer-analyst-enterprise-value-debt-advisory",
       "since": "2026-11-30"
+    },
+    "greenhouse-williamblair-5286136007": {
+      "slug": "william-blair-investment-banking-vice-president-enterprise-value-debt-advisory",
+      "since": "2026-12-11"
     },
     "greenhouse-williamblair-5286138007": {
       "slug": "william-blair-investment-banking-associate-enterprise-value-debt-advisory",
@@ -10299,6 +10335,10 @@
     "oracle-ebqb-fa-us2-oraclecloud-com-14624": {
       "slug": "bdo-usa-assurance-intern-summer-2027-nyc",
       "since": "2026-11-04"
+    },
+    "oracle-ebqb-fa-us2-oraclecloud-com-14660": {
+      "slug": "bdo-usa-tax-associate-partnerships-summer-2027-boston",
+      "since": "2026-12-11"
     },
     "oracle-ebqb-fa-us2-oraclecloud-com-14698": {
       "slug": "bdo-usa-tax-intern-core-tax-services-summer-2027-atlanta",
@@ -14745,6 +14785,14 @@
       "slug": "roland-berger-junior-consultant-all-genders-bewirb-dich-bis-zum-15-januar-2027-2",
       "since": "2026-12-10"
     },
+    "smartrecruiters-rolandberger-744000166555309": {
+      "slug": "roland-berger-london-career-forum-2027-junior-consultant-2",
+      "since": "2026-12-11"
+    },
+    "smartrecruiters-rolandberger-744000166559528": {
+      "slug": "roland-berger-london-career-forum-2027-japan-office-mba-summer-associate-2027-class-of-2028-asia",
+      "since": "2026-12-11"
+    },
     "successfactors-careers-ey-com-1080295501": {
       "slug": "ey-consultant-technology-risk-emeia-financial-services-in-geneva-graduate",
       "since": "2026-11-27"
@@ -15588,9 +15636,21 @@
       "slug": "morgan-stanley-parametric-2027-data-investment-proposals-internship-seattle",
       "since": "2026-10-09"
     },
+    "talnet-morganstanley-tal-net-21934": {
+      "slug": "morgan-stanley-parametric-2027-investment-operations-intern-parametric-alpharetta-ga",
+      "since": "2026-12-11"
+    },
+    "talnet-morganstanley-tal-net-21935": {
+      "slug": "morgan-stanley-parametric-2027-investment-operations-intern-boston",
+      "since": "2026-12-11"
+    },
     "talnet-morganstanley-tal-net-21938": {
       "slug": "morgan-stanley-parametric-2027-investment-analyst-internship-overlay-solutions-minneapolis",
       "since": "2026-10-09"
+    },
+    "talnet-morganstanley-tal-net-21940": {
+      "slug": "morgan-stanley-parametric-2027-investment-operations-intern-seattle",
+      "since": "2026-12-11"
     },
     "talnet-morganstanley-tal-net-21941": {
       "slug": "morgan-stanley-parametric-2027-technical-solution-management-intern-alpharetta-ga",
@@ -15820,6 +15880,10 @@
       "slug": "morgan-stanley-2027-firm-management-off-cycle-internship-frankfurt",
       "since": "2026-12-06"
     },
+    "talnet-morganstanley-tal-net-22502": {
+      "slug": "morgan-stanley-parametric-2027-investment-operations-intern-minneapolis",
+      "since": "2026-12-11"
+    },
     "talnet-nomuracampus-tal-net-1426": {
       "slug": "nomura-2027-investment-banking-client-financing-solutions-summer-internship-london",
       "since": "2026-09-18"
@@ -16007,6 +16071,10 @@
     "talnet-nomuracampus-tal-net-1581": {
       "slug": "nomura-2027-portfolio-risk-and-risk-governance-internship-6-months-paris",
       "since": "2026-11-12"
+    },
+    "talnet-nomuracampus-tal-net-1583": {
+      "slug": "nomura-2027-working-student-internal-audit-frankfurt",
+      "since": "2026-12-11"
     },
     "workable-capula-investment-management-ltd-1D78B4440A": {
       "slug": "capula-investment-management-credit-quantitative-analyst",
@@ -21349,6 +21417,10 @@
       "slug": "everest-2027-claims-summer-internship-program",
       "since": "2026-10-31"
     },
+    "workday-factset-R32467": {
+      "slug": "factset-apprentice-research-analyst-asia",
+      "since": "2026-12-11"
+    },
     "workday-factset-R33497": {
       "slug": "factset-client-solutions-internship-frankfurt-february-2027",
       "since": "2026-11-27"
@@ -21805,6 +21877,10 @@
     "workday-fticonsulting-JR261776": {
       "slug": "fti-consulting-graduate-consultant-corporate-finance",
       "since": "2026-11-05"
+    },
+    "workday-fticonsulting-JR261777-1": {
+      "slug": "fti-consulting-intern-risk-and-investigations",
+      "since": "2026-12-11"
     },
     "workday-fticonsulting-JR261872": {
       "slug": "fti-consulting-2027-intern-economic-and-financial-consulting",
