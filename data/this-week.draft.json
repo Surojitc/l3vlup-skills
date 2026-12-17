@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T23:20:26.439Z",
-  "weekEnding": "2026-12-11",
+  "generatedAt": "2026-12-17T13:39:10.248Z",
+  "weekEnding": "2026-12-18",
   "status": "draft",
   "modelStage": "failed",
   "failure": "call_failed: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the \"X-Api-Key\" or \"Authorization\" headers to be explicitly omitted",
@@ -8,24 +8,24 @@
     "promptVersion": "this-week-draft-v1",
     "model": "claude-sonnet-5",
     "budgetUsd": 0.5,
-    "estimatedUsd": 0.097578,
+    "estimatedUsd": 0.099304,
     "actualUsd": null,
-    "inputTokensApprox": 18789,
+    "inputTokensApprox": 19652,
     "hardStopUsd": 1
   },
   "feeds": {
-    "newsflow": "2026-12-10T21:32:03.748Z",
-    "deals": "2026-12-10T21:31:41.012Z"
+    "newsflow": "2026-12-17T12:00:03.701Z",
+    "deals": "2026-12-17T11:59:41.796Z"
   },
   "shortlist": {
     "headlines": [
       {
         "item": {
-          "title": "Nvidia’s Huang Voices Regret for ‘Poor Judgment’ on Security",
-          "link": "https://www.bloomberg.com/news/videos/2026-12-10/nvidia-s-huang-voices-regret-for-poor-judgment-video",
+          "title": "Como o Boticário virou um gigante global de beleza",
+          "link": "https://www.bloomberg.com/news/videos/2026-12-17/como-o-boticario-virou-um-gigante-global-de-beleza-video",
           "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-12-10T21:23:51.000Z",
+          "date": "2026-12-17T11:47:36.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -35,25 +35,25 @@
       },
       {
         "item": {
-          "title": "Wall Street Sees Record Muni Sales Above $600B in 2027",
-          "link": "https://www.bloomberg.com/news/videos/2026-12-10/wall-street-sees-record-muni-sales-above-600b-in-2027-video",
+          "title": "UBS Funds Arm Wins £70 Billion Mandate From Scottish Widows",
+          "link": "https://www.bloomberg.com/news/articles/2026-12-17/ubs-funds-arm-wins-70-billion-mandate-from-scottish-widows",
           "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-12-10T20:06:56.000Z",
-          "dealValue": "$600B",
-          "valueUsdB": 600,
-          "value": 600,
+          "date": "2026-12-17T07:36:06.000Z",
+          "dealValue": "£70B",
+          "valueUsdB": 70,
+          "value": 70,
           "alsoReportedBy": []
         },
-        "why": "largest disclosed value ($600B)"
+        "why": "largest disclosed value (£70B)"
       },
       {
         "item": {
-          "title": "Future Standard Announces Proposed Merger of FS Credit Opportunities Corp. and FS Specialty Lending Fund",
-          "link": "https://www.prnewswire.com/news-releases/future-standard-announces-proposed-merger-of-fs-credit-opportunities-corp-and-fs-specialty-lending-fund-302963912.html",
+          "title": "Vintage Investment Partners Announces Three Partner Promotions, Strengthening Its Next Generation of Leadership",
+          "link": "https://www.prnewswire.com/news-releases/vintage-investment-partners-announces-three-partner-promotions-strengthening-its-next-generation-of-leadership-302970692.html",
           "source": "PR Newswire",
-          "vertical": "ma",
-          "date": "2026-12-10T21:15:00.000Z",
+          "vertical": "vc",
+          "date": "2026-12-17T11:30:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -65,40 +65,40 @@
     "deals": [
       {
         "item": {
-          "title": "Bell Canada announces sale of minority ownership stake in Northwestel to Sixty North Unity, financed in partnership with Canada Growth Fund",
-          "link": "https://www.prnewswire.com/news-releases/bell-canada-announces-sale-of-minority-ownership-stake-in-northwestel-to-sixty-north-unity-financed-in-partnership-with-canada-growth-fund-302962857.html",
-          "source": "PR Newswire",
-          "date": "2026-12-10T14:00:00.000Z",
-          "dealValue": "$125M",
-          "vertical": "tape",
-          "value": 0.125,
+          "title": "Warburg Pincus and founding family launch $740m OrbusNeich take-private bid",
+          "link": "https://privateequitywire.com/news/warburg-pincus-and-founding-family-launch-740m-orbusneich-take-private-bid",
+          "source": "Private Equity Wire",
+          "vertical": "pe",
+          "date": "2026-12-17T10:20:00.000Z",
+          "dealValue": "$740M",
+          "valueUsdB": 0.74,
+          "value": 0.74,
           "alsoReportedBy": []
         },
         "why": "most recent with a disclosed value"
       },
       {
         "item": {
-          "title": "Goldman Sachs to lead ClickHouse funding round at $25bn valuation",
-          "link": "https://privateequitywire.com/news/goldman-sachs-to-lead-clickhouse-funding-round-at-25bn-valuation",
+          "title": "HRTG to acquire $29bn energy private equity manager EIG",
+          "link": "https://privateequitywire.com/news/hrtg-to-acquire-29bn-energy-private-equity-manager-eig",
           "source": "Private Equity Wire",
           "vertical": "pe",
-          "date": "2026-12-09T10:18:00.000Z",
-          "dealValue": "$25B",
-          "valueUsdB": 25,
-          "value": 25,
+          "date": "2026-12-15T09:51:00.000Z",
+          "dealValue": "$29B",
+          "valueUsdB": 29,
+          "value": 29,
           "alsoReportedBy": []
         },
-        "why": "largest disclosed value ($25B)"
+        "why": "largest disclosed value ($29B)"
       },
       {
         "item": {
-          "title": "Mike Ashley’s Frasers Group plans multibillion retail property spin-off",
-          "link": "https://www.ft.com/content/70ac6453-1743-4696-80c4-63adda57d17c?syn-25a6b1a6=1",
-          "source": "FT",
-          "vertical": "ma",
-          "date": "2026-12-10T10:38:09.000Z",
+          "title": "THOR INDUSTRIES SIGNS LETTER OF INTENT TO ACQUIRE EUROPEAN RV MANUFACTURER CARTHAGO REISEMOBILBAU GMBH, EXPANDING ITS PRODUCT PORTFOLIO AND MANUFACTURING FOOTPRINT IN EUROPE",
+          "link": "https://www.prnewswire.com/news-releases/thor-industries-signs-letter-of-intent-to-acquire-european-rv-manufacturer-carthago-reisemobilbau-gmbh-expanding-its-product-portfolio-and-manufacturing-footprint-in-europe-302969528.html",
+          "source": "PR Newswire",
+          "date": "2026-12-17T11:30:00.000Z",
           "dealValue": null,
-          "valueUsdB": null,
+          "vertical": "tape",
           "value": null,
           "alsoReportedBy": []
         },
@@ -108,11 +108,11 @@
     "moves": [
       {
         "item": {
-          "title": "Markets Rattled By Fed, CPI; Credit Fears Worsen",
-          "link": "https://www.bloomberg.com/news/videos/2026-12-10/real-yield-12-10-2026-video",
+          "title": "Mali Frees 18 Hostages as Militant Threat Grows Near Mining Belt",
+          "link": "https://www.bloomberg.com/news/articles/2026-12-17/mali-frees-18-hostages-as-militant-threat-grows-near-mining-belt",
           "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-12-10T20:45:39.000Z",
+          "date": "2026-12-17T11:30:10.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -122,25 +122,11 @@
       },
       {
         "item": {
-          "title": "Insight Partners erweitert seine globale Präsenz im Nahen Osten mit einem neuen ADGM-Büro",
-          "link": "https://www.prnewswire.com/news-releases/insight-partners-erweitert-seine-globale-prasenz-im-nahen-osten-mit-einem-neuen-adgm-buro-302963903.html",
-          "source": "PR Newswire",
-          "vertical": "vc",
-          "date": "2026-12-10T20:44:00.000Z",
-          "dealValue": null,
-          "valueUsdB": null,
-          "value": null,
-          "alsoReportedBy": []
-        },
-        "why": "most recent in vc"
-      },
-      {
-        "item": {
-          "title": "Tree Care Partners Announces Three Strategic Acquisitions and Successful Refinancing to Support Continued Growth",
-          "link": "https://www.prnewswire.com/news-releases/tree-care-partners-announces-three-strategic-acquisitions-and-successful-refinancing-to-support-continued-growth-302963826.html",
+          "title": "Banner Capital Completes Seaway Group Acquisition",
+          "link": "https://www.prnewswire.com/news-releases/banner-capital-completes-seaway-group-acquisition-302970208.html",
           "source": "PR Newswire",
           "vertical": "ma",
-          "date": "2026-12-10T19:16:00.000Z",
+          "date": "2026-12-17T11:00:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -150,11 +136,11 @@
       },
       {
         "item": {
-          "title": "U.S. Bank launches investor-accounting platform for private markets funds",
-          "link": "https://privateequitywire.com/news/u-s-bank-launches-investor-accounting-platform-for-private-markets-funds",
+          "title": "BlackRock’s Asian private credit fund fails to deploy capital during extension",
+          "link": "https://privateequitywire.com/news/blackrocks-asian-private-credit-fund-fails-to-deploy-capital-during-extension",
           "source": "Private Equity Wire",
           "vertical": "pe",
-          "date": "2026-12-10T17:23:00.000Z",
+          "date": "2026-12-17T10:34:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -164,25 +150,39 @@
       },
       {
         "item": {
-          "title": "OPEC Fund approves record US$1.85 billion in fourth quarter financing",
-          "link": "https://www.prnewswire.com/news-releases/opec-fund-approves-record-us1-85-billion-in-fourth-quarter-financing-302963493.html",
+          "title": "Saudi Arabia's Mnzil raises $61.4 million as it transforms blue collar lives across the region",
+          "link": "https://www.prnewswire.com/news-releases/saudi-arabias-mnzil-raises-61-4-million-as-it-transforms-blue-collar-lives-across-the-region-302970406.html",
+          "source": "PR Newswire",
+          "vertical": "vc",
+          "date": "2026-12-17T06:58:00.000Z",
+          "dealValue": "$61M",
+          "valueUsdB": 0.061399999999999996,
+          "value": 0.061399999999999996,
+          "alsoReportedBy": []
+        },
+        "why": "most recent in vc"
+      },
+      {
+        "item": {
+          "title": "Pacific Steel Group Raises $425 Million in Bond Financing to Complete California's First New Steel Mill in Over 50 Years",
+          "link": "https://www.prnewswire.com/news-releases/pacific-steel-group-raises-425-million-in-bond-financing-to-complete-californias-first-new-steel-mill-in-over-50-years-302969939.html",
           "source": "PR Newswire",
           "vertical": "capital-raises",
-          "date": "2026-12-10T14:23:00.000Z",
-          "dealValue": "$1.9B",
-          "valueUsdB": 1.85,
-          "value": 1.85,
+          "date": "2026-12-16T23:04:00.000Z",
+          "dealValue": "$425M",
+          "valueUsdB": 0.425,
+          "value": 0.425,
           "alsoReportedBy": []
         },
         "why": "most recent in capital-raises"
       },
       {
         "item": {
-          "title": "NYC Rich Bristle at Mamdani, Hochul Wealth Taxes",
-          "link": "https://www.bloomberg.com/news/videos/2026-12-10/nyc-rich-bristle-at-mamdani-hochul-wealth-taxes-video",
+          "title": "Rising Living Costs Drive Lower-Income Americans to Tap Home Equity",
+          "link": "https://www.bloomberg.com/news/articles/2026-12-17/rising-living-costs-drive-lower-income-americans-to-tap-home-equity",
           "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-12-10T20:02:51.000Z",
+          "date": "2026-12-17T11:30:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -192,46 +192,46 @@
       },
       {
         "item": {
-          "title": "Insight Partners étend sa présence mondiale au Moyen-Orient avec l'ouverture d'un nouveau bureau à l'ADGM",
-          "link": "https://www.prnewswire.com/news-releases/insight-partners-etend-sa-presence-mondiale-au-moyen-orient-avec-louverture-dun-nouveau-bureau-a-ladgm-302963899.html",
-          "source": "PR Newswire",
-          "vertical": "vc",
-          "date": "2026-12-10T20:41:00.000Z",
-          "dealValue": null,
-          "valueUsdB": null,
-          "value": null,
-          "alsoReportedBy": []
-        },
-        "why": "next in vc"
-      },
-      {
-        "item": {
-          "title": "Curaleaf Acquires Option to Purchase Treevana Remedy's Medical Cannabis License in Georgia",
-          "link": "https://www.prnewswire.com/news-releases/curaleaf-acquires-option-to-purchase-treevana-remedys-medical-cannabis-license-in-georgia-302963775.html",
+          "title": "Escalade Announces Acquisition of EGO Fishing, a Leading Brand in the Fishing Accessories Market",
+          "link": "https://www.prnewswire.com/news-releases/escalade-announces-acquisition-of-ego-fishing-a-leading-brand-in-the-fishing-accessories-market-302969815.html",
           "source": "PR Newswire",
           "vertical": "ma",
-          "date": "2026-12-10T18:27:00.000Z",
+          "date": "2026-12-17T11:00:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
           "alsoReportedBy": []
         },
         "why": "next in M&A"
+      },
+      {
+        "item": {
+          "title": "Japan and Australia drive Asian private equity dealmaking recovery",
+          "link": "https://privateequitywire.com/news/japan-and-australia-drive-asian-private-equity-dealmaking-recovery",
+          "source": "Private Equity Wire",
+          "vertical": "pe",
+          "date": "2026-12-17T10:31:00.000Z",
+          "dealValue": null,
+          "valueUsdB": null,
+          "value": null,
+          "alsoReportedBy": []
+        },
+        "why": "next in Private equity"
       }
     ],
     "counts": {
-      "newsInWindow": 136,
-      "dealsInWindow": 104,
+      "newsInWindow": 132,
+      "dealsInWindow": 103,
       "days": 7
     }
   },
   "sources": [
     {
       "index": 0,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-10/nvidia-s-huang-voices-regret-for-poor-judgment-video",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-17/como-o-boticario-virou-um-gigante-global-de-beleza-video",
       "name": "Bloomberg",
-      "date": "2026-12-10",
-      "title": "Nvidia’s Huang Voices Regret for ‘Poor Judgment’ on Security",
+      "date": "2026-12-17",
+      "title": "Como o Boticário virou um gigante global de beleza",
       "area": "Hedge funds",
       "dealValue": null,
       "alsoReportedBy": [],
@@ -240,67 +240,66 @@
     },
     {
       "index": 1,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-10/wall-street-sees-record-muni-sales-above-600b-in-2027-video",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-17/ubs-funds-arm-wins-70-billion-mandate-from-scottish-widows",
       "name": "Bloomberg",
-      "date": "2026-12-10",
-      "title": "Wall Street Sees Record Muni Sales Above $600B in 2027",
+      "date": "2026-12-17",
+      "title": "UBS Funds Arm Wins £70 Billion Mandate From Scottish Widows",
       "area": "Hedge funds",
-      "dealValue": "$600B",
+      "dealValue": "£70B",
       "alsoReportedBy": [],
       "fetched": false,
       "error": "restricted source: headline only, read it at the publisher"
     },
     {
       "index": 2,
-      "url": "https://www.prnewswire.com/news-releases/future-standard-announces-proposed-merger-of-fs-credit-opportunities-corp-and-fs-specialty-lending-fund-302963912.html",
+      "url": "https://www.prnewswire.com/news-releases/vintage-investment-partners-announces-three-partner-promotions-strengthening-its-next-generation-of-leadership-302970692.html",
       "name": "PR Newswire",
-      "date": "2026-12-10",
-      "title": "Future Standard Announces Proposed Merger of FS Credit Opportunities Corp. and FS Specialty Lending Fund",
-      "area": "M&A",
+      "date": "2026-12-17",
+      "title": "Vintage Investment Partners Announces Three Partner Promotions, Strengthening Its Next Generation of Leadership",
+      "area": "vc",
       "dealValue": null,
       "alsoReportedBy": [],
       "fetched": true
     },
     {
       "index": 3,
-      "url": "https://www.prnewswire.com/news-releases/bell-canada-announces-sale-of-minority-ownership-stake-in-northwestel-to-sixty-north-unity-financed-in-partnership-with-canada-growth-fund-302962857.html",
-      "name": "PR Newswire",
-      "date": "2026-12-10",
-      "title": "Bell Canada announces sale of minority ownership stake in Northwestel to Sixty North Unity, financed in partnership with Canada Growth Fund",
-      "area": "Deal tape",
-      "dealValue": "$125M",
+      "url": "https://privateequitywire.com/news/warburg-pincus-and-founding-family-launch-740m-orbusneich-take-private-bid",
+      "name": "Private Equity Wire",
+      "date": "2026-12-17",
+      "title": "Private Equity Wire | Warburg Pincus and founding family launch $740m…",
+      "area": "Private equity",
+      "dealValue": "$740M",
       "alsoReportedBy": [],
       "fetched": true
     },
     {
       "index": 4,
-      "url": "https://privateequitywire.com/news/goldman-sachs-to-lead-clickhouse-funding-round-at-25bn-valuation",
+      "url": "https://privateequitywire.com/news/hrtg-to-acquire-29bn-energy-private-equity-manager-eig",
       "name": "Private Equity Wire",
-      "date": "2026-12-09",
-      "title": "Private Equity Wire | Goldman Sachs to lead ClickHouse funding round…",
+      "date": "2026-12-15",
+      "title": "Private Equity Wire | HRTG to acquire $29bn energy private equity…",
       "area": "Private equity",
-      "dealValue": "$25B",
+      "dealValue": "$29B",
       "alsoReportedBy": [],
       "fetched": true
     },
     {
       "index": 5,
-      "url": "https://www.ft.com/content/70ac6453-1743-4696-80c4-63adda57d17c?syn-25a6b1a6=1",
-      "name": "FT",
-      "date": "2026-12-10",
-      "title": "Mike Ashley’s Frasers Group plans multibillion retail property spin-off",
-      "area": "M&A",
+      "url": "https://www.prnewswire.com/news-releases/thor-industries-signs-letter-of-intent-to-acquire-european-rv-manufacturer-carthago-reisemobilbau-gmbh-expanding-its-product-portfolio-and-manufacturing-footprint-in-europe-302969528.html",
+      "name": "PR Newswire",
+      "date": "2026-12-17",
+      "title": "THOR INDUSTRIES SIGNS LETTER OF INTENT TO ACQUIRE EUROPEAN RV MANUFACTURER CARTHAGO REISEMOBILBAU GMBH, EXPANDING ITS PRODUCT PORTFOLIO AND MANUFACTURING FOOTPRINT IN EUROPE",
+      "area": "Deal tape",
       "dealValue": null,
       "alsoReportedBy": [],
-      "fetched": false,
-      "error": "HTTP 403"
+      "fetched": true
     },
     {
       "index": 6,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-10/real-yield-12-10-2026-video",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-17/mali-frees-18-hostages-as-militant-threat-grows-near-mining-belt",
       "name": "Bloomberg",
-      "date": "2026-12-10",
-      "title": "Markets Rattled By Fed, CPI; Credit Fears Worsen",
+      "date": "2026-12-17",
+      "title": "Mali Frees 18 Hostages as Militant Threat Grows Near Mining Belt",
       "area": "Hedge funds",
       "dealValue": null,
       "alsoReportedBy": [],
@@ -309,34 +308,34 @@
     },
     {
       "index": 7,
-      "url": "https://www.prnewswire.com/news-releases/insight-partners-erweitert-seine-globale-prasenz-im-nahen-osten-mit-einem-neuen-adgm-buro-302963903.html",
+      "url": "https://www.prnewswire.com/news-releases/banner-capital-completes-seaway-group-acquisition-302970208.html",
       "name": "PR Newswire",
-      "date": "2026-12-10",
-      "title": "Insight Partners erweitert seine globale Präsenz im Nahen Osten mit einem neuen ADGM-Büro",
-      "area": "vc",
-      "dealValue": null,
-      "alsoReportedBy": [],
-      "fetched": true
-    },
-    {
-      "index": 8,
-      "url": "https://www.prnewswire.com/news-releases/tree-care-partners-announces-three-strategic-acquisitions-and-successful-refinancing-to-support-continued-growth-302963826.html",
-      "name": "PR Newswire",
-      "date": "2026-12-10",
-      "title": "Tree Care Partners Announces Three Strategic Acquisitions and Successful Refinancing to Support Continued Growth",
+      "date": "2026-12-17",
+      "title": "Banner Capital Completes Seaway Group Acquisition",
       "area": "M&A",
       "dealValue": null,
       "alsoReportedBy": [],
       "fetched": true
     },
     {
-      "index": 9,
-      "url": "https://privateequitywire.com/news/u-s-bank-launches-investor-accounting-platform-for-private-markets-funds",
+      "index": 8,
+      "url": "https://privateequitywire.com/news/blackrocks-asian-private-credit-fund-fails-to-deploy-capital-during-extension",
       "name": "Private Equity Wire",
-      "date": "2026-12-10",
-      "title": "Private Equity Wire | U.S. Bank launches investor-accounting platform…",
+      "date": "2026-12-17",
+      "title": "Private Equity Wire | BlackRock’s Asian private credit fund fails to…",
       "area": "Private equity",
       "dealValue": null,
+      "alsoReportedBy": [],
+      "fetched": true
+    },
+    {
+      "index": 9,
+      "url": "https://www.prnewswire.com/news-releases/saudi-arabias-mnzil-raises-61-4-million-as-it-transforms-blue-collar-lives-across-the-region-302970406.html",
+      "name": "PR Newswire",
+      "date": "2026-12-17",
+      "title": "Saudi Arabia&#39;s Mnzil raises $61.4 million as it transforms blue collar lives across the region",
+      "area": "vc",
+      "dealValue": "$61M",
       "alsoReportedBy": [],
       "fetched": true
     }
