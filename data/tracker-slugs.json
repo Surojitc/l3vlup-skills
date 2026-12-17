@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T02:37:20.377Z",
-  "count": 7742,
+  "generatedAt": "2026-12-17T10:09:54.843Z",
+  "count": 7764,
   "roles": {
     "ashby-airwallex-39651124-122a-4033-91a2-af2687b83441": {
       "slug": "airwallex-software-engineer-intern-jan-to-jun-2027",
@@ -312,6 +312,10 @@
       "slug": "qonto-sales-development-representative-comptabilit-internship",
       "since": "2026-10-24"
     },
+    "ashby-qonto-7a6f2001-83cf-42b9-9e76-dd8f0cc6d17d": {
+      "slug": "qonto-internal-control-intern",
+      "since": "2026-12-17"
+    },
     "ashby-qonto-8e3f0af1-8bdd-4ee7-a55c-3e873a696ea8": {
       "slug": "qonto-product-operations-intern",
       "since": "2026-11-05"
@@ -331,6 +335,10 @@
     "ashby-qonto-f1f33359-aaa5-4e33-a04c-115e1e2c5663": {
       "slug": "qonto-legal-intern-corporate-and-manda-6-months",
       "since": "2026-11-27"
+    },
+    "ashby-ramp-59d37975-3e84-4d55-adb7-11dccf97ad88": {
+      "slug": "ramp-sales-development-representative-new-grad",
+      "since": "2026-12-17"
     },
     "ashby-ramp-67fadb77-43d8-4449-954b-d4cf2c6d3b8b": {
       "slug": "ramp-software-engineer-internship-android",
@@ -1504,6 +1512,10 @@
       "slug": "akuna-capital-d1-quantitative-researcher",
       "since": "2026-11-13"
     },
+    "greenhouse-akunacapital-8403931": {
+      "slug": "akuna-capital-software-engineer-python-agentic-systems",
+      "since": "2026-12-17"
+    },
     "greenhouse-alixpartners-6254480003": {
       "slug": "alixpartners-risk-advisory-intern",
       "since": "2026-10-24"
@@ -1535,6 +1547,10 @@
     "greenhouse-alixpartners-8215091003": {
       "slug": "alixpartners-risk-advisory-ediscovery-intern",
       "since": "2026-11-26"
+    },
+    "greenhouse-alixpartners-8226901003": {
+      "slug": "alixpartners-eight-week-mba-internship-london-2027",
+      "since": "2026-12-17"
     },
     "greenhouse-anthropic-5425724008": {
       "slug": "anthropic-associate-applied-ai-rotational-program-london",
@@ -2700,9 +2716,21 @@
       "slug": "drw-senior-software-engineer-options",
       "since": "2026-12-10"
     },
+    "greenhouse-drweng-8237633": {
+      "slug": "drw-staff-engineer-data-platform",
+      "since": "2026-12-17"
+    },
+    "greenhouse-drweng-8237635": {
+      "slug": "drw-senior-data-engineer-unified-platform",
+      "since": "2026-12-17"
+    },
     "greenhouse-drweng-8239996": {
       "slug": "drw-junior-fpga-engineer",
       "since": "2026-11-07"
+    },
+    "greenhouse-drweng-8246711": {
+      "slug": "drw-senior-software-engineer-low-latency",
+      "since": "2026-12-17"
     },
     "greenhouse-drweng-8256366": {
       "slug": "drw-quantitative-researcher-prediction-markets",
@@ -3811,6 +3839,10 @@
       "slug": "imc-trading-otc-trader-digital-assets-asia",
       "since": "2026-10-12"
     },
+    "greenhouse-imc-4868794101": {
+      "slug": "imc-trading-index-options-volatility-trader-asia",
+      "since": "2026-12-17"
+    },
     "greenhouse-imc-4871352101": {
       "slug": "imc-trading-hardware-engineer-asia",
       "since": "2026-10-19"
@@ -4124,6 +4156,10 @@
     "greenhouse-instacart-8487972": {
       "slug": "instacart-machine-learning-phd-intern-economics",
       "since": "2026-12-16"
+    },
+    "greenhouse-instacart-8488275": {
+      "slug": "instacart-data-science-phd-intern",
+      "since": "2026-12-17"
     },
     "greenhouse-jumptrading-3115552": {
       "slug": "jump-trading-quantitative-researcher-trading-team",
@@ -4469,6 +4505,10 @@
     "greenhouse-jumptrading-8377367": {
       "slug": "jump-trading-python-software-engineer-2",
       "since": "2026-12-06"
+    },
+    "greenhouse-jumptrading-8497519": {
+      "slug": "jump-trading-c-software-engineer-core-development",
+      "since": "2026-12-17"
     },
     "greenhouse-keystone-7636079": {
       "slug": "keystone-2027-economics-masters-graduate-opportunity-antitrust-and-competition",
@@ -5088,6 +5128,10 @@
       "slug": "man-group-senior-java-engineer-europe",
       "since": "2026-12-06"
     },
+    "greenhouse-mangroup-5082179101": {
+      "slug": "man-group-equity-derivatives-trader",
+      "since": "2026-12-17"
+    },
     "greenhouse-marshallwace-8879188002": {
       "slug": "marshall-wace-2027-summer-operations-intern",
       "since": "2026-10-24"
@@ -5419,6 +5463,10 @@
     "greenhouse-optiverus-8632528002": {
       "slug": "optiver-quantitative-developer-pricing-data",
       "since": "2026-10-23"
+    },
+    "greenhouse-optiverus-8632690002": {
+      "slug": "optiver-institutional-trader-uk",
+      "since": "2026-12-17"
     },
     "greenhouse-optiverus-8633966002": {
       "slug": "optiver-2027-shanghai-machine-learning-engineer-summer-internship",
@@ -6175,6 +6223,10 @@
     "greenhouse-point72-8985097002": {
       "slug": "point72-macro-data-analyst-internship",
       "since": "2026-12-15"
+    },
+    "greenhouse-point72-8989629002": {
+      "slug": "point72-fx-market-microstructure-quant",
+      "since": "2026-12-17"
     },
     "greenhouse-quadraturecapital-4255974": {
       "slug": "quadrature-capital-internships",
@@ -8897,6 +8949,22 @@
       "slug": "william-blair-investment-banking-associate-sports-media-and-entertainment",
       "since": "2026-12-15"
     },
+    "greenhouse-williamblair-5326167007": {
+      "slug": "william-blair-london-investment-banking-summer-analyst-secondary-advisory",
+      "since": "2026-12-17"
+    },
+    "greenhouse-williamblair-5327354007": {
+      "slug": "william-blair-investment-banking-vice-president-tech-enabled-services-uk",
+      "since": "2026-12-17"
+    },
+    "greenhouse-williamblair-5327534007": {
+      "slug": "william-blair-investment-banking-analyst-tech-enabled-services",
+      "since": "2026-12-17"
+    },
+    "greenhouse-williamblair-5327536007": {
+      "slug": "william-blair-investment-banking-analyst-services-and-industrials",
+      "since": "2026-12-17"
+    },
     "greenhouse-winton-4725821101": {
       "slug": "winton-senior-full-stack-software-developer-post-trade",
       "since": "2026-10-23"
@@ -10560,6 +10628,10 @@
       "slug": "bdo-usa-assurance-intern-summer-2027-norfolk",
       "since": "2026-11-19"
     },
+    "oracle-ebqb-fa-us2-oraclecloud-com-14825": {
+      "slug": "bdo-usa-tax-associate-state-and-local-tax-summer-2027-boston",
+      "since": "2026-12-17"
+    },
     "oracle-ebqb-fa-us2-oraclecloud-com-14827": {
       "slug": "bdo-usa-analyst-tax-equity-advisors-bdo-capital-advisors-investment-banking-winter-2027-multiple-locations",
       "since": "2026-11-22"
@@ -10615,6 +10687,10 @@
     "oracle-ebqb-fa-us2-oraclecloud-com-15064": {
       "slug": "bdo-usa-tax-intern-core-tax-services-summer-2028-woodbridge",
       "since": "2026-12-15"
+    },
+    "oracle-ebqb-fa-us2-oraclecloud-com-15083": {
+      "slug": "bdo-usa-tax-intern-business-incentives-group-summer-2027-boston",
+      "since": "2026-12-17"
     },
     "oracle-ebqb-fa-us2-oraclecloud-com-9887": {
       "slug": "bdo-usa-assurance-intern-winter-2027-detroit",
@@ -15352,6 +15428,10 @@
     "successfactors-careers-ey-com-1465473033": {
       "slug": "ey-ey-gds-poland-nextgen-internship-junior-consultant-government-and-infrastructure",
       "since": "2026-12-12"
+    },
+    "successfactors-careers-ey-com-1466925533": {
+      "slug": "ey-ey-gds-poland-nextgen-talent-internship-junior-java-engineer",
+      "since": "2026-12-17"
     },
     "successfactors-careers-fitch-group-1413977433": {
       "slug": "fitch-ratings-intern",
@@ -28162,6 +28242,10 @@
       "slug": "piper-sandler-campus-recruiting-2027-investment-banking-analyst-debt-capital-markets",
       "since": "2026-12-09"
     },
+    "workday-pipersandler-R-100837": {
+      "slug": "piper-sandler-equity-research-intern-healthcare-biotechnology",
+      "since": "2026-12-17"
+    },
     "workday-pjtpartners-R0003456": {
       "slug": "pjt-partners-associate-campus-recruiter",
       "since": "2026-09-18"
@@ -30069,6 +30153,10 @@
     "workday-thinkbrg-JR101244": {
       "slug": "berkeley-research-group-intern-competition-economics",
       "since": "2026-11-05"
+    },
+    "workday-thinkbrg-JR101316": {
+      "slug": "berkeley-research-group-corporate-finance-transaction-advisory-2027-intern",
+      "since": "2026-12-17"
     },
     "workday-tiaa-R260900412": {
       "slug": "tiaa-2027-early-talent-rotational-program-marketing-and-communications",
