@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T10:09:54.843Z",
-  "count": 7764,
+  "generatedAt": "2026-12-18T13:16:39.362Z",
+  "count": 7786,
   "roles": {
     "ashby-airwallex-39651124-122a-4033-91a2-af2687b83441": {
       "slug": "airwallex-software-engineer-intern-jan-to-jun-2027",
@@ -272,6 +272,10 @@
       "slug": "perplexity-internship-search-backend-infra-engineer",
       "since": "2026-09-18"
     },
+    "ashby-qonto-1f49c74a-9a65-4614-9f05-002e21161a09": {
+      "slug": "qonto-partnerships-intern",
+      "since": "2026-12-18"
+    },
     "ashby-qonto-24f35b79-cbde-4848-9c6d-440c53265128": {
       "slug": "qonto-workplace-and-internal-events-intern-barcelona",
       "since": "2026-12-06"
@@ -291,6 +295,10 @@
     "ashby-qonto-3afddd9a-325e-4719-87d8-4c7d65c8b1bd": {
       "slug": "qonto-data-engineering-intern",
       "since": "2026-10-24"
+    },
+    "ashby-qonto-3feef158-4099-46c5-9a04-242b61c66495": {
+      "slug": "qonto-sales-representative-internship-6-months",
+      "since": "2026-12-18"
     },
     "ashby-qonto-48eee3dc-7c22-4074-99bc-46ba4264cfd6": {
       "slug": "qonto-product-marketing-manager-intern",
@@ -939,6 +947,10 @@
     "avature-bloomberg-avature-net-46587": {
       "slug": "bloomberg-2027-bloomberg-apprenticeship-digital-technology-solutions-level-6-software-engineering",
       "since": "2026-12-16"
+    },
+    "avature-bloomberg-avature-net-46620": {
+      "slug": "bloomberg-2027-bloomberg-intelligence-research-associate-internship-hong-kong",
+      "since": "2026-12-18"
     },
     "eightfold-campusjobs-mlp-com-755953958409": {
       "slug": "millennium-off-cycle-trading-intern-quantitative-researcher-2026-shanghai",
@@ -5132,6 +5144,10 @@
       "slug": "man-group-equity-derivatives-trader",
       "since": "2026-12-17"
     },
+    "greenhouse-mangroup-5082551101": {
+      "slug": "man-group-2027-systematic-quant-researcher-internship-6-month-off-cycle",
+      "since": "2026-12-18"
+    },
     "greenhouse-marshallwace-8879188002": {
       "slug": "marshall-wace-2027-summer-operations-intern",
       "since": "2026-10-24"
@@ -5155,6 +5171,10 @@
     "greenhouse-mongodb-8301842": {
       "slug": "mongodb-2027-tax-intern-new-york-city",
       "since": "2026-11-19"
+    },
+    "greenhouse-mongodb-8313416": {
+      "slug": "mongodb-2027-legal-intern-dublin",
+      "since": "2026-12-18"
     },
     "greenhouse-mongodb-8346138": {
       "slug": "mongodb-2027-ai-and-people-transformation-intern-nyc",
@@ -5548,6 +5568,10 @@
       "slug": "optiver-senior-software-engineer-asia",
       "since": "2026-12-02"
     },
+    "greenhouse-optiverus-8732435002": {
+      "slug": "optiver-physical-design-engineer",
+      "since": "2026-12-18"
+    },
     "greenhouse-optiverus-8732789002": {
       "slug": "optiver-2027-shanghai-performance-researcher-summer-internship",
       "since": "2026-10-23"
@@ -5596,6 +5620,10 @@
       "slug": "optiver-quantitative-strategist-systematic-us-treasuries",
       "since": "2026-12-02"
     },
+    "greenhouse-optiverus-8972196002": {
+      "slug": "optiver-graduate-asic-front-end-design-engineer",
+      "since": "2026-12-18"
+    },
     "greenhouse-optiverus-8983668002": {
       "slug": "optiver-quantitative-researcher",
       "since": "2026-12-12"
@@ -5603,6 +5631,10 @@
     "greenhouse-optiverus-8983755002": {
       "slug": "optiver-trader",
       "since": "2026-12-12"
+    },
+    "greenhouse-optiverus-8985364002": {
+      "slug": "optiver-graduate-asic-physical-design-engineer",
+      "since": "2026-12-18"
     },
     "greenhouse-pdtpartners-1473516": {
       "slug": "pdt-partners-applied-ml-scientist",
@@ -6939,6 +6971,10 @@
       "slug": "roblox-2027-applied-scientist-phd-intern",
       "since": "2026-10-09"
     },
+    "greenhouse-roblox-8347779": {
+      "slug": "roblox-2027-analytics-data-product-intern",
+      "since": "2026-12-18"
+    },
     "greenhouse-roblox-8379556": {
       "slug": "roblox-2027-data-scientist-phd-early-career-economy",
       "since": "2026-12-11"
@@ -7385,6 +7421,18 @@
       "slug": "schonfeld-2027-latam-investment-analyst-intern",
       "since": "2026-12-15"
     },
+    "greenhouse-schonfeld-8498226": {
+      "slug": "schonfeld-2027-equity-middle-office-operations-intern",
+      "since": "2026-12-18"
+    },
+    "greenhouse-schonfeld-8498386": {
+      "slug": "schonfeld-2027-quantitative-research-intern-2",
+      "since": "2026-12-18"
+    },
+    "greenhouse-schonfeld-8498389": {
+      "slug": "schonfeld-2027-software-engineering-intern-us",
+      "since": "2026-12-18"
+    },
     "greenhouse-squarepointcapital-1163559": {
       "slug": "squarepoint-capital-senior-quant-researcher-fixed-income",
       "since": "2026-10-12"
@@ -7829,6 +7877,10 @@
       "slug": "stripe-security-engineer-new-grad",
       "since": "2026-10-07"
     },
+    "greenhouse-stripe-8325189": {
+      "slug": "stripe-finance-and-strategy-analyst-rotational-program",
+      "since": "2026-12-18"
+    },
     "greenhouse-stripe-8328662": {
       "slug": "stripe-phd-machine-learning-engineer-intern",
       "since": "2026-10-31"
@@ -7856,6 +7908,10 @@
     "greenhouse-stripe-8357739": {
       "slug": "stripe-controllership-intern",
       "since": "2026-11-07"
+    },
+    "greenhouse-stripe-8496305": {
+      "slug": "stripe-finance-and-strategy-intern",
+      "since": "2026-12-18"
     },
     "greenhouse-teneo-8034276003": {
       "slug": "teneo-intern-spring-semester",
@@ -8964,6 +9020,10 @@
     "greenhouse-williamblair-5327536007": {
       "slug": "william-blair-investment-banking-analyst-services-and-industrials",
       "since": "2026-12-17"
+    },
+    "greenhouse-williamblair-5329362007": {
+      "slug": "william-blair-london-investment-banking-summer-analyst-fund-placement",
+      "since": "2026-12-18"
     },
     "greenhouse-winton-4725821101": {
       "slug": "winton-senior-full-stack-software-developer-post-trade",
@@ -10691,6 +10751,14 @@
     "oracle-ebqb-fa-us2-oraclecloud-com-15083": {
       "slug": "bdo-usa-tax-intern-business-incentives-group-summer-2027-boston",
       "since": "2026-12-17"
+    },
+    "oracle-ebqb-fa-us2-oraclecloud-com-15095": {
+      "slug": "bdo-usa-assurance-intern-winter-2028-raleigh-us",
+      "since": "2026-12-18"
+    },
+    "oracle-ebqb-fa-us2-oraclecloud-com-15096": {
+      "slug": "bdo-usa-tax-associate-state-and-local-tax-summer-2027-pittsburgh",
+      "since": "2026-12-18"
     },
     "oracle-ebqb-fa-us2-oraclecloud-com-9887": {
       "slug": "bdo-usa-assurance-intern-winter-2027-detroit",
@@ -15117,6 +15185,10 @@
       "slug": "roland-berger-junior-consultant-zurich-all-genders",
       "since": "2026-12-16"
     },
+    "smartrecruiters-rolandberger-744000167701781": {
+      "slug": "roland-berger-werkstudent-all-genders-marketing-and-operations",
+      "since": "2026-12-18"
+    },
     "successfactors-careers-ey-com-1080295501": {
       "slug": "ey-consultant-technology-risk-emeia-financial-services-in-geneva-graduate",
       "since": "2026-11-27"
@@ -15433,6 +15505,10 @@
       "slug": "ey-ey-gds-poland-nextgen-talent-internship-junior-java-engineer",
       "since": "2026-12-17"
     },
+    "successfactors-careers-ey-com-1467321733": {
+      "slug": "ey-audit-intern-financial-services-lugano-graduate",
+      "since": "2026-12-18"
+    },
     "successfactors-careers-fitch-group-1413977433": {
       "slug": "fitch-ratings-intern",
       "since": "2026-11-27"
@@ -15568,6 +15644,10 @@
       "slug": "l-e-k-consulting-munich-office-life-sciences-associate-intern-m-f-d-start-march-2027",
       "since": "2026-12-02"
     },
+    "talnet-lek-tal-net-4203": {
+      "slug": "l-e-k-consulting-life-sciences-knowledge-management-intern-m-f-d-madrid-or-wroclaw-6-months",
+      "since": "2026-12-18"
+    },
     "talnet-morganstanley-tal-net-20751": {
       "slug": "morgan-stanley-programme-de-finance-quantitative-l-intention-des-associ-s-d-t-de-2027-montr-al-2027-quantitative-finance-summer-associate-program-montreal",
       "since": "2026-11-30"
@@ -15683,6 +15763,10 @@
     "talnet-morganstanley-tal-net-21285": {
       "slug": "morgan-stanley-2027-investment-banking-summer-associate-mba-program-hong-kong-singapore-sydney",
       "since": "2026-09-01"
+    },
+    "talnet-morganstanley-tal-net-21286": {
+      "slug": "morgan-stanley-2027-investment-banking-full-time-analyst-program-hong-kong",
+      "since": "2026-12-18"
     },
     "talnet-morganstanley-tal-net-21290": {
       "slug": "morgan-stanley-2027-investment-banking-industrial-placement-summer-analyst-program-hong-kong-singapore-seoul",
@@ -16415,6 +16499,10 @@
     "talnet-nomuracampus-tal-net-1583": {
       "slug": "nomura-2027-working-student-internal-audit-frankfurt",
       "since": "2026-12-11"
+    },
+    "talnet-nomuracampus-tal-net-1587": {
+      "slug": "nomura-2027-global-markets-off-cycle-internship-madrid",
+      "since": "2026-12-18"
     },
     "workable-capula-investment-management-ltd-1D78B4440A": {
       "slug": "capula-investment-management-credit-quantitative-analyst",
