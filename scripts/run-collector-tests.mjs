@@ -96,6 +96,7 @@ export const SUITES = [
   'precedent-seed',
   // A Python suite: a name with no .test.mjs beside it runs as .test.py.
   'funds-explorer',
+  'revalidate-13f',
 ];
 
 /**
