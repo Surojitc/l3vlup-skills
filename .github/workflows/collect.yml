@@ -692,6 +692,44 @@ jobs:
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
         run: node scripts/daily-post.mjs
 
+  # The site caches its 13F and fund pages for a day. Once this run's data is
+  # on main, tell it which of them moved, so the next visit after a filing
+  # shows it (l3vlup: app/api/revalidate/13f, docs/thirteenf-revalidation-2026-12.md).
+  # The comparison is the merge commit against its own parent, found from the
+  # pull request number, so a data merge from another producer landing in
+  # between cannot hide this one's change. Signed with
+  # THIRTEENF_REVALIDATE_SECRET; without it the step says so and does nothing.
+  # Never fails the run: the one-day window still carries the pages.
+  revalidate-13f:
+    name: Regenerate the 13F pages on the site
+    needs: publish
+    if: needs.publish.outputs.merged == 'true'
+    runs-on: ubuntu-latest
+    # Ten attempts of up to 90 s plus a 60 s wait; capped.
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+      - name: Ask the site to regenerate the 13F pages that moved
+        continue-on-error: true
+        env:
+          THIRTEENF_REVALIDATE_SECRET: ${{ secrets.THIRTEENF_REVALIDATE_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ needs.publish.outputs.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha=$(gh api "repos/${REPO}/pulls/${NUMBER}" --jq '.merge_commit_sha')
+          git fetch -q --depth=2 origin "$sha"
+          git show "${sha}^1:data/funds.auto.json" > "$RUNNER_TEMP/before.json" 2>/dev/null || echo '{}' > "$RUNNER_TEMP/before.json"
+          git show "${sha}:data/funds.auto.json" > "$RUNNER_TEMP/after.json"
+          echo "comparing data/funds.auto.json at ${sha:0:7} with its parent"
+          python3 scripts/revalidate_13f.py --before "$RUNNER_TEMP/before.json" --after "$RUNNER_TEMP/after.json"
+
   # The run's conclusion, set after publication rather than before it.
   #
   # Splitting these apart is the point: a stale calendar must not stop a

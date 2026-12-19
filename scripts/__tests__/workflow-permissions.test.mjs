@@ -165,6 +165,7 @@ eq('every job is found, and none has been renamed out from under this test', all
   'collect.yml:health',
   'collect.yml:notify',
   'collect.yml:publish',
+  'collect.yml:revalidate-13f',
   'collection-watchdog.yml:watch',
   'data-health.yml:check',
   'discover-ats.yml:discover',
@@ -511,6 +512,18 @@ check(
   const cond = job.body.find((l) => /^ {4}if:/.test(l))?.trim();
   eq('collect.yml:notify is disabled by a literal false, whatever publication does', cond, "if: false && needs.publish.outputs.merged == 'true'");
   eq('collect.yml:notify holds a read-only token', job.permissions, { contents: 'read' });
+}
+
+// The 13F hook tells the site which pages a merged publication changed. It
+// waits for the merge, reads only (the pull request, to find the merge
+// commit), and can never fail the run.
+{
+  const job = workflows.find((w) => w.file === 'collect.yml').jobs.find((j) => j.name === 'revalidate-13f');
+  const cond = job.body.find((l) => /^ {4}if:/.test(l))?.trim();
+  eq('collect.yml:revalidate-13f runs only after a successful merge', cond, "if: needs.publish.outputs.merged == 'true'");
+  eq('collect.yml:revalidate-13f holds a read-only token', job.permissions, { contents: 'read', 'pull-requests': 'read' });
+  check('collect.yml:revalidate-13f never fails the run', /continue-on-error: true/.test(job.body.join('\n')));
+  check('collect.yml:revalidate-13f reads only its own secret', !/secrets\.(?!THIRTEENF_REVALIDATE_SECRET\b)[A-Z_]+/.test(job.body.join('\n')));
 }
 
 // The collecting jobs are the ones with the credentials and the network, so
