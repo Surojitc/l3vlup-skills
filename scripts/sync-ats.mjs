@@ -816,7 +816,7 @@ export function inferVertical(title, ctx = {}) {
   if (/sales\s*(?:&|and)\s*trading|\bs&t\b/.test(core) || (/global markets/.test(core) && !/origination|\becm\b|\bdcm\b|syndicate/.test(core)))
     return 'Sales & Trading';
   if (
-    /investment bank|\bibd\b|\bm&a\b|mergers|corporate advisory|capital markets|restructuring|corporate finance|valuation|debt advisory|capital solutions|\bbanking\b/.test(core) ||
+    /investment bank|\bibd\b|\bm&a\b|mergers|corporate advisory|capital markets|restructuring|corporate finance|\bvaluations?\b|debt advisory|capital solutions|\bbanking\b/.test(core) ||
     (insideBankingDivision && !/\b(?:technology|engineer|software|operations|compliance|audit|finance|legal|hr)\b/.test(core))
   )
     return 'Investment Banking';

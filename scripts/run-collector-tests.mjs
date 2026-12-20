@@ -90,6 +90,7 @@ export const SUITES = [
   'cusip-tickers',
   'market-reference',
   'fx-rates',
+  'calendar-sources',
   'rights-register',
   'collector-tests',
   'precedent-transactions',

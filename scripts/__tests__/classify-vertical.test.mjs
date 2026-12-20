@@ -213,6 +213,11 @@ vert('Off-Cycle Intern, Financial and Valuation Advisory - London', 'Investment 
 vert('Banking, Financing, Summer Analyst, London - United Kingdom 2027', 'Investment Banking');
 vert('Intern, Asset Securitisation (Global Capital Markets)', 'Investment Banking');
 vert('2027 - Investment Banking Off Cycle Internship – Milan Technology', 'Investment Banking');
+// "valuation" inside "evaluation" is not a banking seat (Anduril, 20 December
+// 2026: two Test & Evaluation engineering roles were filed as banking).
+vert('Winter 2027 Test & Evaluation Engineer Co-op', 'Software Engineering');
+eq('Test & Evaluation Operations Analyst is not banking', inferVertical('2027 Early Career Test & Evaluation Operations Analyst') !== 'Investment Banking', true);
+vert('Valuations Summer Analyst 2027', 'Investment Banking');
 
 // --- the regression that matters: no role is ever dropped ----------------
 const firm = { ats: 'workday', tenant: 'firm', tier: 'Tracked', firm: 'Test Bank' };

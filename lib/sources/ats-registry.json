@@ -2378,6 +2378,150 @@
       "discoveredVia": "https://careers.fitch.group/",
       "discoveredAt": "2026-11-27",
       "postingsAtDiscovery": 144
+    },
+    {
+      "firm": "Five Rings",
+      "ats": "greenhouse",
+      "token": "fiveringsllc",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/fiveringsllc/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 22
+    },
+    {
+      "firm": "Chicago Trading Company",
+      "ats": "greenhouse",
+      "token": "chicagotrading",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/chicagotrading/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 20
+    },
+    {
+      "firm": "Aquatic Capital Management",
+      "ats": "greenhouse",
+      "token": "aquaticcapitalmanagement",
+      "tier": "Systematic",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/aquaticcapitalmanagement/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 7
+    },
+    {
+      "firm": "Oak Hill Advisors",
+      "ats": "greenhouse",
+      "token": "oakhilladvisors",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/oakhilladvisors/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 5
+    },
+    {
+      "firm": "Clearview Healthcare Partners",
+      "ats": "greenhouse",
+      "token": "clearviewhealthcarepartners",
+      "tier": "Consulting",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/clearviewhealthcarepartners/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 28
+    },
+    {
+      "firm": "Anduril",
+      "ats": "greenhouse",
+      "token": "andurilindustries",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/andurilindustries/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 2644
+    },
+    {
+      "firm": "Verkada",
+      "ats": "greenhouse",
+      "token": "verkada",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/verkada/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 361
+    },
+    {
+      "firm": "DoorDash",
+      "ats": "greenhouse",
+      "token": "doordashusa",
+      "tier": "Big Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/doordashusa/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 388
+    },
+    {
+      "firm": "Twitch",
+      "ats": "greenhouse",
+      "token": "twitch",
+      "tier": "Big Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/twitch/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 46
+    },
+    {
+      "firm": "Figure AI",
+      "ats": "greenhouse",
+      "token": "figureai",
+      "tier": "AI Lab",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/figureai/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 116
+    },
+    {
+      "firm": "Snorkel AI",
+      "ats": "greenhouse",
+      "token": "snorkelai",
+      "tier": "AI Lab",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/snorkelai/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 42
+    },
+    {
+      "firm": "Glean",
+      "ats": "greenhouse",
+      "token": "gleanwork",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 112
+    },
+    {
+      "firm": "Sierra",
+      "ats": "ashby",
+      "token": "sierra",
+      "tier": "AI Lab",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/sierra",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 192
+    },
+    {
+      "firm": "Physical Intelligence",
+      "ats": "ashby",
+      "token": "physicalintelligence",
+      "tier": "AI Lab",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/physicalintelligence",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 40
+    },
+    {
+      "firm": "LangChain",
+      "ats": "ashby",
+      "token": "langchain",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/langchain",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 101
+    },
+    {
+      "firm": "Benchling",
+      "ats": "ashby",
+      "token": "benchling",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/benchling",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 58
     }
   ]
 }
