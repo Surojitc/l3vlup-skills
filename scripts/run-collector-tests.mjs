@@ -86,6 +86,7 @@ export const SUITES = [
   'publication-review',
   'workflow-permissions',
   'letters-queue',
+  'research-index',
   'data-health',
   'cusip-tickers',
   'market-reference',

@@ -223,6 +223,15 @@ jobs:
         continue-on-error: true
         run: node scripts/sync-newsflow.mjs
 
+      # The Research Index for l3vlup.com/research: the newest titles and
+      # links from the publishers in data/research-sources.json, read from
+      # each one's own feed. Titles, links and dates only; no item page, PDF
+      # or body text is requested or kept (lib/research-index.mjs). A run that
+      # loses most of its feeds writes nothing, and the contract refuses it too.
+      - name: Research index
+        continue-on-error: true
+        run: node scripts/sync-research-index.mjs
+
       # Diffs public graduate careers pages against the last snapshot. Both the
       # target list and the output are public web data, which is what makes this
       # safe to run — and to publish the results of — on a public repository.

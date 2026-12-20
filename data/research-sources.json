@@ -1,0 +1,1390 @@
+{
+  "_about": "Feeds the Research Index collector reads (scripts/sync-research-index.mjs). Each is the publisher's own feed; only title, link and date are kept. Rules: lib/research-index.mjs registryProblems.",
+  "sources": [
+    {
+      "id": "fed-feds-notes",
+      "name": "Federal Reserve Board: FEDS Notes",
+      "kind": "institution",
+      "type": "white-paper",
+      "home": "https://www.federalreserve.gov/econres/notes/feds-notes/default.htm",
+      "feed": "https://www.federalreserve.gov/feeds/feds_notes.xml",
+      "hosts": [
+        "federalreserve.gov"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "rates",
+        "credit"
+      ],
+      "sectors": [
+        "financials"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "sales-and-trading",
+        "credit"
+      ],
+      "atlas": [
+        "macro",
+        "banking"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "fed-working-papers",
+      "name": "Federal Reserve Board: Finance and Economics Discussion Series",
+      "kind": "institution",
+      "type": "working-paper",
+      "home": "https://www.federalreserve.gov/econres/feds/index.htm",
+      "feed": "https://www.federalreserve.gov/feeds/feds.xml",
+      "hosts": [
+        "federalreserve.gov"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "rates",
+        "credit"
+      ],
+      "sectors": [
+        "financials"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro",
+        "banking"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "nyfed-liberty-street",
+      "name": "New York Fed: Liberty Street Economics",
+      "kind": "institution",
+      "type": "essay",
+      "home": "https://libertystreeteconomics.newyorkfed.org/",
+      "feed": "https://libertystreeteconomics.newyorkfed.org/feed/",
+      "hosts": [
+        "libertystreeteconomics.newyorkfed.org",
+        "newyorkfed.org"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "rates",
+        "credit"
+      ],
+      "sectors": [
+        "financials"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "sales-and-trading",
+        "credit"
+      ],
+      "atlas": [
+        "macro",
+        "banking"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "bis-working-papers",
+      "name": "BIS Working Papers",
+      "kind": "institution",
+      "type": "working-paper",
+      "home": "https://www.bis.org/wpapers/index.htm",
+      "feed": "https://www.bis.org/doclist/wppubls.rss",
+      "hosts": [
+        "bis.org"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "rates",
+        "fx",
+        "credit"
+      ],
+      "sectors": [
+        "financials"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro",
+        "banking"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "bis-central-bank-speeches",
+      "name": "BIS: Central bankers' speeches",
+      "kind": "institution",
+      "type": "essay",
+      "home": "https://www.bis.org/cbspeeches/index.htm",
+      "feed": "https://www.bis.org/doclist/cbspeeches.rss",
+      "hosts": [
+        "bis.org"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "rates",
+        "fx"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "sales-and-trading"
+      ],
+      "atlas": [
+        "macro"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "ecb-blog",
+      "name": "European Central Bank: The ECB Blog",
+      "kind": "institution",
+      "type": "essay",
+      "home": "https://www.ecb.europa.eu/press/blog/html/index.en.html",
+      "feed": "https://www.ecb.europa.eu/rss/blog.html",
+      "hosts": [
+        "ecb.europa.eu"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "rates",
+        "fx"
+      ],
+      "sectors": [
+        "financials"
+      ],
+      "regions": [
+        "europe"
+      ],
+      "seats": [
+        "sales-and-trading"
+      ],
+      "atlas": [
+        "macro"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "ecb-working-papers",
+      "name": "European Central Bank: Working Papers",
+      "kind": "institution",
+      "type": "working-paper",
+      "home": "https://www.ecb.europa.eu/pub/research/working-papers/html/index.en.html",
+      "feed": "https://www.ecb.europa.eu/rss/wppub.html",
+      "hosts": [
+        "ecb.europa.eu"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "rates",
+        "credit"
+      ],
+      "sectors": [
+        "financials"
+      ],
+      "regions": [
+        "europe"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro",
+        "banking"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "boe-publications",
+      "name": "Bank of England: publications",
+      "kind": "institution",
+      "type": "white-paper",
+      "home": "https://www.bankofengland.co.uk/news/publications",
+      "feed": "https://www.bankofengland.co.uk/rss/publications",
+      "hosts": [
+        "bankofengland.co.uk"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "rates",
+        "credit"
+      ],
+      "sectors": [
+        "financials"
+      ],
+      "regions": [
+        "uk"
+      ],
+      "seats": [
+        "sales-and-trading"
+      ],
+      "atlas": [
+        "macro",
+        "banking"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "bank-underground",
+      "name": "Bank Underground (Bank of England staff)",
+      "kind": "institution",
+      "type": "essay",
+      "home": "https://bankunderground.co.uk/",
+      "feed": "https://bankunderground.co.uk/feed/",
+      "hosts": [
+        "bankunderground.co.uk"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "rates",
+        "credit"
+      ],
+      "sectors": [
+        "financials"
+      ],
+      "regions": [
+        "uk"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro",
+        "banking"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "nber-working-papers",
+      "name": "NBER Working Papers",
+      "kind": "institution",
+      "type": "working-paper",
+      "home": "https://www.nber.org/papers",
+      "feed": "https://www.nber.org/rss/new.xml",
+      "hosts": [
+        "nber.org"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "equities",
+        "rates"
+      ],
+      "sectors": [],
+      "regions": [
+        "us",
+        "global"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro",
+        "investing"
+      ],
+      "include": "financ|bank|credit|asset|stock|equit|bond|interest|inflation|monetary|invest|firm|merger|acqui|private|venture|hedge|market|price|debt|capital|valuation|return|liquidity|treasury|currenc|exchange rate|dollar|yield|lend|loan|housing|mortgage|fiscal|tariff|trade|productiv|AI|artificial|tech",
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "cepr-voxeu",
+      "name": "CEPR VoxEU",
+      "kind": "institution",
+      "type": "essay",
+      "home": "https://cepr.org/voxeu",
+      "feed": "https://cepr.org/rss/vox-content",
+      "hosts": [
+        "cepr.org"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "rates",
+        "fx"
+      ],
+      "sectors": [],
+      "regions": [
+        "europe",
+        "global"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro"
+      ],
+      "include": "financ|bank|credit|asset|stock|equit|bond|interest|inflation|monetary|invest|firm|merger|acqui|private|venture|hedge|market|price|debt|capital|valuation|return|liquidity|treasury|currenc|exchange rate|dollar|yield|lend|loan|housing|mortgage|fiscal|tariff|trade|productiv|AI|artificial|tech",
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "bruegel",
+      "name": "Bruegel",
+      "kind": "institution",
+      "type": "essay",
+      "home": "https://www.bruegel.org/",
+      "feed": "https://www.bruegel.org/rss.xml",
+      "hosts": [
+        "bruegel.org"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "rates"
+      ],
+      "sectors": [],
+      "regions": [
+        "europe"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "oecd-ecoscope",
+      "name": "OECD Ecoscope",
+      "kind": "institution",
+      "type": "essay",
+      "home": "https://oecdecoscope.blog/",
+      "feed": "https://oecdecoscope.blog/feed/",
+      "hosts": [
+        "oecdecoscope.blog"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "rates"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "employ-america",
+      "name": "Employ America",
+      "kind": "institution",
+      "type": "essay",
+      "home": "https://www.employamerica.org/",
+      "feed": "https://www.employamerica.org/feed/",
+      "hosts": [
+        "employamerica.org"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "rates"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "cambridge-associates",
+      "name": "Cambridge Associates",
+      "kind": "firm",
+      "type": "white-paper",
+      "home": "https://www.cambridgeassociates.com/insights/",
+      "feed": "https://www.cambridgeassociates.com/feed/",
+      "hosts": [
+        "cambridgeassociates.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-equity",
+        "venture",
+        "multi-asset"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "asset-management",
+        "private-equity"
+      ],
+      "atlas": [
+        "investing",
+        "capital-allocation"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "verdad",
+      "name": "Verdad Research",
+      "kind": "firm",
+      "type": "white-paper",
+      "home": "https://verdadcap.com/archive",
+      "feed": "https://verdadcap.com/archive?format=rss",
+      "hosts": [
+        "verdadcap.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities",
+        "private-equity",
+        "credit"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "quant",
+        "private-equity"
+      ],
+      "atlas": [
+        "investing",
+        "risk"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "in-the-pipeline",
+      "name": "In the Pipeline (Derek Lowe, Science)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.science.org/blogs/pipeline",
+      "feed": "https://www.science.org/blogs/pipeline/feed",
+      "hosts": [
+        "science.org"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [
+        "healthcare"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "equity-research"
+      ],
+      "atlas": [
+        "technology"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "calculated-risk",
+      "name": "Calculated Risk (Bill McBride)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.calculatedriskblog.com/",
+      "feed": "https://www.calculatedriskblog.com/feeds/posts/default",
+      "hosts": [
+        "calculatedriskblog.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "real-assets",
+        "rates"
+      ],
+      "sectors": [
+        "real-estate"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "damodaran",
+      "name": "Musings on Markets (Aswath Damodaran)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://aswathdamodaran.blogspot.com/",
+      "feed": "https://aswathdamodaran.blogspot.com/feeds/posts/default",
+      "hosts": [
+        "aswathdamodaran.blogspot.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "equity-research",
+        "investment-banking",
+        "asset-management"
+      ],
+      "atlas": [
+        "valuation",
+        "investing"
+      ],
+      "primer": [
+        "dcf"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "net-interest",
+      "name": "Net Interest (Marc Rubinstein)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.netinterest.co/",
+      "feed": "https://www.netinterest.co/feed",
+      "hosts": [
+        "netinterest.co"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities",
+        "credit"
+      ],
+      "sectors": [
+        "financials"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "investment-banking",
+        "equity-research"
+      ],
+      "atlas": [
+        "banking",
+        "markets"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "apricitas",
+      "name": "Apricitas Economics (Joseph Politano)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.apricitas.io/",
+      "feed": "https://www.apricitas.io/feed",
+      "hosts": [
+        "apricitas.io"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "rates"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "sales-and-trading"
+      ],
+      "atlas": [
+        "macro"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "doomberg",
+      "name": "Doomberg",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://newsletter.doomberg.com/",
+      "feed": "https://newsletter.doomberg.com/feed",
+      "hosts": [
+        "newsletter.doomberg.com",
+        "doomberg.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "commodities"
+      ],
+      "sectors": [
+        "energy"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [],
+      "atlas": [
+        "markets",
+        "macro"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "kyla-scanlon",
+      "name": "Kyla Scanlon",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://kyla.substack.com/",
+      "feed": "https://kyla.substack.com/feed",
+      "hosts": [
+        "kyla.substack.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "multi-asset",
+        "rates"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "sales-and-trading"
+      ],
+      "atlas": [
+        "macro",
+        "markets"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "not-boring",
+      "name": "Not Boring (Packy McCormick)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.notboring.co/",
+      "feed": "https://www.notboring.co/feed",
+      "hosts": [
+        "notboring.co"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "growth"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "petition",
+      "name": "Petition",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.petition11.com/",
+      "feed": "https://www.petition11.com/feed",
+      "hosts": [
+        "petition11.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "credit",
+        "private-credit"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "credit",
+        "investment-banking"
+      ],
+      "atlas": [
+        "credit",
+        "deals"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "mostly-borrowed-ideas",
+      "name": "Mostly Borrowed Ideas",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.mbi-deepdives.com/",
+      "feed": "https://www.mbi-deepdives.com/feed",
+      "hosts": [
+        "mbi-deepdives.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us",
+        "global"
+      ],
+      "seats": [
+        "equity-research",
+        "hedge-funds"
+      ],
+      "atlas": [
+        "investing",
+        "valuation"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "yet-another-value-blog",
+      "name": "Yet Another Value Blog (Andrew Walker)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.yetanothervalueblog.com/",
+      "feed": "https://www.yetanothervalueblog.com/feed",
+      "hosts": [
+        "yetanothervalueblog.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "hedge-funds",
+        "equity-research"
+      ],
+      "atlas": [
+        "investing",
+        "capital-allocation"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "the-generalist",
+      "name": "The Generalist (Mario Gabriele)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.generalist.com/",
+      "feed": "https://www.generalist.com/feed",
+      "hosts": [
+        "generalist.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "growth"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "clouded-judgement",
+      "name": "Clouded Judgement (Jamin Ball)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://cloudedjudgement.substack.com/",
+      "feed": "https://cloudedjudgement.substack.com/feed",
+      "hosts": [
+        "cloudedjudgement.substack.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities",
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital",
+        "equity-research"
+      ],
+      "atlas": [
+        "valuation",
+        "growth"
+      ],
+      "primer": [
+        "comparable-valuation"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "tomasz-tunguz",
+      "name": "Tomasz Tunguz",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://tomtunguz.com/",
+      "feed": "https://tomtunguz.com/index.xml",
+      "hosts": [
+        "tomtunguz.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "ai",
+        "growth"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "semianalysis",
+      "name": "SemiAnalysis",
+      "kind": "independent",
+      "type": "industry-report",
+      "home": "https://newsletter.semianalysis.com/",
+      "feed": "https://newsletter.semianalysis.com/feed",
+      "hosts": [
+        "newsletter.semianalysis.com",
+        "semianalysis.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [
+        "semis-ai"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "equity-research"
+      ],
+      "atlas": [
+        "technology",
+        "ai"
+      ],
+      "primer": [
+        "ai-systems"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "a-wealth-of-common-sense",
+      "name": "A Wealth of Common Sense (Ben Carlson)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://awealthofcommonsense.com/",
+      "feed": "https://awealthofcommonsense.com/feed/",
+      "hosts": [
+        "awealthofcommonsense.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "multi-asset",
+        "equities"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [],
+      "atlas": [
+        "investing",
+        "psychology"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "concoda",
+      "name": "Concoda (Conks)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.conks.plumbing/",
+      "feed": "https://www.conks.plumbing/feed",
+      "hosts": [
+        "conks.plumbing"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "rates",
+        "credit"
+      ],
+      "sectors": [
+        "financials"
+      ],
+      "regions": [
+        "us",
+        "global"
+      ],
+      "seats": [
+        "sales-and-trading"
+      ],
+      "atlas": [
+        "markets",
+        "macro"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "construction-physics",
+      "name": "Construction Physics (Brian Potter)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.construction-physics.com/",
+      "feed": "https://www.construction-physics.com/feed",
+      "hosts": [
+        "construction-physics.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "real-assets"
+      ],
+      "sectors": [
+        "industrials",
+        "infrastructure"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [],
+      "atlas": [
+        "technology",
+        "growth"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "stratechery",
+      "name": "Stratechery (Ben Thompson)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://stratechery.com/",
+      "feed": "https://stratechery.com/feed/",
+      "hosts": [
+        "stratechery.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [
+        "technology",
+        "media-telecom"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "corporate-strategy",
+        "consulting",
+        "equity-research"
+      ],
+      "atlas": [
+        "technology",
+        "growth"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "capital-wars",
+      "name": "Capital Wars (Michael Howell)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://capitalwars.substack.com/",
+      "feed": "https://capitalwars.substack.com/feed",
+      "hosts": [
+        "capitalwars.substack.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "multi-asset",
+        "rates",
+        "fx"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro",
+        "markets"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "commodity-context",
+      "name": "Commodity Context (Rory Johnston)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.commoditycontext.com/",
+      "feed": "https://www.commoditycontext.com/feed",
+      "hosts": [
+        "commoditycontext.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "commodities"
+      ],
+      "sectors": [
+        "energy"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [],
+      "atlas": [
+        "markets",
+        "macro"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "fabricated-knowledge",
+      "name": "Fabricated Knowledge (Doug O'Laughlin)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.fabricatedknowledge.com/",
+      "feed": "https://www.fabricatedknowledge.com/feed",
+      "hosts": [
+        "fabricatedknowledge.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [
+        "semis-ai"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "equity-research"
+      ],
+      "atlas": [
+        "technology",
+        "ai"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "the-chip-letter",
+      "name": "The Chip Letter",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://thechipletter.substack.com/",
+      "feed": "https://thechipletter.substack.com/feed",
+      "hosts": [
+        "thechipletter.substack.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [
+        "semis-ai"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [],
+      "atlas": [
+        "technology"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "asian-century-stocks",
+      "name": "Asian Century Stocks (Michael Fritzell)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.asiancenturystocks.com/",
+      "feed": "https://www.asiancenturystocks.com/feed",
+      "hosts": [
+        "asiancenturystocks.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [],
+      "regions": [
+        "asia",
+        "japan",
+        "china"
+      ],
+      "seats": [
+        "hedge-funds"
+      ],
+      "atlas": [
+        "investing"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "alpha-architect",
+      "name": "Alpha Architect",
+      "kind": "firm",
+      "type": "white-paper",
+      "home": "https://alphaarchitect.com/blog/",
+      "feed": "https://alphaarchitect.com/feed/",
+      "hosts": [
+        "alphaarchitect.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [],
+      "regions": [
+        "us",
+        "global"
+      ],
+      "seats": [
+        "quant",
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "risk"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "elad-gil",
+      "name": "Elad Gil",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://blog.eladgil.com/",
+      "feed": "https://blog.eladgil.com/feed",
+      "hosts": [
+        "blog.eladgil.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "ai"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "exponential-view",
+      "name": "Exponential View (Azeem Azhar)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.exponentialview.co/",
+      "feed": "https://www.exponentialview.co/feed",
+      "hosts": [
+        "exponentialview.co"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "equities",
+        "venture"
+      ],
+      "sectors": [
+        "semis-ai",
+        "technology"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [],
+      "atlas": [
+        "ai",
+        "technology"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-20"
+    }
+  ]
+}
