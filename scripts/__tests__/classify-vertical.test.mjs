@@ -339,6 +339,27 @@ at('Munich Office - Associate (m/f/d) (Entry level position) - Start October 202
 at('MBA Summer Associate, Education & Research - Summer 2027', 'Huron Consulting Group', 'Consulting', 'Consulting');
 at('NERA Summer Internship 2027 - London', 'NERA Economic Consulting', 'Consulting', 'Consulting');
 at('Intern | Competition Practice | Paris', 'Compass Lexecon', 'Consulting', 'Consulting');
+// --- an advisory boutique's generic programmes are banking (20 December 2026)
+at('Milan Off-Cycle Internship – Generalist Team (July - December 2027)', 'Evercore', 'Elite Boutique', 'Investment Banking');
+at('Global Advisory Internship - Poland 2027', 'Rothschild & Co', 'Elite Boutique', 'Investment Banking');
+at('EMEA 2027 Off-Cycle Intern, Communications & Digital Infrastructure Team, Paris (July Start)', 'Evercore', 'Elite Boutique', 'Investment Banking');
+// Its own funds and support functions are not.
+at('Internship - Investment Analyst – Five Arrows Growth Partners – January / March 2027', 'Rothschild & Co', 'Elite Boutique', 'Other');
+at('UK Pioneer Work Experience Programme – Summer 2027', 'Rothschild & Co', 'Elite Boutique', 'Other');
+at('Operations Summer Analyst', 'Evercore', 'Elite Boutique', 'Operations');
+// The same generic title at a bank is not read this way.
+at('Off-Cycle Internship – Generalist Team', 'Barclays', 'Bulge Bracket', 'Other');
+
+// --- the expert networks, under Consulting from 20 December 2026 ---------------
+at('Summer Associate, Client Service, 2027', 'AlphaSights', 'Consulting', 'Consulting');
+at('Intern, Client Service, Arabic Speaker, 2027', 'AlphaSights', 'Consulting', 'Consulting');
+at('Graduate Associate, Client Services - French Speaker (2027 Start)', 'Third Bridge', 'Consulting', 'Consulting');
+at('Client Service Associate (December 2026 Graduates)', 'Guidepoint', 'Consulting', 'Consulting');
+// Their own recruiting and compliance teams are not client work.
+at('Talent Acquisition Intern', 'Guidepoint', 'Consulting', 'Other');
+at('Graduate Compliance Associate', 'AlphaSights', 'Consulting', 'Compliance & Legal');
+// "Client service" outside a consulting firm is not a consulting seat.
+at('Client Service Associate', 'BNY', 'Bulge Bracket', 'Other');
 // The same bare programme at Accenture stays where it was: its board is mostly
 // delivery and back office, which is why the boutique rule leaves it out.
 at('Accenture Spring Internship 2027', 'Accenture', 'Consulting', 'Other');

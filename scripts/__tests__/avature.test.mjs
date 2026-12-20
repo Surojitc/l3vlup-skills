@@ -38,6 +38,13 @@ eq('a Bloomberg card is read', bb.jobs.map((j) => [j.id, j.title, j.location]), 
 eq('a tenant without a total reads as zero, and pagination stops on a page with nothing new', bb.total, 0);
 eq('a tenant with no locale has no empty path segment', avatureSearchUrl({ host: 'bloomberg.avature.net', locale: '', portal: 'careers' }, 'intern'), 'https://bloomberg.avature.net/careers/SearchJobs/?search=intern&jobOffset=0');
 
+// Two Sigma: no SearchJobs page (a 404), every open role listed at /careers/OpenRoles,
+// and the location in its own span ahead of a team-and-programme block.
+eq('a list-path tenant pages its whole list and ignores the term', avatureSearchUrl({ host: 'careers.twosigma.com', locale: '', portal: 'careers', listPath: 'OpenRoles' }, 'anything', 10), 'https://careers.twosigma.com/careers/OpenRoles/?jobRecordsPerPage=10&jobOffset=10');
+const ts = parseAvatureSearch(readFileSync(new URL('./fixtures/avature-twosigma-openroles.html', import.meta.url), 'utf8'));
+eq('a Two Sigma card: the location before the sub-text, the team and programme as its department', ts.jobs.map((j) => [j.id, j.title, j.location, j.department]), [['13671', 'AI Research Scientist - Campus Full-Time', 'United States - NY New York', 'Quantitative Research · Early Careers'], [ts.jobs[1].id, ts.jobs[1].title, ts.jobs[1].location, ts.jobs[1].department]]);
+eq('and the second card has a place, not a programme, as its location', /Early Careers|Internship|Experienced/.test(ts.jobs[1].location), false);
+
 const { isAvatureEmptyShell } = await import('../../lib/avature.mjs');
 eq('a bare shell is recognised as one', isAvatureEmptyShell('<html><body>Careers</body></html>'), true);
 eq('a results page is not a shell', isAvatureEmptyShell(html), false);

@@ -53,6 +53,7 @@ export const SUITES = [
   'title-brands',
   'rolandberger',
   'avature',
+  'phenom',
   'successfactors',
   'source-registry',
   'restricted-hosts',

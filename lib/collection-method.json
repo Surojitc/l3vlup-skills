@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-20",
+  "current": "2026-12-20a",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -120,6 +120,11 @@
     "c3be34fd4efa0118": {
       "method": "2026-12-20",
       "note": "16 boards added (Anduril, Verkada, DoorDash, Figure AI, Sierra, Five Rings, Chicago Trading Company and others); 'valuation' needs a word boundary so 'Test & Evaluation' is no longer banking",
+      "recorded": "2026-12-20"
+    },
+    "adfba61eaf613bd0": {
+      "method": "2026-12-20a",
+      "note": "20 Dec 2026: BCG (Phenom sitemap reader) and Two Sigma (Avature OpenRoles) added; Moelis student board added and Evercore, Jefferies and Rothschild tal.net boards un-parked on board 2, with board-column deadlines, title places and Crawl-delay honoured; AlphaSights, Third Bridge and Guidepoint under Consulting with client-service seats; advisory boutiques' generic programmes read as investment banking; AI labs give experienced research and engineering rows; xAI parked (board 404); duplicate Perplexity row removed.",
       "recorded": "2026-12-20"
     }
   }
