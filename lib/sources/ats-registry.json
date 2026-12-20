@@ -2506,6 +2506,15 @@
       "postingsAtDiscovery": 40
     },
     {
+      "firm": "Perplexity",
+      "ats": "ashby",
+      "token": "perplexity",
+      "tier": "AI Lab",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/perplexity",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 152
+    },
+    {
       "firm": "LangChain",
       "ats": "ashby",
       "token": "langchain",
