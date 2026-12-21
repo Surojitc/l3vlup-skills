@@ -352,6 +352,13 @@ def build_history(entry: dict, sources: list[tuple[dict, dict]], *, since: str, 
             and (q["periodOfReport"] in by_period or q["periodOfReport"] < oldest_read)}
     names: dict[str, str] = dict((existing or {}).get("names", {}))
     unreadable = set((existing or {}).get("unreadable", [])) - set(todo)
+    # A quarter on file that this run meant to read again but could not (one
+    # EDGAR error, or the budget spent first) keeps its stored record. Until
+    # December 2026 it was dropped: on 15 December one failed read cost PDT
+    # Partners its 2014Q4, two symbol histories shrank with it, and the
+    # publication gate refused the whole Monday run, so the macro chartbook
+    # and the board-book index went stale for a week behind a read error.
+    on_file = {q["periodOfReport"]: q for q in (existing or {}).get("quarters", [])}
 
     read = 0
     tables: dict[str, dict] = {}
@@ -371,10 +378,15 @@ def build_history(entry: dict, sources: list[tuple[dict, dict]], *, since: str, 
     for period in sorted(todo, reverse=True):
         if read >= budget:
             pending.append(period)
+            if period in on_file:
+                kept[period] = on_file[period]
             continue
         cur = table(period)
         if cur is None:
-            unreadable.add(period)
+            if period in on_file:
+                kept[period] = on_file[period]
+            else:
+                unreadable.add(period)
             continue
         # The comparison needs the previous quarter's whole table, which the
         # file does not keep, so it is read again (from the cache, mostly).

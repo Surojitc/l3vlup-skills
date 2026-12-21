@@ -6,7 +6,8 @@
  * the thing that tells us the page changed shape before the tracker quietly
  * empties out.
  */
-import { isTalnetGate, parseTalnetBoard, parseTalnetDeadline, talnetBoardUrl } from '../../lib/talnet.mjs';
+import { isTalnetBoardDate, isTalnetGate, parseTalnetBoard, parseTalnetBoardDate, parseTalnetDeadline, talnetBoardUrl, talnetTitlePlace } from '../../lib/talnet.mjs';
+import { isKnownPlace, placeInTitle } from '../sync-ats.mjs';
 
 let pass = 0, fail = 0;
 const eq = (name, got, want) => {
@@ -122,6 +123,40 @@ eq('both cards read', cards.map((c) => c.id), ['4139', '4120']);
 eq('a card title is trimmed', cards[1].title, 'London Office - Summer Associate 2027');
 eq('a card location comes from its own labelled div', cards.map((c) => c.location), ['Madrid', 'London']);
 eq('the card layout is not a gate', isTalnetGate(CARDS.repeat(20)), false);
+
+
+// --- a board with a deadline column and no location (Moelis, 20 December 2026)
+const DEADLINE_BOARD = `<table><thead><tr><th class="comm_list_thead">Title</th><th class="comm_list_thead">Application Deadline</th></tr></thead><tbody>
+<tr class="opp_522 search_res details_row" data-oppid="522"><td class="comm_list_tbody">
+<a class="subject" href="https://moelis-careers.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/candidate/so/pm/1/pl/2/opp/522-2028-Summer-Analyst-Investment-Banking-Shareholder-Advisory-Los-Angeles/en-GB">
+2028 Summer Analyst, Investment Banking - Shareholder Advisory (Los Angeles)</a></td>
+<td class="comm_list_tbody">31 Dec 2026</td></tr>
+<tr class="opp_509 search_res details_row" data-oppid="509"><td class="comm_list_tbody">
+<a class="subject" href="https://moelis-careers.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/candidate/so/pm/1/pl/2/opp/509-2028-Summer-Analyst-Investment-Banking-Capital-Markets-New-York-City/en-GB">
+2028 Summer Analyst, Investment Banking - Capital Markets - New York City</a></td>
+<td class="comm_list_tbody">3 Jan 2027</td></tr></tbody></table>`;
+const BOARD_NOW = new Date('2026-12-20T06:00:00Z');
+const dated = parseTalnetBoard(DEADLINE_BOARD);
+eq('a deadline-column board yields its rows', dated.map((r) => r.id), ['522', '509']);
+eq('a date cell is never taken for a location', dated.map((r) => r.location), ['', '']);
+eq('the date cell is kept as the deadline text', dated.map((r) => r.deadlineText), ['31 Dec 2026', '3 Jan 2027']);
+eq('board dates read as ISO dates', dated.map((r) => parseTalnetBoardDate(r.deadlineText, { now: BOARD_NOW })), ['2026-12-31', '2027-01-03']);
+eq('a past board date is not a deadline', parseTalnetBoardDate('19 Dec 2026', { now: BOARD_NOW }), undefined);
+eq('an impossible board date is not a deadline', parseTalnetBoardDate('31 Feb 2027', { now: BOARD_NOW }), undefined);
+eq('a placeholder years out is not a deadline', parseTalnetBoardDate('1 Jan 2030', { now: BOARD_NOW }), undefined);
+eq('a place is not a date', isTalnetBoardDate('New York City'), false);
+eq('September spelled Sept reads', parseTalnetBoardDate('5 Sept 2027', { now: BOARD_NOW }), '2027-09-05');
+eq('the board number is part of the URL', talnetBoardUrl('moelis-careers.tal.net', 'brand-4', 'appcentre-ext', 2),
+  'https://moelis-careers.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-4/candidate/jobboard/vacancy/2/adv/');
+eq('board 1 stays the default', talnetBoardUrl('x.tal.net').endsWith('/vacancy/1/adv/'), true);
+eq('a nonsense board number falls back to 1', talnetBoardUrl('x.tal.net', 'brand-4', 'appcentre-ext', 'two').endsWith('/vacancy/1/adv/'), true);
+eq('the place in a title', ['2028 Summer Analyst, Investment Banking - Shareholder Advisory (Los Angeles)', '2028 Summer Analyst, Investment Banking - Capital Markets - New York City', 'Q1 2028 Internship Programme (Frankfurt)'].map((t) => talnetTitlePlace(t, isKnownPlace)), ['Los Angeles', 'New York City', 'Frankfurt']);
+eq('a start month in brackets is not a place', talnetTitlePlace('EMEA 2027 Off-Cycle Intern, Paris (July Start)', isKnownPlace), 'Paris');
+eq('a team is not a place', talnetTitlePlace('Off-Cycle Internship - Generalist Team', isKnownPlace), '');
+eq('with no predicate nothing is a place', talnetTitlePlace('Analyst - London'), '');
+eq('a city inside a phrase', placeInTitle('Milan Off-Cycle Internship – Generalist Team (July - December 2027)'), 'Milan');
+eq('a city inside a programme name', placeInTitle('2027 Investment Banking Off-Cycle Internship Programme Paris - Generalist Team (January start)'), 'Paris');
+eq('no place gives nothing', placeInTitle('Leveraged Finance 2027 Summer Analyst Programme'), '');
 
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

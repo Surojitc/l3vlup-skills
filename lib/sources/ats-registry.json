@@ -373,6 +373,19 @@
       "parkedReason": "The 'Experienced-Hires' site is what its name says: 48 postings, zero early-career across the same queries (probed 2026-08-30). No Moelis campus Workday site resolves. Needs another route. Campus hiring is on moelis-careers.tal.net, which serves the same bot-check interstitial as the other gated tal.net tenants (probed 2026-08-30)."
     },
     {
+      "firm": "Moelis",
+      "ats": "talnet",
+      "host": "moelis-careers.tal.net",
+      "brand": "brand-4",
+      "vacancy": 2,
+      "crawlDelayMs": 10000,
+      "tier": "Elite Boutique",
+      "discoveredVia": "https://www.moelis.com/careers/",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 11,
+      "note": "Student roles on board 2, with the application deadline in a column of the board itself. The tenant robots.txt asks for Crawl-delay: 10."
+    },
+    {
       "firm": "BMO Capital Markets",
       "ats": "workday",
       "host": "bmo.wd3.myworkdayjobs.com",
@@ -541,8 +554,9 @@
       "host": "evercore.tal.net",
       "brand": "brand-4",
       "tier": "Elite Boutique",
-      "parked": true,
-      "parkedReason": "tal.net tenant serves an interstitial bot check instead of the vacancy table. Re-probed 2026-08-31 across 80 URL shapes (2 langs x 5 path segments x 8 brand ids): all returned the same ~4.8KB gate, versus 60-136KB of real board from Morgan Stanley, Nomura and BlackRock on identical paths. Per-tenant setting on shared infrastructure, so worth re-probing occasionally rather than treating as permanent."
+      "vacancy": 2,
+      "crawlDelayMs": 10000,
+      "note": "Re-read 20 December 2026: the bot check is gone and the roles are on board 2 (board 1 holds events). The tenant robots.txt asks for Crawl-delay: 10."
     },
     {
       "firm": "Jefferies",
@@ -550,8 +564,9 @@
       "host": "jefferies.tal.net",
       "brand": "brand-4",
       "tier": "Middle Market",
-      "parked": true,
-      "parkedReason": "tal.net tenant serves an interstitial bot check instead of the vacancy table. Re-probed 2026-08-31 across 80 URL shapes (2 langs x 5 path segments x 8 brand ids): all returned the same ~4.8KB gate, versus 60-136KB of real board from Morgan Stanley, Nomura and BlackRock on identical paths. Per-tenant setting on shared infrastructure, so worth re-probing occasionally rather than treating as permanent."
+      "vacancy": 2,
+      "crawlDelayMs": 10000,
+      "note": "Re-read 20 December 2026: the bot check is gone and the roles are on board 2 (board 1 holds events). The tenant robots.txt asks for Crawl-delay: 10."
     },
     {
       "firm": "Lazard",
@@ -568,8 +583,9 @@
       "host": "rothschildandco.tal.net",
       "brand": "brand-4",
       "tier": "Elite Boutique",
-      "parked": true,
-      "parkedReason": "tal.net tenant serves an interstitial bot check instead of the vacancy table. Re-probed 2026-08-31 across 80 URL shapes (2 langs x 5 path segments x 8 brand ids): all returned the same ~4.8KB gate, versus 60-136KB of real board from Morgan Stanley, Nomura and BlackRock on identical paths. Per-tenant setting on shared infrastructure, so worth re-probing occasionally rather than treating as permanent."
+      "vacancy": 2,
+      "crawlDelayMs": 10000,
+      "note": "Re-read 20 December 2026: the bot check is gone and the roles are on board 2 (board 1 holds events). The tenant robots.txt asks for Crawl-delay: 10."
     },
     {
       "firm": "Perella Weinberg Partners",
@@ -1987,6 +2003,8 @@
       "ats": "greenhouse",
       "token": "xai",
       "tier": "AI Lab",
+      "parked": true,
+      "parkedReason": "Parked 20 December 2026: boards-api.greenhouse.io/v1/boards/xai answers 404, and no Greenhouse, Ashby or Lever board under the firm's name answers; x.ai/careers refuses an automated read (403). Look again for the board the careers page links to before un-parking.",
       "discoveredVia": "https://x.ai/careers",
       "postingsAtDiscovery": 299,
       "discoveredAt": "2026-11-20"
@@ -2318,6 +2336,44 @@
       "postingsAtDiscovery": 6
     },
     {
+      "firm": "AlphaSights",
+      "ats": "greenhouse",
+      "token": "alphasights",
+      "tier": "Consulting",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/alphasights/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 66
+    },
+    {
+      "firm": "Third Bridge",
+      "ats": "greenhouse",
+      "token": "thirdbridge",
+      "tier": "Consulting",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/thirdbridge/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 143
+    },
+    {
+      "firm": "Guidepoint",
+      "ats": "greenhouse",
+      "token": "guidepoint",
+      "tier": "Consulting",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/guidepoint/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 110
+    },
+    {
+      "firm": "Boston Consulting Group",
+      "ats": "phenom",
+      "sitemap": "https://careers.bcg.com/global/en/sitemap_index.xml",
+      "maxPages": 250,
+      "campusTitle": "^(visiting )?associates?\\b(?!.*\\b(director|manager|partner)\\b)",
+      "tier": "Consulting",
+      "discoveredVia": "https://careers.bcg.com/robots.txt",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 968
+    },
+    {
       "firm": "Deloitte",
       "ats": "avature",
       "host": "apply.deloitte.com",
@@ -2332,6 +2388,21 @@
       "discoveredVia": "https://apply.deloitte.com/en_US/careers",
       "discoveredAt": "2026-11-27",
       "postingsAtDiscovery": 291
+    },
+    {
+      "firm": "Two Sigma",
+      "ats": "avature",
+      "host": "careers.twosigma.com",
+      "locale": "",
+      "portal": "careers",
+      "listPath": "OpenRoles",
+      "queries": [
+        ""
+      ],
+      "tier": "Systematic",
+      "discoveredVia": "https://careers.twosigma.com/careers/OpenRoles",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 73
     },
     {
       "firm": "Bloomberg",
@@ -2378,6 +2449,150 @@
       "discoveredVia": "https://careers.fitch.group/",
       "discoveredAt": "2026-11-27",
       "postingsAtDiscovery": 144
+    },
+    {
+      "firm": "Five Rings",
+      "ats": "greenhouse",
+      "token": "fiveringsllc",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/fiveringsllc/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 22
+    },
+    {
+      "firm": "Chicago Trading Company",
+      "ats": "greenhouse",
+      "token": "chicagotrading",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/chicagotrading/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 20
+    },
+    {
+      "firm": "Aquatic Capital Management",
+      "ats": "greenhouse",
+      "token": "aquaticcapitalmanagement",
+      "tier": "Systematic",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/aquaticcapitalmanagement/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 7
+    },
+    {
+      "firm": "Oak Hill Advisors",
+      "ats": "greenhouse",
+      "token": "oakhilladvisors",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/oakhilladvisors/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 5
+    },
+    {
+      "firm": "Clearview Healthcare Partners",
+      "ats": "greenhouse",
+      "token": "clearviewhealthcarepartners",
+      "tier": "Consulting",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/clearviewhealthcarepartners/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 28
+    },
+    {
+      "firm": "Anduril",
+      "ats": "greenhouse",
+      "token": "andurilindustries",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/andurilindustries/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 2644
+    },
+    {
+      "firm": "Verkada",
+      "ats": "greenhouse",
+      "token": "verkada",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/verkada/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 361
+    },
+    {
+      "firm": "DoorDash",
+      "ats": "greenhouse",
+      "token": "doordashusa",
+      "tier": "Big Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/doordashusa/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 388
+    },
+    {
+      "firm": "Twitch",
+      "ats": "greenhouse",
+      "token": "twitch",
+      "tier": "Big Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/twitch/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 46
+    },
+    {
+      "firm": "Figure AI",
+      "ats": "greenhouse",
+      "token": "figureai",
+      "tier": "AI Lab",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/figureai/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 116
+    },
+    {
+      "firm": "Snorkel AI",
+      "ats": "greenhouse",
+      "token": "snorkelai",
+      "tier": "AI Lab",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/snorkelai/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 42
+    },
+    {
+      "firm": "Glean",
+      "ats": "greenhouse",
+      "token": "gleanwork",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 112
+    },
+    {
+      "firm": "Sierra",
+      "ats": "ashby",
+      "token": "sierra",
+      "tier": "AI Lab",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/sierra",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 192
+    },
+    {
+      "firm": "Physical Intelligence",
+      "ats": "ashby",
+      "token": "physicalintelligence",
+      "tier": "AI Lab",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/physicalintelligence",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 40
+    },
+    {
+      "firm": "LangChain",
+      "ats": "ashby",
+      "token": "langchain",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/langchain",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 101
+    },
+    {
+      "firm": "Benchling",
+      "ats": "ashby",
+      "token": "benchling",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/benchling",
+      "discoveredAt": "2026-12-20",
+      "postingsAtDiscovery": 58
     }
   ]
 }

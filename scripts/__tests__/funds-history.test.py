@@ -216,6 +216,31 @@ check("window: a raised floor still drops what is below it",
       sorted(q["quarter"] for q in floor_doc["quarters"]) == ["2026Q1", "2026Q2"],
       sorted(q["quarter"] for q in floor_doc["quarters"]))
 
+# A quarter on file that this run meant to read again but could not keeps its
+# record (15 December 2026: one EDGAR error cost PDT Partners its 2014Q4 and the
+# publication gate refused the Monday run). An amendment makes Q4 stale, so Q4
+# and the quarter after it are re-read; Q4's read fails this time.
+amended_q4 = [
+    (old, make_sub([("13F-HR", "2026-03-31", "2026-05-15", "O-2026Q1"), ("13F-HR/A", "2025-12-31", "2026-03-01", "O-2025Q4A"),
+                    ("13F-HR", "2025-12-31", "2026-02-14", "O-2025Q4"), ("13F-HR", "2025-09-30", "2025-11-14", "O-2025Q3")])),
+    (new, make_sub([("13F-HR", "2026-06-30", "2026-08-14", "N-2026Q2"), ("13F-HR", "2026-03-31", "2026-05-15", "N-2026Q1")])),
+]
+_real_read = sf.read_quarter
+sf.read_quarter = lambda entry, f, *, use_cache, stats: None if f["periodOfReport"] == "2025-12-31" else _real_read(entry, f, use_cache=use_cache, stats=stats)
+with redirect_stdout(io.StringIO()):
+    err_doc, _ = fh.build_history(entry, amended_q4, since="2013-06-30", budget=50, existing=doc, use_cache=False, stats=stats)
+sf.read_quarter = _real_read
+err_qs = {q["quarter"]: q for q in err_doc["quarters"]}
+check("read error: a quarter on file that fails to re-read is kept, not dropped",
+      sorted(err_qs) == ["2025Q4", "2026Q1", "2026Q2"] and err_qs["2025Q4"] == qs["2025Q4"], sorted(err_qs))
+check("read error: a kept quarter is not listed as unreadable",
+      "2025-12-31" not in (err_doc.get("unreadable") or []), err_doc.get("unreadable"))
+with redirect_stdout(io.StringIO()):
+    bud_doc, _ = fh.build_history(entry, amended_q4, since="2013-06-30", budget=0, existing=doc, use_cache=False, stats=stats)
+check("budget: a quarter on file left pending keeps its record",
+      sorted(q["quarter"] for q in bud_doc["quarters"]) == ["2025Q4", "2026Q1", "2026Q2"] and not bud_doc["complete"],
+      sorted(q["quarter"] for q in bud_doc["quarters"]))
+
 # submissions(): enough is counted in periods, and with `until`, in reach.
 amended = make_sub([("13F-HR/A", "2026-06-30", "2026-09-01", "A1"), ("13F-HR/A", "2026-06-30", "2026-09-02", "A2"),
                     ("13F-HR", "2026-06-30", "2026-08-14", "A3"), ("13F-HR", "2026-03-31", "2026-05-15", "A4")])

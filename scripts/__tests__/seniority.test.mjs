@@ -207,7 +207,18 @@ eq('empty title', classifySeniority('', { firmType: 'finance' }), null);
 
 eq('trading tiers', ['Trading Tech', 'Multi-Manager', 'Systematic', 'Prop Trading'].map(firmTypeForTier), ['trading', 'trading', 'trading', 'trading']);
 eq('finance tiers', ['Bulge Bracket', 'Elite Boutique', 'Middle Market', 'Megafund', 'Asset Manager'].map(firmTypeForTier), ['finance', 'finance', 'finance', 'finance', 'finance']);
-eq('technology, fintech and consulting are neither', ['Fintech', 'Big Tech', 'AI Lab', 'Enterprise Tech', 'Consulting', 'Independent Advisory', undefined].map(firmTypeForTier), [null, null, null, null, null, null, null]);
+eq('technology, fintech and consulting are neither', ['Fintech', 'Big Tech', 'Enterprise Tech', 'Consulting', 'Independent Advisory', undefined].map(firmTypeForTier), [null, null, null, null, null, null]);
+eq('an AI lab is read for research and engineering', firmTypeForTier('AI Lab'), 'ai');
+eq('AI lab research engineer', classifySeniority('Research Engineer, Pretraining', { firmType: 'ai' }), { seniority: 'technologist', function: 'technology' });
+eq('AI lab software engineer', classifySeniority('Software Engineer, Inference', { firmType: 'ai' }), { seniority: 'technologist', function: 'technology' });
+eq('AI lab research scientist', classifySeniority('Research Scientist, Interpretability', { firmType: 'ai' })?.function, 'technology');
+eq('AI lab account executive is not read', classifySeniority('Account Executive, Enterprise', { firmType: 'ai' }), null);
+eq('AI lab finance analyst is not read', classifySeniority('Senior Financial Analyst', { firmType: 'ai' }), null);
+eq('AI lab head of research is too senior', classifySeniority('Head of Research', { firmType: 'ai' }), null);
+eq('AI lab engineer on a payments team is software engineering', experiencedVertical('Corporate Banking', { seniority: 'technologist', function: 'technology' }, 'AI Lab', 'Staff Software Engineer, Payments & Billing'), 'Software Engineering');
+eq('AI lab risk researcher is AI research', experiencedVertical('Risk', { seniority: 'technologist', function: 'technology' }, 'AI Lab', 'Researcher, Frontier Risk Mitigations'), 'AI Research');
+eq('AI lab keeps a technology vertical it was given', experiencedVertical('Data & ML', { seniority: 'technologist', function: 'technology' }, 'AI Lab', 'Data Scientist'), 'Data & ML');
+eq('AI lab residency stays early career', classifySeniority('AI Residency Program 2027', { firmType: 'ai' }), null);
 
 /* --------------------------------- vertical -------------------------------- */
 

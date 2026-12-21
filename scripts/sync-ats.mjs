@@ -26,11 +26,12 @@ import {
   extractJsonLdDeadline,
 } from '../lib/deadline-extract.mjs';
 import { detailUrl, parseWorkdayDetail } from '../lib/workday-detail.mjs';
-import { isTalnetGate, parseTalnetBoard, parseTalnetDeadline, talnetBoardUrl } from '../lib/talnet.mjs';
+import { isTalnetGate, parseTalnetBoard, parseTalnetBoardDate, parseTalnetDeadline, talnetBoardUrl, talnetTitlePlace } from '../lib/talnet.mjs';
 import { brandForTitle } from '../lib/title-brands.mjs';
 import { parseRolandBergerJobs, ROLAND_BERGER_JOBS_URL } from '../lib/rolandberger.mjs';
 import { descriptionFiles, permissionFor } from '../lib/description-permissions.mjs';
 import { avatureSearchUrl, parseAvatureSearch, isAvatureEmptyShell, AVATURE_PAGE } from '../lib/avature.mjs';
+import { sitemapLocs, phenomJobRef, parsePhenomJob, phenomSlugWanted } from '../lib/phenom.mjs';
 import { successFactorsSearchUrl, parseSuccessFactorsSearch, isSuccessFactorsEmptyShell, SUCCESSFACTORS_PAGE } from '../lib/successfactors.mjs';
 import { eightfoldToJob, eightfoldUrl, paginateEightfold } from '../lib/eightfold.mjs';
 import { parseJaneStreetFeed } from '../lib/janestreet.mjs';
@@ -342,6 +343,12 @@ const CONSULTING_FIRMS = [
   // docs/tracker-coverage-consulting-vc-2026-11.md). NERA is named in full
   // because a bare "nera" is a substring of "general".
   'nera economic consulting', 'brattle group', 'pa consulting',
+  // Expert networks (20 December 2026). Their entry seats, Associate,
+  // Research Associate and Client Service Associate, are the consulting
+  // analyst's work: scoping a client's question, finding the people who can
+  // answer it, running the project to a deadline. Candidates weigh them
+  // against strategy firms, so they sit under Consulting.
+  'alphasights', 'third bridge', 'guidepoint',
 ];
 
 /**
@@ -379,7 +386,7 @@ const isConsultingFirm = (firm) => {
  * accounted for.
  */
 const NOT_CONSULTING_WORK =
-  /\b(algorithmic trading|execution consult\w*|electronic trading|sales consultant|developer|engineer|engineering|administrator|devops|cloudops|mlops|sre\b|test automation|tester|qa\b|abap|salesforce|java|angular|python|node\.?js|\.net|linux|windows|backend|back-end|frontend|front-end|full[\s-]?stack|firmware|receptionist|workplace support|business support|facilities|procure[\s-]to[\s-]pay|processor|payroll|customer service|customer support|service desk|help ?desk|trust (and|&) safety|insurance operations|claims|collections|content moderation|graphic design|industrial design|ux\b|ui\b|marketing|seo\b|copywrit|part[\s-]?time for students|executive assistant|case team assistant|team assistant|office assistant|administrative assistant|internal services|internal strategy)\b/i;
+  /\b(algorithmic trading|execution consult\w*|electronic trading|sales consultant|developer|engineer|engineering|administrator|devops|cloudops|mlops|sre\b|test automation|tester|qa\b|abap|salesforce|java|angular|python|node\.?js|\.net|linux|windows|backend|back-end|frontend|front-end|full[\s-]?stack|firmware|receptionist|workplace support|business support|facilities|procure[\s-]to[\s-]pay|processor|payroll|customer service|customer support|service desk|help ?desk|trust (and|&) safety|insurance operations|claims|collections|content moderation|graphic design|industrial design|ux\b|ui\b|marketing|seo\b|copywrit|part[\s-]?time for students|talent acquisition|talent operations|recruit(?:ing|er|ment)|human resources|compliance associate|people analytics|executive assistant|case team assistant|team assistant|office assistant|administrative assistant|internal services|internal strategy)\b/i;
 
 /**
  * A Big Four firm's audit, tax and accounting service lines. Not consulting,
@@ -413,7 +420,10 @@ const EXPLICIT_CONSULTING =
  * is the job. The employer gate is what separates them.
  */
 const CONSULTING_AT_CONSULTING_FIRM =
-  /\b(business analyst|strategy|transformation|commercial strategy|insights|advisory|\bvap\b|value,? access|market access|operations improvement|performance improvement|public sector|life sciences|economic analysis|associate consultant|econom(?:ist|ics)|research analyst|research associate|summer associate|summer consultant|generalist|associate)\b/i;
+  /\b(business analyst|strategy|transformation|commercial strategy|insights|advisory|\bvap\b|value,? access|market access|operations improvement|performance improvement|public sector|life sciences|economic analysis|associate consultant|econom(?:ist|ics)|research analyst|research associate|summer associate|summer consultant|generalist|associate|client services?)\b/i;
+// "Client service(s)" is the expert networks' name for the seat (AlphaSights,
+// Third Bridge and Guidepoint, 20 December 2026); behind the employer gate it
+// cannot reach a bank's or a software firm's client service desk.
 // The last six are the entry seats of the economic and strategy boutiques the
 // November boards brought in, all read off live titles on 25 November 2026:
 // Brattle and Cornerstone hire "Research Analysts", BRG and NERA hire into
@@ -816,8 +826,19 @@ export function inferVertical(title, ctx = {}) {
   if (/sales\s*(?:&|and)\s*trading|\bs&t\b/.test(core) || (/global markets/.test(core) && !/origination|\becm\b|\bdcm\b|syndicate/.test(core)))
     return 'Sales & Trading';
   if (
-    /investment bank|\bibd\b|\bm&a\b|mergers|corporate advisory|capital markets|restructuring|corporate finance|valuation|debt advisory|capital solutions|\bbanking\b/.test(core) ||
+    /investment bank|\bibd\b|\bm&a\b|mergers|corporate advisory|capital markets|restructuring|corporate finance|\bvaluations?\b|debt advisory|capital solutions|\bbanking\b/.test(core) ||
     (insideBankingDivision && !/\b(?:technology|engineer|software|operations|compliance|audit|finance|legal|hr)\b/.test(core))
+  )
+    return 'Investment Banking';
+  // At an advisory boutique the deal team is the business, so its generic
+  // programmes are banking seats: Evercore's "Off-Cycle Internship -
+  // Generalist Team", Rothschild's "Global Advisory Internship - Poland" and
+  // a sector "Coverage Team" (tal.net boards re-read 20 December 2026). A
+  // support function, or an investing seat in the firm's own funds, is not.
+  if (
+    ctx.tier === 'Elite Boutique' &&
+    /\b(advisory|generalist|coverage|off[\s-]?cycle|summer analyst|internship|analyst)\b/.test(core) &&
+    !/\b(technology|engineer|software|operations|compliance|audit|finance|legal|hr|human resources|marketing|invest\w*|private equity|growth partners|credit|work experience)\b/.test(core)
   )
     return 'Investment Banking';
 
@@ -977,6 +998,33 @@ export function withCountry(location, code) {
   const name = COUNTRY_NAME.of(code);
   if (!name || location.toLowerCase().includes(name.toLowerCase())) return location;
   return `${location}, ${name}`;
+}
+
+/** True when a location names somewhere the region table knows. */
+export function isKnownPlace(location) {
+  const l = String(location ?? '').toLowerCase();
+  return !!l.trim() && REGION_PATTERNS.some(([, pattern]) => pattern.test(l));
+}
+
+/**
+ * The first place the region table finds anywhere in a title, in the title's
+ * own spelling, or ''. The last resort for a board with no location column
+ * whose titles put the city inside a phrase ("Milan Off-Cycle Internship",
+ * "Internship Programme Paris - Consumer Team"), where the alternative is a
+ * blank location and the US fallback for a role in Milan.
+ */
+export function placeInTitle(title) {
+  const raw = String(title ?? '');
+  const l = raw.toLowerCase();
+  let best = null;
+  for (const [, pattern] of REGION_PATTERNS) {
+    const re = new RegExp(pattern.source, pattern.flags.replace('g', ''));
+    const m = re.exec(l);
+    if (m && m[0].trim() && (!best || m.index < best.index)) best = { index: m.index, text: m[0] };
+  }
+  if (!best) return '';
+  const lead = best.text.length - best.text.trimStart().length;
+  return raw.slice(best.index + lead, best.index + best.text.trimEnd().length).replace(/^[^A-Za-z]+|[^A-Za-z.]+$/g, '');
 }
 
 export function inferRegion(location) {
@@ -1250,7 +1298,8 @@ export function toExperiencedOpportunity(job, board) {
   const vertical = experiencedVertical(
     inferVertical(job.title, { firm: firm.firm, tier: firm.tier, department: job.department, location: job.location }),
     seat,
-    firm.tier
+    firm.tier,
+    job.title
   );
   if (!vertical) return null;
   const row = toOpportunity({ ...job, earlyCareerConfirmed: true }, board);
@@ -1736,7 +1785,7 @@ async function fetchOracle(f, stats = newRequestStats()) {
 const TALNET_POOL = 6;
 
 async function fetchTalnet(f) {
-  const url = talnetBoardUrl(f.host, f.brand, f.appcentre);
+  const url = talnetBoardUrl(f.host, f.brand, f.appcentre, f.vacancy);
   if (!url) return [];
   const res = await fetch(url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!res.ok) throw new Error(`${res.status}`);
@@ -1749,18 +1798,31 @@ async function fetchTalnet(f) {
   if (isTalnetGate(body)) throw new Error('bot-check interstitial');
   const rows = parseTalnetBoard(body);
 
-  const jobs = rows.map((r) => ({
-    id: r.id,
-    title: r.title,
-    location: r.location,
-    url: r.url,
-    description: '',
-  }));
+  const jobs = rows.map((r) => {
+    const deadline = parseTalnetBoardDate(r.deadlineText);
+    return {
+      id: r.id,
+      title: r.title,
+      location: r.location || talnetTitlePlace(r.title, isKnownPlace) || placeInTitle(r.title),
+      url: r.url,
+      description: '',
+      ...(deadline ? { deadline } : {}),
+    };
+  });
 
-  // Detail pages, for the deadline and the body text the board omits.
-  for (let i = 0; i < jobs.length; i += TALNET_POOL) {
+  // Detail pages, for the deadline and the body text the board omits. A row
+  // the board already dated needs no second request: the detail page adds
+  // nothing to the row, and a tenant like Moelis asks for ten seconds between
+  // requests (Crawl-delay: 10), which a pool of six would not honour.
+  const undated = jobs.filter((j) => !j.deadline);
+  // A tenant whose robots.txt names a Crawl-delay (Evercore, Jefferies,
+  // Moelis and Rothschild all say 10 seconds, read 20 December 2026) is read
+  // one page at a time at that pace: the registry carries it as crawlDelayMs.
+  const pool = f.crawlDelayMs ? 1 : TALNET_POOL;
+  for (let i = 0; i < undated.length; i += pool) {
+    if (f.crawlDelayMs) await new Promise((r) => setTimeout(r, f.crawlDelayMs));
     await Promise.allSettled(
-      jobs.slice(i, i + TALNET_POOL).map(async (j) => {
+      undated.slice(i, i + pool).map(async (j) => {
         const d = await fetch(j.url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
         if (!d.ok) return;
         const html = await d.text();
@@ -1917,6 +1979,57 @@ async function fetchAvature(f, stats = newRequestStats()) {
   return walkHtmlSearch(f, stats, { url: avatureSearchUrl, parse: parseAvatureSearch, pageSize: AVATURE_PAGE, emptyShell: isAvatureEmptyShell });
 }
 
+/* --------------------------------- Phenom --------------------------------- */
+// No job API: the job sitemap robots.txt declares, then the posting pages whose
+// slug could be early career (lib/phenom.mjs). A firm is held to
+// PHENOM_MAX_PAGES posting pages a run, half a second apart.
+const PHENOM_MAX_PAGES = 200;
+
+async function fetchPhenom(f, stats = newRequestStats()) {
+  const get = async (url) => {
+    stats.attempts++;
+    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xml' }, redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!res.ok) {
+      stats.failures++;
+      throw new Error(`${res.status}`);
+    }
+    return res.text();
+  };
+  // The index, then each sitemap it names; a sitemap that is itself the list is read as one.
+  const index = sitemapLocs(await get(f.sitemap));
+  const maps = index.some((u) => /\/job\//.test(u)) ? [f.sitemap] : index;
+  const refs = new Map();
+  for (const m of maps) {
+    const locs = m === f.sitemap && maps.length === 1 && index.some((u) => /\/job\//.test(u)) ? index : sitemapLocs(await get(m));
+    for (const u of locs) {
+      const ref = phenomJobRef(u);
+      if (ref && !refs.has(ref.id)) refs.set(ref.id, ref);
+    }
+  }
+  if (!refs.size) throw new Error('no posting in the job sitemap: the sitemap has changed shape');
+  const wanted = [...refs.values()].filter(phenomSlugWanted);
+  const budget = f.maxPages ?? PHENOM_MAX_PAGES;
+  if (wanted.length > budget) stats.capped = true;
+  const jobs = [];
+  let unread = 0;
+  for (const ref of wanted.slice(0, budget)) {
+    try {
+      const job = parsePhenomJob(await get(ref.url), ref.url);
+      // A firm's own name for its graduate grade ("Associate" at BCG), named
+      // on its registry row: confirmed early career, as Jane Street's field is.
+      if (job && f.campusTitle && new RegExp(f.campusTitle, 'i').test(job.title)) job.earlyCareerConfirmed = true;
+      if (job) jobs.push(job);
+      else unread++;
+    } catch {
+      unread++;
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  // Every page failing is a broken reader, never a firm with nothing open.
+  if (wanted.length && !jobs.length) throw new Error(`none of ${Math.min(wanted.length, budget)} posting pages could be read`);
+  return jobs;
+}
+
 /* ----------------------------- SuccessFactors ----------------------------- */
 // Server-rendered search pages, 25 a page (lib/successfactors.mjs).
 async function fetchSuccessFactors(f, stats = newRequestStats()) {
@@ -1936,7 +2049,7 @@ async function fetchJaneStreet() {
 // for roughly one role. Recorded here so the next person can see it was
 // measured rather than missed.
 
-export const FETCHERS = { greenhouse: fetchGreenhouse, ashby: fetchAshby, lever: fetchLever, workday: fetchWorkday, oracle: fetchOracle, talnet: fetchTalnet, eightfold: fetchEightfold, janestreet: fetchJaneStreet, smartrecruiters: fetchSmartRecruiters, rolandberger: fetchRolandBerger, avature: fetchAvature, successfactors: fetchSuccessFactors, recruitee: fetchRecruitee, pinpoint: fetchPinpoint, workable: fetchWorkable };
+export const FETCHERS = { greenhouse: fetchGreenhouse, ashby: fetchAshby, lever: fetchLever, workday: fetchWorkday, oracle: fetchOracle, talnet: fetchTalnet, eightfold: fetchEightfold, janestreet: fetchJaneStreet, smartrecruiters: fetchSmartRecruiters, rolandberger: fetchRolandBerger, avature: fetchAvature, phenom: fetchPhenom, successfactors: fetchSuccessFactors, recruitee: fetchRecruitee, pinpoint: fetchPinpoint, workable: fetchWorkable };
 
 /**
  * Write a file the way a consumer may read it at any moment.

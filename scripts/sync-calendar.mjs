@@ -234,29 +234,71 @@ function datedEntriesIn(html, window = 110) {
 
 // BEA publishes an ICS link that returns no VEVENTs, so read the schedule page
 // it renders for humans and keep the headline national-accounts releases.
+// Since December 2026 the page is a table: a "Year 2026" header cell, then one
+// row per release with "December 23" and "8:30 AM" in the first cell and the
+// release's own name in the last. The dates carry no year of their own, so the
+// year comes from the header above them. The older free-text layout is still
+// read as a fallback, so a revert does not silently empty the source again.
 const BEA_RELEASES = [
   'Gross Domestic Product',
+  'GDP',
   'Personal Income and Outlays',
   'International Trade in Goods and Services',
   'Corporate Profits',
-  'GDP by Industry',
   'Personal Income by State',
   'International Transactions',
 ];
 
+const beaTime = (s) => {
+  const t = /(\d{1,2}):(\d{2})\s*(a\.?m\.?|p\.?m\.?)/i.exec(s ?? '');
+  if (!t) return null;
+  let h = Number(t[1]) % 12;
+  if (/p/i.test(t[3])) h += 12;
+  return `${String(h).padStart(2, '0')}:${t[2]}`;
+};
+
+/** The table layout: rows under a "Year NNNN" header. Exported for the test. */
+export function parseBeaTable(html) {
+  const out = [];
+  const M = '(January|February|March|April|May|June|July|August|September|October|November|December)';
+  // Walk the page in order so each row takes the nearest "Year NNNN" above it.
+  const tokens = html.matchAll(/Year\s+(20\d\d)|<tr[^>]*>([\s\S]*?)<\/tr>/gi);
+  let year = null;
+  for (const m of tokens) {
+    if (m[1]) { year = m[1]; continue; }
+    const row = m[2];
+    const header = /Year\s+(20\d\d)/i.exec(row);
+    if (header) { year = header[1]; continue; }
+    if (!year) continue;
+    const dm = new RegExp(`release-date[^>]*>\\s*${M}\\s+(\\d{1,2})`, 'i').exec(row);
+    if (!dm) continue;
+    const titleM = /release-title[^>]*>([\s\S]*?)<\/td>/i.exec(row);
+    const title = stripTags(titleM ? titleM[1] : '');
+    if (!title || !BEA_RELEASES.some((r) => new RegExp(`\\b${r}\\b`, 'i').test(title))) continue;
+    const time = beaTime(stripTags(row));
+    out.push({
+      date: `${year}-${MONTHS[dm[1].toLowerCase()]}-${dm[2].padStart(2, '0')}`,
+      time,
+      tz: time ? 'ET' : null,
+      country: 'US',
+      title,
+      source: 'Bureau of Economic Analysis',
+      url: 'https://www.bea.gov/news/schedule',
+      importance: 'high',
+    });
+  }
+  return out;
+}
+
 async function beaSchedule() {
   const html = await fetchText('https://www.bea.gov/news/schedule');
+  const table = parseBeaTable(html);
+  if (table.length) return table;
   const out = [];
   for (const e of datedEntriesIn(html, 140)) {
     const hit = BEA_RELEASES.find((r) => e.near.toLowerCase().includes(r.toLowerCase()));
     if (!hit) continue;
-    const t = /(\d{1,2}):(\d{2})\s*(a\.?m\.?|p\.?m\.?)/i.exec(e.after);
-    let time = null;
-    if (t) {
-      let h = Number(t[1]) % 12;
-      if (/p/i.test(t[3])) h += 12;
-      time = `${String(h).padStart(2, '0')}:${t[2]}`;
-    }
+    const time = beaTime(e.after);
     out.push({
       date: e.date,
       time,
@@ -271,12 +313,89 @@ async function beaSchedule() {
   return out;
 }
 
-// The ECB publishes no structured feed for Governing Council dates either.
-async function ecbGoverningCouncil() {
-  const html = await fetchText('https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html');
+// The BLS calendar file stops at the end of the year it was published for, so
+// from December on it holds almost nothing inside the window and the calendar
+// fell below its floor (20 December 2026: one BLS release in 120 days). The
+// monthly schedule pages for the coming year are published well before the
+// file is, so read those for every month the window reaches. Each day is a
+// cell with id "dMMDD"; each release inside it is a bold title, the reference
+// period and a time.
+export function parseBlsMonth(html, year) {
   const out = [];
-  for (const e of datedEntriesIn(html, 90)) {
-    if (!/monetary policy meeting/i.test(e.near)) continue;
+  for (const cell of html.matchAll(/<td[^>]*id="d(\d{2})(\d{2})"[^>]*>([\s\S]*?)<\/td>/gi)) {
+    const [, mm, dd, body] = cell;
+    if (/class="[^"]*(holiday|other-month)/i.test(cell[0])) continue;
+    for (const p of body.matchAll(/<p>\s*<strong>([\s\S]*?)<\/strong>([\s\S]*?)<\/p>/gi)) {
+      const title = stripTags(p[1]);
+      const rest = stripTags(p[2].replace(/<br\s*\/?>/gi, ' '));
+      const t = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(rest);
+      let time = null;
+      if (t) {
+        let h = Number(t[1]) % 12;
+        if (/p/i.test(t[3])) h += 12;
+        time = `${String(h).padStart(2, '0')}:${t[2]}`;
+      }
+      out.push({ date: `${year}-${mm}-${dd}`, time, title });
+    }
+  }
+  return out;
+}
+
+async function blsMonthPages() {
+  const out = [];
+  const start = new Date(`${today}T00:00:00Z`);
+  const end = new Date(`${horizon}T00:00:00Z`);
+  const months = [];
+  for (let d = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1)); d <= end; d.setUTCMonth(d.getUTCMonth() + 1)) {
+    months.push([d.getUTCFullYear(), String(d.getUTCMonth() + 1).padStart(2, '0')]);
+  }
+  let read = 0;
+  for (const [y, m] of months) {
+    try {
+      const html = await fetchText(`https://www.bls.gov/schedule/${y}/${m}_sched.htm`);
+      read += 1;
+      for (const e of parseBlsMonth(html, y)) {
+        out.push({
+          ...e,
+          tz: e.time ? 'ET' : null,
+          country: 'US',
+          source: 'Bureau of Labor Statistics',
+          url: `https://www.bls.gov/schedule/${y}/${m}_sched.htm`,
+          importance: importanceOf(e.title),
+        });
+      }
+    } catch {
+      // A month not yet published is not an error; the ICS may still cover it.
+    }
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  if (read === 0) throw new Error('no monthly schedule page answered');
+  return out;
+}
+
+// The ECB publishes no structured feed for Governing Council dates either.
+// Since late 2026 the page writes dates as 04/02/2027 (day first) beside
+// "monetary policy meeting in Frankfurt (Day 2), followed by press conference".
+// The decision is announced on the last day of a meeting, so a Day 1 line is
+// skipped where the page marks days; a page with no day marks keeps every
+// monetary policy meeting, as it always did. Non-monetary meetings are never
+// kept: nothing is decided on rates.
+export function parseEcb(html) {
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const out = [];
+  const entries = [];
+  for (const m of text.matchAll(/\b(\d{2})\/(\d{2})\/(20\d\d)\b/g)) {
+    const at = (m.index ?? 0) + m[0].length;
+    entries.push({ date: `${m[3]}-${m[2]}-${m[1]}`, after: text.slice(at, at + 140) });
+  }
+  if (!entries.length) {
+    for (const e of datedEntriesIn(html, 90)) entries.push({ date: e.date, after: e.near });
+  }
+  for (const e of entries) {
+    // Only the text up to the next date belongs to this entry.
+    const own = e.after.split(/\b\d{2}\/\d{2}\/20\d\d\b/)[0];
+    if (!/monetary policy meeting/i.test(own) || /non-monetary/i.test(own)) continue;
+    if (/\(Day 1\)/i.test(own)) continue;
     out.push({
       date: e.date,
       time: '14:15',
@@ -289,6 +408,10 @@ async function ecbGoverningCouncil() {
     });
   }
   return out;
+}
+
+async function ecbGoverningCouncil() {
+  return parseEcb(await fetchText('https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html'));
 }
 
 // --- Sources -----------------------------------------------------------------
@@ -305,6 +428,7 @@ const SOURCES = [
         tz: 'ET',
       }),
   },
+  { name: 'BLS monthly schedule pages (HTML)', fetch: blsMonthPages },
   { name: 'BEA release schedule (HTML)', fetch: beaSchedule },
   { name: 'FOMC meeting dates (HTML)', fetch: fomcDates },
   { name: 'ECB Governing Council dates (HTML)', fetch: ecbGoverningCouncil },
@@ -314,46 +438,50 @@ const SOURCES = [
 
 // --- Run ---------------------------------------------------------------------
 
-let events = [];
-for (const s of SOURCES) {
-  process.stdout.write(`Fetching ${s.name}… `);
-  try {
-    const got = await s.fetch();
-    const inWindow = got.filter((e) => e.date >= today && e.date <= horizon);
-    console.log(`${got.length} parsed, ${inWindow.length} in the next ${HORIZON_DAYS} days`);
-    events.push(...inWindow);
-  } catch (err) {
-    console.log(`FAILED: ${err.message}`);
+// Run only when invoked as a script, so the test can import the parsers.
+const invoked = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (invoked) {
+  let events = [];
+  for (const s of SOURCES) {
+    process.stdout.write(`Fetching ${s.name}… `);
+    try {
+      const got = await s.fetch();
+      const inWindow = got.filter((e) => e.date >= today && e.date <= horizon);
+      console.log(`${got.length} parsed, ${inWindow.length} in the next ${HORIZON_DAYS} days`);
+      events.push(...inWindow);
+    } catch (err) {
+      console.log(`FAILED: ${err.message}`);
+    }
+    await new Promise((r) => setTimeout(r, 800));
   }
-  await new Promise((r) => setTimeout(r, 800));
+
+  if (events.length === 0) {
+    console.error('No events fetched — leaving existing calendar untouched.');
+    process.exit(1);
+  }
+
+  // The statistical agencies publish a long tail of niche releases. Keep the ones
+  // a finance candidate could plausibly be asked about; drop the rest.
+  const RELEVANT =
+    /consumer price|producer price|inflation|employment situation|nonfarm|payroll|unemployment|jobless|labour market|labor force|job openings|jolts|earnings|wage|gross domestic product|\bgdp\b|personal income|\bpce\b|retail sales|industrial production|productivity|trade in goods|balance of trade|import.{0,12}price|export.{0,12}price|corporate profits|business investment|house price|economic sentiment|money and credit|monetary policy|bank rate|interest rate|fomc/i;
+  const ALWAYS_KEEP = new Set(['Federal Reserve', 'Bank of England', 'European Central Bank']);
+  events = events.filter((e) => ALWAYS_KEEP.has(e.source) || RELEVANT.test(e.title));
+
+  // Dedupe on date + normalised title, soonest first.
+  const seen = new Set();
+  events = events
+    .filter((e) => {
+      const key = `${e.date}|${e.title.toLowerCase().slice(0, 60)}`;
+      return seen.has(key) ? false : (seen.add(key), true);
+    })
+    .sort((a, b) => (a.date === b.date ? (a.time ?? '').localeCompare(b.time ?? '') : a.date.localeCompare(b.date)));
+
+  mkdirSync(join(ROOT, 'data'), { recursive: true });
+  writeFileSync(
+    join(ROOT, 'data', 'calendar.auto.json'),
+    JSON.stringify({ generatedAt: new Date().toISOString(), events })
+  );
+
+  const byCountry = events.reduce((acc, e) => ({ ...acc, [e.country]: (acc[e.country] ?? 0) + 1 }), {});
+  console.log(`\nWrote ${events.length} events → data/calendar.auto.json`, byCountry);
 }
-
-if (events.length === 0) {
-  console.error('No events fetched — leaving existing calendar untouched.');
-  process.exit(1);
-}
-
-// The statistical agencies publish a long tail of niche releases. Keep the ones
-// a finance candidate could plausibly be asked about; drop the rest.
-const RELEVANT =
-  /consumer price|producer price|inflation|employment situation|nonfarm|payroll|unemployment|jobless|labour market|labor force|job openings|jolts|earnings|wage|gross domestic product|\bgdp\b|personal income|\bpce\b|retail sales|industrial production|productivity|trade in goods|balance of trade|import.{0,12}price|export.{0,12}price|corporate profits|business investment|house price|economic sentiment|money and credit|monetary policy|bank rate|interest rate|fomc/i;
-const ALWAYS_KEEP = new Set(['Federal Reserve', 'Bank of England', 'European Central Bank']);
-events = events.filter((e) => ALWAYS_KEEP.has(e.source) || RELEVANT.test(e.title));
-
-// Dedupe on date + normalised title, soonest first.
-const seen = new Set();
-events = events
-  .filter((e) => {
-    const key = `${e.date}|${e.title.toLowerCase().slice(0, 60)}`;
-    return seen.has(key) ? false : (seen.add(key), true);
-  })
-  .sort((a, b) => (a.date === b.date ? (a.time ?? '').localeCompare(b.time ?? '') : a.date.localeCompare(b.date)));
-
-mkdirSync(join(ROOT, 'data'), { recursive: true });
-writeFileSync(
-  join(ROOT, 'data', 'calendar.auto.json'),
-  JSON.stringify({ generatedAt: new Date().toISOString(), events })
-);
-
-const byCountry = events.reduce((acc, e) => ({ ...acc, [e.country]: (acc[e.country] ?? 0) + 1 }), {});
-console.log(`\nWrote ${events.length} events → data/calendar.auto.json`, byCountry);

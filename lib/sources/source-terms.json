@@ -128,6 +128,13 @@
       "basis": "The employer's own SuccessFactors career site, server-rendered. robots.txt on careers.ey.com and careers.fitch.group disallows the apply, talent-community, email and /services/ paths and not the search (read 27 November 2026).",
       "attribution": "Link each role to the employer's own posting.",
       "limitations": "Search is fuzzy; the early-career filter decides. 25 a page; a firm is held to 40 pages a run, half a second apart."
+    },
+    "phenom": {
+      "endpoint": "{host}/{locale}/sitemap_index.xml, then {host}/{locale}/job/{id}/{slug}",
+      "permitted": true,
+      "basis": "The employer's own Phenom career site: the job sitemap its robots.txt declares and the posting pages it lists, each carrying schema.org JobPosting markup. robots.txt on careers.bcg.com disallows the apply, job cart, chatbot and tracking paths and not /job/ (read 20 December 2026); the reader never requests an apply path.",
+      "attribution": "Link each role to the employer's own posting page.",
+      "limitations": "Only postings whose slug could be early career are fetched (lib/phenom.mjs); a firm is held to its maxPages (default 200) a run, half a second apart. A deadline is read only where the posting states one, in validThrough or in its text."
     }
   },
   "notRead": {
