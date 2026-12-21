@@ -195,7 +195,7 @@ Every file carries a `generatedAt` ISO timestamp at the top level.
   "transactions": [
     {
       "id": "0001140361-26-030551",       // accession of the filing it was read from
-      "source": "DEFM14A",                // DEFM14A · DEFM14C · SC 13E3
+      "source": "DEFM14A",                // DEFM14A · DEFM14C · PREM14A · PREM14C · SC 13E3
       "dealType": "public merger",        // or "take-private"
       "target": { "name": "Arcosa, Inc.", "cik": "0001739445", "sic": "3440", "sicDescription": "Fabricated Structural Metal Products", "state": "DE" },
       "sector": "Industrials",
@@ -241,7 +241,7 @@ aggregator, no reseller, and no scraped paywall anywhere in the chain.
 | Calendar | BLS release schedule (ICS) · [BEA](https://www.bea.gov/news/schedule) · [Federal Reserve FOMC calendar](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) · ECB Governing Council dates · ONS release calendar · Bank of England MPC dates |
 | Deals | PR Newswire and GlobeNewswire M&A wires |
 | Board books | [SEC EDGAR](https://www.sec.gov/) quarterly form index, submission headers, filing-fee tables and the adviser exhibits themselves, read once each |
-| Precedent transactions | [SEC EDGAR](https://www.sec.gov/) Schedule 13E-3 transaction statements, DEFM14A and DEFM14C merger proxies, and the targets' own XBRL company facts |
+| Precedent transactions | [SEC EDGAR](https://www.sec.gov/) Schedule 13E-3 transaction statements, DEFM14A and DEFM14C merger proxies (and, for the last nine months, the PREM14A and PREM14C preliminaries), and the targets' own XBRL company facts |
 
 ```mermaid
 flowchart LR

@@ -80,7 +80,13 @@ FULL_INDEX = "https://www.sec.gov/Archives/edgar/full-index"
 #: and the going-private statement. The transaction statement is how a
 #: take-private before 2020 is found at all: the deck index that supplies the
 #: newer ones only reaches back that far.
-FORMS = ("DEFM14A", "DEFM14C", "SC 13E3")
+FORMS = ("DEFM14A", "DEFM14C", "PREM14A", "PREM14C", "SC 13E3")
+
+#: the preliminary merger proxies. They are read only when filed in the last
+#: PRELIM_DAYS: an older deal has its definitive proxy on file already, and the
+#: point of reading them is to put a deal on the tape weeks before that proxy.
+PRELIMINARY = ("PREM14A", "PREM14C")
+PRELIM_DAYS = 270
 
 #: form.idx is fixed width, and the form type occupies the first field. A form
 #: type with a space in it ("SC 13E3") cannot be read by splitting on spaces.
@@ -247,15 +253,25 @@ def index(since: int = 2020, refresh: bool = False, today: date | None = None) -
     """
     cache: dict = {}
     read_on: dict | None = None
+    stored_forms: list[str] = list(FORMS)
     if INDEX.exists():
         try:
             stored = json.loads(INDEX.read_text())
             cache = stored.get("quarters") or {}
             read_on = stored.get("readOn")
+            stored_forms = stored.get("forms") or ["DEFM14A", "DEFM14C", "SC 13E3"]
         except Exception:  # noqa: BLE001
             cache = {}
     today = today or date.today()
     current = f"{today.year}Q{(today.month - 1) // 3 + 1}"
+    # A file written before a form was added to FORMS lacks that form's rows in
+    # every cached quarter. The quarters the preliminary window reaches are read
+    # once more; older ones keep what they hold, since no form added later is
+    # read that far back.
+    stale_forms = INDEX.exists() and read_on is not None and set(FORMS) - set(stored_forms)
+    if stale_forms:
+        horizon = (today - timedelta(days=PRELIM_DAYS + 92)).isoformat()
+        read_on = {q: d for q, d in read_on.items() if quarter_end(q).isoformat() < horizon}
     if read_on is None:
         # A file from before readOn says nothing of when a quarter was read.
         # The quarters the monthly runs saw while open are the recent ones, so
@@ -307,7 +323,7 @@ def index(since: int = 2020, refresh: bool = False, today: date | None = None) -
     if changed:
         INDEX.parent.mkdir(parents=True, exist_ok=True)
         generated = datetime.now(timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
-        INDEX.write_text(json.dumps({"generatedAt": generated, "source": f"{FULL_INDEX}/<year>/QTR<n>/form.idx, {' and '.join(FORMS)} rows only", "readOn": dict(sorted(read_on.items())), "quarters": dict(sorted(cache.items()))}, indent=1) + "\n")
+        INDEX.write_text(json.dumps({"generatedAt": generated, "source": f"{FULL_INDEX}/<year>/QTR<n>/form.idx, {' and '.join(FORMS)} rows only", "forms": list(FORMS), "readOn": dict(sorted(read_on.items())), "quarters": dict(sorted(cache.items()))}, indent=1) + "\n")
     rows.sort(key=lambda r: (r["filed"], r["accession"]))
     return rows
 
@@ -625,7 +641,7 @@ def judge_spac(row: dict, ev: dict[str, int], reverse: dict | None = None) -> di
     return row
 
 
-def needs_spac_check(row: dict, forms: tuple[str, ...] = ("DEFM14A", "DEFM14C")) -> bool:
+def needs_spac_check(row: dict, forms: tuple[str, ...] = filings.MERGER_PROXIES) -> bool:
     """An accepted proxy judged before the evidence rule: it may be a de-SPAC the name test missed."""
     return (row.get("spacRule") or 1) < SPAC_RULE and row.get("status") in ("ok", "no-offer", "no-consideration") and bool(row.get("documentsRead")) and row.get("source") in forms
 
@@ -679,7 +695,7 @@ def spac_check_order(rows: dict[str, dict], today: date | None = None) -> list[s
     return sorted(newest, key=lambda k: tier(rows[k]))
 
 
-def check_stale_spac(rows: dict[str, dict], write, *, forms: tuple[str, ...] = ("DEFM14A", "DEFM14C"), minutes: float = 20) -> int:
+def check_stale_spac(rows: dict[str, dict], write, *, forms: tuple[str, ...] = filings.MERGER_PROXIES, minutes: float = 20) -> int:
     """
     Every accepted proxy judged by the name-only rule is read again for the
     evidence, most likely de-SPAC first (spac_check_order), within a time
@@ -815,6 +831,17 @@ def build_13e3_row(cand: dict) -> dict:
     return row
 
 
+def recent_enough(cand: dict, today: date | None = None) -> bool:
+    """A preliminary proxy only within PRELIM_DAYS of today; every other form always."""
+    if cand.get("form") not in PRELIMINARY:
+        return True
+    try:
+        filed = date.fromisoformat(str(cand.get("filed") or "")[:10])
+    except ValueError:
+        return False
+    return (today or date.today()) - filed <= timedelta(days=PRELIM_DAYS)
+
+
 def build_row(cand: dict) -> dict:
     """One precedent row from one indexed filing, read as what it is: a merger proxy, or a going-private statement."""
     return build_13e3_row(cand) if cand["form"] == "SC 13E3" else build_proxy_row(cand)
@@ -848,7 +875,7 @@ def build(limit: int | None = None, since: int = 2020, only: str | None = None, 
     rows = {k: v for k, v in stored.items() if k not in owned} if (full and not only) else dict(stored)
     take_privates = take_private_deals(stored)
 
-    cands = group_13e3([c for c in index(since=since) if c["form"] in forms])
+    cands = group_13e3([c for c in index(since=since) if c["form"] in forms and recent_enough(c)])
     todo, spacs, dups = [], 0, 0
     for c in cands:
         if only:
