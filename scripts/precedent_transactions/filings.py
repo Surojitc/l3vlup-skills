@@ -47,6 +47,12 @@ PERIODIC = ANNUAL | {"10-Q", "10-Q/A", "6-K"}
 #: forms whose primary document is the proxy behind a 13E-3 wrapper
 PROXY_FORMS = {"PREM14A", "DEFM14A", "PREM14C", "DEFM14C", "PRER14A", "DEFR14A"}
 
+#: the merger proxies a public-merger row is read from: the definitive proxy,
+#: and since December 2026 the preliminary one, which is filed weeks earlier
+#: with the same background, offer and fairness opinion. A deal read from both
+#: is one deal (database.dedupe): the later filing stating an offer is primary.
+MERGER_PROXIES = ("DEFM14A", "DEFM14C", "PREM14A", "PREM14C")
+
 #: key -> (label, unit, candidate tags in order). Coverage decides between them.
 #: Only the concepts a precedent row needs; the site's full table is far longer.
 CONCEPTS: dict[str, tuple[str, str, list[str]]] = {
@@ -701,7 +707,7 @@ def set_aside_buyer(row: dict, found: dict | None) -> dict:
     its own, the same verdict as an acquirer-side vote. Only a merger proxy
     still standing as a deal is judged: a de-SPAC or a rejection stands.
     """
-    if not found or (row.get("source") or "SC 13E3") not in ("DEFM14A", "DEFM14C") or row.get("status") not in ("ok", "no-offer"):
+    if not found or (row.get("source") or "SC 13E3") not in MERGER_PROXIES or row.get("status") not in ("ok", "no-offer"):
         return row
     row["offerPrice"], row["offerBasis"] = None, None
     row["status"] = "no-consideration"
@@ -743,7 +749,7 @@ def set_aside_target(row: dict, split: dict | None, paid: dict | None) -> dict:
     holders in the registrant's stock is the buyer's (no-consideration, as an
     acquirer-side vote is). Only a row still standing as a deal is judged.
     """
-    if (row.get("source") or "SC 13E3") not in ("DEFM14A", "DEFM14C") or row.get("status") not in ("ok", "no-offer"):
+    if (row.get("source") or "SC 13E3") not in MERGER_PROXIES or row.get("status") not in ("ok", "no-offer"):
         return row
     # A reverse merger is kept and labelled for what it is (formindex.judge_spac):
     # the private company's holders are paid in the listed company's stock by design.
@@ -840,7 +846,7 @@ def target_due(row: dict) -> bool:
 
 def needs_target_reread(row: dict) -> bool:
     """A merger proxy still standing as a reading of a deal (a duplicate on its own reading) whose target was judged under an earlier rule (target_due)."""
-    return target_due(row) and (row.get("source") or "SC 13E3") in ("DEFM14A", "DEFM14C") and _reading_status(row) in ("ok", "no-offer") and bool(row.get("documentsRead"))
+    return target_due(row) and (row.get("source") or "SC 13E3") in MERGER_PROXIES and _reading_status(row) in ("ok", "no-offer") and bool(row.get("documentsRead"))
 
 
 def reread_stale_targets(rows: dict[str, dict], ids: list[str], write, *, filed: dict[str, str] | None = None, cap: int | None = None, minutes: float = 15) -> int:
@@ -905,7 +911,7 @@ def reread_premiums(row: dict, *, cap: int | None = None, filed: str | None = No
     # A stored merger proxy read again is asked the joint-proxy question too
     # (Teledyne's proxy for FLIR stood as a deal for FLIR at $56.00), and
     # whose holders it pays.
-    if texts and (row.get("source") or "SC 13E3") in ("DEFM14A", "DEFM14C"):
+    if texts and (row.get("source") or "SC 13E3") in MERGER_PROXIES:
         return judge_target(row, texts[0], filed)
     return row
 
@@ -1032,7 +1038,7 @@ def offer_symptoms(row: dict) -> list[str]:
     # of shares, leaves its mark on what is derived from it: a going-private
     # statement that names no buyer, or an equity value far out of line with
     # the company's revenue or its own fee table.
-    if row.get("source") in ("SC 13E3", "DEFM14C") and row.get("offerPrice") is not None and not row.get("acquirer") and not (row.get("buyers") or []):
+    if row.get("source") in ("SC 13E3", "DEFM14C", "PREM14C") and row.get("offerPrice") is not None and not row.get("acquirer") and not (row.get("buyers") or []):
         out.append("a going-private statement naming no buyer")
     if any("above 60x" in f or "fee-table value" in f for f in row.get("flags") or []):
         out.append("an equity value out of line with revenue or the fee table")

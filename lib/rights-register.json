@@ -1005,6 +1005,32 @@
       "attribution": "The draft names each source's publisher and links the page; the published edition cites its sources by URL.",
       "lastReviewed": "2026-10-30",
       "notes": "Reads only what the registered feeds already link. A restricted host is skipped by code (restrictedHosts in lib/this-week-draft.mjs). The site's own sitemap is L3VLUP's own property."
+    },
+    {
+      "id": "research-index-feeds",
+      "owner": "The publishers listed in data/research-sources.json (central banks, research bodies, asset managers and independent writers), each for its own feed",
+      "source": "Each publisher's own RSS or Atom feed, as listed in data/research-sources.json (the feed URL is on each entry); for a publisher with no feed, the sitemap it serves for search engines (EQT, Hamilton Lane, Bessemer Venture Partners, Ares Management, First Round Review) or its dated listing page (Oaktree Capital's memos), from which a page not seen before is requested once for its title and publication date; and SEC EDGAR full-text search (https://efts.sec.gov/LATEST/search-index) for 8-K cover documents naming an investor day presentation, kept as the company, the filing date and a link to the filing index on sec.gov",
+      "collectors": [
+        "scripts/sync-research-index.mjs"
+      ],
+      "outputs": [
+        "data/research-index.auto.json",
+        "data/research-discovery.auto.json"
+      ],
+      "termsUrl": "unverified: one feed per publisher; each publisher's site terms were not read one by one in this review",
+      "termsReadUrls": [],
+      "businessUse": "unverified",
+      "businessUseBasis": "Every feed is published by its owner for syndication, and a sitemap for search engines to find the pages it lists. The collector checks lib/restricted-hosts.mjs and each host's robots.txt (the feed, the sitemap and every page path) before reading.",
+      "displayRights": "conditional",
+      "displayRightsBasis": "Only each item's title, link and date are kept and shown, as a link to the publisher's own page with the publisher named. No description, body text, image or PDF is kept or stored. This is the footprint of a feed reader or a search result.",
+      "derivedUseRights": "no",
+      "derivedUseRightsBasis": "Nothing is derived from the items; they are listed and linked.",
+      "storageRights": "conditional",
+      "storageRightsBasis": "Titles, links and dates only, kept for at most 400 days and 60 items a source; for sitemap sources, the hashed ids of the pages already examined, so none is requested twice.",
+      "redistribution": "Titles and links only, each linking to the original.",
+      "attribution": "The publisher's name beside each title, linked to its own page.",
+      "notes": "NEEDS HUMAN RIGHTS REVIEW per publisher before a source is relied on for anything beyond a linked title. A publisher that asks to be removed is removed from data/research-sources.json; a host on the restricted list is never read (mckinsey.com is excluded for that reason).",
+      "lastReviewed": "2026-12-21"
     }
   ],
   "prohibitedSources": [

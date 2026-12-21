@@ -17,13 +17,14 @@ on:
   schedule:
     - cron: '0 6 * * *' # daily: calendar and deal tape
     - cron: '0 7 * * 1' # Mondays: the above plus the macro chartbook
-    # First of the month: the above plus the precedent transactions database.
-    # Monthly because that is how fast the underlying data moves. A merger
-    # proxy is a quarterly-ish event, not a daily one, so reading for new ones
-    # every morning would spend thousands of SEC requests to find nothing. The
-    # first run of that collector against an empty database is several hours
-    # and thousands of requests; every run after it reads one quarterly index
-    # and a handful of requests per genuinely new filing, which is minutes.
+    # First of the month: the above plus the precedent transactions database
+    # and the peer lists. Since December 2026 the precedent database also runs
+    # on the Monday schedule: a monthly pass left a proxy filed on the 2nd off
+    # the deal tape for a month, and the tape's newest deals are what Pro sells
+    # (the site's lib/deal-recency.ts). Every run after the first reads the
+    # running quarter's index and a handful of requests per genuinely new
+    # filing, which is minutes; reading every morning would still find nothing
+    # most days.
     - cron: '0 8 1 * *'
   workflow_dispatch:
     inputs:
@@ -223,6 +224,17 @@ jobs:
         continue-on-error: true
         run: node scripts/sync-newsflow.mjs
 
+      # The Research Index for l3vlup.com/research: the newest titles and
+      # links from the publishers in data/research-sources.json, read from
+      # each one's own feed, or for a publisher with none, its sitemap or a
+      # dated listing (a new sitemap page is requested once, for its title and
+      # date). Titles, links and dates only; no PDF or body text is kept
+      # (lib/research-index.mjs). A run that loses most of its feeds writes
+      # nothing, and the contract refuses it too.
+      - name: Research index
+        continue-on-error: true
+        run: node scripts/sync-research-index.mjs
+
       # Diffs public graduate careers pages against the last snapshot. Both the
       # target list and the output are public web data, which is what makes this
       # safe to run — and to publish the results of — on a public repository.
@@ -240,15 +252,15 @@ jobs:
           FULL_HISTORY: ${{ inputs.full_history && '1' || '0' }}
         run: node scripts/sync-macro.mjs
 
-      # Weekly, and it stays weekly. Adviser board books arrive a handful a
-      # week, so a monthly pass would leave a new deck sitting unread for up to
-      # a month; this is not part of the monthly block below and should not be
-      # tidied into it. The first run reads every quarter since 2020 (about
-      # twelve minutes, roughly 4,000 requests at the SEC's polite rate); after
-      # that it reads one quarterly index and a handful of requests per new
-      # filing or amendment.
+      # Daily since December 2026 (weekly before). Adviser board books arrive a
+      # handful a week, and a deck filed on a Tuesday sat unread until the next
+      # Monday; the newest board books are what Pro sells, so each is read the
+      # morning after it is filed. This is not part of the monthly block below
+      # and should not be tidied into it. The first run reads every quarter
+      # since 2020 (about twelve minutes, roughly 4,000 requests at the SEC's
+      # polite rate); after that it reads one quarterly index and a handful of
+      # requests per new filing or amendment.
       - name: Banker board books
-        if: github.event.schedule != '0 6 * * *'
         continue-on-error: true
         env:
           SEC_USER_AGENT: 'L3VLUP Research (contact: suro@l3vlup.com)'
@@ -279,7 +291,7 @@ jobs:
       # from the start. Without the index cache it would re-download 67
       # quarterly indexes, about a gigabyte, before finding nothing new.
       - name: Precedent transactions (take-privates)
-        if: (github.event.schedule == '0 8 1 * *' || github.event_name == 'workflow_dispatch') && inputs.thirteenf_only != true
+        if: (github.event.schedule == '0 8 1 * *' || github.event.schedule == '0 7 * * 1' || github.event_name == 'workflow_dispatch') && inputs.thirteenf_only != true
         continue-on-error: true
         timeout-minutes: 60
         env:
@@ -288,7 +300,7 @@ jobs:
         run: python3 scripts/sync_precedent_transactions.py precedents
 
       - name: Precedent transactions (public mergers)
-        if: (github.event.schedule == '0 8 1 * *' || github.event_name == 'workflow_dispatch') && inputs.thirteenf_only != true
+        if: (github.event.schedule == '0 8 1 * *' || github.event.schedule == '0 7 * * 1' || github.event_name == 'workflow_dispatch') && inputs.thirteenf_only != true
         continue-on-error: true
         timeout-minutes: 180
         env:

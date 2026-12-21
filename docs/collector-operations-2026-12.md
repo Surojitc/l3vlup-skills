@@ -18,7 +18,7 @@ freshness horizon, and checks what the live site serves.
 | Workflow | When (UTC) | Writes | Red means |
 |---|---|---|---|
 | Collect and build (`build-samples.yml`) | daily 06:30 and 14:15 (whichever starts first); Saturday 17:00 | the tracker feed, board checks, slug registry, archive, deadline ledger, Workday shard record, econ backdrop, risk premiums | collection failed, a required source is stale, or the board-check record is not whole |
-| Collect open data (`collect.yml`) | daily 06:00; Monday 07:00 adds the macro chartbook | calendar, deal tape, 13F, precedents and merger index (monthly) | a source is stale or publication failed |
+| Collect open data (`collect.yml`) | daily 06:00 (board books included); Monday 07:00 adds the macro chartbook and the precedents | calendar, deal tape, 13F, precedents and merger index (weekly, preliminary proxies from the last nine months included) | a source is stale or publication failed |
 | Publish collected data (`publish-data.yml`) | called by the two above | the one writer to `main`: a branch, a pull request, a squash merge | the data pull request could not be opened or merged |
 | Data health (`data-health.yml`) | daily 17:41 | nothing | something on `main` is past its horizon, or the site serves something else |
 | Market reference prices (`market-reference.yml`) | Tue to Sat 11:40 and 17:40 | `market-reference.auto.json`, `market-history/` | IEX HIST could not be read |

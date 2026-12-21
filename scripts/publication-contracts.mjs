@@ -194,6 +194,25 @@ export const CONTRACTS = {
         optional: true,
       },
       {
+        // The Research Index: titles and links from publishers' own feeds
+        // (scripts/sync-research-index.mjs). A rolling 120-day window merged
+        // with the last published copy, so a normal day moves it a little; a
+        // halving is a run that lost most of its feeds, which the collector
+        // already refuses to write, and this is the second lock on that door.
+        // Not a required source: a day without fresh research titles degrades
+        // the run, and the site still shows the last good copy.
+        path: 'data/research-index.auto.json', freshness: { cadence: 'daily', from: 'generatedAt' },
+        label: 'the research index',
+        rows: 'items',
+        min: 40,
+        minRatio: 0.5,
+        maxRatio: 3.0,
+        required: ['id', 'sourceId', 'title', 'url', 'firstSeen'],
+        stamp: 'generatedAt',
+        maxAgeHours: 36,
+        optional: true,
+      },
+      {
         path: 'data/macro.auto.json', freshness: { cadence: 'weekly', required: true, from: 'generatedAt' },
         label: 'the macro chartbook',
         rows: 'series',
@@ -391,6 +410,10 @@ export const CONTRACTS = {
       // #29 and rewritten by every monthly run, but missing from this list,
       // so every monthly run refused to publish anything at all.
       { path: 'data/merger-index.auto.json', freshness: { cadence: 'monthly', from: 'generatedAt' }, label: 'the merger-proxy form index', shapeOnly: true, optional: true },
+      // The Research Index's discovery state: for each sitemap source, the ids
+      // of the pages already examined, so a page is requested once and never
+      // again (scripts/sync-research-index.mjs). Bookkeeping; nothing renders it.
+      { path: 'data/research-discovery.auto.json', freshness: { cadence: 'daily', from: 'generatedAt' }, label: 'the research index discovery state', shapeOnly: true, optional: true },
       { path: 'data/funds.universe.json', freshness: { cadence: 'manual' }, label: 'the 13F manager universe', shapeOnly: true, optional: true },
       {
         path: 'data/peers.auto.json', freshness: { cadence: 'monthly', from: 'generatedAt' },
