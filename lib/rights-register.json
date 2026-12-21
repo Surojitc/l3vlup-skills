@@ -1009,27 +1009,28 @@
     {
       "id": "research-index-feeds",
       "owner": "The publishers listed in data/research-sources.json (central banks, research bodies, asset managers and independent writers), each for its own feed",
-      "source": "Each publisher's own RSS or Atom feed, as listed in data/research-sources.json: https://www.federalreserve.gov/feeds/feds_notes.xml, https://www.federalreserve.gov/feeds/feds.xml, https://libertystreeteconomics.newyorkfed.org/feed/, https://www.bis.org/doclist/wppubls.rss, https://www.bis.org/doclist/cbspeeches.rss, https://www.ecb.europa.eu/rss/blog.html, https://www.ecb.europa.eu/rss/wppub.html, https://www.bankofengland.co.uk/rss/publications, https://bankunderground.co.uk/feed/, https://www.nber.org/rss/new.xml, https://cepr.org/rss/vox-content, https://www.bruegel.org/rss.xml, https://oecdecoscope.blog/feed/, https://www.employamerica.org/feed/, https://www.cambridgeassociates.com/feed/, https://verdadcap.com/archive?format=rss, https://www.science.org/blogs/pipeline/feed, https://www.calculatedriskblog.com/feeds/posts/default, https://aswathdamodaran.blogspot.com/feeds/posts/default, https://www.netinterest.co/feed, https://www.apricitas.io/feed, https://newsletter.doomberg.com/feed, https://kyla.substack.com/feed, https://www.notboring.co/feed, https://www.petition11.com/feed, https://www.mbi-deepdives.com/feed, https://www.yetanothervalueblog.com/feed, https://www.generalist.com/feed, https://cloudedjudgement.substack.com/feed, https://tomtunguz.com/index.xml, https://newsletter.semianalysis.com/feed, https://awealthofcommonsense.com/feed/, https://www.conks.plumbing/feed, https://www.construction-physics.com/feed, https://stratechery.com/feed/, https://capitalwars.substack.com/feed, https://www.commoditycontext.com/feed, https://www.fabricatedknowledge.com/feed, https://thechipletter.substack.com/feed, https://www.asiancenturystocks.com/feed, https://alphaarchitect.com/feed/, https://blog.eladgil.com/feed, https://www.exponentialview.co/feed; and SEC EDGAR full-text search (https://efts.sec.gov/LATEST/search-index) for 8-K cover documents naming an investor day presentation, kept as the company, the filing date and a link to the filing index on sec.gov",
+      "source": "Each publisher's own RSS or Atom feed, as listed in data/research-sources.json (the feed URL is on each entry); for a publisher with no feed, the sitemap it serves for search engines (EQT, Hamilton Lane, Bessemer Venture Partners, Ares Management, First Round Review) or its dated listing page (Oaktree Capital's memos), from which a page not seen before is requested once for its title and publication date; and SEC EDGAR full-text search (https://efts.sec.gov/LATEST/search-index) for 8-K cover documents naming an investor day presentation, kept as the company, the filing date and a link to the filing index on sec.gov",
       "collectors": [
         "scripts/sync-research-index.mjs"
       ],
       "outputs": [
-        "data/research-index.auto.json"
+        "data/research-index.auto.json",
+        "data/research-discovery.auto.json"
       ],
       "termsUrl": "unverified: one feed per publisher; each publisher's site terms were not read one by one in this review",
       "termsReadUrls": [],
       "businessUse": "unverified",
-      "businessUseBasis": "Every feed is published by its owner for syndication. The collector checks lib/restricted-hosts.mjs and each host's robots.txt before reading, and reads nothing else from the host.",
+      "businessUseBasis": "Every feed is published by its owner for syndication, and a sitemap for search engines to find the pages it lists. The collector checks lib/restricted-hosts.mjs and each host's robots.txt (the feed, the sitemap and every page path) before reading.",
       "displayRights": "conditional",
-      "displayRightsBasis": "Only each item's title, link and date are kept and shown, as a link to the publisher's own page with the publisher named. No description, body text, image or PDF is read or stored. This is the footprint of a feed reader or a search result.",
+      "displayRightsBasis": "Only each item's title, link and date are kept and shown, as a link to the publisher's own page with the publisher named. No description, body text, image or PDF is kept or stored. This is the footprint of a feed reader or a search result.",
       "derivedUseRights": "no",
       "derivedUseRightsBasis": "Nothing is derived from the items; they are listed and linked.",
       "storageRights": "conditional",
-      "storageRightsBasis": "Titles, links and dates only, kept for at most 120 days and 25 items a source.",
+      "storageRightsBasis": "Titles, links and dates only, kept for at most 400 days and 60 items a source; for sitemap sources, the hashed ids of the pages already examined, so none is requested twice.",
       "redistribution": "Titles and links only, each linking to the original.",
       "attribution": "The publisher's name beside each title, linked to its own page.",
       "notes": "NEEDS HUMAN RIGHTS REVIEW per publisher before a source is relied on for anything beyond a linked title. A publisher that asks to be removed is removed from data/research-sources.json; a host on the restricted list is never read (mckinsey.com is excluded for that reason).",
-      "lastReviewed": "2026-12-20"
+      "lastReviewed": "2026-12-21"
     }
   ],
   "prohibitedSources": [
