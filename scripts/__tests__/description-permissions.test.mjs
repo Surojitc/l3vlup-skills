@@ -17,12 +17,17 @@ const eq = (name, got, want) => {
 
 const rec = (over = {}) => ({
   id: 'perm-2026-12-jump-trading', employer: 'Jump Trading', systems: ['greenhouse'], scope: ['republish-description'],
-  attribution: 'employer-name-and-link', granted: '2026-12-01', expires: '2027-12-01', withdrawn: null, evidence: 'grants/2026-12-jump-trading.pdf', ...over,
+  attribution: 'employer-name-and-link', wording: '2026-12-17', granted: '2026-12-01', expires: '2027-12-01', withdrawn: null, evidence: 'description_grants perm-2026-12-jump-trading (private), form, wording 2026-12-17', ...over,
 });
 const NOW = new Date('2027-01-15T06:00:00Z');
 
 eq('a complete record has no problems', P.recordProblems(rec()), []);
 eq('no evidence, no record', P.recordProblems(rec({ evidence: '' })).length > 0, true);
+eq('no wording version, no record', P.recordProblems(rec({ wording: undefined })).some((p) => /wording/.test(p)), true);
+eq('evidence naming a person\'s address is refused (the register is public)', P.recordProblems(rec({ evidence: 'reply from a.person@jumptrading.com' })).some((p) => /reference/.test(p)), true);
+eq('  or a phone number', P.recordProblems(rec({ evidence: 'call on +44 20 7946 0000' })).some((p) => /reference/.test(p)), true);
+eq('  but a dated reference to the private row is fine', P.recordProblems(rec({ evidence: 'description_grants perm-2026-12-jump-trading (private), email, wording 2026-12-17' })), []);
+eq('the manifest never carries the wording or the evidence', Object.keys(P.manifestPermissions([rec()], NOW)[0]).sort(), ['attribution', 'employer', 'expires', 'granted', 'id', 'systems', 'withdrawn']);
 eq('scope must name republication', P.recordProblems(rec({ scope: ['link-only'] })).length > 0, true);
 eq('a grant is recorded for at most twelve months', P.recordProblems(rec({ expires: '2028-06-01' })).some((p) => /twelve months/.test(p)), true);
 eq('expiry after the grant', P.recordProblems(rec({ expires: '2026-11-01' })).some((p) => /after granted/.test(p)), true);
