@@ -1421,6 +1421,808 @@
       ],
       "basis": "SEC EDGAR full-text search, a public service of a US federal agency, read under the SEC's fair access policy with a declared User-Agent and well under its request rate. Only the company, the filing date and a link to the filing's index on sec.gov are kept; no exhibit is downloaded.",
       "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "stepstone-insights",
+      "name": "StepStone Group: Insights",
+      "kind": "firm",
+      "type": "industry-report",
+      "home": "https://www.stepstonegroup.com/insights/",
+      "feed": "https://www.stepstonegroup.com/feed/",
+      "hosts": [
+        "stepstonegroup.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-equity",
+        "private-credit",
+        "venture",
+        "real-assets"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "private-equity",
+        "asset-management",
+        "credit"
+      ],
+      "atlas": [
+        "investing",
+        "deals",
+        "capital-allocation"
+      ],
+      "include": "^(?!.*\\b(?:Recogni[sz]ed|Named|Announces|Appoints|Joins|Best Places)\\b)",
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "a16z-news",
+      "name": "a16z News (Andreessen Horowitz)",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.a16z.news/",
+      "feed": "https://www.a16z.news/feed",
+      "hosts": [
+        "a16z.news"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "technology",
+        "ai",
+        "founders",
+        "growth"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "sequoia-stories",
+      "name": "Sequoia Capital: Stories",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://sequoiacap.com/stories/",
+      "feed": "https://www.sequoiacap.com/feed/",
+      "hosts": [
+        "sequoiacap.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "ai",
+        "growth"
+      ],
+      "include": "^(?!Partnering with)",
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "greylock",
+      "name": "Greylock: Blog",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://greylock.com/greymatter/",
+      "feed": "https://greylock.com/blog/feed.xml",
+      "hosts": [
+        "greylock.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "ai",
+        "technology"
+      ],
+      "include": "^(?!(?:Introducing|Welcome)\\b)",
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "kleiner-perkins",
+      "name": "Kleiner Perkins: Perspectives",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.kleinerperkins.com/perspectives/",
+      "feed": "https://www.kleinerperkins.com/feed/",
+      "hosts": [
+        "kleinerperkins.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "ai",
+        "technology"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "y-combinator-blog",
+      "name": "Y Combinator: Blog",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.ycombinator.com/blog",
+      "feed": "https://www.ycombinator.com/blog/rss/",
+      "hosts": [
+        "ycombinator.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us",
+        "global"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "growth",
+        "technology"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "usv-writing",
+      "name": "Union Square Ventures: Writing",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.usv.com/writing",
+      "feed": "https://www.usv.com/writing/feed",
+      "hosts": [
+        "usv.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "technology",
+        "investing"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "index-ventures",
+      "name": "Index Ventures: Perspectives",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.indexventures.com/perspectives/",
+      "feed": "https://www.indexventures.com/perspectives/feed/",
+      "hosts": [
+        "indexventures.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "europe",
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "growth",
+        "technology"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "insight-partners",
+      "name": "Insight Partners: Ideas",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.insightpartners.com/ideas/",
+      "feed": "https://www.insightpartners.com/feed/",
+      "hosts": [
+        "insightpartners.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture",
+        "private-equity"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us",
+        "global"
+      ],
+      "seats": [
+        "venture-capital",
+        "private-equity"
+      ],
+      "atlas": [
+        "growth",
+        "software",
+        "ai"
+      ],
+      "include": "^(?!Behind the investment)",
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "battery-ventures",
+      "name": "Battery Ventures: Insights",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.battery.com/blog/",
+      "feed": "https://www.battery.com/feed/",
+      "hosts": [
+        "battery.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture",
+        "private-equity"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital",
+        "private-equity"
+      ],
+      "atlas": [
+        "growth",
+        "software",
+        "ai"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "tidemark",
+      "name": "Tidemark",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://tidemarkcap.com/",
+      "feed": "https://tidemarkcap.com/feed/",
+      "hosts": [
+        "tidemarkcap.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "growth",
+        "software",
+        "product"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "vista-equity",
+      "name": "Vista Equity Partners: Insights",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.vistaequitypartners.com/insights/",
+      "feed": "https://www.vistaequitypartners.com/feed/",
+      "hosts": [
+        "vistaequitypartners.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-equity"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "private-equity"
+      ],
+      "atlas": [
+        "deals",
+        "software",
+        "ai"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "golub-capital",
+      "name": "Golub Capital: Insights",
+      "kind": "firm",
+      "type": "industry-report",
+      "home": "https://golubcapital.com/insights/",
+      "feed": "https://golubcapital.com/feed/",
+      "hosts": [
+        "golubcapital.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-credit"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "credit",
+        "private-equity"
+      ],
+      "atlas": [
+        "credit",
+        "deals"
+      ],
+      "include": "Middle Market|Altman|Private Credit|Direct Lend|Outlook|Q&A|Survey|Report|Index|Insight",
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "bond-vigilantes",
+      "name": "M&G: Bond Vigilantes",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://bondvigilantes.com/",
+      "feed": "https://bondvigilantes.com/feed/",
+      "hosts": [
+        "bondvigilantes.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "credit",
+        "rates",
+        "fx"
+      ],
+      "sectors": [],
+      "regions": [
+        "global",
+        "uk"
+      ],
+      "seats": [
+        "credit",
+        "asset-management",
+        "sales-and-trading"
+      ],
+      "atlas": [
+        "credit",
+        "macro",
+        "markets"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "avc",
+      "name": "AVC (Fred Wilson)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://avc.xyz/",
+      "feed": "https://avc.xyz/feed",
+      "hosts": [
+        "avc.xyz"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "investing",
+        "technology"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "benedict-evans",
+      "name": "Benedict Evans",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.ben-evans.com/",
+      "feed": "https://www.ben-evans.com/benedictevans?format=rss",
+      "hosts": [
+        "ben-evans.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "venture-capital",
+        "equity-research",
+        "corporate-strategy"
+      ],
+      "atlas": [
+        "technology",
+        "ai"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "hunter-walk",
+      "name": "Hunter Walk",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://hunterwalk.com/",
+      "feed": "https://hunterwalk.com/feed/",
+      "hosts": [
+        "hunterwalk.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "investing"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "whats-hot-vc",
+      "name": "What’s Hot in AI, Infra and VC (Ed Sim)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.whatshot.vc/",
+      "feed": "https://www.whatshot.vc/feed",
+      "hosts": [
+        "whatshot.vc"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "ai",
+        "technology",
+        "founders"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "andrew-chen",
+      "name": "Andrew Chen",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://andrewchen.substack.com/",
+      "feed": "https://andrewchen.substack.com/feed",
+      "hosts": [
+        "andrewchen.substack.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "growth",
+        "founders",
+        "product"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "investing-101",
+      "name": "Investing 101 (Kyle Harrison)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://investing101.substack.com/",
+      "feed": "https://investing101.substack.com/feed",
+      "hosts": [
+        "investing101.substack.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "investing",
+        "founders",
+        "technology"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "venture-unlocked",
+      "name": "Venture Unlocked (Samir Kaji)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://ventureunlocked.substack.com/",
+      "feed": "https://ventureunlocked.substack.com/feed",
+      "hosts": [
+        "ventureunlocked.substack.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital",
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "capital-allocation"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "mostly-metrics",
+      "name": "Mostly Metrics (CJ Gustafson)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.mostlymetrics.com/",
+      "feed": "https://cjgustafson.substack.com/feed",
+      "hosts": [
+        "cjgustafson.substack.com",
+        "mostlymetrics.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "corporate-strategy",
+        "equity-research"
+      ],
+      "atlas": [
+        "accounting",
+        "software",
+        "growth"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "saastr",
+      "name": "SaaStr (Jason Lemkin)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.saastr.com/",
+      "feed": "https://www.saastr.com/feed/",
+      "hosts": [
+        "saastr.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "software",
+        "growth",
+        "founders"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
     }
   ]
 }

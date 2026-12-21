@@ -43,6 +43,18 @@ that merely mentions an investor day. Nothing is downloaded; the requests carry
 the SEC contact User-Agent (`SEC_USER_AGENT`, as the letters scripts do), a
 second apart, at most nine a run. About thirty a year.
 
+## Private markets and venture (21 December 2026)
+
+Twenty-three firm and writer feeds on private equity, private credit and
+venture were added, each read once with this collector's parser and its
+robots.txt checked first. Where a feed mixes research with portfolio news or
+press releases, its `include` pattern keeps the research (Sequoia, Greylock,
+Insight Partners, StepStone, Golub Capital). USV's feed also carries partners'
+posts on their own sites, so its hosts are usv.com alone and those posts are
+dropped rather than listed twice. Firms that refuse automated requests
+(Blackstone, Carlyle, Ares, PitchBook and others) are not read at all; the site
+can carry their reports as hand-curated picks.
+
 ## Adding or removing a source
 
 Add an entry to `data/research-sources.json` with its lenses (the vocabulary

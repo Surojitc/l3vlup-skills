@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T07:03:33.171Z",
+  "generatedAt": "2026-12-21T09:35:14.616Z",
   "sources": [
     {
       "id": "fed-feds-notes",
@@ -1150,9 +1150,676 @@
         "capital-allocation",
         "valuation"
       ]
+    },
+    {
+      "id": "stepstone-insights",
+      "name": "StepStone Group: Insights",
+      "kind": "firm",
+      "type": "industry-report",
+      "home": "https://www.stepstonegroup.com/insights/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-equity",
+        "private-credit",
+        "venture",
+        "real-assets"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "private-equity",
+        "asset-management",
+        "credit"
+      ],
+      "atlas": [
+        "investing",
+        "deals",
+        "capital-allocation"
+      ]
+    },
+    {
+      "id": "a16z-news",
+      "name": "a16z News (Andreessen Horowitz)",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.a16z.news/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "technology",
+        "ai",
+        "founders",
+        "growth"
+      ]
+    },
+    {
+      "id": "sequoia-stories",
+      "name": "Sequoia Capital: Stories",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://sequoiacap.com/stories/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "ai",
+        "growth"
+      ]
+    },
+    {
+      "id": "greylock",
+      "name": "Greylock: Blog",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://greylock.com/greymatter/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "ai",
+        "technology"
+      ]
+    },
+    {
+      "id": "kleiner-perkins",
+      "name": "Kleiner Perkins: Perspectives",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.kleinerperkins.com/perspectives/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "ai",
+        "technology"
+      ]
+    },
+    {
+      "id": "y-combinator-blog",
+      "name": "Y Combinator: Blog",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.ycombinator.com/blog",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us",
+        "global"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "growth",
+        "technology"
+      ]
+    },
+    {
+      "id": "usv-writing",
+      "name": "Union Square Ventures: Writing",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.usv.com/writing",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "technology",
+        "investing"
+      ]
+    },
+    {
+      "id": "index-ventures",
+      "name": "Index Ventures: Perspectives",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.indexventures.com/perspectives/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "europe",
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "growth",
+        "technology"
+      ]
+    },
+    {
+      "id": "insight-partners",
+      "name": "Insight Partners: Ideas",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.insightpartners.com/ideas/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture",
+        "private-equity"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us",
+        "global"
+      ],
+      "seats": [
+        "venture-capital",
+        "private-equity"
+      ],
+      "atlas": [
+        "growth",
+        "software",
+        "ai"
+      ]
+    },
+    {
+      "id": "battery-ventures",
+      "name": "Battery Ventures: Insights",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.battery.com/blog/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture",
+        "private-equity"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital",
+        "private-equity"
+      ],
+      "atlas": [
+        "growth",
+        "software",
+        "ai"
+      ]
+    },
+    {
+      "id": "tidemark",
+      "name": "Tidemark",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://tidemarkcap.com/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "growth",
+        "software",
+        "product"
+      ]
+    },
+    {
+      "id": "vista-equity",
+      "name": "Vista Equity Partners: Insights",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.vistaequitypartners.com/insights/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-equity"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "private-equity"
+      ],
+      "atlas": [
+        "deals",
+        "software",
+        "ai"
+      ]
+    },
+    {
+      "id": "golub-capital",
+      "name": "Golub Capital: Insights",
+      "kind": "firm",
+      "type": "industry-report",
+      "home": "https://golubcapital.com/insights/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-credit"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "credit",
+        "private-equity"
+      ],
+      "atlas": [
+        "credit",
+        "deals"
+      ]
+    },
+    {
+      "id": "bond-vigilantes",
+      "name": "M&G: Bond Vigilantes",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://bondvigilantes.com/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "credit",
+        "rates",
+        "fx"
+      ],
+      "sectors": [],
+      "regions": [
+        "global",
+        "uk"
+      ],
+      "seats": [
+        "credit",
+        "asset-management",
+        "sales-and-trading"
+      ],
+      "atlas": [
+        "credit",
+        "macro",
+        "markets"
+      ]
+    },
+    {
+      "id": "avc",
+      "name": "AVC (Fred Wilson)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://avc.xyz/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "investing",
+        "technology"
+      ]
+    },
+    {
+      "id": "benedict-evans",
+      "name": "Benedict Evans",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.ben-evans.com/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "venture-capital",
+        "equity-research",
+        "corporate-strategy"
+      ],
+      "atlas": [
+        "technology",
+        "ai"
+      ]
+    },
+    {
+      "id": "hunter-walk",
+      "name": "Hunter Walk",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://hunterwalk.com/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "investing"
+      ]
+    },
+    {
+      "id": "whats-hot-vc",
+      "name": "What’s Hot in AI, Infra and VC (Ed Sim)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.whatshot.vc/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "ai",
+        "technology",
+        "founders"
+      ]
+    },
+    {
+      "id": "andrew-chen",
+      "name": "Andrew Chen",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://andrewchen.substack.com/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "growth",
+        "founders",
+        "product"
+      ]
+    },
+    {
+      "id": "investing-101",
+      "name": "Investing 101 (Kyle Harrison)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://investing101.substack.com/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "investing",
+        "founders",
+        "technology"
+      ]
+    },
+    {
+      "id": "venture-unlocked",
+      "name": "Venture Unlocked (Samir Kaji)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://ventureunlocked.substack.com/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital",
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "capital-allocation"
+      ]
+    },
+    {
+      "id": "mostly-metrics",
+      "name": "Mostly Metrics (CJ Gustafson)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.mostlymetrics.com/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "corporate-strategy",
+        "equity-research"
+      ],
+      "atlas": [
+        "accounting",
+        "software",
+        "growth"
+      ]
+    },
+    {
+      "id": "saastr",
+      "name": "SaaStr (Jason Lemkin)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://www.saastr.com/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "software",
+        "growth",
+        "founders"
+      ]
     }
   ],
   "items": [
+    {
+      "id": "02b96b3f",
+      "sourceId": "ecb-blog",
+      "title": "The three pillars of a good life in old age: making the numbers add up",
+      "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261221~46e6fdb79b.en.html",
+      "host": "ecb.europa.eu",
+      "date": "2026-12-21T09:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
     {
       "id": "1e0bd1b8",
       "sourceId": "nber-working-papers",
@@ -1316,6 +1983,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "a0ef96b2",
+      "sourceId": "saastr",
+      "title": "Jason’s Takes on This Week’s 20VC: Catching Up by Q3 Is Too Late, Agents Already Picked Their Tools, and What 0% Growth Does to a Team",
+      "url": "https://www.saastr.com/jasons-takes-on-this-weeks-20vc-catching-up-by-q3-is-too-late-agents-already-picked-their-tools-and-what-0-growth-does-to-a-team/",
+      "host": "saastr.com",
+      "date": "2026-12-20T17:00:54.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "dd472c54",
       "sourceId": "petition",
       "title": "🔥Turning Purple🔥",
@@ -1323,6 +1999,15 @@
       "host": "petition11.com",
       "date": "2026-12-20T16:15:36.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "86c72a6b",
+      "sourceId": "saastr",
+      "title": "Your Biggest 2027 Competitor May Be Your Customer’s Own Agent",
+      "url": "https://www.saastr.com/your-biggest-2027-competitor-may-be-your-customers-own-agent/",
+      "host": "saastr.com",
+      "date": "2026-12-20T15:00:10.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "231d22b8",
@@ -1532,6 +2217,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "19b79573",
+      "sourceId": "investing-101",
+      "title": "2026 in Books",
+      "url": "https://investing101.substack.com/p/2026-in-books",
+      "host": "investing101.substack.com",
+      "date": "2026-12-19T20:12:26.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "4e233734",
       "sourceId": "capital-wars",
       "title": "Could Bonds Surge and 10-Year US Treasuries Re-Test 3¾%?",
@@ -1548,6 +2242,24 @@
       "host": "netinterest.co",
       "date": "2026-12-19T17:19:05.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "0aa24882",
+      "sourceId": "saastr",
+      "title": "Google Cloud’s CRO on Running a 16,000-Person Sales Org With Flat Headcount for 3 Years: Quarterly Planning, Pass/Fail Technical Training, and Reps Who Must Use What They Sell",
+      "url": "https://www.saastr.com/google-clouds-cro-on-running-a-16000-person-sales-org-with-flat-headcount-for-3-years-quarterly-planning-pass-fail-technical-training-and-reps-who-must-use-what-they-sell/",
+      "host": "saastr.com",
+      "date": "2026-12-19T15:00:19.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "47f0334c",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #529",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-529",
+      "host": "whatshot.vc",
+      "date": "2026-12-19T13:48:35.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "4b6e0a20",
@@ -1577,6 +2289,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "45863448",
+      "sourceId": "battery-ventures",
+      "title": "The CRO Guide to 2027 GTM Planning",
+      "url": "https://www.battery.com/blog/the-cro-guide-to-2027-gtm-planning/",
+      "host": "battery.com",
+      "date": "2026-12-18T22:51:38.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "5eff3eca",
       "sourceId": "a-wealth-of-common-sense",
       "title": "Is Sports Gambling Ruining the Financial Lives of the Younger Generation?",
@@ -1595,6 +2316,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "ee151de5",
+      "sourceId": "stepstone-insights",
+      "title": "The 360° view | private equity co-investments",
+      "url": "https://www.stepstonegroup.com/news-insights/the-360-view-private-equity-co-investments/",
+      "host": "stepstonegroup.com",
+      "date": "2026-12-18T18:15:41.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "11b30f2f",
       "sourceId": "stratechery",
       "title": "2026.51: Widgets and Workbenches",
@@ -1611,6 +2341,24 @@
       "host": "alphaarchitect.com",
       "date": "2026-12-18T16:01:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "4c9b4cc9",
+      "sourceId": "a16z-news",
+      "title": "Charts of the Break: Fresh Data On Paid Consumer AI",
+      "url": "https://www.a16z.news/p/charts-of-the-break-peering-into",
+      "host": "a16z.news",
+      "date": "2026-12-18T15:20:27.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "f07879fd",
+      "sourceId": "saastr",
+      "title": "Our AI VP of Revenue “10K” Graded 500 B2B Apps. He’d Only Buy 43 Outright.",
+      "url": "https://www.saastr.com/i-graded-500-apps-id-buy-just-43-outright/",
+      "host": "saastr.com",
+      "date": "2026-12-18T15:00:45.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "393f97b9",
@@ -1847,6 +2595,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "70a0c0ca",
+      "sourceId": "saastr",
+      "title": "20VC x SaaStr: Meta Locks Out Instinct, OpenAI Misses by 42%, and Why I Won’t Invest in Human-Centric Software in 2027",
+      "url": "https://www.saastr.com/20vc-x-saastr-meta-locks-out-instinct-openai-misses-by-42-and-why-i-wont-invest-in-human-centric-software-in-2027/",
+      "host": "saastr.com",
+      "date": "2026-12-17T16:44:19.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "d5206749",
       "sourceId": "semianalysis",
       "title": "Ingot We Trust: Musk’s Moves Towards U.S. Solar Supremacy",
@@ -1865,6 +2622,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "2bb0958b",
+      "sourceId": "a16z-news",
+      "title": "Stripe & the APIs of the Future",
+      "url": "https://www.a16z.news/p/stripe-and-the-apis-of-the-future",
+      "host": "a16z.news",
+      "date": "2026-12-17T15:02:24.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "5d2b79ca",
       "sourceId": "employ-america",
       "title": "Fission Possible Part II: The Project Finance Blueprint for US Nuclear",
@@ -1872,6 +2638,15 @@
       "host": "employamerica.org",
       "date": "2026-12-17T14:01:23.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "80038431",
+      "sourceId": "vista-equity",
+      "title": "From SaaS Recalibration to the Year of the Agent: Reflecting on 2026’s Biggest AI Storylines",
+      "url": "https://www.vistaequitypartners.com/insights/reflecting-on-2026-biggest-ai-storylines/",
+      "host": "vistaequitypartners.com",
+      "date": "2026-12-17T13:00:10.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "c5574404",
@@ -1917,6 +2692,15 @@
       "host": "newsletter.doomberg.com",
       "date": "2026-12-17T10:02:09.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "752424a5",
+      "sourceId": "bond-vigilantes",
+      "title": "Bank Bonds: Cracking the code on unpriced cyber risk",
+      "url": "https://bondvigilantes.com/blog/2026/12/bank-bonds-cracking-the-code-on-unpriced-cyber-risk/",
+      "host": "bondvigilantes.com",
+      "date": "2026-12-17T08:22:35.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "08d3bfdf",
@@ -1991,6 +2775,33 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "30294160",
+      "sourceId": "stepstone-insights",
+      "title": "StepStone Real Estate Fall 2026 House Views",
+      "url": "https://www.stepstonegroup.com/news-insights/stepstone-real-estate-fall-2026-house-views/",
+      "host": "stepstonegroup.com",
+      "date": "2026-12-16T22:52:32.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "ab5dce06",
+      "sourceId": "battery-ventures",
+      "title": "Our Investment in Goodfire",
+      "url": "https://www.battery.com/blog/our-investment-in-goodfire/",
+      "host": "battery.com",
+      "date": "2026-12-16T21:06:31.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "e4392976",
+      "sourceId": "stepstone-insights",
+      "title": "Implications for allocators: Private markets and the total portfolio approach",
+      "url": "https://www.stepstonegroup.com/news-insights/implications-for-allocators-private-markets-and-the-total-portfolio-approach/",
+      "host": "stepstonegroup.com",
+      "date": "2026-12-16T19:27:25.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "f1eee22f",
       "sourceId": "mostly-borrowed-ideas",
       "title": "Counting the Wrong Heads",
@@ -1998,6 +2809,24 @@
       "host": "mbi-deepdives.com",
       "date": "2026-12-16T17:33:31.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "1b51b9d8",
+      "sourceId": "y-combinator-blog",
+      "title": "Announcing YC Top Companies 2026",
+      "url": "https://www.ycombinator.com/blog/introducing-the-2026-yc-top-100-companies/",
+      "host": "ycombinator.com",
+      "date": "2026-12-16T17:29:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "c3974dc8",
+      "sourceId": "a16z-news",
+      "title": "Big Ideas 2027: Part 2",
+      "url": "https://www.a16z.news/p/big-ideas-2027-part-2",
+      "host": "a16z.news",
+      "date": "2026-12-16T17:02:04.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "8a38f278",
@@ -2016,6 +2845,15 @@
       "host": "federalreserve.gov",
       "date": "2026-12-16T15:20:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "c6975281",
+      "sourceId": "a16z-news",
+      "title": "Big Ideas 2027: Part 1",
+      "url": "https://www.a16z.news/p/big-ideas-2027-part-1",
+      "host": "a16z.news",
+      "date": "2026-12-16T15:01:27.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "6bd1474a",
@@ -2072,6 +2910,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "57631a3c",
+      "sourceId": "bond-vigilantes",
+      "title": "Recession in 2027: An alternative Christmas story",
+      "url": "https://bondvigilantes.com/blog/2026/12/recession-in-2027-an-alternative-christmas-story/",
+      "host": "bondvigilantes.com",
+      "date": "2026-12-16T09:43:41.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "a859b643",
       "sourceId": "oecd-ecoscope",
       "title": "Lowering minimum capital requirements can boost business creation",
@@ -2088,6 +2935,15 @@
       "host": "bis.org",
       "date": "2026-12-16T00:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "8aca67c0",
+      "sourceId": "sequoia-stories",
+      "title": "Building at Cyera Speed",
+      "url": "https://www.sequoiacap.com/article/building-at-cyera-speed",
+      "host": "sequoiacap.com",
+      "date": "2026-12-16T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "a4840004",
@@ -2142,6 +2998,15 @@
       "host": "awealthofcommonsense.com",
       "date": "2026-12-15T21:40:23.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "44d9d029",
+      "sourceId": "a16z-news",
+      "title": "Investing in Manifest",
+      "url": "https://www.a16z.news/p/investing-in-manifest",
+      "host": "a16z.news",
+      "date": "2026-12-15T17:50:28.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "402b6aa5",
@@ -2241,6 +3106,15 @@
       "host": "bankofengland.co.uk",
       "date": "2026-12-15T10:30:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "ba16367b",
+      "sourceId": "bond-vigilantes",
+      "title": "The yield you see and the risk you don’t",
+      "url": "https://bondvigilantes.com/blog/2026/12/the-yield-you-see-and-the-risk-you-dont/",
+      "host": "bondvigilantes.com",
+      "date": "2026-12-15T10:07:55.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "2bbebf8d",
@@ -2459,6 +3333,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "60213ce5",
+      "sourceId": "battery-ventures",
+      "title": "Everything Everywhere All at Once: AI’s Potential to Disrupt Knowledge Work and Create the Mother of All Tech Markets",
+      "url": "https://www.battery.com/blog/state-of-ai-2026/",
+      "host": "battery.com",
+      "date": "2026-12-14T15:58:23.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "fa938ed6",
+      "sourceId": "insight-partners",
+      "title": "Eight trends we’re seeing for 2027: Insight’s Investor predictions",
+      "url": "https://www.insightpartners.com/ideas/predictions-2027/",
+      "host": "insightpartners.com",
+      "date": "2026-12-14T14:01:45.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "c18a2e00",
       "sourceId": "exponential-view",
       "title": "📈 Monday data: How is AI changing who gets a first interview?",
@@ -2585,6 +3477,15 @@
       "firstSeen": "2026-12-20T14:25:11.867Z"
     },
     {
+      "id": "84086713",
+      "sourceId": "investing-101",
+      "title": "Everything Is Fiction",
+      "url": "https://investing101.substack.com/p/everything-is-fiction",
+      "host": "investing101.substack.com",
+      "date": "2026-12-12T17:30:22.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "d784a6e0",
       "sourceId": "net-interest",
       "title": "Nvidia’s Unwind",
@@ -2592,6 +3493,15 @@
       "host": "netinterest.co",
       "date": "2026-12-12T17:16:04.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "48f034df",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #528",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-528",
+      "host": "whatshot.vc",
+      "date": "2026-12-12T13:38:45.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "0b081f5d",
@@ -2727,6 +3637,15 @@
       "host": "mbi-deepdives.com",
       "date": "2026-12-11T16:37:08.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "b4e90112",
+      "sourceId": "a16z-news",
+      "title": "Charts of the Week: Agents Pay In Cache",
+      "url": "https://www.a16z.news/p/charts-of-the-week-agents-take-cache",
+      "host": "a16z.news",
+      "date": "2026-12-11T15:08:04.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "67646002",
@@ -2909,6 +3828,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "cf2e7a24",
+      "sourceId": "a16z-news",
+      "title": "Uncovering Hidden Giants in the Industrial Stack",
+      "url": "https://www.a16z.news/p/uncovering-hidden-giants-in-the-industrial",
+      "host": "a16z.news",
+      "date": "2026-12-10T15:33:06.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "45ad1b02",
       "sourceId": "the-generalist",
       "title": "The Next Generational Companies",
@@ -2918,6 +3846,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "ae4f5ac9",
+      "sourceId": "a16z-news",
+      "title": "Daisy Wolf",
+      "url": "https://www.a16z.news/p/daisy-wolf",
+      "host": "a16z.news",
+      "date": "2026-12-10T15:02:11.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "23d3ad74",
       "sourceId": "boe-publications",
       "title": "Bank of England Weekly Report 9 December 2026",
@@ -2925,6 +3862,15 @@
       "host": "bankofengland.co.uk",
       "date": "2026-12-10T15:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "bc321f04",
+      "sourceId": "a16z-news",
+      "title": "Investing in Tacit Labs",
+      "url": "https://www.a16z.news/p/investing-in-tacit-labs",
+      "host": "a16z.news",
+      "date": "2026-12-10T14:02:35.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "b27a6b73",
@@ -2961,6 +3907,15 @@
       "host": "stratechery.com",
       "date": "2026-12-10T11:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "8f55b70d",
+      "sourceId": "bond-vigilantes",
+      "title": "Chipping Away at Dollar Dominance",
+      "url": "https://bondvigilantes.com/blog/2026/12/chipping-away-at-dollar-dominance/",
+      "host": "bondvigilantes.com",
+      "date": "2026-12-10T09:11:34.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "a49ad3fe",
@@ -3116,6 +4071,33 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "247c07ea",
+      "sourceId": "a16z-news",
+      "title": "A Historic Victory for American Reindustrialization",
+      "url": "https://www.a16z.news/p/a-historic-victory-for-american-reindustrializat",
+      "host": "a16z.news",
+      "date": "2026-12-09T21:46:42.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "d4983af6",
+      "sourceId": "tidemark",
+      "title": "How to Sell the Work: The Go-to-Market Playbook from Collective Live 2026",
+      "url": "https://tidemarkcap.com/post/ai-go-to-market-collective-live-2026/",
+      "host": "tidemarkcap.com",
+      "date": "2026-12-09T20:32:44.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "8ed2f9f2",
+      "sourceId": "a16z-news",
+      "title": "Investing in World Mechanics",
+      "url": "https://www.a16z.news/p/investing-in-world-mechanics",
+      "host": "a16z.news",
+      "date": "2026-12-09T18:15:39.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "118b0970",
       "sourceId": "exponential-view",
       "title": "🔮 What would it take for orbital data centers to compete with Earth?",
@@ -3123,6 +4105,15 @@
       "host": "exponentialview.co",
       "date": "2026-12-09T18:14:51.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "27440e74",
+      "sourceId": "a16z-news",
+      "title": "Whose Revenue Is It? Tokens, Credits and Revenue Recognition in the Age of AI",
+      "url": "https://www.a16z.news/p/whose-revenue-is-it-tokens-credits",
+      "host": "a16z.news",
+      "date": "2026-12-09T17:35:51.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "f09100ef",
@@ -3141,6 +4132,33 @@
       "host": "alphaarchitect.com",
       "date": "2026-12-09T16:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "7cd1885e",
+      "sourceId": "index-ventures",
+      "title": "Investing in Valkai: Agent Systems for Life Sciences",
+      "url": "https://www.indexventures.com/perspectives/investing-in-valkai-agent-systems-for-life-sciences/",
+      "host": "indexventures.com",
+      "date": "2026-12-09T15:21:38.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "adf63686",
+      "sourceId": "a16z-news",
+      "title": "Investing in Valkai",
+      "url": "https://www.a16z.news/p/investing-in-valkai",
+      "host": "a16z.news",
+      "date": "2026-12-09T15:02:30.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "0fde8945",
+      "sourceId": "a16z-news",
+      "title": "Investing in Kaon",
+      "url": "https://www.a16z.news/p/investing-in-kaon",
+      "host": "a16z.news",
+      "date": "2026-12-09T15:02:29.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "9157a4ff",
@@ -3233,6 +4251,33 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "cf948e4d",
+      "sourceId": "index-ventures",
+      "title": "Perfect: Inventing Intelligent Media",
+      "url": "https://www.indexventures.com/perspectives/perfect-inventing-intelligent-media/",
+      "host": "indexventures.com",
+      "date": "2026-12-08T19:02:30.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "e3eccbf4",
+      "sourceId": "a16z-news",
+      "title": "The a16z Growth Engineer Fellowship is back",
+      "url": "https://www.a16z.news/p/the-a16z-growth-engineer-fellowship",
+      "host": "a16z.news",
+      "date": "2026-12-08T17:30:58.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "653459bc",
+      "sourceId": "kleiner-perkins",
+      "title": "LiteLLM: The World’s Most Popular AI Gateway",
+      "url": "https://www.kleinerperkins.com/perspectives/litellm-the-worlds-most-popular-ai-gateway-2/",
+      "host": "kleinerperkins.com",
+      "date": "2026-12-08T17:30:55.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "5c4b7c77",
       "sourceId": "employ-america",
       "title": "US Activity Update 12/8/2026",
@@ -3242,6 +4287,42 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "9596f6c3",
+      "sourceId": "a16z-news",
+      "title": "The Venture Barbell is a Founder Preference",
+      "url": "https://www.a16z.news/p/the-venture-barbell-is-a-founder",
+      "host": "a16z.news",
+      "date": "2026-12-08T17:20:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "ee0fbd17",
+      "sourceId": "a16z-news",
+      "title": "Investing in Formal",
+      "url": "https://www.a16z.news/p/investing-in-formal",
+      "host": "a16z.news",
+      "date": "2026-12-08T16:55:02.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "422546bb",
+      "sourceId": "y-combinator-blog",
+      "title": "2027 YC Application and Demo Day Dates",
+      "url": "https://www.ycombinator.com/blog/2027-app-and-demoday-dates/",
+      "host": "ycombinator.com",
+      "date": "2026-12-08T16:36:36.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "35f872f1",
+      "sourceId": "kleiner-perkins",
+      "title": "LiteLLM: The World’s Most Popular AI Gateway",
+      "url": "https://www.kleinerperkins.com/perspectives/litellm-the-worlds-most-popular-ai-gateway/",
+      "host": "kleinerperkins.com",
+      "date": "2026-12-08T16:30:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "39ba2602",
       "sourceId": "mostly-borrowed-ideas",
       "title": "Veeva 3Q'26: The Unglamorous Choke Point",
@@ -3249,6 +4330,15 @@
       "host": "mbi-deepdives.com",
       "date": "2026-12-08T15:58:03.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "6c81f7d6",
+      "sourceId": "stepstone-insights",
+      "title": "The top 5 questions clients ask before investing in private markets",
+      "url": "https://www.stepstonegroup.com/news-insights/the-top-5-questions-clients-ask-before-investing-in-private-markets/",
+      "host": "stepstonegroup.com",
+      "date": "2026-12-08T14:36:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "f1c02d55",
@@ -3267,6 +4357,24 @@
       "host": "generalist.com",
       "date": "2026-12-08T13:03:03.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "6e3711ab",
+      "sourceId": "stepstone-insights",
+      "title": "Benelux private equity: A home advantage",
+      "url": "https://www.stepstonegroup.com/news-insights/benelux-private-equity-a-home-advantage/",
+      "host": "stepstonegroup.com",
+      "date": "2026-12-08T13:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "aa2d053d",
+      "sourceId": "stepstone-insights",
+      "title": "Micro venture capital: Finding alpha in a new VC paradigm",
+      "url": "https://www.stepstonegroup.com/news-insights/micro-venture-capital-finding-alpha-in-a-new-vc-paradigm/",
+      "host": "stepstonegroup.com",
+      "date": "2026-12-08T13:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "8423650a",
@@ -3332,6 +4440,24 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "633f822d",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Towards a reconstitution of Islamic economics in meeting the challenges of global economics and finance",
+      "url": "https://www.bis.org/speeches/20261208-towards-reconstitution-islamic-economics-meeting-challenges-global-economics-and-finance",
+      "host": "bis.org",
+      "date": "2026-12-08T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "82aaf95a",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Climate and the cost of inaction",
+      "url": "https://www.bis.org/speeches/20261208-climate-and-cost-inaction",
+      "host": "bis.org",
+      "date": "2026-12-08T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "b07ce434",
       "sourceId": "cepr-voxeu",
       "title": "The asymmetric and prolonged cost of uncertainty on investment and employment: Evidence from Greece",
@@ -3350,6 +4476,24 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "7ff100e6",
+      "sourceId": "kleiner-perkins",
+      "title": "EP 7 | The New Rules of Building Hardware in the Age of Physical AI | Insights from Rivian’s Leaders",
+      "url": "https://www.kleinerperkins.com/perspectives/ep-7-the-new-rules-of-building-hardware-in-the-age-of-physical-ai-insights-from-rivians-leaders/",
+      "host": "kleinerperkins.com",
+      "date": "2026-12-07T19:34:09.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "35503b3b",
+      "sourceId": "kleiner-perkins",
+      "title": "EP 6 | Inside Anthropic’s 200-Person Platform Team | Katelyn Lesse and Angela Jiang",
+      "url": "https://www.kleinerperkins.com/perspectives/ep-6-inside-anthropics-200-person-platform-team-katelyn-lesse-and-angela-jiang/",
+      "host": "kleinerperkins.com",
+      "date": "2026-12-07T19:20:41.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "54e3e84e",
       "sourceId": "exponential-view",
       "title": "📈 Monday data: AI revenue hits $372 billion",
@@ -3359,6 +4503,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "9c9cc19d",
+      "sourceId": "a16z-news",
+      "title": "The Innovator’s DiLLMa",
+      "url": "https://www.a16z.news/p/the-innovators-dillma",
+      "host": "a16z.news",
+      "date": "2026-12-07T15:02:19.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "353ca7e8",
       "sourceId": "mostly-borrowed-ideas",
       "title": "Muse Charm and Meta’s Model Gap",
@@ -3366,6 +4519,15 @@
       "host": "mbi-deepdives.com",
       "date": "2026-12-07T14:23:51.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "aae01287",
+      "sourceId": "stepstone-insights",
+      "title": "Private equity secondaries: AI & technology capabilities",
+      "url": "https://www.stepstonegroup.com/news-insights/private-equity-secondaries-ai-technology-capabilities/",
+      "host": "stepstonegroup.com",
+      "date": "2026-12-07T13:24:55.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "7bbb7845",
@@ -3449,6 +4611,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "18ebdb19",
+      "sourceId": "index-ventures",
+      "title": "A Portrait of the Artist: Joon Sung Park and the Making of Simile",
+      "url": "https://www.indexventures.com/perspectives/a-portrait-of-the-artist-joon-sung-park-and-the-making-of-simile/",
+      "host": "indexventures.com",
+      "date": "2026-12-07T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "e0831198",
       "sourceId": "cepr-voxeu",
       "title": "When rates rise, debt structure matters: The floating rate channel in the euro area",
@@ -3465,6 +4636,15 @@
       "host": "petition11.com",
       "date": "2026-12-06T16:15:39.000Z",
       "firstSeen": "2026-12-20T14:25:11.867Z"
+    },
+    {
+      "id": "e7e06b0f",
+      "sourceId": "stepstone-insights",
+      "title": "What are my private markets investments worth, and what is their cost?",
+      "url": "https://www.stepstonegroup.com/news-insights/what-are-my-private-markets-investments-worth-and-what-is-their-cost/",
+      "host": "stepstonegroup.com",
+      "date": "2026-12-06T14:09:45.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "2873f0a0",
@@ -3492,6 +4672,24 @@
       "host": "asiancenturystocks.com",
       "date": "2026-12-06T02:51:03.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "8e33833d",
+      "sourceId": "investing-101",
+      "title": "Why VCs Love Warren Buffett",
+      "url": "https://investing101.substack.com/p/why-vcs-love-warren-buffett",
+      "host": "investing101.substack.com",
+      "date": "2026-12-05T20:55:42.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "4df03cbe",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #527",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-527",
+      "host": "whatshot.vc",
+      "date": "2026-12-05T14:23:49.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "23c78d8f",
@@ -3602,6 +4800,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "e9e64e58",
+      "sourceId": "a16z-news",
+      "title": "Charts of the Week: Situation Monitoring Is So Back",
+      "url": "https://www.a16z.news/p/charts-of-the-week-situation-monitoring",
+      "host": "a16z.news",
+      "date": "2026-12-04T15:02:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "e7e34561",
       "sourceId": "oecd-ecoscope",
       "title": "América Latina: preservar la estabilidad y elevar el crecimiento",
@@ -3663,6 +4870,15 @@
       "host": "construction-physics.com",
       "date": "2026-12-04T13:02:09.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "295f3e62",
+      "sourceId": "index-ventures",
+      "title": "Meet the Slush 20 Under 20: The Next Generation of Builders",
+      "url": "https://www.indexventures.com/perspectives/meet-the-slush-20-under-20-the-next-generation-of-builders/",
+      "host": "indexventures.com",
+      "date": "2026-12-04T12:12:30.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "ad85566d",
@@ -3773,6 +4989,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "d6292c3e",
+      "sourceId": "tidemark",
+      "title": "Trust Is the Product: The Engineering, Product & Design Playbook from Collective Live 2026",
+      "url": "https://tidemarkcap.com/post/trust-in-ai-products-collective-live-2026/",
+      "host": "tidemarkcap.com",
+      "date": "2026-12-03T21:12:44.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "e4f47f6c",
+      "sourceId": "a16z-news",
+      "title": "Infinite Hands: Healthcare’s Robotics Moment",
+      "url": "https://www.a16z.news/p/infinite-hands-healthcares-robotics",
+      "host": "a16z.news",
+      "date": "2026-12-03T18:30:55.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "a9f9393d",
       "sourceId": "the-generalist",
       "title": "Massively Surveilling Ourselves",
@@ -3789,6 +5023,15 @@
       "host": "bankofengland.co.uk",
       "date": "2026-12-03T15:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "f9fd029e",
+      "sourceId": "venture-unlocked",
+      "title": "The McDonaldization of Venture Capital",
+      "url": "https://ventureunlocked.substack.com/p/the-mcdonaldization-of-venture-capital",
+      "host": "ventureunlocked.substack.com",
+      "date": "2026-12-03T12:31:19.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "cc9a8a20",
@@ -3852,6 +5095,15 @@
       "host": "commoditycontext.com",
       "date": "2026-12-02T13:56:39.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "cd0f6e0d",
+      "sourceId": "index-ventures",
+      "title": "Building the Infrastructure for the Agentic Web: Our Investment in Ora",
+      "url": "https://www.indexventures.com/perspectives/building-the-infrastructure-for-the-agentic-web-our-investment-in-ora/",
+      "host": "indexventures.com",
+      "date": "2026-12-02T13:03:49.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "8e809e8c",
@@ -4007,6 +5259,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "36cad879",
+      "sourceId": "vista-equity",
+      "title": "The Next Chapter for AI and Software: Q3 Earnings, IPOs and ROI",
+      "url": "https://www.vistaequitypartners.com/insights/ai-software-q3-earnings-ipos-roi/",
+      "host": "vistaequitypartners.com",
+      "date": "2026-11-30T20:53:30.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "c92c3d96",
       "sourceId": "commodity-context",
       "title": "OPEC Takes An Indefinite Breather",
@@ -4041,6 +5302,15 @@
       "host": "newsletter.semianalysis.com",
       "date": "2026-11-30T13:22:31.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "2a834e42",
+      "sourceId": "bond-vigilantes",
+      "title": "EM currency weakness puts foreign currency debt back in focus",
+      "url": "https://bondvigilantes.com/blog/2026/11/em-currency-weakness-puts-foreign-currency-debt-back-in-focus/",
+      "host": "bondvigilantes.com",
+      "date": "2026-11-30T12:03:12.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "53437aff",
@@ -4133,6 +5403,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "ffeecf54",
+      "sourceId": "hunter-walk",
+      "title": "Mo Money, Mo Problems. Why For Early Startups, Code, Culture and Customers are More Important Than Capital",
+      "url": "https://hunterwalk.com/2026/11/28/mo-money-mo-problems-why-for-early-startups-code-culture-and-customers-are-more-important-than-capital/",
+      "host": "hunterwalk.com",
+      "date": "2026-11-28T18:42:42.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "6071618b",
       "sourceId": "construction-physics",
       "title": "Reading List 11/28/2026",
@@ -4140,6 +5419,24 @@
       "host": "construction-physics.com",
       "date": "2026-11-28T18:16:29.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "e9dc2645",
+      "sourceId": "investing-101",
+      "title": "Putting America on Trial",
+      "url": "https://investing101.substack.com/p/putting-america-on-trial",
+      "host": "investing101.substack.com",
+      "date": "2026-11-28T15:06:31.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "4ef03e51",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #526",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-526",
+      "host": "whatshot.vc",
+      "date": "2026-11-28T14:00:19.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "c1de8ac9",
@@ -4376,6 +5673,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "e1b2f4a0",
+      "sourceId": "y-combinator-blog",
+      "title": "How Steven Basart forced his way into Beacon Health and became its first engineer",
+      "url": "https://www.ycombinator.com/blog/how-steven-basart-forced-his-way-into-beacon-health-and-became-its-first-engineer/",
+      "host": "ycombinator.com",
+      "date": "2026-11-25T06:21:58.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "b49540a8",
+      "sourceId": "y-combinator-blog",
+      "title": "How Daniel Zeltser cold-emailed his way to employee #2 at Beacon Health",
+      "url": "https://www.ycombinator.com/blog/how-daniel-zeltser-cold-emailed-his-way-to-employee-2-at-beacon-health/",
+      "host": "ycombinator.com",
+      "date": "2026-11-25T06:20:57.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "03e45aa1",
       "sourceId": "employ-america",
       "title": "Fedviews and Fedspeak Monitor 11/24/26",
@@ -4401,6 +5716,15 @@
       "host": "federalreserve.gov",
       "date": "2026-11-24T21:31:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "5691bf38",
+      "sourceId": "tidemark",
+      "title": "Inside the Fight for the System of Action: How 5 Leaders Are Playing to Win",
+      "url": "https://tidemarkcap.com/post/inside-the-fight-for-the-system-of-action-how-5-leaders-are-playing-to-win/",
+      "host": "tidemarkcap.com",
+      "date": "2026-11-24T19:44:18.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "a5b2cf15",
@@ -4529,6 +5853,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "869c0435",
+      "sourceId": "bond-vigilantes",
+      "title": "Fixed Maturity, Plenty to think about",
+      "url": "https://bondvigilantes.com/blog/2026/11/fixed-maturity-plenty-to-think-about/",
+      "host": "bondvigilantes.com",
+      "date": "2026-11-23T13:23:03.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "e013781e",
       "sourceId": "capital-wars",
       "title": "Understanding The Market Sell-Off",
@@ -4590,6 +5923,24 @@
       "host": "asiancenturystocks.com",
       "date": "2026-11-22T04:01:50.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "8c24f065",
+      "sourceId": "investing-101",
+      "title": "Paper Dragon Anxiety",
+      "url": "https://investing101.substack.com/p/paper-dragon-anxiety",
+      "host": "investing101.substack.com",
+      "date": "2026-11-21T15:08:02.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "4bf03998",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #525",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-525",
+      "host": "whatshot.vc",
+      "date": "2026-11-21T13:40:47.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "d0c5138d",
@@ -4664,6 +6015,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "fe2405da",
+      "sourceId": "investing-101",
+      "title": "What Software Hasn't Eaten Yet",
+      "url": "https://investing101.substack.com/p/what-software-hasnt-eaten-yet",
+      "host": "investing101.substack.com",
+      "date": "2026-11-20T15:04:01.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "0a0bac12",
       "sourceId": "clouded-judgement",
       "title": "Clouded Judgement 11.19.26 - Security Armageddon",
@@ -4700,6 +6060,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "64e283ad",
+      "sourceId": "usv-writing",
+      "title": "Manufacture vs. Construct",
+      "url": "https://www.usv.com/writing/manufacture-vs-construct",
+      "host": "usv.com",
+      "date": "2026-11-20T05:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "c57acd1a",
       "sourceId": "damodaran",
       "title": "The Cost of Human Frailty: Nvidia's Jensen Huang Test!",
@@ -4707,6 +6076,24 @@
       "host": "aswathdamodaran.blogspot.com",
       "date": "2026-11-19T21:21:08.007Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "41ac4543",
+      "sourceId": "battery-ventures",
+      "title": "Reliability Won Expands Its Asset-Reliability Platform With IVC Technologies",
+      "url": "https://www.battery.com/blog/reliability-won-expands-its-asset-reliability-platform-with-ivc-technologies/",
+      "host": "battery.com",
+      "date": "2026-11-19T18:10:37.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "70656431",
+      "sourceId": "index-ventures",
+      "title": "Celebrating Anthropic's IPO",
+      "url": "https://www.indexventures.com/perspectives/celebrating-anthropics-ipo/",
+      "host": "indexventures.com",
+      "date": "2026-11-19T17:32:03.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "a6349cce",
@@ -4754,6 +6141,15 @@
       "firstSeen": "2026-12-20T14:25:11.867Z"
     },
     {
+      "id": "53d767ad",
+      "sourceId": "bond-vigilantes",
+      "title": "Not All Carry Is Created Equal",
+      "url": "https://bondvigilantes.com/blog/2026/11/not-all-carry-is-created-equal/",
+      "host": "bondvigilantes.com",
+      "date": "2026-11-19T12:04:25.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "0fed7aa6",
       "sourceId": "doomberg",
       "title": "The Internet of Gas",
@@ -4799,6 +6195,24 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "1f087809",
+      "sourceId": "kleiner-perkins",
+      "title": "Applied Compute’s Next Chapter with Palo Alto Networks",
+      "url": "https://www.kleinerperkins.com/perspectives/applied-computes-next-chapter-with-palo-alto-networks/",
+      "host": "kleinerperkins.com",
+      "date": "2026-11-18T21:21:46.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "5d02ae23",
+      "sourceId": "bond-vigilantes",
+      "title": "Front-end relief, long-end grief",
+      "url": "https://bondvigilantes.com/blog/2026/11/front-end-relief-long-end-grief/",
+      "host": "bondvigilantes.com",
+      "date": "2026-11-18T10:14:14.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "3b76f1b6",
       "sourceId": "in-the-pipeline",
       "title": "Vintage Mistakes",
@@ -4815,6 +6229,24 @@
       "host": "asiancenturystocks.com",
       "date": "2026-11-18T00:01:22.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "76d82710",
+      "sourceId": "tidemark",
+      "title": "The State of Vertical AI, from the People Building It",
+      "url": "https://tidemarkcap.com/post/the-state-of-vertical-ai-from-collective-live-2026/",
+      "host": "tidemarkcap.com",
+      "date": "2026-11-17T19:47:38.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "7fac2292",
+      "sourceId": "kleiner-perkins",
+      "title": "Isomorphic Labs: Engineering Biology with AI",
+      "url": "https://www.kleinerperkins.com/perspectives/isomorphic-labs-engineering-biology-with-ai/",
+      "host": "kleinerperkins.com",
+      "date": "2026-11-17T18:24:20.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "6a32baa0",
@@ -4887,6 +6319,15 @@
       "host": "exponentialview.co",
       "date": "2026-11-16T16:36:16.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "f813942f",
+      "sourceId": "hunter-walk",
+      "title": "“Technical founders are often obsessed with showcasing capabilities, which is exactly what you want. But even the best technology won’t achieve widespread adoption if its value isn’t legible to both technologists and buyers.”Five Questions with Growth Expert Dakota McKenzie.",
+      "url": "https://hunterwalk.com/2026/11/16/technical-founders-are-often-obsessed-with-showcasing-capabilities-which-is-exactly-what-you-want-but-even-the-best-technology-wont-achieve-widespread-adoption-if-its-value-isnt-legible-to-bot/",
+      "host": "hunterwalk.com",
+      "date": "2026-11-16T14:01:44.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "4463d736",
@@ -5060,6 +6501,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "526096e3",
+      "sourceId": "investing-101",
+      "title": "Nothing Gambled, Nothing Gained",
+      "url": "https://investing101.substack.com/p/nothing-gambled-nothing-gained",
+      "host": "investing101.substack.com",
+      "date": "2026-11-14T15:06:28.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "4cf03b2b",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #524",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-524",
+      "host": "whatshot.vc",
+      "date": "2026-11-14T13:06:38.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "6223532b",
       "sourceId": "capital-wars",
       "title": "Gold Is In A Bear Market, But It Could Still Triple",
@@ -5195,6 +6654,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "dc6466ae",
+      "sourceId": "usv-writing",
+      "title": "The Antifragile Internet",
+      "url": "https://www.usv.com/writing/the-antifragile-internet",
+      "host": "usv.com",
+      "date": "2026-11-12T15:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "5f24233e",
       "sourceId": "bank-underground",
       "title": "House prices after the pandemic: what persisted and what changed",
@@ -5285,6 +6753,24 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "f6b3c64a",
+      "sourceId": "vista-equity",
+      "title": "What Software Leaders Learned at Vista’s 2026 CXO Summit",
+      "url": "https://www.vistaequitypartners.com/insights/what-software-leaders-learned-vista-2026-cxo-summit/",
+      "host": "vistaequitypartners.com",
+      "date": "2026-11-11T16:43:25.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "c53a4e92",
+      "sourceId": "investing-101",
+      "title": "009: Marks, Not Markets",
+      "url": "https://investing101.substack.com/p/009-marks-not-markets",
+      "host": "investing101.substack.com",
+      "date": "2026-11-11T15:12:31.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "ec46944a",
       "sourceId": "not-boring",
       "title": "Of Miracles and Moats",
@@ -5366,6 +6852,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "1f81dc4f",
+      "sourceId": "index-ventures",
+      "title": "Alta: Fixing the Pipes Behind Global Payments",
+      "url": "https://www.indexventures.com/perspectives/alta-fixing-the-pipes-behind-global-payments/",
+      "host": "indexventures.com",
+      "date": "2026-11-10T13:59:33.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "5ad34434",
       "sourceId": "petition",
       "title": "💥Tead-ering💥",
@@ -5382,6 +6877,15 @@
       "host": "bankofengland.co.uk",
       "date": "2026-11-10T12:00:00.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "cf7b0da6",
+      "sourceId": "bond-vigilantes",
+      "title": "Le choix français",
+      "url": "https://bondvigilantes.com/blog/2026/11/le-choix-francais/",
+      "host": "bondvigilantes.com",
+      "date": "2026-11-10T08:07:29.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "3e35fb93",
@@ -5427,6 +6931,15 @@
       "host": "bis.org",
       "date": "2026-11-10T00:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "6fbb02e6",
+      "sourceId": "vista-equity",
+      "title": "Takeaways From the Anthropic S-1: What It Means for Enterprise AI and Software",
+      "url": "https://www.vistaequitypartners.com/insights/anthropic-ipo-takeaways-impact-on-software/",
+      "host": "vistaequitypartners.com",
+      "date": "2026-11-09T18:42:57.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "3c14dbf5",
@@ -5528,6 +7041,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "00583437",
+      "sourceId": "investing-101",
+      "title": "A Tale of Two (Weird) Cities",
+      "url": "https://investing101.substack.com/p/a-tale-of-two-weird-cities",
+      "host": "investing101.substack.com",
+      "date": "2026-11-07T15:15:35.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "51f0430a",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #523",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-523",
+      "host": "whatshot.vc",
+      "date": "2026-11-07T13:26:11.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "e182739a",
       "sourceId": "construction-physics",
       "title": "Reading List 11/7/2026",
@@ -5544,6 +7075,15 @@
       "host": "newsletter.doomberg.com",
       "date": "2026-11-07T10:02:27.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "c9686f8a",
+      "sourceId": "hunter-walk",
+      "title": "Focus on Finding Role Models, Not Mentors",
+      "url": "https://hunterwalk.com/2026/11/06/focus-on-finding-role-models-not-mentors/",
+      "host": "hunterwalk.com",
+      "date": "2026-11-06T22:26:24.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "1777cccb",
@@ -5652,6 +7192,15 @@
       "host": "libertystreeteconomics.newyorkfed.org",
       "date": "2026-11-05T12:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "31f7858d",
+      "sourceId": "investing-101",
+      "title": "008: The Hunger For Earnestness",
+      "url": "https://investing101.substack.com/p/the-hunger-for-earnestness",
+      "host": "investing101.substack.com",
+      "date": "2026-11-04T15:14:29.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "0b12857b",
@@ -5789,6 +7338,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "d809f03a",
+      "sourceId": "bond-vigilantes",
+      "title": "Mind the gap: Is high yield paid for the jump?",
+      "url": "https://bondvigilantes.com/blog/2026/11/mind-the-gap-is-high-yield-paid-for-the-jump/",
+      "host": "bondvigilantes.com",
+      "date": "2026-11-03T10:36:50.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "7d30ac4d",
       "sourceId": "ecb-blog",
       "title": "SEPA: Europe’s unsung hero",
@@ -5816,6 +7374,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "5dd0b8e9",
+      "sourceId": "sequoia-stories",
+      "title": "Cresta: From Stanford Research to AI at Work",
+      "url": "https://www.sequoiacap.com/article/cresta-from-stanford-research-to-ai-at-work",
+      "host": "sequoiacap.com",
+      "date": "2026-11-03T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "6cb3db79",
       "sourceId": "bis-working-papers",
       "title": "Prewar US business cycles under uncertainty: reconstructing quarterly GDP before 1947",
@@ -5825,6 +7392,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "05b07ed6",
+      "sourceId": "golub-capital",
+      "title": "PEI Private Credit’s Future of Private Credit: Expert Q&A with Matt Teichner",
+      "url": "https://golubcapital.com/news-insights/pei-private-credits-future-of-private-credit-expert-qa-with-matt-teichner/",
+      "host": "golubcapital.com",
+      "date": "2026-11-02T18:53:47.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "7e72843c",
       "sourceId": "fed-working-papers",
       "title": "FEDS Paper: Heterogeneity in Service Fee Sensitivity: Evidence from ATM Surcharges",
@@ -5832,6 +7408,15 @@
       "host": "federalreserve.gov",
       "date": "2026-11-02T15:10:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "6bedb6a2",
+      "sourceId": "insight-partners",
+      "title": "The Insight Partners guide to raising capital: What founders need to know at every stage",
+      "url": "https://www.insightpartners.com/ideas/raising-capital/",
+      "host": "insightpartners.com",
+      "date": "2026-11-02T14:08:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "59d66554",
@@ -5870,6 +7455,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "0b380e26",
+      "sourceId": "hunter-walk",
+      "title": "For Early Stage VCs, Non-consensus is Too Risky, Consensus is Too Boring, but Pre-consensus May Be Just Right.",
+      "url": "https://hunterwalk.com/2026/11/01/for-early-stage-vcs-non-consensus-is-too-risky-consensus-is-too-boring-but-pre-consensus-may-be-just-right/",
+      "host": "hunterwalk.com",
+      "date": "2026-11-02T00:07:16.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "d1d708aa",
+      "sourceId": "hunter-walk",
+      "title": "Will the US Government Become AI’s (SI?) Lender of Last Resort?",
+      "url": "https://hunterwalk.com/2026/11/01/will-the-us-government-become-ais-si-lender-of-last-resort/",
+      "host": "hunterwalk.com",
+      "date": "2026-11-01T22:53:53.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "1ccdb4d8",
       "sourceId": "semianalysis",
       "title": "The Datacenter Backlash Goes Bipartisan: Next Week's Midterms and the 2028 Buildout",
@@ -5897,6 +7500,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "ab828b91",
+      "sourceId": "investing-101",
+      "title": "The McDonaldization of Venture Capital",
+      "url": "https://investing101.substack.com/p/the-mcdonaldization-of-venture-capital",
+      "host": "investing101.substack.com",
+      "date": "2026-10-31T14:35:39.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "81a502e2",
       "sourceId": "concoda",
       "title": "Primer: The Cross-Currency Basis",
@@ -5915,6 +7527,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "52f0449d",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #522",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-522",
+      "host": "whatshot.vc",
+      "date": "2026-10-31T12:28:48.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "e65a0d5f",
       "sourceId": "doomberg",
       "title": "Gating Functions",
@@ -5931,6 +7552,78 @@
       "host": "commoditycontext.com",
       "date": "2026-10-30T20:23:44.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "23cc089a",
+      "sourceId": "y-combinator-blog",
+      "title": "How Harsh Vardhan Goenka became founding engineer #1 at Kalpa Labs",
+      "url": "https://www.ycombinator.com/blog/how-harsh-vardhan-goenka-became-founding-engineer-1-at-kalpa-labs/",
+      "host": "ycombinator.com",
+      "date": "2026-10-30T18:31:21.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "af28d54b",
+      "sourceId": "y-combinator-blog",
+      "title": "How Dylan Anderson became founding engineer at Adam",
+      "url": "https://www.ycombinator.com/blog/how-dylan-anderson-became-founding-engineer-at-adam/",
+      "host": "ycombinator.com",
+      "date": "2026-10-30T18:29:49.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "b2756b5e",
+      "sourceId": "y-combinator-blog",
+      "title": "How Andrew HunzekerHesed became Employee #1 at 10x Science",
+      "url": "https://www.ycombinator.com/blog/how-andrew-hunzekerhesed-became-employee-1-at-10x-science/",
+      "host": "ycombinator.com",
+      "date": "2026-10-30T18:27:50.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "26da2940",
+      "sourceId": "y-combinator-blog",
+      "title": "How Max Friedlander became founding operations at Petrarch",
+      "url": "https://www.ycombinator.com/blog/how-max-friedlander-became-founding-operations-at-petrarch/",
+      "host": "ycombinator.com",
+      "date": "2026-10-30T18:26:08.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "e5a3d06f",
+      "sourceId": "y-combinator-blog",
+      "title": "How David Mount became employee #2 (for the second time) at 10x Science",
+      "url": "https://www.ycombinator.com/blog/how-david-mount-became-employee-2-for-the-second-time-at-10x-science/",
+      "host": "ycombinator.com",
+      "date": "2026-10-30T18:23:22.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "927ba06d",
+      "sourceId": "y-combinator-blog",
+      "title": "How Yair Alon went from building Portrait Mode at Google to founding researcher at Poetiq",
+      "url": "https://www.ycombinator.com/blog/how-yair-alon-went-from-building-portrait-mode-at-google-to-founding-researcher-at-poetiq/",
+      "host": "ycombinator.com",
+      "date": "2026-10-30T18:21:48.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "688e0e70",
+      "sourceId": "y-combinator-blog",
+      "title": "How Varsha Parthasarathy became engineer #1 at Flex — solving a problem she'd experienced",
+      "url": "https://www.ycombinator.com/blog/how-varsha-parthasarathy-became-engineer-1-at-flex-four-months-postpartum-chasing-a-problem-shed-lived/",
+      "host": "ycombinator.com",
+      "date": "2026-10-30T18:17:26.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "025710aa",
+      "sourceId": "y-combinator-blog",
+      "title": "How Sherif Amer went from electronics engineer to employee #1 at Indemni",
+      "url": "https://www.ycombinator.com/blog/how-sherif-amer-went-from-electronics-engineer-to-employee-1-at-indemni/",
+      "host": "ycombinator.com",
+      "date": "2026-10-30T18:12:49.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "9bacf7fa",
@@ -6005,6 +7698,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "3dab631d",
+      "sourceId": "investing-101",
+      "title": "007: What Happens To The AI Trade When Everything Gets Cheaper?",
+      "url": "https://investing101.substack.com/p/what-happens-to-the-ai-trade-when",
+      "host": "investing101.substack.com",
+      "date": "2026-10-28T20:01:26.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "8ee7f6d0",
       "sourceId": "damodaran",
       "title": "The Anthropic Prospectus Arrives: My (but not the) IPO valuation!",
@@ -6021,6 +7723,33 @@
       "host": "commoditycontext.com",
       "date": "2026-10-28T17:16:40.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "737ce596",
+      "sourceId": "index-ventures",
+      "title": "Catching Up with Ben Spector, CEO and Co-Founder of Flapping Airplanes",
+      "url": "https://www.indexventures.com/perspectives/catching-up-with-ben-spector-ceo-and-co-founder-of-flapping-airplanes/",
+      "host": "indexventures.com",
+      "date": "2026-10-28T16:01:15.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "af6f3314",
+      "sourceId": "insight-partners",
+      "title": "Inside Snappt’s rapid rise as the leader in rental fraud prevention",
+      "url": "https://www.insightpartners.com/ideas/snappt-leadership-profile/",
+      "host": "insightpartners.com",
+      "date": "2026-10-28T13:35:20.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "58b20e55",
+      "sourceId": "y-combinator-blog",
+      "title": "How Alex Lee became the first engineer at Magic Patterns",
+      "url": "https://www.ycombinator.com/blog/how-alex-lee-became-the-first-engineer-at-magic-patterns/",
+      "host": "ycombinator.com",
+      "date": "2026-10-28T02:59:08.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "aff77994",
@@ -6041,6 +7770,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "2c384338",
+      "sourceId": "andrew-chen",
+      "title": "New founder archetypes in the AI era",
+      "url": "https://andrewchen.substack.com/p/new-founder-archetypes-in-the-ai-84e",
+      "host": "andrewchen.substack.com",
+      "date": "2026-10-27T18:58:40.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "10aa90c6",
+      "sourceId": "andrew-chen",
+      "title": "Can solo founders win in the AI era?",
+      "url": "https://andrewchen.substack.com/p/new-founder-archetypes-in-the-ai",
+      "host": "andrewchen.substack.com",
+      "date": "2026-10-27T16:59:56.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "2b1b855e",
       "sourceId": "petition",
       "title": "💥Should Nathan Fielder Buy Spirit’s Data?💥",
@@ -6057,6 +7804,15 @@
       "host": "newsletter.doomberg.com",
       "date": "2026-10-27T09:01:13.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "d24af3f8",
+      "sourceId": "usv-writing",
+      "title": "Physical Vibe Coding: Our Investment in Machenta",
+      "url": "https://www.usv.com/writing/physical-vibe-coding-our-investment-in-machenta",
+      "host": "usv.com",
+      "date": "2026-10-27T04:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "f3490e73",
@@ -6084,6 +7840,15 @@
       "host": "cloudedjudgement.substack.com",
       "date": "2026-10-26T15:58:04.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "23dca44f",
+      "sourceId": "usv-writing",
+      "title": "Paradev",
+      "url": "https://www.usv.com/writing/paradev",
+      "host": "usv.com",
+      "date": "2026-10-26T04:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "80b94e50",
@@ -6129,6 +7894,24 @@
       "host": "asiancenturystocks.com",
       "date": "2026-10-25T04:10:25.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "0176f1e6",
+      "sourceId": "investing-101",
+      "title": "The Forgotten Industrialist",
+      "url": "https://investing101.substack.com/p/the-forgotten-industrialist",
+      "host": "investing101.substack.com",
+      "date": "2026-10-24T14:05:34.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "4ff03fe4",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #521",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-521",
+      "host": "whatshot.vc",
+      "date": "2026-10-24T12:26:29.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "5562b0ba",
@@ -6266,6 +8049,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "f5a498d5",
+      "sourceId": "index-ventures",
+      "title": "Toward More Efficient AI: Leading Flapping Airplanes’ $1B Series A",
+      "url": "https://www.indexventures.com/perspectives/toward-more-efficient-ai-leading-flapping-airplanes-1b-series-a/",
+      "host": "indexventures.com",
+      "date": "2026-10-21T17:30:12.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "7b9a1690",
       "sourceId": "doomberg",
       "title": "Doomberg Academy: Refining",
@@ -6291,6 +8083,15 @@
       "host": "science.org",
       "date": "2026-10-21T01:37:19.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "77d63aab",
+      "sourceId": "y-combinator-blog",
+      "title": "How Vin Bui became engineer #1 at Nowadays — and started treating it like his own company",
+      "url": "https://www.ycombinator.com/blog/how-vin-bui-became-engineer-1-at-nowadays-and-started-treating-it-like-his-own-company/",
+      "host": "ycombinator.com",
+      "date": "2026-10-20T15:30:50.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "a11e522c",
@@ -6365,6 +8166,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "b1c7981a",
+      "sourceId": "y-combinator-blog",
+      "title": "How Ryder Kemper became employee #7 at Corgi Insurance — and never left San Francisco",
+      "url": "https://www.ycombinator.com/blog/how-ryder-kemper-became-employee-7-at-corgi-insurance-and-never-left-san-francisco/",
+      "host": "ycombinator.com",
+      "date": "2026-10-19T18:58:11.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "5e6f47e1",
       "sourceId": "in-the-pipeline",
       "title": "Sulfur, Right There All Along",
@@ -6390,6 +8200,15 @@
       "host": "newsletter.semianalysis.com",
       "date": "2026-10-19T05:39:38.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "cd3a41fe",
+      "sourceId": "usv-writing",
+      "title": "Tolan",
+      "url": "https://www.usv.com/writing/tolan",
+      "host": "usv.com",
+      "date": "2026-10-19T04:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "59d613ee",
@@ -6437,6 +8256,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "9d0422df",
+      "sourceId": "investing-101",
+      "title": "Making Stuff Up 2.0",
+      "url": "https://investing101.substack.com/p/making-stuff-up-20",
+      "host": "investing101.substack.com",
+      "date": "2026-10-17T13:53:58.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "793f1630",
       "sourceId": "construction-physics",
       "title": "Reading List 10/17/26",
@@ -6444,6 +8272,15 @@
       "host": "construction-physics.com",
       "date": "2026-10-17T12:03:37.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "50f04177",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #520",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-520",
+      "host": "whatshot.vc",
+      "date": "2026-10-17T11:52:06.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "5018681c",
@@ -6590,6 +8427,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "2e74f238",
+      "sourceId": "venture-unlocked",
+      "title": "Oren Zeev on why to stay small and solo, and the nature of AI investing today.",
+      "url": "https://ventureunlocked.substack.com/p/how-to-invest-in-ai-without-getting",
+      "host": "ventureunlocked.substack.com",
+      "date": "2026-10-14T11:45:41.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "dbbb152a",
       "sourceId": "nyfed-liberty-street",
       "title": "Has the AI Boom Impacted the U.S. Current Account?",
@@ -6624,6 +8470,15 @@
       "host": "asiancenturystocks.com",
       "date": "2026-10-14T01:27:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "cc9ba0b4",
+      "sourceId": "golub-capital",
+      "title": "U.S. Middle Market Earnings Grew 7% in Q3 2026",
+      "url": "https://golubcapital.com/news-insights/u-s-middle-market-earnings-grew-7-in-q3-2026/",
+      "host": "golubcapital.com",
+      "date": "2026-10-13T16:59:15.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "3c6d3041",
@@ -6671,6 +8526,51 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "17b4bead",
+      "sourceId": "vista-equity",
+      "title": "Why AI Agents Require a Different Approach to Product Design",
+      "url": "https://www.vistaequitypartners.com/insights/why-ai-agents-require-different-approach-product-design/",
+      "host": "vistaequitypartners.com",
+      "date": "2026-10-12T19:00:36.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "69ade107",
+      "sourceId": "vista-equity",
+      "title": "A Tour of the Agentic Factory: How Vista Helps Portfolio Companies Launch Agentic Products",
+      "url": "https://www.vistaequitypartners.com/insights/agentic-factory-vista-portfolio-companies-launch-agentic-products/",
+      "host": "vistaequitypartners.com",
+      "date": "2026-10-12T17:35:36.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "423d9e8c",
+      "sourceId": "vista-equity",
+      "title": "The New Rules of Building Agentic Software",
+      "url": "https://www.vistaequitypartners.com/insights/new-rules-building-agentic-software/",
+      "host": "vistaequitypartners.com",
+      "date": "2026-10-12T16:47:52.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "62c7f4be",
+      "sourceId": "hunter-walk",
+      "title": "Why There Will Be More Pro Rata Conflicts",
+      "url": "https://hunterwalk.com/2026/10/12/why-there-will-be-more-pro-rata-conflicts/",
+      "host": "hunterwalk.com",
+      "date": "2026-10-12T14:26:27.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "eb10655d",
+      "sourceId": "avc",
+      "title": "The Short King Is Dead, Long Live The Short King",
+      "url": "https://avc.xyz/the-short-king-is-dead-long-live-the-short-king",
+      "host": "avc.xyz",
+      "date": "2026-10-12T10:34:51.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "a3747628",
       "sourceId": "in-the-pipeline",
       "title": "The 2026 Nobel Prize in Chemistry: Chirality Abounds",
@@ -6707,6 +8607,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "31d802bb",
+      "sourceId": "investing-101",
+      "title": "The Death of Venture Capital’s Short Kings",
+      "url": "https://investing101.substack.com/p/the-death-of-venture-capitals-short",
+      "host": "investing101.substack.com",
+      "date": "2026-10-10T14:13:32.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "456b3582",
       "sourceId": "net-interest",
       "title": "When Saturday Comes",
@@ -6714,6 +8623,24 @@
       "host": "netinterest.co",
       "date": "2026-10-10T12:42:20.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "47e97787",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #519",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-519",
+      "host": "whatshot.vc",
+      "date": "2026-10-10T11:47:57.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "b610aed6",
+      "sourceId": "sequoia-stories",
+      "title": "TypeSafe: The Jevolution",
+      "url": "https://www.sequoiacap.com/article/typesafe-the-jevolution",
+      "host": "sequoiacap.com",
+      "date": "2026-10-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "25c08e64",
@@ -6770,6 +8697,33 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "aa7f3f81",
+      "sourceId": "index-ventures",
+      "title": "AI That Owns Business Outcomes: Our Investment in Hone",
+      "url": "https://www.indexventures.com/perspectives/ai-that-owns-business-outcomes-our-investment-in-hone/",
+      "host": "indexventures.com",
+      "date": "2026-10-08T16:00:19.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "af14ea99",
+      "sourceId": "index-ventures",
+      "title": "Making Quantum Computing Real: Our Investment in Oratomic",
+      "url": "https://www.indexventures.com/perspectives/making-quantum-computing-real-our-investment-in-oratomic/",
+      "host": "indexventures.com",
+      "date": "2026-10-08T15:00:58.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "9593f406",
+      "sourceId": "usv-writing",
+      "title": "The Next Chapter of USV",
+      "url": "https://www.usv.com/writing/the-next-chapter-of-usv",
+      "host": "usv.com",
+      "date": "2026-10-08T14:01:56.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "8d1cbc41",
       "sourceId": "the-generalist",
       "title": "Jaan Tallinn would like us to survive",
@@ -6815,6 +8769,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "24ce55dc",
+      "sourceId": "andrew-chen",
+      "title": "Will agents have network effects?",
+      "url": "https://andrewchen.substack.com/p/will-agents-have-network-effects",
+      "host": "andrewchen.substack.com",
+      "date": "2026-10-06T15:07:10.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "2d3156d3",
+      "sourceId": "index-ventures",
+      "title": "Spiko Raises $90M Series B to Make Yield Universally Accessible",
+      "url": "https://www.indexventures.com/perspectives/spiko-raises-90m-series-b-to-make-yield-universally-accessible/",
+      "host": "indexventures.com",
+      "date": "2026-10-06T14:44:37.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "fb9f169b",
       "sourceId": "nyfed-liberty-street",
       "title": "How Fast Do Tariffs Pass Through into Consumer Prices?",
@@ -6833,6 +8805,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "0a059f29",
+      "sourceId": "sequoia-stories",
+      "title": "Access Granted",
+      "url": "https://www.sequoiacap.com/article/access-granted",
+      "host": "sequoiacap.com",
+      "date": "2026-10-06T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "a7416b3c",
       "sourceId": "nyfed-liberty-street",
       "title": "Insured, but Still on the Hook: Who Bears the Most Risk in Homeowner’s Insurance?",
@@ -6840,6 +8821,33 @@
       "host": "libertystreeteconomics.newyorkfed.org",
       "date": "2026-10-05T11:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "789040d6",
+      "sourceId": "usv-writing",
+      "title": "Joining USV: Finding the Evergreens",
+      "url": "https://www.usv.com/writing/joining-usv-finding-the-evergreens",
+      "host": "usv.com",
+      "date": "2026-10-05T04:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "7e6f5377",
+      "sourceId": "hunter-walk",
+      "title": "Mercury’s CEO on their Principles of Writing (and AI Usage)",
+      "url": "https://hunterwalk.com/2026/10/04/mercurys-ceo-on-their-principles-of-writing-and-ai-usage/",
+      "host": "hunterwalk.com",
+      "date": "2026-10-04T22:59:17.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "5ed5b37e",
+      "sourceId": "investing-101",
+      "title": "The Virtue of an Artificial Intelligence",
+      "url": "https://investing101.substack.com/p/the-virtue-of-an-artificial-intelligence",
+      "host": "investing101.substack.com",
+      "date": "2026-10-03T16:17:20.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "37d3a27f",
@@ -6858,6 +8866,15 @@
       "host": "netinterest.co",
       "date": "2026-10-03T11:57:49.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "46e975f4",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #518",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-518",
+      "host": "whatshot.vc",
+      "date": "2026-10-03T11:57:03.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "63fa1b77",
@@ -6921,6 +8938,15 @@
       "host": "conks.plumbing",
       "date": "2026-09-30T22:59:00.000Z",
       "firstSeen": "2026-12-20T14:25:11.867Z"
+    },
+    {
+      "id": "d76dbc30",
+      "sourceId": "kleiner-perkins",
+      "title": "Meet Rippling AI",
+      "url": "https://www.kleinerperkins.com/perspectives/meet-rippling-ai/",
+      "host": "kleinerperkins.com",
+      "date": "2026-09-30T18:41:46.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "508bdaa2",
@@ -7013,6 +9039,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "c6770e52",
+      "sourceId": "sequoia-stories",
+      "title": "Listen Labs and Salesforce: Hear Your Customers",
+      "url": "https://www.sequoiacap.com/article/listen-labs-and-salesforce-hear-your-customers",
+      "host": "sequoiacap.com",
+      "date": "2026-09-29T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "f9fe7f39",
       "sourceId": "sec-investor-days",
       "title": "MongoDB, Inc. investor day presentation",
@@ -7020,6 +9055,15 @@
       "host": "sec.gov",
       "date": "2026-09-29",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "3739eb09",
+      "sourceId": "usv-writing",
+      "title": "Introducing Supertake",
+      "url": "https://www.usv.com/writing/introducing-supertake",
+      "host": "usv.com",
+      "date": "2026-09-28T13:49:13.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "ef3bb5a9",
@@ -7067,6 +9111,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "ff3995c5",
+      "sourceId": "investing-101",
+      "title": "Sailing Tailwinds",
+      "url": "https://investing101.substack.com/p/sailing-tailwinds",
+      "host": "investing101.substack.com",
+      "date": "2026-09-26T14:14:26.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "3de967c9",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #517",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-517",
+      "host": "whatshot.vc",
+      "date": "2026-09-26T12:20:22.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "862cd8f0",
       "sourceId": "the-chip-letter",
       "title": "Arm & SoftBank: Part 1- Masa comes calling, bearing gifts",
@@ -7110,6 +9172,24 @@
       "host": "notboring.co",
       "date": "2026-09-25T12:36:02.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "a6036c56",
+      "sourceId": "hunter-walk",
+      "title": "I used to respond to every cold email but now AI slop is killing my inbox",
+      "url": "https://hunterwalk.com/2026/09/24/i-used-to-respond-to-every-cold-email-but-now-ai-slop-is-killing-my-inbox/",
+      "host": "hunterwalk.com",
+      "date": "2026-09-24T19:40:57.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "1e92ee6a",
+      "sourceId": "index-ventures",
+      "title": "Ando: Building the Interface Layer for Human and Agent Teams",
+      "url": "https://www.indexventures.com/perspectives/ando-building-the-interface-layer-for-human-and-agent-teams/",
+      "host": "indexventures.com",
+      "date": "2026-09-24T14:22:56.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "b5d9b6d1",
@@ -7157,6 +9237,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "54971603",
+      "sourceId": "usv-writing",
+      "title": "Joining USV",
+      "url": "https://www.usv.com/writing/joining-usv-5",
+      "host": "usv.com",
+      "date": "2026-09-22T19:48:40.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "4ba266fc",
       "sourceId": "yet-another-value-blog",
       "title": "Emeth Value Capital’s Andrew Carreon on Shift4 ($FOUR)",
@@ -7193,6 +9282,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "c11037d6",
+      "sourceId": "tidemark",
+      "title": "Adaptive: Building the System of Action for Construction Finance",
+      "url": "https://tidemarkcap.com/post/adaptive-building-the-system-of-action-for-construction-finance/",
+      "host": "tidemarkcap.com",
+      "date": "2026-09-21T21:57:22.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "54dc63df",
       "sourceId": "yet-another-value-blog",
       "title": "If Muse is buying your running shoes, what happens to Nike?",
@@ -7211,6 +9309,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "fad58d2b",
+      "sourceId": "investing-101",
+      "title": "The Mega-Million Dollar Customer",
+      "url": "https://investing101.substack.com/p/the-mega-million-dollar-customer",
+      "host": "investing101.substack.com",
+      "date": "2026-09-20T14:31:14.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "02a050ae",
       "sourceId": "net-interest",
       "title": "Brookfield of Dreams",
@@ -7218,6 +9325,15 @@
       "host": "netinterest.co",
       "date": "2026-09-19T15:05:47.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "3ce96636",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #516",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-516",
+      "host": "whatshot.vc",
+      "date": "2026-09-19T12:09:23.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "f586ca9e",
@@ -7265,6 +9381,24 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "d3cae496",
+      "sourceId": "kleiner-perkins",
+      "title": "Ajay Natarajan and Eugene Shao on Building Roadrunner and Starting Again from Zero",
+      "url": "https://www.kleinerperkins.com/perspectives/ajay-natarajan-and-eugene-shao-on-building-roadrunner-and-starting-again-from-zero/",
+      "host": "kleinerperkins.com",
+      "date": "2026-09-17T20:50:53.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "4e758643",
+      "sourceId": "kleiner-perkins",
+      "title": "Vibhav Altekar on Building Saronic and Scaling Autonomous Defense Systems",
+      "url": "https://www.kleinerperkins.com/perspectives/vibhav-altekar-on-building-saronic-and-scaling-autonomous-defense-systems/",
+      "host": "kleinerperkins.com",
+      "date": "2026-09-17T20:47:59.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "5bc5c55c",
       "sourceId": "yet-another-value-blog",
       "title": "The rise (and downsides) of AI agents in investing",
@@ -7283,6 +9417,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "ffe2bbd9",
+      "sourceId": "vista-equity",
+      "title": "A Guide to Rethinking Software Pricing for the Agentic AI Era",
+      "url": "https://www.vistaequitypartners.com/insights/rethinking-software-pricing-agentic-ai-era/",
+      "host": "vistaequitypartners.com",
+      "date": "2026-09-16T16:33:44.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "67c171d4",
       "sourceId": "concoda",
       "title": "Infographics: The Repo Exodus",
@@ -7290,6 +9433,15 @@
       "host": "conks.plumbing",
       "date": "2026-09-15T21:12:23.000Z",
       "firstSeen": "2026-12-20T14:25:11.867Z"
+    },
+    {
+      "id": "ea5a051f",
+      "sourceId": "usv-writing",
+      "title": "Product in the Agentic Age",
+      "url": "https://www.usv.com/writing/product-in-the-agentic-age",
+      "host": "usv.com",
+      "date": "2026-09-15T14:23:19.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "9557ab1c",
@@ -7301,6 +9453,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "ae133369",
+      "sourceId": "index-ventures",
+      "title": "Building A New Energy Model For Europe: Our Investment In Nomos",
+      "url": "https://www.indexventures.com/perspectives/building-a-new-energy-model-for-europe-our-investment-in-nomos/",
+      "host": "indexventures.com",
+      "date": "2026-09-15T07:15:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "981224ad",
       "sourceId": "in-the-pipeline",
       "title": "The ACS Redesign",
@@ -7308,6 +9469,15 @@
       "host": "science.org",
       "date": "2026-09-15T03:03:00.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "3bb7716f",
+      "sourceId": "usv-writing",
+      "title": "Sticking Around @ USV",
+      "url": "https://www.usv.com/writing/sticking-around-usv",
+      "host": "usv.com",
+      "date": "2026-09-14T16:52:42.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "b88f109a",
@@ -7328,6 +9498,24 @@
       "firstSeen": "2026-12-20T14:25:11.867Z"
     },
     {
+      "id": "f14929f9",
+      "sourceId": "hunter-walk",
+      "title": "AI: “It’s very difficult to have a sober conversation about this when there’s so much money at stake”",
+      "url": "https://hunterwalk.com/2026/09/13/ai-its-very-difficult-to-have-a-sober-conversation-about-this-when-theres-so-much-money-at-stake/",
+      "host": "hunterwalk.com",
+      "date": "2026-09-13T17:59:19.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "cb195e64",
+      "sourceId": "investing-101",
+      "title": "How I Write",
+      "url": "https://investing101.substack.com/p/how-i-write",
+      "host": "investing101.substack.com",
+      "date": "2026-09-13T14:06:38.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "44c2b84a",
       "sourceId": "the-chip-letter",
       "title": "The Air Computer",
@@ -7344,6 +9532,15 @@
       "host": "conks.plumbing",
       "date": "2026-09-12T12:04:05.000Z",
       "firstSeen": "2026-12-20T14:25:11.867Z"
+    },
+    {
+      "id": "3be964a3",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #515",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-515",
+      "host": "whatshot.vc",
+      "date": "2026-09-12T12:03:06.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "dc1b809e",
@@ -7391,6 +9588,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "f88f5043",
+      "sourceId": "greylock",
+      "title": "Rogue Agents: Deciphering Agent Intent",
+      "url": "https://greylock.com/blog/rogue-agents-deciphering-agent-intent/",
+      "host": "greylock.com",
+      "date": "2026-09-10T15:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "c2851fbd",
       "sourceId": "yet-another-value-blog",
       "title": "Zack Buckley on $PRTH's take private",
@@ -7400,6 +9606,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "ffb94d60",
+      "sourceId": "mostly-metrics",
+      "title": "How Oura Built a $1.4 Billion Business Around a Tiny Ring",
+      "url": "https://cjgustafson.substack.com/p/how-oura-built-a-14-billion-business",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-09-10T09:02:59.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "c9347266",
       "sourceId": "in-the-pipeline",
       "title": "Phosphorylate and Spare Not",
@@ -7407,6 +9622,15 @@
       "host": "science.org",
       "date": "2026-09-10T02:26:27.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "ec514211",
+      "sourceId": "kleiner-perkins",
+      "title": "Alif Semiconductor Is Joining Analog Devices",
+      "url": "https://www.kleinerperkins.com/perspectives/alif-semiconductor-is-joining-analog-devices/",
+      "host": "kleinerperkins.com",
+      "date": "2026-09-10T02:24:10.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "59e7ea76",
@@ -7427,6 +9651,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "758c4470",
+      "sourceId": "venture-unlocked",
+      "title": "Wins Above Replacement: The New Way to Judge Founders",
+      "url": "https://ventureunlocked.substack.com/p/wins-above-replacement-the-new-way",
+      "host": "ventureunlocked.substack.com",
+      "date": "2026-09-09T11:04:11.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "4230ccbd",
       "sourceId": "in-the-pipeline",
       "title": "More Impossible-to-Ignore Vaccine Effects",
@@ -7434,6 +9667,15 @@
       "host": "science.org",
       "date": "2026-09-09T01:32:14.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "cc5bdd29",
+      "sourceId": "andrew-chen",
+      "title": "The coming product retention crisis",
+      "url": "https://andrewchen.substack.com/p/adversarial-creativity-and-the-coming",
+      "host": "andrewchen.substack.com",
+      "date": "2026-09-08T16:02:50.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "ad3932a4",
@@ -7445,6 +9687,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "57bd0395",
+      "sourceId": "index-ventures",
+      "title": "Backing Mistral, From First Check to Europe’s Next Powerhouse",
+      "url": "https://www.indexventures.com/perspectives/backing-mistral-from-first-check-to-europes-next-powerhouse/",
+      "host": "indexventures.com",
+      "date": "2026-09-08T11:48:41.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "25151bcd",
       "sourceId": "yet-another-value-blog",
       "title": "$TBBB: Tiendas 3B is Mexico's Aldi. Is it too late to buy? | Fruit Tree Capital",
@@ -7454,6 +9705,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "18a6b0a6",
+      "sourceId": "mostly-metrics",
+      "title": "What 20 Years of Software Investing Says About AI | Matt Hedberg",
+      "url": "https://cjgustafson.substack.com/p/what-20-years-of-software-investing",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-09-07T09:02:21.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "f50225f7",
       "sourceId": "the-chip-letter",
       "title": "The Innovative HP Computer Behind a Hedge Fund Pioneer",
@@ -7461,6 +9721,24 @@
       "host": "thechipletter.substack.com",
       "date": "2026-09-06T00:00:57.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "6dfa7130",
+      "sourceId": "investing-101",
+      "title": "Dynasties Die In The Dark",
+      "url": "https://investing101.substack.com/p/dynasties-die-in-the-dark",
+      "host": "investing101.substack.com",
+      "date": "2026-09-05T15:10:33.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "3ae96310",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #514",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-514",
+      "host": "whatshot.vc",
+      "date": "2026-09-05T12:02:42.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "2335f4b5",
@@ -7481,6 +9759,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "8ed2d91d",
+      "sourceId": "benedict-evans",
+      "title": "AI, tools and transformation",
+      "url": "https://www.ben-evans.com/benedictevans/2026/9/3/ai-tools-and-transformation",
+      "host": "ben-evans.com",
+      "date": "2026-09-03T21:26:04.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "f2880f5a",
       "sourceId": "in-the-pipeline",
       "title": "GLP-1 Drugs for Aging?",
@@ -7499,6 +9786,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "e4c68830",
+      "sourceId": "mostly-metrics",
+      "title": "Andy Ellis: How to Lead Without Becoming the Hero, the Villain, or the Bottleneck",
+      "url": "https://cjgustafson.substack.com/p/andy-ellis-how-to-lead-without-becoming",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-09-03T09:02:40.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "b406ee84",
       "sourceId": "damodaran",
       "title": "The Scaling and Profitability Trade off: Venture Capital's Weakest Link!",
@@ -7506,6 +9802,15 @@
       "host": "aswathdamodaran.blogspot.com",
       "date": "2026-09-02T17:39:51.574Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "f737d640",
+      "sourceId": "index-ventures",
+      "title": "Maximum Impact, Maximum Adventure: How Scott Morton and Revel Are Enabling the Next Generation of Hardware Companies",
+      "url": "https://www.indexventures.com/perspectives/scott-morton-revel/",
+      "host": "indexventures.com",
+      "date": "2026-09-02T15:02:31.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "446ffe12",
@@ -7535,6 +9840,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "99edc2b7",
+      "sourceId": "sequoia-stories",
+      "title": "The Cognitive Revolution",
+      "url": "https://www.sequoiacap.com/article/the-cognitive-revolution",
+      "host": "sequoiacap.com",
+      "date": "2026-09-02T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "2c16b07d",
       "sourceId": "nyfed-liberty-street",
       "title": "Businesses Are Using AI to Transform Work, Not Cut Jobs",
@@ -7562,6 +9876,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "8c48777e",
+      "sourceId": "hunter-walk",
+      "title": "Does Your Startup Have an AI Writing Policy Yet? Here’s One from Clay.",
+      "url": "https://hunterwalk.com/2026/08/30/does-your-startup-have-an-ai-writing-policy-yet-heres-one-from-clay/",
+      "host": "hunterwalk.com",
+      "date": "2026-08-30T22:19:36.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "e6dfe89c",
       "sourceId": "concoda",
       "title": "Infographics: The Fed’s FIMA Complex",
@@ -7569,6 +9892,15 @@
       "host": "conks.plumbing",
       "date": "2026-08-30T13:07:12.000Z",
       "firstSeen": "2026-12-20T14:25:11.867Z"
+    },
+    {
+      "id": "41e96e15",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #513",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-513",
+      "host": "whatshot.vc",
+      "date": "2026-08-29T12:12:30.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "79991ae4",
@@ -7589,6 +9921,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "8c00fbd2",
+      "sourceId": "mostly-metrics",
+      "title": "40 Years of IPOs with Jay Ritter: What the Data Actually Says",
+      "url": "https://cjgustafson.substack.com/p/40-years-of-ipos-with-jay-ritter",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-08-27T09:02:58.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "4c9a3c1d",
       "sourceId": "in-the-pipeline",
       "title": "On vacation until August 31",
@@ -7605,6 +9946,24 @@
       "host": "verdadcap.com",
       "date": "2026-08-24T18:42:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "e1124b3d",
+      "sourceId": "mostly-metrics",
+      "title": "How AI Is Rewriting Product-Market Fit, Pricing, and Go-to-Market",
+      "url": "https://cjgustafson.substack.com/p/how-ai-is-rewriting-product-market",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-08-24T09:02:41.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "40e96c82",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #512",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-512",
+      "host": "whatshot.vc",
+      "date": "2026-08-22T12:25:56.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "30b808b5",
@@ -7634,6 +9993,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "c1c857d5",
+      "sourceId": "mostly-metrics",
+      "title": "The Stripe Guide to Pricing, Billing, and Quote-to-Cash with Wisam Hirzalla",
+      "url": "https://cjgustafson.substack.com/p/the-stripe-guide-to-pricing-billing",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-08-20T09:02:47.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "2e371b44",
       "sourceId": "in-the-pipeline",
       "title": "The Fault Is Not In Our Trees, But In Ourselves",
@@ -7661,6 +10029,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "f7df13a9",
+      "sourceId": "sequoia-stories",
+      "title": "Own Your Intelligence: A How-To Guide",
+      "url": "https://www.sequoiacap.com/article/own-your-intelligence-a-how-to-guide",
+      "host": "sequoiacap.com",
+      "date": "2026-08-19T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "d669e1fa",
       "sourceId": "the-generalist",
       "title": "38x in Ten Months: Inside One of Fintech’s Fastest-Growing Infrastructure Companies (Farooq Malik, CEO of Rain)",
@@ -7679,6 +10056,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "22b20144",
+      "sourceId": "mostly-metrics",
+      "title": "The CFO-COO Is Coming: Meredith Finn of Front on the Future of Finance",
+      "url": "https://cjgustafson.substack.com/p/the-cfo-coo-is-coming-meredith-finn",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-08-17T09:02:42.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "0fa386a3",
       "sourceId": "the-chip-letter",
       "title": "RISC-V : What Really Matters",
@@ -7686,6 +10072,15 @@
       "host": "thechipletter.substack.com",
       "date": "2026-08-16T02:00:38.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "3fe96aef",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #511",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-511",
+      "host": "whatshot.vc",
+      "date": "2026-08-15T12:45:57.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "79d15316",
@@ -7742,6 +10137,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "e654675a",
+      "sourceId": "mostly-metrics",
+      "title": "Xero’s CFO: Why Finance Is Taking On More of the Business",
+      "url": "https://cjgustafson.substack.com/p/xeros-cfo-why-finance-is-taking-on",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-08-13T09:02:27.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "f7cf3f66",
       "sourceId": "in-the-pipeline",
       "title": "A New Alzheimer's Therapy - Or Is It?",
@@ -7776,6 +10180,15 @@
       "host": "libertystreeteconomics.newyorkfed.org",
       "date": "2026-08-11T15:00:00.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4bee4666",
+      "sourceId": "venture-unlocked",
+      "title": "From the early days of Facebook and learning from Zuck to building a $2B+ VC franchise w/South Park Commons",
+      "url": "https://ventureunlocked.substack.com/p/from-facebook-engineer-to-2b-vc-aditya",
+      "host": "ventureunlocked.substack.com",
+      "date": "2026-08-11T11:03:14.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "a3ac05e1",
@@ -7814,6 +10227,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "6b92fe00",
+      "sourceId": "mostly-metrics",
+      "title": "A CFO Explains Private Jets",
+      "url": "https://cjgustafson.substack.com/p/a-cfo-explains-private-jets",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-08-10T09:02:29.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "cb8ea66c",
       "sourceId": "in-the-pipeline",
       "title": "So How Is AI Drug Discovery Doing, Really?",
@@ -7821,6 +10243,15 @@
       "host": "science.org",
       "date": "2026-08-10T03:34:19.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "3ee9695c",
+      "sourceId": "whats-hot-vc",
+      "title": "What’s 🔥 in AI/Infra/VC #510",
+      "url": "https://www.whatshot.vc/p/whats-in-aiinfravc-510",
+      "host": "whatshot.vc",
+      "date": "2026-08-08T12:28:03.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "19e4f74a",
@@ -7839,6 +10270,15 @@
       "host": "libertystreeteconomics.newyorkfed.org",
       "date": "2026-08-06T11:00:00.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "bf02651c",
+      "sourceId": "mostly-metrics",
+      "title": "The Business of Saving Lives: Inside RapidSOS",
+      "url": "https://cjgustafson.substack.com/p/the-business-of-saving-lives-inside",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-08-06T09:02:58.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "4de122cb",
@@ -7868,6 +10308,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "e9542539",
+      "sourceId": "index-ventures",
+      "title": "Proving AI in the Real World: Our Investment in Intelligence",
+      "url": "https://www.indexventures.com/perspectives/proving-ai-in-the-real-world-our-investment-in-the-intelligence-company/",
+      "host": "indexventures.com",
+      "date": "2026-08-03T19:34:49.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "58a0ebb2",
       "sourceId": "net-interest",
       "title": "Leopold’s Fall",
@@ -7875,6 +10324,15 @@
       "host": "netinterest.co",
       "date": "2026-08-03T10:05:15.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "04caa416",
+      "sourceId": "mostly-metrics",
+      "title": "Building an AI-Native Finance Team with Plaid CFO Seun Sodipo",
+      "url": "https://cjgustafson.substack.com/p/building-an-ai-native-finance-team",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-08-03T09:02:15.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "f1b81cb0",
@@ -7886,6 +10344,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "b312f700",
+      "sourceId": "index-ventures",
+      "title": "30 Years In. Perfecting Our Craft.",
+      "url": "https://www.indexventures.com/perspectives/30-years-in-perfecting-our-craft/",
+      "host": "indexventures.com",
+      "date": "2026-07-31T11:00:58.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "991e4188",
       "sourceId": "nyfed-liberty-street",
       "title": "Stablecoins and (Non)Crypto Shocks: A 2026 Update",
@@ -7893,6 +10360,15 @@
       "host": "libertystreeteconomics.newyorkfed.org",
       "date": "2026-07-31T11:00:00.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4046b03c",
+      "sourceId": "index-ventures",
+      "title": "Simulating Society at Scale: Our Investment in Simile's $200M Series B",
+      "url": "https://www.indexventures.com/perspectives/simulating-society-at-scale-our-investment-in-similes-200m-series-b/",
+      "host": "indexventures.com",
+      "date": "2026-07-30T16:53:23.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "8ef6c780",
@@ -7904,6 +10380,33 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "957d9deb",
+      "sourceId": "greylock",
+      "title": "Breaking out of the God Box",
+      "url": "https://greylock.com/blog/breaking-out-of-the-god-box/",
+      "host": "greylock.com",
+      "date": "2026-07-28T17:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "e28c9328",
+      "sourceId": "venture-unlocked",
+      "title": "Has venture capital lost the plot?",
+      "url": "https://ventureunlocked.substack.com/p/why-100m-exits-matter-more-than-trillion",
+      "host": "ventureunlocked.substack.com",
+      "date": "2026-07-28T11:55:07.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "c061b2c9",
+      "sourceId": "sequoia-stories",
+      "title": "Cyera and Oasis: Stronger Together",
+      "url": "https://www.sequoiacap.com/article/cyera-and-oasis-stronger-together",
+      "host": "sequoiacap.com",
+      "date": "2026-07-28T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "03ea0736",
       "sourceId": "fabricated-knowledge",
       "title": "Close but Not Quite",
@@ -7911,6 +10414,51 @@
       "host": "fabricatedknowledge.com",
       "date": "2026-07-27T20:48:06.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "e4d2ed10",
+      "sourceId": "index-ventures",
+      "title": "Enigma Emerges from Stealth: Our Investment in JJ and Gal",
+      "url": "https://www.indexventures.com/perspectives/enigma-emerges-from-stealth-our-investment-in-jj-and-gal/",
+      "host": "indexventures.com",
+      "date": "2026-07-27T15:01:05.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "b60fa363",
+      "sourceId": "sequoia-stories",
+      "title": "America’s Open-Model Paradox",
+      "url": "https://www.sequoiacap.com/article/americas-open-model-paradox",
+      "host": "sequoiacap.com",
+      "date": "2026-07-24T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "a2ab22b7",
+      "sourceId": "avc",
+      "title": "The Clarity Act",
+      "url": "https://avc.xyz/the-clarity-act",
+      "host": "avc.xyz",
+      "date": "2026-07-23T10:59:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "2f64cd18",
+      "sourceId": "usv-writing",
+      "title": "Obliterate, Don’t Automate",
+      "url": "https://www.usv.com/writing/obliterate-dont-automate",
+      "host": "usv.com",
+      "date": "2026-07-22T16:01:50.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "058d1156",
+      "sourceId": "usv-writing",
+      "title": "Gritt",
+      "url": "https://www.usv.com/writing/gritt",
+      "host": "usv.com",
+      "date": "2026-07-21T14:12:13.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "03ff3163",
@@ -7929,6 +10477,15 @@
       "host": "libertystreeteconomics.newyorkfed.org",
       "date": "2026-07-17T11:00:00.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "51c059b2",
+      "sourceId": "usv-writing",
+      "title": "Pascal",
+      "url": "https://www.usv.com/writing/pascal",
+      "host": "usv.com",
+      "date": "2026-07-16T16:51:51.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "9b26b7f4",
@@ -7976,6 +10533,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "03445753",
+      "sourceId": "benedict-evans",
+      "title": "Ways to think about token pricing",
+      "url": "https://www.ben-evans.com/benedictevans/2026/7/9/ways-to-think-about-token-pricing",
+      "host": "ben-evans.com",
+      "date": "2026-07-09T14:15:51.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "1b211289",
       "sourceId": "nyfed-liberty-street",
       "title": "Effect of Tariffs on U.S. Small Businesses",
@@ -7983,6 +10549,15 @@
       "host": "libertystreeteconomics.newyorkfed.org",
       "date": "2026-07-09T11:00:00.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b4101be0",
+      "sourceId": "usv-writing",
+      "title": "Data At The Edge",
+      "url": "https://www.usv.com/writing/data-at-the-edge",
+      "host": "usv.com",
+      "date": "2026-07-08T14:18:11.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "a70efcd9",
@@ -8019,6 +10594,24 @@
       "host": "verdadcap.com",
       "date": "2026-07-06T18:38:00.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "e73f9d5f",
+      "sourceId": "venture-unlocked",
+      "title": "Crazy, and Rational: Venture's Cognitive Dissonance Moment",
+      "url": "https://ventureunlocked.substack.com/p/crazy-and-rational-ventures-cognitive",
+      "host": "ventureunlocked.substack.com",
+      "date": "2026-07-06T13:31:59.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "e9218cec",
+      "sourceId": "usv-writing",
+      "title": "Alqem",
+      "url": "https://www.usv.com/writing/alqem",
+      "host": "usv.com",
+      "date": "2026-07-06T12:37:33.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "bd2b170a",
@@ -8093,6 +10686,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "68f5a9dd",
+      "sourceId": "usv-writing",
+      "title": "The Rebel Alliance",
+      "url": "https://www.usv.com/writing/the-rebel-alliance-2",
+      "host": "usv.com",
+      "date": "2026-06-25T16:27:26.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "f5e3ff5e",
       "sourceId": "the-generalist",
       "title": "Saplings: Outsiders",
@@ -8111,6 +10713,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "06c5aa31",
+      "sourceId": "avc",
+      "title": "My Pele Agent",
+      "url": "https://avc.xyz/my-pele-agent",
+      "host": "avc.xyz",
+      "date": "2026-06-24T13:34:13.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "2389169e",
       "sourceId": "nyfed-liberty-street",
       "title": "The Post‑COVID Decline in the Labor Share",
@@ -8118,6 +10729,15 @@
       "host": "libertystreeteconomics.newyorkfed.org",
       "date": "2026-06-24T11:00:00.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "5c2b9385",
+      "sourceId": "usv-writing",
+      "title": "Consumer Rebellion",
+      "url": "https://www.usv.com/writing/consumer-rebellion",
+      "host": "usv.com",
+      "date": "2026-06-23T15:04:23.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "524b08ba",
@@ -8136,6 +10756,15 @@
       "host": "libertystreeteconomics.newyorkfed.org",
       "date": "2026-06-23T11:00:00.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "49c2af85",
+      "sourceId": "usv-writing",
+      "title": "Fomo",
+      "url": "https://www.usv.com/writing/fomo",
+      "host": "usv.com",
+      "date": "2026-06-22T15:08:16.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "cfcb9b3c",
@@ -8210,6 +10839,42 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "d380e7da",
+      "sourceId": "usv-writing",
+      "title": "Generalist",
+      "url": "https://www.usv.com/writing/generalist",
+      "host": "usv.com",
+      "date": "2026-06-04T14:30:03.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "355a7aa6",
+      "sourceId": "venture-unlocked",
+      "title": "Deep Tech Gold Rush: Smart Boom or Future Bust?",
+      "url": "https://ventureunlocked.substack.com/p/deep-tech-gold-rush-smart-boom-or",
+      "host": "ventureunlocked.substack.com",
+      "date": "2026-06-04T11:55:48.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "dac042fe",
+      "sourceId": "avc",
+      "title": "USV Analyst 2.0",
+      "url": "https://avc.xyz/usv-analyst-20",
+      "host": "avc.xyz",
+      "date": "2026-06-03T15:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "6f488b45",
+      "sourceId": "usv-writing",
+      "title": "Suno",
+      "url": "https://www.usv.com/writing/suno",
+      "host": "usv.com",
+      "date": "2026-06-03T13:08:17.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "4f603919",
       "sourceId": "nyfed-liberty-street",
       "title": "The Unintended Effects of Interest Rate Caps: Credit Reallocation to Safer Borrowers",
@@ -8237,6 +10902,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "3c6d50c6",
+      "sourceId": "usv-writing",
+      "title": "Board",
+      "url": "https://www.usv.com/writing/board",
+      "host": "usv.com",
+      "date": "2026-06-02T14:00:49.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "e37a99c0",
       "sourceId": "nyfed-liberty-street",
       "title": "Struggling Regional Small Businesses Deeply Pessimistic About 2026 Prospects",
@@ -8255,6 +10929,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "4ddec491",
+      "sourceId": "sequoia-stories",
+      "title": "Listen to the Market",
+      "url": "https://www.sequoiacap.com/article/listen-to-the-market",
+      "host": "sequoiacap.com",
+      "date": "2026-06-01T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "cebeaf20",
       "sourceId": "sec-investor-days",
       "title": "D-Wave Quantum Inc. investor day presentation",
@@ -8271,6 +10954,15 @@
       "host": "kyla.substack.com",
       "date": "2026-05-28T17:58:49.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "887e055f",
+      "sourceId": "usv-writing",
+      "title": "USV Analyst Program 2026",
+      "url": "https://www.usv.com/writing/usv-analyst-program-2026",
+      "host": "usv.com",
+      "date": "2026-05-28T16:17:37.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "eb09b588",
@@ -8300,6 +10992,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "b7259cc0",
+      "sourceId": "benedict-evans",
+      "title": "Predicting AI job exposure",
+      "url": "https://www.ben-evans.com/benedictevans/2026/5/24/ai-job-exposure",
+      "host": "ben-evans.com",
+      "date": "2026-05-24T20:35:51.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "938171b0",
       "sourceId": "concoda",
       "title": "Plumbing Notes: The Fed's Overshoot",
@@ -8307,6 +11008,24 @@
       "host": "conks.plumbing",
       "date": "2026-05-24T19:28:38.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "1a9cacbd",
+      "sourceId": "avc",
+      "title": "Create Your Own Currency With Flipcash",
+      "url": "https://avc.xyz/create-your-own-currency-with-flipcash",
+      "host": "avc.xyz",
+      "date": "2026-05-21T14:18:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "46d17fda",
+      "sourceId": "sequoia-stories",
+      "title": "All Systems Nominal",
+      "url": "https://www.sequoiacap.com/article/all-systems-nominal-nominal-spotlight",
+      "host": "sequoiacap.com",
+      "date": "2026-05-21T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "16c86fdc",
@@ -8345,6 +11064,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "ebf0e191",
+      "sourceId": "usv-writing",
+      "title": "USV Analyst Program 2026: Heads Up",
+      "url": "https://www.usv.com/writing/usv-analyst-program-2026-heads-up",
+      "host": "usv.com",
+      "date": "2026-05-12T14:10:32.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "3dbae98d",
       "sourceId": "sec-investor-days",
       "title": "AAR Corp investor day presentation",
@@ -8361,6 +11089,15 @@
       "host": "thechipletter.substack.com",
       "date": "2026-05-10T07:28:59.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "c81a45d9",
+      "sourceId": "sequoia-stories",
+      "title": "AI Ascent 2026",
+      "url": "https://www.sequoiacap.com/article/ai-ascent-2026",
+      "host": "sequoiacap.com",
+      "date": "2026-05-08T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "f09a521a",
@@ -8408,6 +11145,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "ad66e0b6",
+      "sourceId": "sequoia-stories",
+      "title": "Standard Intelligence: Training General Intelligence in Pixel Space",
+      "url": "https://www.sequoiacap.com/article/standard-intelligence-training-general-intelligence-in-pixel-space",
+      "host": "sequoiacap.com",
+      "date": "2026-04-30T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "45cddb8c",
       "sourceId": "verdad",
       "title": "Racing the Bear",
@@ -8424,6 +11170,24 @@
       "host": "aswathdamodaran.blogspot.com",
       "date": "2026-04-23T21:20:00.004Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "5a554e31",
+      "sourceId": "tidemark",
+      "title": "Rob Giglio on Platforms & Ecosystems at Canva",
+      "url": "https://tidemarkcap.com/post/rob-giglio-on-platforms-ecosystems-at-canva/",
+      "host": "tidemarkcap.com",
+      "date": "2026-04-23T17:54:16.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "7a991846",
+      "sourceId": "usv-writing",
+      "title": "Glif",
+      "url": "https://www.usv.com/writing/glif",
+      "host": "usv.com",
+      "date": "2026-04-23T12:08:33.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "212cea40",
@@ -8453,6 +11217,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "e0041802",
+      "sourceId": "tidemark",
+      "title": "Pricing & Packaging as a Growth System",
+      "url": "https://tidemarkcap.com/post/pricing-packaging-as-a-growth-system/",
+      "host": "tidemarkcap.com",
+      "date": "2026-04-16T17:54:16.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "d73f64b5",
       "sourceId": "fabricated-knowledge",
       "title": "Engels' Pause and the Permanent Underclass",
@@ -8460,6 +11233,24 @@
       "host": "fabricatedknowledge.com",
       "date": "2026-04-15T19:15:28.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "da0b9fa1",
+      "sourceId": "usv-writing",
+      "title": "Joining Union Square Ventures",
+      "url": "https://www.usv.com/writing/joining-union-square-ventures-5",
+      "host": "usv.com",
+      "date": "2026-04-14T14:24:46.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "ee1d7704",
+      "sourceId": "usv-writing",
+      "title": "Welcoming Mike Mignano to the USV Partnership",
+      "url": "https://www.usv.com/writing/welcoming-mike-mignano-to-the-usv-partnership",
+      "host": "usv.com",
+      "date": "2026-04-14T14:04:09.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "31ae2ac2",
@@ -8478,6 +11269,15 @@
       "host": "thechipletter.substack.com",
       "date": "2026-04-11T08:57:21.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "71fcd984",
+      "sourceId": "usv-writing",
+      "title": "Tasklet",
+      "url": "https://www.usv.com/writing/tasklet",
+      "host": "usv.com",
+      "date": "2026-04-07T04:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "6e6b0e95",
@@ -8516,6 +11316,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "e5ca4a9d",
+      "sourceId": "sequoia-stories",
+      "title": "From Hierarchy to Intelligence",
+      "url": "https://www.sequoiacap.com/article/from-hierarchy-to-intelligence",
+      "host": "sequoiacap.com",
+      "date": "2026-03-31T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "82766847",
       "sourceId": "verdad",
       "title": "Family Wealth",
@@ -8525,6 +11334,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "e906be0f",
+      "sourceId": "avc",
+      "title": "Tasklet's Task Computer",
+      "url": "https://avc.xyz/tasklets-task-computer",
+      "host": "avc.xyz",
+      "date": "2026-03-30T14:00:05.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "f21765ba",
       "sourceId": "kyla-scanlon",
       "title": "The Ozempicization of the Economy",
@@ -8532,6 +11350,24 @@
       "host": "kyla.substack.com",
       "date": "2026-03-26T15:31:10.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4082d099",
+      "sourceId": "avc",
+      "title": "A Couple Of AI Things",
+      "url": "https://avc.xyz/a-couple-of-ai-things",
+      "host": "avc.xyz",
+      "date": "2026-03-26T13:37:48.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "bd82f7c4",
+      "sourceId": "usv-writing",
+      "title": "Meet the Agents at USV: Arthur, Ellie, Sally, and Friends",
+      "url": "https://www.usv.com/writing/meet-the-agents",
+      "host": "usv.com",
+      "date": "2026-03-25T19:52:06.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "003d61eb",
@@ -8561,6 +11397,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "86e1d4a0",
+      "sourceId": "avc",
+      "title": "QSBS and New York State",
+      "url": "https://avc.xyz/qsbs-and-new-york-state",
+      "host": "avc.xyz",
+      "date": "2026-03-23T12:57:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "7761bbe6",
       "sourceId": "verdad",
       "title": "Hope Springs Eternal",
@@ -8577,6 +11422,15 @@
       "host": "aswathdamodaran.blogspot.com",
       "date": "2026-03-15T23:05:00.001Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "652e0705",
+      "sourceId": "usv-writing",
+      "title": "History Rhymes?",
+      "url": "https://www.usv.com/writing/history-rhymes",
+      "host": "usv.com",
+      "date": "2026-03-13T17:00:23.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "3389689e",
@@ -8606,6 +11460,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "25c500b7",
+      "sourceId": "avc",
+      "title": "A Great Employee Engagement Opportunity For Your NYC Team",
+      "url": "https://avc.xyz/a-great-employee-engagement-opportunity-for-your-nyc-team",
+      "host": "avc.xyz",
+      "date": "2026-03-10T15:53:57.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "396634a9",
       "sourceId": "sec-investor-days",
       "title": "TransUnion investor day presentation",
@@ -8624,6 +11487,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "ed4a121b",
+      "sourceId": "tidemark",
+      "title": "Building the Industry Ledger in Construction with Chase Gilbert, CEO, Built",
+      "url": "https://tidemarkcap.com/post/building-the-industry-ledger-in-construction-with-chase-gilbert-ceo-built/",
+      "host": "tidemarkcap.com",
+      "date": "2026-03-05T18:54:14.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "31533434",
       "sourceId": "apricitas",
       "title": "Taiwan's Modern Miracle",
@@ -8631,6 +11503,15 @@
       "host": "apricitas.io",
       "date": "2026-03-05T13:31:25.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "637562fa",
+      "sourceId": "sequoia-stories",
+      "title": "Services: The New Software",
+      "url": "https://www.sequoiacap.com/article/services-the-new-software",
+      "host": "sequoiacap.com",
+      "date": "2026-03-05T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "b25dbfa1",
@@ -8660,6 +11541,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "cce92eef",
+      "sourceId": "tidemark",
+      "title": "Selling to Private Equity is Now a GTM Motion",
+      "url": "https://tidemarkcap.com/post/selling-to-private-equity-is-now-a-gtm-motion/",
+      "host": "tidemarkcap.com",
+      "date": "2026-03-02T18:54:16.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "9a595f0a",
       "sourceId": "sec-investor-days",
       "title": "Lightpath Technologies Inc. investor day presentation",
@@ -8687,6 +11577,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "b2168744",
+      "sourceId": "tidemark",
+      "title": "Building GTM Flywheels with Kevin Hamilton",
+      "url": "https://tidemarkcap.com/post/building-gtm-flywheels-with-kevin-hamilton/",
+      "host": "tidemarkcap.com",
+      "date": "2026-02-24T18:54:14.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "b0f4793a",
       "sourceId": "verdad",
       "title": "Revaluation in Japan",
@@ -8712,6 +11611,24 @@
       "host": "aswathdamodaran.blogspot.com",
       "date": "2026-02-20T16:48:00.004Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "9052b6c4",
+      "sourceId": "benedict-evans",
+      "title": "How will OpenAI compete?",
+      "url": "https://www.ben-evans.com/benedictevans/2026/2/19/how-will-openai-compete-nkg2x",
+      "host": "ben-evans.com",
+      "date": "2026-02-19T20:51:04.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "8b725f2c",
+      "sourceId": "usv-writing",
+      "title": "The Future of Programmable Everything Runs on Efficient Energy: Efficient Computer’s Series A",
+      "url": "https://www.usv.com/writing/the-future-of-programmable-everything-runs-on-efficient-energy-efficient-computers-series-a",
+      "host": "usv.com",
+      "date": "2026-02-18T22:43:53.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "c2537bd4",
@@ -8759,6 +11676,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "929ce177",
+      "sourceId": "sequoia-stories",
+      "title": "The Opening, Midgame and Endgame in Startups",
+      "url": "https://www.sequoiacap.com/article/the-opening-midgame-and-endgame-in-startups",
+      "host": "sequoiacap.com",
+      "date": "2026-02-11T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "183181e2",
       "sourceId": "apricitas",
       "title": "America's $1T AI Gamble",
@@ -8777,6 +11703,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "a4a2c478",
+      "sourceId": "avc",
+      "title": "Vibe Alignment",
+      "url": "https://avc.xyz/vibe-alignment",
+      "host": "avc.xyz",
+      "date": "2026-02-03T11:34:54.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "ec50cac8",
       "sourceId": "verdad",
       "title": "The Golden Tree of Life",
@@ -8784,6 +11719,24 @@
       "host": "verdadcap.com",
       "date": "2026-02-02T19:23:00.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "d39b13f0",
+      "sourceId": "avc",
+      "title": "Gemini Makes Gmail So Much Better",
+      "url": "https://avc.xyz/gemini-makes-gmail-so-much-better",
+      "host": "avc.xyz",
+      "date": "2026-01-31T21:47:35.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "edccf1cd",
+      "sourceId": "mostly-metrics",
+      "title": "The CFO Rule for AI Forecasting: “It’s Not Zero” | Dan Griggs",
+      "url": "https://cjgustafson.substack.com/p/the-cfo-rule-for-ai-forecasting-its",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-01-29T10:02:50.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "c8d111c8",
@@ -8795,6 +11748,24 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "7841ffa2",
+      "sourceId": "avc",
+      "title": "I'm Coding Again",
+      "url": "https://avc.xyz/im-coding-again",
+      "host": "avc.xyz",
+      "date": "2026-01-26T18:59:39.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "9ff3128b",
+      "sourceId": "mostly-metrics",
+      "title": "How finance shows its value beyond being the “no” department | Maria Izurieta",
+      "url": "https://cjgustafson.substack.com/p/how-finance-shows-its-value-beyond",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-01-26T10:03:09.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "d8a96fe9",
       "sourceId": "the-chip-letter",
       "title": "Intel's Larabee Legacy",
@@ -8802,6 +11773,51 @@
       "host": "thechipletter.substack.com",
       "date": "2026-01-24T23:30:23.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "5ba04f8a",
+      "sourceId": "avc",
+      "title": "Can AI Grow Corn?",
+      "url": "https://avc.xyz/can-ai-grow-corn",
+      "host": "avc.xyz",
+      "date": "2026-01-23T15:11:47.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "d3d46b3f",
+      "sourceId": "mostly-metrics",
+      "title": "How the Best CFOs Lead Without Being the CEO | Ken Stillwell",
+      "url": "https://cjgustafson.substack.com/p/how-the-best-cfos-lead-without-being",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-01-22T10:02:55.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "d650c750",
+      "sourceId": "sequoia-stories",
+      "title": "The Most Precious Resource",
+      "url": "https://www.sequoiacap.com/article/the-most-precious-resource",
+      "host": "sequoiacap.com",
+      "date": "2026-01-22T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "ccd6dc3d",
+      "sourceId": "vista-equity",
+      "title": "2025 Year in Review",
+      "url": "https://www.vistaequitypartners.com/insights/2025-year-in-review/",
+      "host": "vistaequitypartners.com",
+      "date": "2026-01-21T22:07:38.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "731734ce",
+      "sourceId": "avc",
+      "title": "Decentralized Social",
+      "url": "https://avc.xyz/decentralized-social",
+      "host": "avc.xyz",
+      "date": "2026-01-21T17:10:08.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "5a9fc50c",
@@ -8831,6 +11847,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "c6a17750",
+      "sourceId": "mostly-metrics",
+      "title": "How Finance Becomes a GTM Partner, Not a Bottleneck | Chris Brubaker",
+      "url": "https://cjgustafson.substack.com/p/how-finance-becomes-a-gtm-partner",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-01-19T10:02:28.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "58fda873",
       "sourceId": "fabricated-knowledge",
       "title": "The Death of Software 2.0 (A Better Analogy!)",
@@ -8838,6 +11863,42 @@
       "host": "fabricatedknowledge.com",
       "date": "2026-01-16T14:26:18.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "2f4960d4",
+      "sourceId": "avc",
+      "title": "Free Your Music",
+      "url": "https://avc.xyz/free-your-music",
+      "host": "avc.xyz",
+      "date": "2026-01-15T17:46:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "09c6cc7d",
+      "sourceId": "mostly-metrics",
+      "title": "The CFO Case for Probabilistic Forecasting With AI | Bruno Annicq",
+      "url": "https://cjgustafson.substack.com/p/the-cfo-case-for-probabilistic-forecasting",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-01-15T10:02:47.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "6be1783c",
+      "sourceId": "sequoia-stories",
+      "title": "Blues Makes Every Thing Smarter",
+      "url": "https://www.sequoiacap.com/article/blues-makes-every-thing-smarter",
+      "host": "sequoiacap.com",
+      "date": "2026-01-14T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "721b324f",
+      "sourceId": "sequoia-stories",
+      "title": "2026: This is AGI",
+      "url": "https://www.sequoiacap.com/article/2026-this-is-agi",
+      "host": "sequoiacap.com",
+      "date": "2026-01-14T00:00:00.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "9092ebab",
@@ -8849,6 +11910,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "73789cb8",
+      "sourceId": "avc",
+      "title": "An Updated Dentist Office Software Story",
+      "url": "https://avc.xyz/an-updated-dentist-office-software-story",
+      "host": "avc.xyz",
+      "date": "2026-01-13T16:50:30.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "1f917442",
       "sourceId": "calculated-risk",
       "title": "This is the End and a New Beginning",
@@ -8856,6 +11926,15 @@
       "host": "calculatedriskblog.com",
       "date": "2026-01-12T13:21:00.005Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "1d3fe2db",
+      "sourceId": "mostly-metrics",
+      "title": "Automation Outside the Tech Bubble | Jason Kong",
+      "url": "https://cjgustafson.substack.com/p/automation-outside-the-tech-bubble",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-01-12T10:02:59.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "992634e7",
@@ -9011,6 +12090,24 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "935037fe",
+      "sourceId": "avc",
+      "title": "Live Captions",
+      "url": "https://avc.xyz/live-captions",
+      "host": "avc.xyz",
+      "date": "2026-01-08T12:39:26.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "abdee8cd",
+      "sourceId": "mostly-metrics",
+      "title": "Scaling to $1B+ Revenue: From ServiceNow to Samsara | Dominic Phillips",
+      "url": "https://cjgustafson.substack.com/p/scaling-to-1b-revenue-from-servicenow",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-01-08T10:03:21.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "6801f248",
       "sourceId": "calculated-risk",
       "title": "Thursday: Trade Deficit, Unemployment Claims",
@@ -9110,6 +12207,42 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "087c0508",
+      "sourceId": "avc",
+      "title": "Notebook Lawyer",
+      "url": "https://avc.xyz/notebook-lawyer",
+      "host": "avc.xyz",
+      "date": "2026-01-05T12:11:28.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "b0e0ae6c",
+      "sourceId": "mostly-metrics",
+      "title": "Hackers and Hidden Risks: Business Insurance Breakdown with Gordon Coyle",
+      "url": "https://cjgustafson.substack.com/p/hackers-and-hidden-risks-business",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-01-05T10:03:13.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "88541fed",
+      "sourceId": "avc",
+      "title": "What Will Happen In 2026",
+      "url": "https://avc.xyz/what-will-happen-in-2026",
+      "host": "avc.xyz",
+      "date": "2026-01-01T14:49:32.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "feed8214",
+      "sourceId": "mostly-metrics",
+      "title": "a16z’s Alex Immerman on How AI Is Redefining the Modern CFO | Mostly Classics",
+      "url": "https://cjgustafson.substack.com/p/a16zs-alex-immerman-on-how-ai-is",
+      "host": "cjgustafson.substack.com",
+      "date": "2026-01-01T10:02:23.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "da941260",
       "sourceId": "the-chip-letter",
       "title": "Jensen Groks Groq",
@@ -9119,6 +12252,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "104ea240",
+      "sourceId": "avc",
+      "title": "What Happened In 2025",
+      "url": "https://avc.xyz/what-happened-in-2025",
+      "host": "avc.xyz",
+      "date": "2025-12-31T12:53:22.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "b35bf3f7",
       "sourceId": "fabricated-knowledge",
       "title": "Lessons from History: The Great Railroad Buildout",
@@ -9126,6 +12268,15 @@
       "host": "fabricatedknowledge.com",
       "date": "2025-12-17T17:09:33.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "db8696b7",
+      "sourceId": "greylock",
+      "title": "RL in Real Life: Durable Moats",
+      "url": "https://greylock.com/blog/rl-in-real-life-durable-moats/",
+      "host": "greylock.com",
+      "date": "2025-12-12T01:02:59.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "aa2fffec",
@@ -9164,6 +12315,24 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "3333b6d0",
+      "sourceId": "usv-writing",
+      "title": "The Race to Run Businesses Autonomously: Cofounder by The General Intelligence Company of New York.",
+      "url": "https://www.usv.com/writing/the-race-to-run-businesses-autonomously-cofounder-by-the-general-intelligence-company-of-new-york",
+      "host": "usv.com",
+      "date": "2025-12-08T21:13:03.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "fc14d4a1",
+      "sourceId": "greylock",
+      "title": "GenAI Present and Future: A Conversation with Hasmukh Ranjan, CIO & SVP of AMD",
+      "url": "https://greylock.com/blog/genai-present-and-future-a-conversation-with-hasmukh-ranjan-cio-svp-of-amd/",
+      "host": "greylock.com",
+      "date": "2025-12-05T00:03:03.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "41d4921f",
       "sourceId": "sec-investor-days",
       "title": "Denali Therapeutics Inc. investor day presentation",
@@ -9171,6 +12340,24 @@
       "host": "sec.gov",
       "date": "2025-12-04",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "46cd66c0",
+      "sourceId": "usv-writing",
+      "title": "Turning locked up data into collective knowledge: Supper’s agentic data platform",
+      "url": "https://www.usv.com/writing/turning-locked-up-data-into-collective-knowledge-suppers-agentic-data-platform",
+      "host": "usv.com",
+      "date": "2025-12-03T18:44:46.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "27f2a9cf",
+      "sourceId": "venture-unlocked",
+      "title": "Betting on Founders Who Build the Real World",
+      "url": "https://ventureunlocked.substack.com/p/betting-on-founders-who-build-the",
+      "host": "ventureunlocked.substack.com",
+      "date": "2025-12-03T12:45:39.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "3d2383ed",
@@ -9182,6 +12369,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "75cdb6b6",
+      "sourceId": "usv-writing",
+      "title": "Rapidly Deployed Robots at Industrial Scale: Leading the Series A of Tutor Intelligence",
+      "url": "https://www.usv.com/writing/tutor-intelligence",
+      "host": "usv.com",
+      "date": "2025-12-01T20:46:09.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
       "id": "cfe3f9c3",
       "sourceId": "fabricated-knowledge",
       "title": "Market Volatility: Some Thoughts",
@@ -9189,6 +12385,24 @@
       "host": "fabricatedknowledge.com",
       "date": "2025-11-24T14:53:13.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "9ac76d73",
+      "sourceId": "benedict-evans",
+      "title": "AI, networks and Mechanical Turks",
+      "url": "https://www.ben-evans.com/benedictevans/2025/11/23/ai-networks-and-mechanical-turks",
+      "host": "ben-evans.com",
+      "date": "2025-11-23T13:14:03.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "40ec8e2c",
+      "sourceId": "greylock",
+      "title": "Congrats, Chronosphere and Palo Alto Networks!",
+      "url": "https://greylock.com/blog/congratulations-chronosphere-paloaltonetworks/",
+      "host": "greylock.com",
+      "date": "2025-11-20T06:26:59.000Z",
+      "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
       "id": "cb142ea8",
