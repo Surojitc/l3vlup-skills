@@ -143,6 +143,24 @@ eq('a calendar thinning over a quiet week is published', fileProblems(calendarSp
 refuses('a calendar that collapsed is not', fileProblems(calendarSpec, calendar(9), calendar(34), now), 'past its 35% floor');
 refuses('a calendar that quadrupled is not', fileProblems(calendarSpec, calendar(120), calendar(34), now), 'ceiling');
 
+// The band is a measure of one normal day against the last. A last copy past
+// the file's own horizon is not one: 21 December 2026, the readers fixed, the
+// calendar read 50 real releases against an 8-entry copy 77 hours old, and the
+// ceiling kept the broken copy on main. Against a stale copy the band is set
+// aside and said so; every other check still runs.
+{
+  const stale = '2026-09-17T08:00:00Z'; // 76h before `now`, past the 36h horizon
+  eq('a calendar restored against a stale broken copy is published', fileProblems(calendarSpec, calendar(50), calendar(8, { generatedAt: stale }), now).problems, []);
+  eq('...and the run is told the band was set aside', fileProblems(calendarSpec, calendar(50), calendar(8, { generatedAt: stale }), now).stats.staleRatioBaseline, { ageHours: 76, limitHours: 36, before: 8 });
+  refuses('the same jump against a fresh copy is still refused', fileProblems(calendarSpec, calendar(50), calendar(8), now), 'ceiling');
+  refuses('a stale baseline never excuses a calendar under its floor', fileProblems(calendarSpec, calendar(3), calendar(30, { generatedAt: stale }), now), 'below its floor');
+  refuses('...nor a row missing its source', fileProblems(calendarSpec, { generatedAt: fresh, events: Array.from({ length: 20 }, () => event({ source: '' })) }, calendar(8, { generatedAt: stale }), now), 'missing source');
+  eq('a copy with no readable stamp is still a baseline', fileProblems(calendarSpec, calendar(50), { events: calendar(8).events }, now).problems.some((p) => p.includes('ceiling')), true);
+  eq('the macro chartbook (a curated list) keeps its band whatever the copy\'s age', Boolean(macroSpecOf().ratiosNeedFreshBaseline), false);
+  eq('an index that only grows keeps neverShrinks whatever the copy\'s age', Boolean(CONTRACTS['open-data'].files.find((f) => f.path === 'data/decks.auto.json').ratiosNeedFreshBaseline), false);
+}
+function macroSpecOf() { return CONTRACTS['open-data'].files.find((f) => f.path === 'data/macro.auto.json'); }
+
 const macroSpec = CONTRACTS['open-data'].files.find((f) => f.path === 'data/macro.auto.json');
 const series = (points = 5) => ({ id: 'dgs10', name: '10y', unit: '%', country: 'US', sourceName: 'FRED', url: 'https://example.invalid', blurb: 'x', points: Array.from({ length: points }, (_, i) => ({ d: i, v: i })) });
 const macro = (n, points = 5) => ({ generatedAt: fresh, series: Array.from({ length: n }, () => series(points)) });

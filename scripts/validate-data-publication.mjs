@@ -137,6 +137,12 @@ for (const s of stats) {
         `${s.staleBaseline.ageHours}h old, past its ${s.staleBaseline.limitHours}h limit, so it is not a baseline`,
     );
   }
+  if (s.staleRatioBaseline) {
+    console.log(
+      `::warning::${s.name}: the count (${s.staleRatioBaseline.before} to ${s.entries}) was not held to its band; the last ` +
+        `published copy is ${s.staleRatioBaseline.ageHours}h old, past its ${s.staleRatioBaseline.limitHours}h limit, so it is not a baseline`,
+    );
+  }
 }
 
 if (reportPath) {
