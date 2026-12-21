@@ -67,3 +67,12 @@ removed is removed the same day. The rights entry is `research-index-feeds` in
 The first live run (20 December 2026) read 43 of 43 feeds after two moved
 hosts were corrected (Petition to petition11.com, Concoda to conks.plumbing):
 596 items.
+
+## Publishers with no feed (21 December 2026)
+
+EQT, Hamilton Lane, Bessemer, Ares and First Round's Review publish steadily and offer no RSS; Oaktree publishes its memos on one dated listing. Two readers stand in for a feed, so new work arrives without anyone adding links by hand:
+
+- **`sitemap`** (`eqt-thinq`, `hamilton-lane-insights`, `bessemer-atlas`, `ares-perspectives`, `first-round-review`). The sitemap the publisher serves for search engines is read and URLs under the source's research `path` are kept. A URL not examined before is new: its page is requested once, for its title and publication date (`article:published_time`, JSON-LD `datePublished`, else the first `<time datetime>`), at most six a source a run, a second apart, each path checked against robots.txt. A sitemap's `lastmod` orders which new pages are read first and is never a date: Hamilton Lane and Bessemer restamp it in bulk. A page with no publication date is not kept. The ids of the pages examined are in `data/research-discovery.auto.json`, so none is requested twice; a source's first run marks its archive seen and reads only the newest six.
+- **`listing`** (`oaktree-memos`). One page with every memo, each link paired with the `<time datetime>` above it. No memo page is requested.
+
+Not automated, and curated by hand on the site instead (`data/research-index.curated.json` there): Blackstone and Carlyle refuse automated requests (403), and KKR's sitemap is stale (its 2027 outlook and December papers are missing from it). First Round's main site (www.firstround.com) disallows AI agents by name and is linked only, never read; the Review is a separate host whose robots.txt allows it.

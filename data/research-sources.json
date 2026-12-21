@@ -2223,6 +2223,230 @@
       ],
       "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
       "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "eqt-thinq",
+      "name": "EQT: ThinQ",
+      "kind": "firm",
+      "type": "white-paper",
+      "home": "https://eqtgroup.com/thinq",
+      "feed": "https://eqtgroup.com/api/sitemap.xml",
+      "method": "sitemap",
+      "path": "^/thinq/[^/]+/[^/]+/?$",
+      "hosts": [
+        "eqtgroup.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-equity",
+        "real-assets"
+      ],
+      "sectors": [
+        "infrastructure"
+      ],
+      "regions": [
+        "global",
+        "europe"
+      ],
+      "seats": [
+        "private-equity",
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "capital-allocation"
+      ],
+      "basis": "The sitemap the publisher serves for search engines, read for URLs under its research path; robots.txt allows both the sitemap and the pages for every agent. A new page is requested once, for its title and publication date only, and the item links to the publisher's page.",
+      "checkedOn": "2026-12-21",
+      "titleStrip": "\\s*\\|\\s*ThinQ by EQT\\s*$"
+    },
+    {
+      "id": "hamilton-lane-insights",
+      "name": "Hamilton Lane: Insights",
+      "kind": "firm",
+      "type": "industry-report",
+      "home": "https://www.hamiltonlane.com/en-us/insight",
+      "feed": "https://www.hamiltonlane.com/sitemap.xml",
+      "method": "sitemap",
+      "path": "^/en-us/insight/",
+      "hosts": [
+        "hamiltonlane.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-equity",
+        "private-credit",
+        "venture"
+      ],
+      "sectors": [
+        "infrastructure"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "private-equity",
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "capital-allocation"
+      ],
+      "basis": "The sitemap the publisher serves for search engines, read for URLs under its research path; robots.txt allows both the sitemap and the pages for every agent. A new page is requested once, for its title and publication date only, and the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "bessemer-atlas",
+      "name": "Bessemer Venture Partners: Atlas",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.bvp.com/atlas",
+      "feed": "https://www.bvp.com/sitemap.xml",
+      "method": "sitemap",
+      "path": "^/atlas/[^/]+/?$",
+      "hosts": [
+        "bvp.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us",
+        "global"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "investing",
+        "founders"
+      ],
+      "basis": "The sitemap the publisher serves for search engines, read for URLs under its research path; robots.txt allows both the sitemap and the pages for every agent. A new page is requested once, for its title and publication date only, and the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "ares-perspectives",
+      "name": "Ares Management: Perspectives",
+      "kind": "firm",
+      "type": "white-paper",
+      "home": "https://www.ares.com/news-and-insights",
+      "feed": "https://www.ares.com/sitemap.xml",
+      "method": "sitemap",
+      "path": "^/news-and-insights/perspectives/[^/]+/?$",
+      "hosts": [
+        "ares.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-credit",
+        "credit",
+        "real-assets"
+      ],
+      "sectors": [],
+      "regions": [
+        "global",
+        "us"
+      ],
+      "seats": [
+        "credit",
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "macro"
+      ],
+      "basis": "The sitemap the publisher serves for search engines, read for URLs under its research path; robots.txt allows both the sitemap and the pages for every agent. A new page is requested once, for its title and publication date only, and the item links to the publisher's page. Its robots.txt signals search and reference use, which a title and a link are.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "first-round-review",
+      "name": "First Round Review",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://review.firstround.com/",
+      "feed": "https://review.firstround.com/sitemap-posts.xml",
+      "method": "sitemap",
+      "path": "^/(?!podcast/)[^/]+/?$",
+      "hosts": [
+        "review.firstround.com"
+      ],
+      "audiences": [
+        "careers",
+        "investing"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "careers"
+      ],
+      "basis": "The sitemap the publisher serves for search engines, read for URLs under its research path; robots.txt allows both the sitemap and the pages for every agent. A new page is requested once, for its title and publication date only, and the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "oaktree-memos",
+      "name": "Oaktree Capital: Memos",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.oaktreecapital.com/insights/memos",
+      "feed": "https://www.oaktreecapital.com/insights/memos",
+      "method": "listing",
+      "path": "^/insights/memo/[^/]+/?$",
+      "hosts": [
+        "oaktreecapital.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "credit",
+        "private-credit",
+        "equities"
+      ],
+      "sectors": [],
+      "regions": [
+        "global",
+        "us"
+      ],
+      "seats": [
+        "credit",
+        "asset-management",
+        "hedge-funds"
+      ],
+      "atlas": [
+        "investing",
+        "macro"
+      ],
+      "basis": "The publisher's own public memo listing, one page with every memo and its date; robots.txt allows it for every agent. Only the title, link and date of each memo are kept, and the item links to the publisher's page.",
+      "checkedOn": "2026-12-21"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T09:35:14.616Z",
+  "generatedAt": "2026-12-21T17:48:14.443Z",
   "sources": [
     {
       "id": "fed-feds-notes",
@@ -1808,9 +1808,193 @@
         "growth",
         "founders"
       ]
+    },
+    {
+      "id": "eqt-thinq",
+      "name": "EQT: ThinQ",
+      "kind": "firm",
+      "type": "white-paper",
+      "home": "https://eqtgroup.com/thinq",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-equity",
+        "real-assets"
+      ],
+      "sectors": [
+        "infrastructure"
+      ],
+      "regions": [
+        "global",
+        "europe"
+      ],
+      "seats": [
+        "private-equity",
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "capital-allocation"
+      ]
+    },
+    {
+      "id": "hamilton-lane-insights",
+      "name": "Hamilton Lane: Insights",
+      "kind": "firm",
+      "type": "industry-report",
+      "home": "https://www.hamiltonlane.com/en-us/insight",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-equity",
+        "private-credit",
+        "venture"
+      ],
+      "sectors": [
+        "infrastructure"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "private-equity",
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "capital-allocation"
+      ]
+    },
+    {
+      "id": "bessemer-atlas",
+      "name": "Bessemer Venture Partners: Atlas",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.bvp.com/atlas",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology",
+        "semis-ai"
+      ],
+      "regions": [
+        "us",
+        "global"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "investing",
+        "founders"
+      ]
+    },
+    {
+      "id": "ares-perspectives",
+      "name": "Ares Management: Perspectives",
+      "kind": "firm",
+      "type": "white-paper",
+      "home": "https://www.ares.com/news-and-insights",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "private-credit",
+        "credit",
+        "real-assets"
+      ],
+      "sectors": [],
+      "regions": [
+        "global",
+        "us"
+      ],
+      "seats": [
+        "credit",
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "macro"
+      ]
+    },
+    {
+      "id": "first-round-review",
+      "name": "First Round Review",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://review.firstround.com/",
+      "audiences": [
+        "careers",
+        "investing"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "careers"
+      ]
+    },
+    {
+      "id": "oaktree-memos",
+      "name": "Oaktree Capital: Memos",
+      "kind": "firm",
+      "type": "essay",
+      "home": "https://www.oaktreecapital.com/insights/memos",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "credit",
+        "private-credit",
+        "equities"
+      ],
+      "sectors": [],
+      "regions": [
+        "global",
+        "us"
+      ],
+      "seats": [
+        "credit",
+        "asset-management",
+        "hedge-funds"
+      ],
+      "atlas": [
+        "investing",
+        "macro"
+      ]
     }
   ],
   "items": [
+    {
+      "id": "6e4f841c",
+      "sourceId": "first-round-review",
+      "title": "Our 5 favorite Review reads of 2026",
+      "url": "https://review.firstround.com/our-5-favorite-review-reads-of-2026/",
+      "host": "review.firstround.com",
+      "date": "2026-12-21T17:17:07.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
+    },
     {
       "id": "02b96b3f",
       "sourceId": "ecb-blog",
@@ -5196,6 +5380,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "4dab71a7",
+      "sourceId": "first-round-review",
+      "title": "His CEO has tried to fire him more than anyone. He’s still there.",
+      "url": "https://review.firstround.com/his-ceo-has-tried-to-fire-him-more-than-anyone-hes-still-there/",
+      "host": "review.firstround.com",
+      "date": "2026-12-01T14:03:42.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
+    },
+    {
       "id": "6ab7fb58",
       "sourceId": "boe-publications",
       "title": "RTGS and CHAPS annual update 2026",
@@ -5230,6 +5423,15 @@
       "host": "ecb.europa.eu",
       "date": "2026-12-01T10:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "d8e00d1f",
+      "sourceId": "first-round-review",
+      "title": "The man who keeps over 20% of the Internet running",
+      "url": "https://review.firstround.com/dane-knecht-cloudflare/",
+      "host": "review.firstround.com",
+      "date": "2026-12-01T04:32:46.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
     },
     {
       "id": "2b840384",
@@ -5898,6 +6100,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "af04bd28",
+      "sourceId": "first-round-review",
+      "title": "Sunday long read: Why twenty-something AI founders can’t turn off",
+      "url": "https://review.firstround.com/sunday-long-read-why-twenty-something-ai-founders-cant-turn-off/",
+      "host": "review.firstround.com",
+      "date": "2026-11-22T18:01:39.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
+    },
+    {
       "id": "dbbfe9f2",
       "sourceId": "petition",
       "title": "💥Skadden. Sullivan. Who’s RXmaxxing?💥",
@@ -5979,6 +6190,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "0ec4bba4",
+      "sourceId": "first-round-review",
+      "title": "Inside the minds of young AI founders",
+      "url": "https://review.firstround.com/inside-the-minds-of-young-ai-founders/",
+      "host": "review.firstround.com",
+      "date": "2026-11-20T19:56:39.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
+    },
+    {
       "id": "4af8b90f",
       "sourceId": "fed-feds-notes",
       "title": "FEDS Note: Increasing International Interdependence: Global Supply Chains and Cross-Border Macroeconomic Spillovers",
@@ -6004,6 +6224,15 @@
       "host": "federalreserve.gov",
       "date": "2026-11-20T19:30:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "edf55573",
+      "sourceId": "first-round-review",
+      "title": "Always on: What it’s like being a twenty-something founder in the age of AI",
+      "url": "https://review.firstround.com/young-ai-founders/",
+      "host": "review.firstround.com",
+      "date": "2026-11-20T18:45:32.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
     },
     {
       "id": "88addba2",
@@ -6726,6 +6955,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "c68dab6a",
+      "sourceId": "bessemer-atlas",
+      "title": "The AI 100: benchmarks for the third supercycle",
+      "url": "https://www.bvp.com/atlas/the-ai-100-benchmarks-for-the-third-supercycle",
+      "host": "bvp.com",
+      "date": "2026-11-12T02:31:00.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
+    },
+    {
       "id": "5a401884",
       "sourceId": "in-the-pipeline",
       "title": "DNA Damage and Lifespan",
@@ -6816,6 +7054,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "97a157e4",
+      "sourceId": "oaktree-memos",
+      "title": "A Layman Thinks About AI",
+      "url": "https://www.oaktreecapital.com/insights/memo/a-layman-thinks-about-ai",
+      "host": "oaktreecapital.com",
+      "date": "2026-11-11T08:00:00.000Z",
+      "firstSeen": "2026-12-21T17:48:14.443Z"
+    },
+    {
+      "id": "93d126bc",
+      "sourceId": "hamilton-lane-insights",
+      "title": "The secondary opportunity: understanding the dynamics and how to tap into it in Europe",
+      "url": "https://www.hamiltonlane.com/en-us/insight/the-secondary-opportunity-understanding-the-dynamics-and-how-to-tap-into-it-in-europe",
+      "host": "hamiltonlane.com",
+      "date": "2026-11-11T05:00:00.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
+    },
+    {
       "id": "282497da",
       "sourceId": "bis-working-papers",
       "title": "Ready-to-run global liquidity stress tests for banks and banking systems",
@@ -6886,6 +7142,15 @@
       "host": "bondvigilantes.com",
       "date": "2026-11-10T08:07:29.000Z",
       "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "ffd36638",
+      "sourceId": "hamilton-lane-insights",
+      "title": "Midterms and AI Data Centers",
+      "url": "https://www.hamiltonlane.com/en-us/insight/weekly-research-briefing/bluebonnets-in-november",
+      "host": "hamiltonlane.com",
+      "date": "2026-11-10T05:00:00.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
     },
     {
       "id": "3e35fb93",
@@ -9264,6 +9529,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "4bc11dbd",
+      "sourceId": "oaktree-memos",
+      "title": "Shall We Repeal the Laws of Economics – Part III",
+      "url": "https://www.oaktreecapital.com/insights/memo/shall-we-repeal-the-laws-of-economics---part-iii",
+      "host": "oaktreecapital.com",
+      "date": "2026-09-22T07:00:00.000Z",
+      "firstSeen": "2026-12-21T17:48:14.443Z"
+    },
+    {
       "id": "dd6161f9",
       "sourceId": "in-the-pipeline",
       "title": "tRNA Therapy",
@@ -9615,6 +9889,15 @@
       "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
+      "id": "3aeefd92",
+      "sourceId": "eqt-thinq",
+      "title": "Startup Hub Profile: Paris Comes of Age",
+      "url": "https://eqtgroup.com/thinq/technology/startup-hub-profile-paris-comes-of-age",
+      "host": "eqtgroup.com",
+      "date": "2026-09-10T08:00:00.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
+    },
+    {
       "id": "c9347266",
       "sourceId": "in-the-pipeline",
       "title": "Phosphorylate and Spare Not",
@@ -9793,6 +10076,15 @@
       "host": "cjgustafson.substack.com",
       "date": "2026-09-03T09:02:40.000Z",
       "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "2ae10e45",
+      "sourceId": "eqt-thinq",
+      "title": "Startup Hub Profile: Munich’s Deep-Tech Journey",
+      "url": "https://eqtgroup.com/thinq/technology/startup-hub-profile-munichs-deep-tech-journey",
+      "host": "eqtgroup.com",
+      "date": "2026-09-03T08:00:00.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
     },
     {
       "id": "b406ee84",
@@ -10263,6 +10555,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "940a5b2d",
+      "sourceId": "bessemer-atlas",
+      "title": "The rise of vertical AI-native services in India",
+      "url": "https://www.bvp.com/atlas/the-rise-of-vertical-ai-native-services-in-india",
+      "host": "bvp.com",
+      "date": "2026-08-06T16:26:00.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
+    },
+    {
       "id": "6e167f80",
       "sourceId": "nyfed-liberty-street",
       "title": "Why Do Fewer Renters Expect to Move?",
@@ -10396,6 +10697,15 @@
       "host": "ventureunlocked.substack.com",
       "date": "2026-07-28T11:55:07.000Z",
       "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "db999349",
+      "sourceId": "eqt-thinq",
+      "title": "The Challenge of Creating Europe's First Trillion-Euro Company",
+      "url": "https://eqtgroup.com/thinq/technology/the-challenge-of-creating-europes-first-trillion-euro-company",
+      "host": "eqtgroup.com",
+      "date": "2026-07-28T07:30:00.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
     },
     {
       "id": "c061b2c9",
@@ -11091,6 +11401,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "82c101b5",
+      "sourceId": "eqt-thinq",
+      "title": "Old Strengths Are Fueling Europe's New Decacorns",
+      "url": "https://eqtgroup.com/thinq/technology/old-strengths-are-fueling-europes-new-decacorns",
+      "host": "eqtgroup.com",
+      "date": "2026-05-08T11:00:00.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
+    },
+    {
       "id": "c81a45d9",
       "sourceId": "sequoia-stories",
       "title": "AI Ascent 2026",
@@ -11269,6 +11588,15 @@
       "host": "thechipletter.substack.com",
       "date": "2026-04-11T08:57:21.000Z",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "0931d9c5",
+      "sourceId": "oaktree-memos",
+      "title": "What’s Going on in Private Credit?",
+      "url": "https://www.oaktreecapital.com/insights/memo/whats-going-on-in-private-credit",
+      "host": "oaktreecapital.com",
+      "date": "2026-04-09T07:00:00.000Z",
+      "firstSeen": "2026-12-21T17:48:14.443Z"
     },
     {
       "id": "71fcd984",
@@ -11550,6 +11878,15 @@
       "firstSeen": "2026-12-21T09:35:14.616Z"
     },
     {
+      "id": "a82b3ba4",
+      "sourceId": "eqt-thinq",
+      "title": "The Exploration Company's Race to Build Europe's SpaceX",
+      "url": "https://eqtgroup.com/thinq/case-study/the-exploration-companys-race-to-build-europes-answer-to-spacex",
+      "host": "eqtgroup.com",
+      "date": "2026-02-27T08:00:00.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
+    },
+    {
       "id": "9a595f0a",
       "sourceId": "sec-investor-days",
       "title": "Lightpath Technologies Inc. investor day presentation",
@@ -11557,6 +11894,15 @@
       "host": "sec.gov",
       "date": "2026-02-27",
       "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "e1f101e3",
+      "sourceId": "oaktree-memos",
+      "title": "AI Hurtles Ahead",
+      "url": "https://www.oaktreecapital.com/insights/memo/ai-hurtles-ahead",
+      "host": "oaktreecapital.com",
+      "date": "2026-02-26T08:00:00.000Z",
+      "firstSeen": "2026-12-21T17:48:14.443Z"
     },
     {
       "id": "8549256a",
@@ -12306,6 +12652,15 @@
       "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
+      "id": "ae25eeea",
+      "sourceId": "oaktree-memos",
+      "title": "Is It a Bubble?",
+      "url": "https://www.oaktreecapital.com/insights/memo/is-it-a-bubble",
+      "host": "oaktreecapital.com",
+      "date": "2025-12-09T08:00:00.000Z",
+      "firstSeen": "2026-12-21T17:48:14.443Z"
+    },
+    {
       "id": "59c448f9",
       "sourceId": "sec-investor-days",
       "title": "Andersons, Inc. investor day presentation",
@@ -12376,6 +12731,15 @@
       "host": "usv.com",
       "date": "2025-12-01T20:46:09.000Z",
       "firstSeen": "2026-12-21T09:35:14.616Z"
+    },
+    {
+      "id": "f508bd47",
+      "sourceId": "eqt-thinq",
+      "title": "Europe Can Still Regain Its Edge in Life Sciences",
+      "url": "https://eqtgroup.com/thinq/healthcare/europe-can-still-regain-its-edge-in-life-sciences",
+      "host": "eqtgroup.com",
+      "date": "2025-12-01T14:30:24.000Z",
+      "firstSeen": "2026-12-21T17:46:54.195Z"
     },
     {
       "id": "cfe3f9c3",

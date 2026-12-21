@@ -410,6 +410,10 @@ export const CONTRACTS = {
       // #29 and rewritten by every monthly run, but missing from this list,
       // so every monthly run refused to publish anything at all.
       { path: 'data/merger-index.auto.json', freshness: { cadence: 'monthly', from: 'generatedAt' }, label: 'the merger-proxy form index', shapeOnly: true, optional: true },
+      // The Research Index's discovery state: for each sitemap source, the ids
+      // of the pages already examined, so a page is requested once and never
+      // again (scripts/sync-research-index.mjs). Bookkeeping; nothing renders it.
+      { path: 'data/research-discovery.auto.json', freshness: { cadence: 'daily', from: 'generatedAt' }, label: 'the research index discovery state', shapeOnly: true, optional: true },
       { path: 'data/funds.universe.json', freshness: { cadence: 'manual' }, label: 'the 13F manager universe', shapeOnly: true, optional: true },
       {
         path: 'data/peers.auto.json', freshness: { cadence: 'monthly', from: 'generatedAt' },

@@ -31,6 +31,14 @@ import {
   investorDayItems,
   investorDaySearchUrl,
   tidyCompanyName,
+  sitemapEntries,
+  sitemapCandidates,
+  bootstrapSeen,
+  pageMeta,
+  itemFromPage,
+  listingItems,
+  listingDate,
+  SITEMAP_PAGES_PER_RUN,
 } from '../../lib/research-index.mjs';
 import { verdictFor } from '../../lib/restricted-hosts.mjs';
 import { CONTRACTS, contractProblems } from '../publication-contracts.mjs';
@@ -180,6 +188,58 @@ if (existsSync(OUT)) {
   eq('the committed file passes the open-data gate', verdict.problems, []);
   const stale = contractProblems('open-data', { staged: [OUT], read: () => ({ ...file, generatedAt: '2026-01-01T00:00:00Z' }), readPrev: () => null }, at);
   check('a leftover file is refused', stale.problems.length > 0);
+}
+
+// ── Publishers with no feed: sitemap and listing ───────────────────────────
+{
+  const src = { id: 'eqt-thinq', name: 'EQT', kind: 'firm', home: 'https://eqtgroup.com/thinq', feed: 'https://eqtgroup.com/api/sitemap.xml', method: 'sitemap', path: '^/thinq/[^/]+/[^/]+/?$', hosts: ['eqtgroup.com'], titleStrip: '\\s*\\|\\s*ThinQ by EQT\\s*$', audiences: ['investing'], regions: ['global'], atlas: ['investing'], assetClasses: [], sectors: [], seats: [], basis: 'x', checkedOn: '2026-12-21' };
+  eq('a sitemap source passes the registry rules', registryProblems(src), []);
+  check('a sitemap source needs a path anchored at ^/', registryProblems({ ...src, path: 'thinq/' }).some((p) => /anchored/.test(p)));
+  check('an unknown method is refused', registryProblems({ ...src, method: 'scrape' }).includes('unknown method'));
+  const xml = `<?xml version="1.0"?><urlset>
+    <url><loc>https://eqtgroup.com/thinq/equity/new-piece</loc><lastmod>2026-12-17T15:07:00Z</lastmod></url>
+    <url><loc>https://eqtgroup.com/thinq/equity/older-piece</loc><lastmod>2026-11-01T00:00:00Z</lastmod></url>
+    <url><loc>https://eqtgroup.com/thinq/equity/seen-piece</loc><lastmod>2026-12-18T00:00:00Z</lastmod></url>
+    <url><loc>https://eqtgroup.com/about-us</loc><lastmod>2026-12-19T00:00:00Z</lastmod></url>
+    <url><loc>https://elsewhere.example/thinq/equity/x</loc><lastmod>2026-12-19T00:00:00Z</lastmod></url>
+  </urlset>`;
+  const entries = sitemapEntries(xml);
+  eq('every <url> is read with its lastmod', entries.length, 5);
+  const seen = new Set([fnv1a(normaliseUrl('https://eqtgroup.com/thinq/equity/seen-piece'))]);
+  eq('candidates: under the path, on the host, unseen, newest lastmod first', sitemapCandidates(src, entries, seen).map((c) => c.url), ['https://eqtgroup.com/thinq/equity/new-piece', 'https://eqtgroup.com/thinq/equity/older-piece']);
+  eq('candidates are capped per run', sitemapCandidates(src, entries, new Set(), 1).length, 1);
+  check('the cap is small', SITEMAP_PAGES_PER_RUN <= 10);
+  const boot = bootstrapSeen(src, entries, 1);
+  eq('a first read marks the archive seen and leaves the newest to read', sitemapCandidates(src, entries, boot).map((c) => c.url), ['https://eqtgroup.com/thinq/equity/seen-piece']);
+
+  const now = new Date('2026-12-21T12:00:00Z');
+  const page = `<html><head><title>Fallback</title><meta property="og:title" content="2026&#39;s Surprises May Linger | ThinQ by EQT">
+    <script type="application/ld+json">{"@type":"Article","datePublished":"2026-12-17T15:00:00Z","description":"never kept"}</script>
+    <meta name="description" content="A summary the collector must never keep"></head><body><p>Body text never read</p></body></html>`;
+  eq('a page gives its title and publication date', pageMeta(page, now), { title: "2026's Surprises May Linger | ThinQ by EQT", date: '2026-12-17T15:00:00.000Z' });
+  const item = itemFromPage(src, 'https://eqtgroup.com/thinq/equity/new-piece', page, now);
+  eq('a sitemap item keeps the three fields a feed would', [item.title, item.url, item.date], ["2026's Surprises May Linger", 'https://eqtgroup.com/thinq/equity/new-piece', '2026-12-17T15:00:00.000Z']);
+  check('a sitemap item never carries the description or body', !JSON.stringify(item).includes('never'));
+  eq('a page with no publication date is not kept', itemFromPage(src, 'https://eqtgroup.com/thinq/a/b', '<title>Undated</title>', now), null);
+  eq('article:published_time is read first', pageMeta('<meta property="article:published_time" content="2026-12-10T08:00:00Z"><title>T</title>', now).date, '2026-12-10T08:00:00.000Z');
+
+  const oak = { id: 'oaktree-memos', feed: 'https://www.oaktreecapital.com/insights/memos', method: 'listing', path: '^/insights/memo/[^/]+/?$', hosts: ['oaktreecapital.com'] };
+  const listing = `<div><time class="embedded-date" datetime=">2026-11-11T08:00:00.0000000Z">Nov 11, 2026</time>
+    <a class="oc-title-link" href="/insights/memo/a-layman-thinks-about-ai">A Layman Thinks About AI</a></div>
+    <div><time datetime=">2026-09-22T07:00:00.0000000Z"></time><a href="/insights/memo/part-iii">Part III</a></div>
+    <div><a href="/docs/default-source/memos/collection.pdf">The Complete Collection</a></div>
+    <div><a href="/insights/memo/undated">No date anywhere near</a></div>`;
+  const got = listingItems(oak, listing, now);
+  eq('a listing gives each memo under the path with the date above it', got.map((i) => [i.title, i.date.slice(0, 10)]), [['A Layman Thinks About AI', '2026-11-11'], ['Part III', '2026-09-22']]);
+  check('a listing link is made absolute on the publisher', got.every((i) => i.url.startsWith('https://www.oaktreecapital.com/insights/memo/') || i.url.startsWith('https://oaktreecapital.com/insights/memo/')));
+  eq('a stray character and a seven-digit fraction are read', listingDate('<time datetime=">2026-04-09T07:00:00.0000000Z"></time><a>', 54, now), '2026-04-09T07:00:00.000Z');
+
+  const registry = JSON.parse(readFileSync(new URL('../../data/research-sources.json', import.meta.url), 'utf8')).sources;
+  for (const id of ['eqt-thinq', 'hamilton-lane-insights', 'bessemer-atlas', 'ares-perspectives', 'first-round-review', 'oaktree-memos']) {
+    const s = registry.find((x) => x.id === id);
+    check(`${id} is registered and passes the rules`, !!s && registryProblems(s).length === 0);
+  }
+  check('the discovery state is a published bookkeeping file', CONTRACTS['open-data'].files.some((f) => f.path === 'data/research-discovery.auto.json' && f.shapeOnly));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

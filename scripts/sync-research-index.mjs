@@ -8,9 +8,13 @@
  *   node scripts/sync-research-index.mjs --only damodaran,petition
  *
  * One request to each feed and one to each host's robots.txt, a second apart,
- * under a User-Agent that names the collector. No item page, PDF or image is
- * ever requested. Only the title, link and date of each item are kept (the
- * rules and the reasons are in lib/research-index.mjs).
+ * under a User-Agent that names the collector. For a publisher with no feed,
+ * its sitemap or a dated listing page stands in for one (method `sitemap` or
+ * `listing`); a sitemap page not examined before is requested once, for its
+ * title and publication date, at most six a source a run, and the ids of the
+ * pages examined are kept in data/research-discovery.auto.json so none is
+ * read twice. No PDF or image is ever requested. Only the title, link and date
+ * of each item are kept (the rules and the reasons are in lib/research-index.mjs).
  *
  * A source is skipped, and the skip printed, when its registry entry breaks a
  * rule, when lib/restricted-hosts.mjs does not call its host `allowed`, or when
@@ -23,11 +27,12 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { heldTickers, investorDayItems, investorDaySearchUrl, INVESTOR_DAY_QUERIES, itemsFromFeed, mergeItems, publicSource, registryProblems, robotsAllows, runVerdict } from '../lib/research-index.mjs';
+import { bootstrapSeen, itemFromPage, listingItems, sitemapCandidates, sitemapEntries, heldTickers, investorDayItems, investorDaySearchUrl, INVESTOR_DAY_QUERIES, itemsFromFeed, mergeItems, publicSource, registryProblems, robotsAllows, runVerdict } from '../lib/research-index.mjs';
 import { verdictFor } from '../lib/restricted-hosts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'data', 'research-index.auto.json');
+const DISCOVERY = join(ROOT, 'data', 'research-discovery.auto.json');
 const UA = 'L3VLUP-research-index/1.0 (+https://www.l3vlup.com/research; titles and links only)';
 // The SEC asks automated clients to name a contact; the same convention as the
 // letters scripts, overridable from the environment.
@@ -57,6 +62,14 @@ try {
 } catch {
   /* first run */
 }
+
+let discovery = { seen: {} };
+try {
+  discovery = JSON.parse(readFileSync(DISCOVERY, 'utf8'));
+} catch {
+  /* first run */
+}
+let discoveryChanged = false;
 
 const now = new Date();
 const robotsCache = new Map();
@@ -127,10 +140,44 @@ for (const source of registry) {
     }
     continue;
   }
+  if (source.method === 'sitemap') {
+    try {
+      const r = await get(source.feed);
+      if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
+      const entries = sitemapEntries(r.text);
+      if (!entries.length) throw new Error('0 sitemap entries');
+      const known = discovery.seen[source.id];
+      const seen = known ? new Set(known) : bootstrapSeen(source, entries);
+      for (const p of previous.items ?? []) if (p.sourceId === source.id) seen.add(p.id);
+      const items = [];
+      for (const c of sitemapCandidates(source, entries, seen)) {
+        await sleep(1000);
+        seen.add(c.id);
+        if (!robotsAllows(robotsCache.get(feed.host), new URL(c.url).pathname)) continue;
+        try {
+          const page = await get(c.url);
+          if (page.status !== 200) continue;
+          const item = itemFromPage(source, c.url, page.text, now);
+          if (item) items.push(item);
+        } catch {
+          /* one page costs only itself, and is not asked for again */
+        }
+      }
+      discovery.seen[source.id] = [...seen].sort();
+      discoveryChanged = true;
+      answered += 1;
+      fresh.push(...items);
+      console.log(`${items.length} new of ${entries.length} in the sitemap`);
+    } catch (err) {
+      console.log(`FAILED: ${err.message}`);
+    }
+    await sleep(1000);
+    continue;
+  }
   try {
     const r = await get(source.feed);
     if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
-    const items = itemsFromFeed(source, r.text, now);
+    const items = source.method === 'listing' ? listingItems(source, r.text, now) : itemsFromFeed(source, r.text, now);
     if (!items.length) throw new Error('0 items');
     answered += 1;
     fresh.push(...items);
@@ -158,4 +205,5 @@ if (dryRun) {
 const sources = registry.filter((s) => sourceIds.has(s.id)).map(publicSource);
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify({ generatedAt: now.toISOString(), sources, items }, null, 2) + '\n');
+if (discoveryChanged) writeFileSync(DISCOVERY, JSON.stringify({ generatedAt: now.toISOString(), seen: discovery.seen }) + '\n');
 console.log(`Wrote ${OUT}`);
