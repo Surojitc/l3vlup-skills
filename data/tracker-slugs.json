@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T06:27:13.485Z",
-  "count": 7824,
+  "generatedAt": "2026-12-21T10:56:12.262Z",
+  "count": 8591,
   "roles": {
     "ashby-airwallex-39651124-122a-4033-91a2-af2687b83441": {
       "slug": "airwallex-software-engineer-intern-jan-to-jun-2027",
@@ -74,12 +74,36 @@
       "slug": "ardea-partners-2028-ny-summer-internship",
       "since": "2026-10-24"
     },
+    "ashby-benchling-96370d1b-d35e-446b-8e26-dce088860099": {
+      "slug": "benchling-software-engineer-intern-summer-2027",
+      "since": "2026-12-21"
+    },
+    "ashby-cohere-14aef6d9-763e-4f56-a498-206fb31dd0c6": {
+      "slug": "cohere-senior-staff-software-engineer-back-end-inference",
+      "since": "2026-12-21"
+    },
+    "ashby-cohere-2d4d224f-94d4-40ce-88d5-5d340bc0da4e": {
+      "slug": "cohere-senior-research-engineer-safety-tooling-and-data",
+      "since": "2026-12-21"
+    },
     "ashby-cohere-36d1f52f-8270-4652-adf5-5303a0ff341b": {
       "slug": "cohere-machine-learning-intern-co-op-winter-2027",
       "since": "2026-09-18",
       "was": [
         "cohere-machine-learning-intern-co-op-fall-2026"
       ]
+    },
+    "ashby-cohere-39cab400-c976-41d9-9002-880ac6985b64": {
+      "slug": "cohere-staff-software-engineer-agentic-analytics",
+      "since": "2026-12-21"
+    },
+    "ashby-cohere-4ef5101e-b083-49cd-808a-54c754d159e5": {
+      "slug": "cohere-senior-staff-data-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-cohere-6feace09-9785-4f66-92e7-a310dd513cb0": {
+      "slug": "cohere-ai-engineer-cybersecurity",
+      "since": "2026-12-21"
     },
     "ashby-cohere-73bd3e2b-6597-4124-b64b-1e5dbc32e785": {
       "slug": "cohere-research-internship-winter-2027",
@@ -89,12 +113,32 @@
       "slug": "cohere-early-careers-and-interns-specialist",
       "since": "2026-09-18"
     },
+    "ashby-cohere-830c613b-d4bf-4673-ab33-46ccc12cc415": {
+      "slug": "cohere-senior-research-scientist-model-evaluation",
+      "since": "2026-12-21"
+    },
     "ashby-cohere-8c035d3d-081d-4c8a-914a-72f4efaad254": {
       "slug": "cohere-software-engineer-intern-winter-2027",
       "since": "2026-09-18",
       "was": [
         "cohere-software-engineer-intern-fall-winter-2026"
       ]
+    },
+    "ashby-cohere-8f60b8e2-55b9-4258-a4cc-813273161f97": {
+      "slug": "cohere-software-engineer-ml-workload-platform",
+      "since": "2026-12-21"
+    },
+    "ashby-cohere-a13207e7-dc82-473f-8ca4-e832452fe8c3": {
+      "slug": "cohere-member-of-technical-staff-training-infra-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-cohere-d42f5fd4-1ffc-45b9-957c-f09862db6af6": {
+      "slug": "cohere-member-of-technical-staff-training-performance-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-cohere-e9ef9420-88e5-403b-82e8-1c36fa010d4d": {
+      "slug": "cohere-member-of-technical-staff-integration-rl-team-research-engineer",
+      "since": "2026-12-21"
     },
     "ashby-cohere-f3290fb2-66f1-44c7-9824-3f416f44af5a": {
       "slug": "cohere-revenue-operations-intern-winter-2027",
@@ -127,6 +171,10 @@
     "ashby-harvey-d40e15aa-2351-4be8-ac8f-1faf60bfcdbf": {
       "slug": "harvey-software-engineering-intern-winter-2027",
       "since": "2026-10-03"
+    },
+    "ashby-langchain-0f35c8e1-9318-411d-929b-04c60e6d8522": {
+      "slug": "langchain-deployed-engineer-early-career-sf",
+      "since": "2026-12-21"
     },
     "ashby-ledger-8147f1f8-bbe5-4c63-b1b6-115eaf6efad2": {
       "slug": "ledger-products-analytics-engineer-internship",
@@ -256,13 +304,341 @@
       "slug": "oaknorth-deposit-operations-analyst-entry-level",
       "since": "2026-10-23"
     },
+    "ashby-openai-01091aed-427d-4e10-8cdb-fb500cf55bb9": {
+      "slug": "openai-applied-ai-engineer-enterprise",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-020b2aae-8be0-408c-ab49-20eefa8541af": {
+      "slug": "openai-research-scientist-research-engineer-foundations-search",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-02b170ae-de32-46f5-8ef1-844b268681fe": {
+      "slug": "openai-staff-backend-software-engineer-financial-engineering",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0369bd4b-bfb1-4c36-90cb-4e3a24365150": {
+      "slug": "openai-robotics-test-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-04435c05-7a05-4802-894d-c173327fbac8": {
+      "slug": "openai-applied-ai-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0503a31f-5550-44e8-bec3-99b493532000": {
+      "slug": "openai-researcher-safety-training-frontier-risks-and-robustness",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-082f4d82-499f-4150-892f-0b0d1105fffe": {
+      "slug": "openai-data-scientist-fineng",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-099dd6af-b017-4a60-85d5-4c79da3a9ead": {
+      "slug": "openai-full-stack-software-engineer-codex-for-finance",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0a6f6736-8743-4528-b17c-4e1f4f8ea45c": {
+      "slug": "openai-software-engineer-tpu-compilers",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0b212a4a-6709-4da8-b59d-283a9bbf812e": {
+      "slug": "openai-software-engineer-ad-formats",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0ca02747-5c97-432b-95c5-4b9099bce992": {
+      "slug": "openai-machine-learning-data-scientist-consumer-forecasting",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0cbc002e-bd6e-4aa3-9dbc-ed7fe59511ea": {
+      "slug": "openai-applied-ai-engineer-large-enterprise",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0cbc1196-37ee-4c41-b02b-12653309a8f7": {
+      "slug": "openai-optical-mechanical-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0d06daee-298b-4594-a67b-8955d07adb22": {
+      "slug": "openai-software-engineer-full-stack-chatgpt-voice",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0e20ba5f-3920-45fc-ad9c-f5cfcc1ee53e": {
+      "slug": "openai-applied-ai-engineer-startups-korean-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0ed5f6c7-3977-4da9-9961-202fe76de456": {
+      "slug": "openai-applied-ai-engineer-digital-natives",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0f887fe6-39f4-44f6-8ee5-230c3002f0d7": {
+      "slug": "openai-software-engineer-private-computing",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-0fc4742f-21f9-40a3-925e-adeb0a6920c1": {
+      "slug": "openai-training-runtime-foundations-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-1098311d-3a07-40ad-8107-6245a492a0b3": {
+      "slug": "openai-software-engineer-native-learning-experiences",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-112e34f2-45da-4a08-adf4-cc29398938df": {
+      "slug": "openai-applied-ai-engineer-digital-natives-europe",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-11c51b12-3ba0-4a7a-a0d2-ed0661324dc3": {
+      "slug": "openai-software-engineer-capacity-analysis-and-tooling",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-1327d083-c932-4aed-aadc-57586521ee60": {
+      "slug": "openai-software-engineer-presence",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-1328e781-c66c-4f71-8eb0-6c684273833b": {
+      "slug": "openai-applied-ai-engineer-cyber-tokyo",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-13ade8a3-701f-4449-85f7-62319ce0f3ec": {
+      "slug": "openai-protection-scientist-engineer-integrity",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-13aea5c2-b971-48a7-8e8a-c105afd6c2ef": {
+      "slug": "openai-controls-engineer-power-generation-and-microgrid",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-1441816f-6429-426e-8f6d-8e5930a818f9": {
+      "slug": "openai-research-scientist-research-engineer-web-understanding-and-structured-retrieval-search",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-191e42f8-cd62-4082-8f72-505c26505e67": {
+      "slug": "openai-full-stack-software-engineer-growth-pricing",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-19fc3e36-3bf3-4a7c-b65f-498d89220436": {
+      "slug": "openai-performance-modeling-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-1af2996f-046c-466f-bf35-4b13da116af4": {
+      "slug": "openai-applied-ai-engineer-mid-market-enterprise",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-1eb32675-b1a0-4c0a-9b57-19ceab07e9e0": {
+      "slug": "openai-data-scientist-ads-demand",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-1f148786-2e00-472a-96b9-0b29015980e1": {
+      "slug": "openai-product-data-scientist-youth-families-and-learning",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-1f7c6071-ad3a-4903-9b05-4684f5c1a7c8": {
+      "slug": "openai-full-stack-software-engineer-sales-platform",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-1f99d5d3-4512-4247-aaba-3133a3dabf5a": {
+      "slug": "openai-frontend-software-engineer-chatgpt-space",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-1faee5e7-3b2f-4d8c-9a6f-ff0f2a4a42a7": {
+      "slug": "openai-software-engineer-resilience-engineering",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-1fcff8ac-eb85-47f9-9206-62937dcb1f3b": {
+      "slug": "openai-software-engineer-inference-services-multicloud",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-202eb061-23d7-4a58-80c8-bc3b41e56d39": {
+      "slug": "openai-software-engineer-build-systems-ci",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-21229750-8bd1-4134-a20e-2a8922b88806": {
+      "slug": "openai-systems-software-engineer-bmc-and-management-plane",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-21bfde35-ffec-42d2-a2c6-8a03dad789d5": {
+      "slug": "openai-software-engineer-core-services",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-2320fe69-df26-4d1d-ada6-d1a46c0e68a1": {
+      "slug": "openai-full-stack-software-engineer-travel",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-240d459b-696d-43eb-8497-fab3e56ecd9b": {
+      "slug": "openai-research-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-2560ed50-5535-42b8-b069-9ebc28ce7493": {
+      "slug": "openai-researcher-safety-training",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-26cfb873-f30a-4a13-b7b6-52833ea48ec9": {
+      "slug": "openai-full-stack-software-engineer-chatgpt-finances",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-2710d0c7-8f1c-4e1a-bf7a-4000fc5a8d68": {
+      "slug": "openai-firmware-engineer-rtos-consumer-devices",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-2796d32a-9f7c-4008-a2c5-50dd53b0f2fe": {
+      "slug": "openai-data-engineer-core-experimentation",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-29f15e50-1611-4256-afad-03b7df0b7aa7": {
+      "slug": "openai-applied-ai-engineer-cyber",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-2b5e8e15-7952-4170-a927-2ad68e318ed6": {
+      "slug": "openai-software-engineer-database-systems",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-2c646ef9-6f93-4124-9d51-964d2c5aa783": {
+      "slug": "openai-founding-software-engineer-physical-engineering",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-2c9d0566-69b1-435e-bd8f-4eefc04dd076": {
+      "slug": "openai-component-and-product-quality-engineer-interconnects",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-2cba0d45-7a4f-4f38-ac73-3f8633bf0349": {
+      "slug": "openai-software-engineer-developer-productivity",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-2d7f1028-ce9b-49c7-acc8-782714ca1cf4": {
+      "slug": "openai-full-stack-software-engineer-agent-enablement",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-3229b152-015f-49ad-9921-9c9de95570c8": {
+      "slug": "openai-software-engineer-enterprise-verticals",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-3254f6a7-6353-4a77-beec-f37b832c99ae": {
+      "slug": "openai-applied-ai-engineer-api-platform-digital-natives",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-3403e819-6b6b-4127-abf2-027d28dcee23": {
+      "slug": "openai-software-engineer-distributed-systems-reliability",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-340c0c22-8d8f-4232-b17e-f642b64c25c3": {
+      "slug": "openai-software-engineer-collective-communication",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-341a5ad4-9134-4bad-88e1-2ce0f70bf519": {
+      "slug": "openai-software-engineer-backend-dots",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-343d9176-1bd5-48cf-a771-dd4ecf726b77": {
+      "slug": "openai-thermal-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-38ddaa2c-a490-427a-8457-0e92bf00138c": {
+      "slug": "openai-chatgpt-performance-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-39e06ef9-5e62-425d-81e2-e8690188011f": {
+      "slug": "openai-full-stack-software-engineer-consumer-verticals",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-3b34eb10-25b0-4a97-bd6d-05fc90ad4981": {
+      "slug": "openai-frontend-software-engineer-dots",
+      "since": "2026-12-21"
+    },
+    "ashby-openai-3c67f712-697d-48d8-b05c-01be896e61da": {
+      "slug": "openai-software-engineer-scaled-abuse",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-0190699f-010b-44f2-8399-278899fef018": {
+      "slug": "perplexity-member-of-technical-staff-machine-learning-engineer-search",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-043d6a58-87a1-4e3c-bf47-4dc351b94cf4": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-monetization",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-06dcd116-2b07-4f40-869e-06ed540f7614": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-experience",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-18509f15-ab49-450d-8a01-4b280e464ad0": {
+      "slug": "perplexity-senior-it-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-19d8bcfd-e493-4b3a-b8fd-11a2a6502da2": {
+      "slug": "perplexity-member-of-technical-staff-machine-learning-engineer-ranking-quality-search",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-27aa1a14-bc59-4613-a65a-38598695076f": {
+      "slug": "perplexity-member-of-technical-staff-search-engine-developer-search-core",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-2d510148-8cce-4b67-be25-5784106bbff4": {
+      "slug": "perplexity-it-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-375f9fc9-392e-4d0b-9a10-4b2013e05ad4": {
+      "slug": "perplexity-member-of-technical-staff-android-engineer-computer-growth",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-3938a587-e8ba-4cdf-a811-1f58072b51e3": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-fraud-prevention",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-3b523d3a-23bd-4887-8e3c-239d14d66b06": {
+      "slug": "perplexity-member-of-technical-staff-gtm-engineer-growth",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-3c656963-876a-458d-bca6-916a42a24c1a": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-applied-ai",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-4c0ac8bb-55bf-4fb0-b7d7-36d69f55e6c8": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-computer",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-5c561bd0-c180-4ee1-b079-647f3c20bdc0": {
+      "slug": "perplexity-member-of-technical-staff-applied-ai-engineer-agent-capabilities",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-6e328b72-9f57-49e0-a1a8-4428abf8ff81": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-multimodal",
+      "since": "2026-12-21"
+    },
     "ashby-perplexity-71168628-1998-47d3-87a9-be7bc56a430d": {
       "slug": "perplexity-internship-search-machine-learning-engineer",
       "since": "2026-09-18"
     },
+    "ashby-perplexity-71abd198-5a69-4837-aa59-df8eeb9e02eb": {
+      "slug": "perplexity-member-of-data-staff-analytics-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-78675022-c4a7-41d2-9259-7c59be4de93c": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-design-system",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-8a976851-9bef-4b07-8d36-567fa9540aef": {
+      "slug": "perplexity-member-of-technical-staff-ai-inference-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-8fe61c73-0daf-4432-a47d-44714c1ef764": {
+      "slug": "perplexity-member-of-technical-staff-ai-researcher",
+      "since": "2026-12-21"
+    },
     "ashby-perplexity-9246cf02-26fd-4ae8-90c5-639c6e85e9e2": {
       "slug": "perplexity-internship-search-machine-learning-engineer-us",
       "since": "2026-09-18"
+    },
+    "ashby-perplexity-94ccf41e-d3e1-41aa-9569-c3bcbffc4184": {
+      "slug": "perplexity-member-of-technical-staff-backend-software-engineer-search-crawler",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-9cec9b33-06f2-4ba1-8c9e-20a598361ca2": {
+      "slug": "perplexity-member-of-technical-staff-machine-learning-engineer-search-agent-rl",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-a095d600-f2a8-456b-bfc5-a6767be0a90b": {
+      "slug": "perplexity-member-of-technical-staff-ai-software-engineer-agent-engine",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-aafb1cde-3545-4c6f-ac57-6a8d462199c3": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-voice-products",
+      "since": "2026-12-21"
     },
     "ashby-perplexity-b9e1ff15-d52a-46d5-abf0-26460f2a116c": {
       "slug": "perplexity-internship-machine-learning-research-engineer",
@@ -271,6 +647,98 @@
     "ashby-perplexity-be94e89b-89d5-4f2a-a58b-7929c8d97f92": {
       "slug": "perplexity-internship-search-backend-infra-engineer",
       "since": "2026-09-18"
+    },
+    "ashby-perplexity-d680e788-14d3-43f6-8ce8-5df486ca32d0": {
+      "slug": "perplexity-member-of-data-staff-data-scientist",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-db7270c8-3eeb-45aa-b759-b65b9638c4a0": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-ai-policy-and-strategic-initiatives",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-e4777627-ff8f-4257-8612-3a016bb58592": {
+      "slug": "perplexity-member-of-technical-staff-ai-inference-engineer-uk",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-e7ab0be5-68ba-4a2c-abb1-ee33886d955d": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-computer-growth",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-ea87532c-69a0-497d-9cf3-04cc2a6c6410": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-agent-verticals",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-f32bb0d4-fb91-4fa6-8d7d-bd1a70ce2836": {
+      "slug": "perplexity-member-of-technical-staff-web-access-engineer-search-crawler",
+      "since": "2026-12-21"
+    },
+    "ashby-perplexity-fcb4cc78-d4bd-4489-8756-7d39e755ac76": {
+      "slug": "perplexity-member-of-technical-staff-ios-engineer-computer-growth",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-0bcf909e-b38b-4276-91a1-e55c4c56a33a": {
+      "slug": "physical-intelligence-mechatronics-intern",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-14586c10-d913-43c5-8f7c-c77b5c438e4c": {
+      "slug": "physical-intelligence-ml-engineer-platform",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-17107519-0e50-430a-b742-200f08388d29": {
+      "slug": "physical-intelligence-prototype-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-1a7a181f-c318-4e0b-9516-c7111b3e3968": {
+      "slug": "physical-intelligence-applied-researcher",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-1e8a741a-d415-4c34-9ac8-eda4c5393e41": {
+      "slug": "physical-intelligence-deployments-software-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-50f00992-a6c4-480b-a000-2efba5283379": {
+      "slug": "physical-intelligence-embedded-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-77a8ca93-7344-43ed-b215-98ecd95ecf9b": {
+      "slug": "physical-intelligence-manufacturing-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-86237337-963a-4e0e-bcf7-82d366e5f0fc": {
+      "slug": "physical-intelligence-software-engineer-robot-interfaces",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-8e9830f4-89ba-46e6-ab73-648c550aaf3c": {
+      "slug": "physical-intelligence-robot-integration-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-96bf6ea8-fb8d-4a76-bec7-878a8c224cea": {
+      "slug": "physical-intelligence-ml-infra-engineer-modeling",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-c8f9e9aa-8801-4916-9b1f-2c0bd5f072f9": {
+      "slug": "physical-intelligence-controls-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-e81c8b57-4a6c-4d24-a166-e2c881718fdc": {
+      "slug": "physical-intelligence-ml-infra-engineer-compute",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-f020ff1a-4b4c-4415-8434-2da5010a7076": {
+      "slug": "physical-intelligence-research-internships",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-f6bee7a7-57ae-4ec1-9276-ae3bcbdc7327": {
+      "slug": "physical-intelligence-robotics-software-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-f70f9481-ea7e-48e4-9212-f9c10952a028": {
+      "slug": "physical-intelligence-build-and-release-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-physicalintelligence-f83ba447-2261-4832-95db-a2f88454e0ba": {
+      "slug": "physical-intelligence-research-scientist",
+      "since": "2026-12-21"
     },
     "ashby-qonto-1f49c74a-9a65-4614-9f05-002e21161a09": {
       "slug": "qonto-partnerships-intern",
@@ -399,6 +867,278 @@
     "ashby-replit-b5e81eae-06f9-4798-8988-2d06ca936dbc": {
       "slug": "replit-software-engineer-new-grad-2027",
       "since": "2026-09-18"
+    },
+    "ashby-sierra-020a5b49-082f-4883-952a-1594408e35bc": {
+      "slug": "sierra-enterprise-sales-engineer-strategic-healthcare",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-06453dd1-a29f-4aea-bb06-2d49862860e8": {
+      "slug": "sierra-developer-relations-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-0cb4da3e-3c67-4f14-a84d-956042669275": {
+      "slug": "sierra-software-engineer-agent-runtime",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-0dfe7805-aa81-4b8c-88e0-f93a7f80ecee": {
+      "slug": "sierra-software-engineer-horizon",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-102b597d-876d-458f-bf11-58924df4b73d": {
+      "slug": "sierra-enterprise-sales-engineer-brazilian-portuguese-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-149f368c-52d5-408f-ba26-ad888f318a00": {
+      "slug": "sierra-software-engineer-agent-new-grad-2027",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-17808d49-e6ab-4237-91b4-7ee153fa08d2": {
+      "slug": "sierra-enterprise-sales-engineer-strategic",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-19d700ac-5624-42fc-ab2b-868c9a23c4ea": {
+      "slug": "sierra-enterprise-sales-engineer-majors-healthcare",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-200df475-2175-45ce-9510-7d04afabd08d": {
+      "slug": "sierra-software-engineer-agent-builder",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-245f2cf8-84a5-4a33-9193-e0139f88e0f2": {
+      "slug": "sierra-enterprise-sales-engineer-majors-consumer-business-services",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-2b511f15-831c-4c6b-86f4-b5a8d38d8019": {
+      "slug": "sierra-enterprise-sales-engineer-majors-financial-services",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-2f372b6b-d163-48bd-b5df-84f9bf2b4dbc": {
+      "slug": "sierra-software-engineer-channels",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-33dbd62f-8212-4ea8-9b59-74370c1f2803": {
+      "slug": "sierra-software-engineer-agent-financial-services",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-34b31b67-268c-4270-b48f-72e59064c96e": {
+      "slug": "sierra-software-engineer-intern-agent-summer-2027",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-3656758f-a16c-4122-8726-5e46868a35fa": {
+      "slug": "sierra-enterprise-sales-engineer-strategic-financial-services",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-39355227-d7a2-4066-b930-2bf2eeebc20c": {
+      "slug": "sierra-enterprise-sales-engineer-spain",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-3cdeb98c-a25c-4f3b-a704-1418556454bc": {
+      "slug": "sierra-software-engineer-agent",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-3f6911c0-b49b-4d8e-a434-4064df2cde44": {
+      "slug": "sierra-software-engineer-web-platform",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-426b6c4a-ad64-46b4-a6a0-4754a5b72636": {
+      "slug": "sierra-enterprise-sales-engineer-financial-services",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-43e6eda7-6e46-43e8-82a5-6e5035f063bb": {
+      "slug": "sierra-software-engineer-agent-asia",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-43fe3ab5-60ce-4d2c-b3bb-90c201968de2": {
+      "slug": "sierra-software-engineer-insights",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-4ec93df5-05a5-45c8-9ce9-92e7e41e0cb8": {
+      "slug": "sierra-enterprise-sales-engineer-majors",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-5ae78769-a3a1-491c-8b4b-95472f1fb36c": {
+      "slug": "sierra-software-engineer-product",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-6207b02d-d334-4000-b84e-2af779171838": {
+      "slug": "sierra-software-engineer-agent-italian-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-631848ec-1a74-4067-8b9f-cd04a71aab6d": {
+      "slug": "sierra-software-engineer-agent-canada",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-64219d65-4f2e-495c-9109-71e6cdacb91a": {
+      "slug": "sierra-software-engineer-agent-swedish-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-6c09a95b-8569-4f75-989f-5838ed633718": {
+      "slug": "sierra-enterprise-sales-engineer-consumer-business-services",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-6c3fa1ef-5eea-4afc-967e-2d3bb920ad96": {
+      "slug": "sierra-strategist-agent-development-mba-grad-2027",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-787c1efd-2327-46e7-9335-59a20ad4be18": {
+      "slug": "sierra-software-engineer-agent-2",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-79953d72-60d4-43e0-8c8c-6eccda422dce": {
+      "slug": "sierra-software-engineer-agent-new-grad-2027-asia",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-7af8aa4e-ba84-49ba-bc53-19358f4564ff": {
+      "slug": "sierra-software-engineer-intern-agent-london-2027",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-7dae2e7c-6556-438c-bf60-509931d8188c": {
+      "slug": "sierra-software-engineer-agent-public-sector",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-7e6bcbfd-17ad-4ba2-a2e8-8df0d0f3a588": {
+      "slug": "sierra-enterprise-sales-engineer-majors-us",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-8152eaf6-012b-4154-95e2-7d6c52faba93": {
+      "slug": "sierra-enterprise-sales-engineer",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-834e54f7-ce33-4ea2-bb3b-0111933da667": {
+      "slug": "sierra-enterprise-sales-engineer-strategic-canada",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-8646493c-93a6-482e-a810-4a0aa6e3438f": {
+      "slug": "sierra-software-engineer-agent-german-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-8c3f4128-2618-4b92-a148-b9669efd8a48": {
+      "slug": "sierra-software-engineer-agent-dutch-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-9be563fa-0231-4e7a-a482-5ed640a2429b": {
+      "slug": "sierra-enterprise-sales-engineer-strategic-consumer-business-services",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-9d59c96e-e7f7-43cc-8069-bcdf3798fe2b": {
+      "slug": "sierra-software-engineer-agent-spanish-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-9d9e7d4a-2a27-4f64-9b1f-d79c5d3f129a": {
+      "slug": "sierra-software-engineer-agent-french-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-9ebc3a79-82bf-478d-bd98-d473d41bdeaf": {
+      "slug": "sierra-software-engineer-agent-german-speaking-uk",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-9eed16e3-9a45-4961-a10b-aea58777fa54": {
+      "slug": "sierra-enterprise-sales-engineer-strategic-retail",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-aadfc0a0-93f6-454b-9767-c24793fa3eff": {
+      "slug": "sierra-software-engineer-agent-spanish-speaking-uk",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-adaa6543-00df-4e5f-8e40-e4327ccb764c": {
+      "slug": "sierra-enterprise-sales-engineer-spanish-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-ae8840cd-f46e-4c96-87b1-53fedf40f94d": {
+      "slug": "sierra-software-engineer-agent-dutch-speaking-uk",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-ae8a501d-7f79-4398-b858-3d793756dd25": {
+      "slug": "sierra-software-engineer-context-engine",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-b37a6f9e-53c7-4c47-beb5-1ab4451f3001": {
+      "slug": "sierra-software-engineer-agent-mandarin-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-b7d1dbcd-ca72-472f-b15e-5b4b0f886be0": {
+      "slug": "sierra-software-engineer-agent-uk",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-b8666a78-fcb1-47bb-ad07-5edb6cd3ad71": {
+      "slug": "sierra-software-engineer-inference",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-b870fc11-f984-4aa8-9f16-26feb0281789": {
+      "slug": "sierra-enterprise-sales-engineer-majors-retail",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-b89816c1-80b2-449b-b69e-2c261b8e9e23": {
+      "slug": "sierra-software-engineer-agent-europe",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-b9b9b5e0-7304-4265-aa71-d71d80d29402": {
+      "slug": "sierra-software-engineer-agent-insurance",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-c729c633-0376-436e-8f2b-1501088b85b0": {
+      "slug": "sierra-software-engineer-agent-retail",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-c7bf735e-9dfa-4976-b062-e657a4ca7582": {
+      "slug": "sierra-enterprise-sales-engineer-nordics",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-ce463311-0c6c-43d9-ab79-dd751743104f": {
+      "slug": "sierra-software-engineer-agent-arabic-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-d0e78ab0-92ac-4fec-a667-837fa371b1db": {
+      "slug": "sierra-software-engineer-agent-new-grad-2027-uk",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-d77487f9-bab3-44c6-be18-744e7125c8b3": {
+      "slug": "sierra-software-engineer-platform",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-d9c445da-c7b4-43a3-8d71-d367681c3015": {
+      "slug": "sierra-apx-new-grad-2027",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-ddae4a0c-2f6c-4cc3-80aa-da74a0dd667a": {
+      "slug": "sierra-research-engineer-applied-research",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-df431e56-56f5-42ed-bc62-7d6f7041bd27": {
+      "slug": "sierra-software-engineer-agent-spanish-speaking-europe",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-e9f5fdb6-91ee-4c55-9230-41ec8865650e": {
+      "slug": "sierra-software-engineer-agent-us",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-ea3d33e7-d5cb-480a-b542-535d70fe2736": {
+      "slug": "sierra-enterprise-sales-engineer-apac",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-eb8e8b58-394b-43f0-b9bd-4f1407d9aa17": {
+      "slug": "sierra-software-engineer-intern-agent-summer-2027-asia",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-ef896ee9-e903-4a1f-84c2-537373cb9081": {
+      "slug": "sierra-research-intern",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-f3308520-6d7d-45ac-b96d-3f5a5012e6c9": {
+      "slug": "sierra-software-engineer-agent-healthcare",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-f51d6c09-d767-4e86-bc62-216b2051e318": {
+      "slug": "sierra-software-engineer-agent-brazilian-portuguese-speaking",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-f7d90e1b-0097-4ec2-b577-3b4610bdcc05": {
+      "slug": "sierra-ai-field-engineer-telephony",
+      "since": "2026-12-21"
+    },
+    "ashby-sierra-fd5df98a-e2c8-4d47-a803-daee5cccb36f": {
+      "slug": "sierra-software-engineer-agent-tech-media-and-telecom",
+      "since": "2026-12-21"
     },
     "ashby-snowflake-0223923d-4f0f-44e6-9649-0d1a9eda950d": {
       "slug": "snowflake-software-engineer-intern-database-engineering-summer-2027",
@@ -951,6 +1691,42 @@
     "avature-bloomberg-avature-net-46620": {
       "slug": "bloomberg-2027-bloomberg-intelligence-research-associate-internship-hong-kong",
       "since": "2026-12-18"
+    },
+    "avature-careers-twosigma-com-13671": {
+      "slug": "two-sigma-ai-research-scientist-campus-full-time",
+      "since": "2026-12-21"
+    },
+    "avature-careers-twosigma-com-13945": {
+      "slug": "two-sigma-quantitative-researcher-intern-2027-summer",
+      "since": "2026-12-21"
+    },
+    "avature-careers-twosigma-com-13946": {
+      "slug": "two-sigma-quantitative-researcher-full-time-campus-hire",
+      "since": "2026-12-21"
+    },
+    "avature-careers-twosigma-com-14014": {
+      "slug": "two-sigma-software-engineering-full-time-campus-hire-nyc",
+      "since": "2026-12-21"
+    },
+    "avature-careers-twosigma-com-14016": {
+      "slug": "two-sigma-software-engineering-internship-summer-2027",
+      "since": "2026-12-21"
+    },
+    "avature-careers-twosigma-com-14020": {
+      "slug": "two-sigma-software-engineering-full-time-campus-hire-london",
+      "since": "2026-12-21"
+    },
+    "avature-careers-twosigma-com-14096": {
+      "slug": "two-sigma-ai-research-scientist-intern-2027-summer",
+      "since": "2026-12-21"
+    },
+    "avature-careers-twosigma-com-14289": {
+      "slug": "two-sigma-tss-hardware-engineering-internship-summer-2027",
+      "since": "2026-12-21"
+    },
+    "avature-careers-twosigma-com-14440": {
+      "slug": "two-sigma-quantitative-trader-full-time-campus-hire",
+      "since": "2026-12-21"
     },
     "eightfold-campusjobs-mlp-com-755953958409": {
       "slug": "millennium-off-cycle-trading-intern-quantitative-researcher-2026-shanghai",
@@ -1564,6 +2340,606 @@
       "slug": "alixpartners-eight-week-mba-internship-london-2027",
       "since": "2026-12-17"
     },
+    "greenhouse-alphasights-7092776": {
+      "slug": "alphasights-graduate-compliance-associate",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-7451442": {
+      "slug": "alphasights-insight-day-tokyo-japanese-speaker-2026",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-7779679": {
+      "slug": "alphasights-summer-associate-client-service-japanese-speaker-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-7872333": {
+      "slug": "alphasights-summer-associate-client-service-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-7874762": {
+      "slug": "alphasights-summer-associate-client-service-2027-us",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-7909510": {
+      "slug": "alphasights-summer-associate-client-service-portuguese-speaker-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-7909518": {
+      "slug": "alphasights-summer-associate-client-service-mandarin-speaker-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-7909591": {
+      "slug": "alphasights-summer-associate-client-service-spanish-speaker-ny",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-7909594": {
+      "slug": "alphasights-summer-associate-client-service-portuguese-speaker-2027-us",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-8074520": {
+      "slug": "alphasights-internship-m-w-d-client-service-german-speaker-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-8152244": {
+      "slug": "alphasights-summer-internship-program-client-service-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-8161035": {
+      "slug": "alphasights-insight-day",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-8179804": {
+      "slug": "alphasights-coordinator-campus-recruitment",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-8196983": {
+      "slug": "alphasights-intern-client-service-english-speaker-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-8196989": {
+      "slug": "alphasights-intern-client-service-arabic-speaker-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-8352186": {
+      "slug": "alphasights-insight-days-client-service-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-8372236": {
+      "slug": "alphasights-werkstudent-in-talent-acquisition-m-w-d-schwerpunkt-campus-recruitment",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-8378511": {
+      "slug": "alphasights-insight-days-hamburg-german-speaker-march-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-alphasights-8379982": {
+      "slug": "alphasights-talent-operations-intern-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5136925007": {
+      "slug": "anduril-2027-early-career-electrical-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5136970007": {
+      "slug": "anduril-2027-early-career-manufacturing-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5136984007": {
+      "slug": "anduril-2027-early-career-mechanical-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5148079007": {
+      "slug": "anduril-2027-software-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5148101007": {
+      "slug": "anduril-2027-electrical-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5153187007": {
+      "slug": "anduril-2027-mechanical-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5153218007": {
+      "slug": "anduril-2027-manufacturing-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5162263007": {
+      "slug": "anduril-2027-early-career-software-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5174562007": {
+      "slug": "anduril-mission-engineer-air-dominance-and-strike-early-career",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5228868007": {
+      "slug": "anduril-2027-early-career-flight-software-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5236563007": {
+      "slug": "anduril-winter-2027-software-engineer-co-op",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5236565007": {
+      "slug": "anduril-winter-2027-electrical-engineer-co-op",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5236583007": {
+      "slug": "anduril-winter-2027-test-and-evaluation-engineer-co-op",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5236921007": {
+      "slug": "anduril-2027-early-career-industrial-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5246141007": {
+      "slug": "anduril-2027-early-career-firmware-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5246225007": {
+      "slug": "anduril-2027-early-career-flight-test-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5255593007": {
+      "slug": "anduril-2027-industrial-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5255827007": {
+      "slug": "anduril-2027-supply-chain-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5257571007": {
+      "slug": "anduril-winter-2027-quality-and-test-engineer-co-op",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5257674007": {
+      "slug": "anduril-2027-quality-and-test-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5257682007": {
+      "slug": "anduril-2027-reliability-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5257690007": {
+      "slug": "anduril-2027-systems-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5257709007": {
+      "slug": "anduril-2027-flight-test-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5258587007": {
+      "slug": "anduril-2027-early-career-mechanical-engineer-europe",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5261731007": {
+      "slug": "anduril-2027-brand-marketing-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5261735007": {
+      "slug": "anduril-2027-product-marketing-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5262324007": {
+      "slug": "anduril-2027-early-career-quality-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5262340007": {
+      "slug": "anduril-2027-early-career-systems-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5265088007": {
+      "slug": "anduril-2027-early-career-associate-product-designer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5265097007": {
+      "slug": "anduril-2027-product-designer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5265158007": {
+      "slug": "anduril-2027-firmware-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5266291007": {
+      "slug": "anduril-2027-early-career-test-and-quality-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5268564007": {
+      "slug": "anduril-2027-early-career-supply-chain-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5268689007": {
+      "slug": "anduril-2027-field-test-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5268736007": {
+      "slug": "anduril-2027-guidance-navigation-and-control-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5268752007": {
+      "slug": "anduril-2027-low-observables-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5268864007": {
+      "slug": "anduril-2027-technical-program-manager-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5268883007": {
+      "slug": "anduril-2027-early-career-technical-program-manager",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5269789007": {
+      "slug": "anduril-2027-new-grad-low-observables-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5270855007": {
+      "slug": "anduril-2027-new-grad-gnc-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5270953007": {
+      "slug": "anduril-2027-early-career-software-development-in-test",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5271285007": {
+      "slug": "anduril-2027-product-sourcing-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5271672007": {
+      "slug": "anduril-2027-business-operations-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5271686007": {
+      "slug": "anduril-winter-2027-business-operations-engineer-co-op",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5271811007": {
+      "slug": "anduril-2027-early-career-business-operations-analyst-connected-warfare",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5271826007": {
+      "slug": "anduril-2027-business-operations-intern-connected-warfare",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5272481007": {
+      "slug": "anduril-2027-early-career-software-engineer-europe",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5272501007": {
+      "slug": "anduril-2027-early-career-electrical-engineer-europe",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5273039007": {
+      "slug": "anduril-2027-product-data-quality-co-op",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5274037007": {
+      "slug": "anduril-2027-machine-learning-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5275839007": {
+      "slug": "anduril-2027-software-engineer-intern-connected-warfare",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5275848007": {
+      "slug": "anduril-2027-business-systems-engineer-intern-aes",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5277788007": {
+      "slug": "anduril-2027-new-grad-product-manager",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5278662007": {
+      "slug": "anduril-2027-library-science-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5280611007": {
+      "slug": "anduril-fall-2027-manufacturing-engineer-co-op",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5286702007": {
+      "slug": "anduril-2027-program-manager-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5289997007": {
+      "slug": "anduril-2027-new-grad-optical-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5291546007": {
+      "slug": "anduril-2027-optical-payload-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5291693007": {
+      "slug": "anduril-2027-operational-support-specialist-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5296461007": {
+      "slug": "anduril-2027-product-sourcing-engineer-intern-us",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5296757007": {
+      "slug": "anduril-2027-early-career-test-and-evaluation-operations-analyst",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5296825007": {
+      "slug": "anduril-2027-deployment-operations-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5297134007": {
+      "slug": "anduril-2027-mission-operations-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5300647007": {
+      "slug": "anduril-2027-business-systems-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5302147007": {
+      "slug": "anduril-2027-engineering-systems-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5303479007": {
+      "slug": "anduril-mission-systems-engineer-early-career",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5303550007": {
+      "slug": "anduril-rf-integration-systems-engineer-early-career",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5303553007": {
+      "slug": "anduril-radar-systems-engineer-early-career",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5308393007": {
+      "slug": "anduril-operations-associate-corporate-technology-rotational-program",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5312278007": {
+      "slug": "anduril-2027-division-operations-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-andurilindustries-5313298007": {
+      "slug": "anduril-2027-optical-engineer-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4017331008": {
+      "slug": "anthropic-research-engineer-knowledge-team",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4017544008": {
+      "slug": "anthropic-staff-research-scientist-multi-agent",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4020350008": {
+      "slug": "anthropic-performance-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4572744008": {
+      "slug": "anthropic-staff-software-engineer-ios",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4593216008": {
+      "slug": "anthropic-staff-research-engineer-discovery-team",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4613568008": {
+      "slug": "anthropic-research-engineer-machine-learning-reinforcement-learning",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4613592008": {
+      "slug": "anthropic-research-engineer-production-model-post-training",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4631822008": {
+      "slug": "anthropic-research-engineer-scientist-alignment",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4669581008": {
+      "slug": "anthropic-research-engineer-discovery",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4899511008": {
+      "slug": "anthropic-staff-software-engineer-android",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4938432008": {
+      "slug": "anthropic-research-engineer-pretraining-scaling",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4938436008": {
+      "slug": "anthropic-research-engineer-pretraining-scaling-london",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4942024008": {
+      "slug": "anthropic-software-engineer-beneficial-deployments",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4949336008": {
+      "slug": "anthropic-ml-research-engineer-safeguards",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4951814008": {
+      "slug": "anthropic-research-engineer-research-scientist-tokens",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4951844008": {
+      "slug": "anthropic-staff-software-engineer-safeguards",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4952051008": {
+      "slug": "anthropic-research-engineer-rl-engineering",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4973067008": {
+      "slug": "anthropic-data-infra-engineer-pretraining",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4980427008": {
+      "slug": "anthropic-research-scientist-interpretability",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4980430008": {
+      "slug": "anthropic-research-engineer-interpretability",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-4981828008": {
+      "slug": "anthropic-software-engineer-research-tools",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5017202008": {
+      "slug": "anthropic-software-engineer-labs",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5026097008": {
+      "slug": "anthropic-staff-software-engineer-product",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5057647008": {
+      "slug": "anthropic-applied-ai-engineer-enterprise",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5063007008": {
+      "slug": "anthropic-staff-software-engineer-cybersecurity-products",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5066977008": {
+      "slug": "anthropic-research-scientist-engineer-biological-safety",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5074217008": {
+      "slug": "anthropic-research-engineer-visual-knowledge-work",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5098025008": {
+      "slug": "anthropic-model-performance-software-engineer-claude-code",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5110511008": {
+      "slug": "anthropic-staff-software-engineer-developer-productivity",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5112018008": {
+      "slug": "anthropic-research-engineer-production-model-post-training-us",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5115935008": {
+      "slug": "anthropic-research-engineer-machine-learning-reinforcement-learning-uk",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5119468008": {
+      "slug": "anthropic-staff-software-engineer-people-products",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5119713008": {
+      "slug": "anthropic-research-engineer-pretraining",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5123039008": {
+      "slug": "anthropic-staff-software-engineer-account-abuse",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5134895008": {
+      "slug": "anthropic-senior-staff-software-engineer-api",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5146298008": {
+      "slug": "anthropic-staff-software-engineer-billing-platform",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5157847008": {
+      "slug": "anthropic-staff-software-engineer-platform",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5173120008": {
+      "slug": "anthropic-staff-software-engineer-enterprise-connectivity",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5174743008": {
+      "slug": "anthropic-senior-software-engineer-full-stack",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5174747008": {
+      "slug": "anthropic-staff-software-engineer-full-stack",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5174755008": {
+      "slug": "anthropic-staff-software-engineer-backend",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5183051008": {
+      "slug": "anthropic-anthropic-fellows-program-ml-systems-and-reinforcement-learning",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5198074008": {
+      "slug": "anthropic-research-engineer-machine-learning-rl-velocity",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5198108008": {
+      "slug": "anthropic-research-engineer-machine-learning-rl-velocity-remote",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5198255008": {
+      "slug": "anthropic-research-engineer-post-training-model-evaluations",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5205704008": {
+      "slug": "anthropic-staff-software-engineer-public-sector",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5206870008": {
+      "slug": "anthropic-developer-relations-platform",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5239733008": {
+      "slug": "anthropic-research-scientist-life-sciences",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5250091008": {
+      "slug": "anthropic-staff-software-engineer-grc-platform",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5254364008": {
+      "slug": "anthropic-research-engineer-code-rl-reinforcement-learning",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5257650008": {
+      "slug": "anthropic-staff-software-engineer-inference-velocity",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5264619008": {
+      "slug": "anthropic-research-engineer-rl-scaling-science",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5265365008": {
+      "slug": "anthropic-research-engineer-life-sciences",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5283063008": {
+      "slug": "anthropic-software-engineer-research-productivity",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5285246008": {
+      "slug": "anthropic-research-engineer-research-scientist-computer-use",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5288742008": {
+      "slug": "anthropic-staff-software-engineer-enterprise-platform",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5289450008": {
+      "slug": "anthropic-staff-software-engineer-enterprise-knowledge-work",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5290360008": {
+      "slug": "anthropic-staff-software-engineer-developer-acceleration",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5290468008": {
+      "slug": "anthropic-staff-software-engineer-experimentation",
+      "since": "2026-12-21"
+    },
+    "greenhouse-anthropic-5301737008": {
+      "slug": "anthropic-staff-software-engineer-caching",
+      "since": "2026-12-21"
+    },
     "greenhouse-anthropic-5425724008": {
       "slug": "anthropic-associate-applied-ai-rotational-program-london",
       "since": "2026-09-24"
@@ -1727,6 +3103,18 @@
     "greenhouse-aqr-8477645": {
       "slug": "aqr-capital-management-aqr-discovery-early-engagement-program",
       "since": "2026-12-12"
+    },
+    "greenhouse-aquaticcapitalmanagement-8489150002": {
+      "slug": "aquatic-capital-management-quantitative-researcher-early-career",
+      "since": "2026-12-21"
+    },
+    "greenhouse-aquaticcapitalmanagement-8827996002": {
+      "slug": "aquatic-capital-management-software-engineer-production-platform",
+      "since": "2026-12-21"
+    },
+    "greenhouse-aquaticcapitalmanagement-8890041002": {
+      "slug": "aquatic-capital-management-software-engineer-core-data",
+      "since": "2026-12-21"
     },
     "greenhouse-asana-8443370": {
       "slug": "asana-software-engineer-intern",
@@ -1944,9 +3332,73 @@
       "slug": "charles-river-associates-intern-european-competition-practice-europe",
       "since": "2026-11-27"
     },
+    "greenhouse-chicagotrading-4369884005": {
+      "slug": "chicago-trading-company-experienced-software-engineer-us",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4564801005": {
+      "slug": "chicago-trading-company-senior-quantitative-researcher-systematic",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4575948005": {
+      "slug": "chicago-trading-company-principal-quantitative-researcher-systematic",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4612682005": {
+      "slug": "chicago-trading-company-senior-c-engineer-low-latency-execution",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4624603005": {
+      "slug": "chicago-trading-company-quant-developer-research-engineering",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4626965005": {
+      "slug": "chicago-trading-company-equity-research-analyst",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4662226005": {
+      "slug": "chicago-trading-company-options-trader-asia-hours",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4663497005": {
+      "slug": "chicago-trading-company-senior-quantitative-researcher-delta-one",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4673730005": {
+      "slug": "chicago-trading-company-c-senior-engineer-options-market-making-execution",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4701463005": {
+      "slug": "chicago-trading-company-desk-developer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4705005005": {
+      "slug": "chicago-trading-company-senior-quantitative-researcher-global-risk-management",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4729424005": {
+      "slug": "chicago-trading-company-senior-engineer-data",
+      "since": "2026-12-21"
+    },
+    "greenhouse-chicagotrading-4745441005": {
+      "slug": "chicago-trading-company-equity-options-volatility-trader",
+      "since": "2026-12-21"
+    },
     "greenhouse-clearstreet-8256262": {
       "slug": "clear-street-co-op-program-computer-science",
       "since": "2026-10-23"
+    },
+    "greenhouse-clearviewhealthcarepartners-5461600008": {
+      "slug": "clearview-healthcare-partners-entry-level-life-sciences-consultant-phd-post-doc-m-d-2027-starts",
+      "since": "2026-12-21"
+    },
+    "greenhouse-clearviewhealthcarepartners-5502096008": {
+      "slug": "clearview-healthcare-partners-talent-scout-campus-recruiting",
+      "since": "2026-12-21"
+    },
+    "greenhouse-clearviewhealthcarepartners-5505595008": {
+      "slug": "clearview-healthcare-partners-talent-scout-campus-recruiting-us",
+      "since": "2026-12-21"
     },
     "greenhouse-cloudflare-7774167": {
       "slug": "cloudflare-people-team-software-engineer-intern-winter-spring-2027",
@@ -2371,6 +3823,58 @@
     "greenhouse-deliveroo-8398982": {
       "slug": "deliveroo-software-engineering-summer-internship-2027-london",
       "since": "2026-11-22"
+    },
+    "greenhouse-doordashusa-7848317": {
+      "slug": "doordash-ai-research-fellowship-summer-and-fall-2026",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8163709": {
+      "slug": "doordash-software-engineer-i-entry-level-graduation-date-fall-2026-summer-2027-us",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8171041": {
+      "slug": "doordash-software-engineer-intern-summer-2027-us",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8176863": {
+      "slug": "doordash-product-design-intern-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8204111": {
+      "slug": "doordash-machine-learning-intern-masters-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8233953": {
+      "slug": "doordash-machine-learning-intern-phd-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8263774": {
+      "slug": "doordash-software-engineer-intern-labs-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8273965": {
+      "slug": "doordash-operations-research-intern-phd-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8274095": {
+      "slug": "doordash-electrical-engineer-intern-labs-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8294468": {
+      "slug": "doordash-applied-scientist-experimentation-new-graduate-phd",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8312381": {
+      "slug": "doordash-drone-operations-intern-labs-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8313401": {
+      "slug": "doordash-mechanical-engineering-intern-labs-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-doordashusa-8356727": {
+      "slug": "doordash-associate-dasher-and-logistics-rotational-leadership-program",
+      "since": "2026-12-21"
     },
     "greenhouse-dropbox-8106224": {
       "slug": "dropbox-software-engineering-intern-summer-2027",
@@ -3240,6 +4744,210 @@
       "slug": "figma-phd-intern-software-engineer-interaction-design-2027",
       "since": "2026-11-05"
     },
+    "greenhouse-figureai-4303098006": {
+      "slug": "figure-ai-mechanical-engineer-intern-winter-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4313470006": {
+      "slug": "figure-ai-electrical-engineer-torso",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4375064006": {
+      "slug": "figure-ai-manufacturing-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4410831006": {
+      "slug": "figure-ai-mechanical-engineer-all-levels",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4573670006": {
+      "slug": "figure-ai-manufacturing-electrical-test-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4596418006": {
+      "slug": "figure-ai-mechanical-engineer-robot-ecosystem",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4596421006": {
+      "slug": "figure-ai-mechanical-engineer-softgoods-plastics",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4601309006": {
+      "slug": "figure-ai-firmware-engineering-intern-winter-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4605724006": {
+      "slug": "figure-ai-middleware-intern-winter-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4609306006": {
+      "slug": "figure-ai-senior-software-engineer-middleware-productivity",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4612612006": {
+      "slug": "figure-ai-systems-integration-engineer-hand-subsystem",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4613433006": {
+      "slug": "figure-ai-test-automation-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4618234006": {
+      "slug": "figure-ai-software-integration-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4626247006": {
+      "slug": "figure-ai-systems-integration-engineer-actuation-systems",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4660300006": {
+      "slug": "figure-ai-supplier-quality-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4671442006": {
+      "slug": "figure-ai-reinforcement-learning-engineer-whole-body-control",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4671703006": {
+      "slug": "figure-ai-helix-ai-engineer-video-pretraining",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4674403006": {
+      "slug": "figure-ai-deployment-engineer-commercial-sites",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4679601006": {
+      "slug": "figure-ai-mechanical-engineer-structures-robot-hands",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4685172006": {
+      "slug": "figure-ai-helix-ai-engineer-backend",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4690871006": {
+      "slug": "figure-ai-software-engineer-privacy-and-data-governance",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4692572006": {
+      "slug": "figure-ai-staff-ai-inference-and-acceleration-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4694889006": {
+      "slug": "figure-ai-special-projects-intern-winter-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4697402006": {
+      "slug": "figure-ai-wire-harness-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4698860006": {
+      "slug": "figure-ai-firmware-integration-engineer-asia",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4705296006": {
+      "slug": "figure-ai-helix-ai-engineer-training-performance",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4705588006": {
+      "slug": "figure-ai-senior-gear-design-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4719591006": {
+      "slug": "figure-ai-commercial-operations-intern-winter-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4724194006": {
+      "slug": "figure-ai-manufacturing-quality-engineer-botq",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4726631006": {
+      "slug": "figure-ai-integration-and-test-mechanical-engineering-intern-winter-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4729233006": {
+      "slug": "figure-ai-thermal-analysis-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4733823006": {
+      "slug": "figure-ai-senior-staff-software-engineer-development-productivity",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4736285006": {
+      "slug": "figure-ai-systems-integration-engineer-intern-winter-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4736405006": {
+      "slug": "figure-ai-rf-systems-integration-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4736906006": {
+      "slug": "figure-ai-ai-electrical-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4736955006": {
+      "slug": "figure-ai-developer-productivity-intern-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4736958006": {
+      "slug": "figure-ai-test-automation-intern-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4736967006": {
+      "slug": "figure-ai-middleware-intern-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-figureai-4736969006": {
+      "slug": "figure-ai-embedded-software-engineering-intern-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-4017982008": {
+      "slug": "five-rings-campus-full-time-2027-trading-operations-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-5046298008": {
+      "slug": "five-rings-experienced-lateral-quantitative-researcher",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-5139668008": {
+      "slug": "five-rings-summer-intern-2027-quantitative-trader",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-5255334008": {
+      "slug": "five-rings-campus-full-time-2027-quantitative-trader",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-5255367008": {
+      "slug": "five-rings-campus-full-time-2027-quantitative-trader-london",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-5344213008": {
+      "slug": "five-rings-campus-full-time-2027-quantitative-trader-amsterdam",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-5349219008": {
+      "slug": "five-rings-summer-intern-2027-quantitative-researcher-phd",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-5349707008": {
+      "slug": "five-rings-summer-intern-2027-software-developer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-5349839008": {
+      "slug": "five-rings-campus-full-time-2027-software-developer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-5349905008": {
+      "slug": "five-rings-campus-full-time-2027-software-developer-london",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-5414190008": {
+      "slug": "five-rings-recent-graduate-trading-assistant-nyc",
+      "since": "2026-12-21"
+    },
+    "greenhouse-fiveringsllc-5420708008": {
+      "slug": "five-rings-summer-2027-trading-operations-engineer-intern",
+      "since": "2026-12-21"
+    },
     "greenhouse-flexport-5850324": {
       "slug": "flexport-inbound-sales-development-representative-new-grad",
       "since": "2026-09-18"
@@ -3572,6 +5280,10 @@
       "slug": "geneva-trading-systems-support-analyst-intern",
       "since": "2026-10-24"
     },
+    "greenhouse-gleanwork-4759914005": {
+      "slug": "glean-accounting-apprentice-4pm-to-1am-ist-shift",
+      "since": "2026-12-21"
+    },
     "greenhouse-gsacapital-4010431002": {
       "slug": "gsa-capital-it-engineer",
       "since": "2026-10-24"
@@ -3603,6 +5315,42 @@
     "greenhouse-gsacapital-8871056002": {
       "slug": "gsa-capital-quant-talk-university-of-oxford-13th-of-november",
       "since": "2026-10-24"
+    },
+    "greenhouse-guidepoint-8313583002": {
+      "slug": "guidepoint-client-service-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-guidepoint-8693278002": {
+      "slug": "guidepoint-associate-client-service-graduates-2026",
+      "since": "2026-12-21"
+    },
+    "greenhouse-guidepoint-8714637002": {
+      "slug": "guidepoint-client-service-associate-december-2026-graduates",
+      "since": "2026-12-21"
+    },
+    "greenhouse-guidepoint-8715494002": {
+      "slug": "guidepoint-client-service-healthcare-associate-december-2026-graduates",
+      "since": "2026-12-21"
+    },
+    "greenhouse-guidepoint-8716082002": {
+      "slug": "guidepoint-client-service-associate-december-2026-graduates-us",
+      "since": "2026-12-21"
+    },
+    "greenhouse-guidepoint-8716168002": {
+      "slug": "guidepoint-client-service-healthcare-associate-december-2026-graduates-us",
+      "since": "2026-12-21"
+    },
+    "greenhouse-guidepoint-8716199002": {
+      "slug": "guidepoint-client-service-associate-december-2026-graduates-2",
+      "since": "2026-12-21"
+    },
+    "greenhouse-guidepoint-8938678002": {
+      "slug": "guidepoint-talent-acquisition-intern",
+      "since": "2026-12-21"
+    },
+    "greenhouse-guidepoint-8973933002": {
+      "slug": "guidepoint-client-service-intern-asia",
+      "since": "2026-12-21"
     },
     "greenhouse-gusto-8001931": {
       "slug": "gusto-future-opportunities-early-career-sales-talent",
@@ -5220,6 +6968,10 @@
       "slug": "monzo-associate-data-scientist-intern",
       "since": "2026-10-23"
     },
+    "greenhouse-oakhilladvisors-4357741009": {
+      "slug": "oak-hill-advisors-investment-associate-distressed-debt-and-special-situations",
+      "since": "2026-12-21"
+    },
     "greenhouse-optiverus-5823852002": {
       "slug": "optiver-positional-options-trader",
       "since": "2026-10-23"
@@ -6578,6 +8330,10 @@
       "slug": "qube-research-and-technologies-senior-ai-engineer",
       "since": "2026-12-15"
     },
+    "greenhouse-quberesearchandtechnologies-8690612002": {
+      "slug": "qube-research-and-technologies-software-engineer-researcher-experience",
+      "since": "2026-12-21"
+    },
     "greenhouse-quberesearchandtechnologies-8705713002": {
       "slug": "qube-research-and-technologies-quantitative-developer-trading-systems-c",
       "since": "2026-10-12"
@@ -7121,6 +8877,110 @@
       "slug": "samsara-software-engineering-internship-san-francisco-us",
       "since": "2026-11-07"
     },
+    "greenhouse-scaleai-4488520005": {
+      "slug": "scale-ai-senior-staff-machine-learning-research-scientist-agents",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4513943005": {
+      "slug": "scale-ai-software-engineer-enterprise-ai",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4528009005": {
+      "slug": "scale-ai-machine-learning-research-scientist-post-training",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4569678005": {
+      "slug": "scale-ai-staff-software-engineer-enterprise-genai",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4631848005": {
+      "slug": "scale-ai-machine-learning-engineer-public-sector",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4649903005": {
+      "slug": "scale-ai-staff-software-engineer-data-platform",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4654382005": {
+      "slug": "scale-ai-staff-machine-learning-engineer-public-sector",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4658162005": {
+      "slug": "scale-ai-senior-staff-machine-learning-research-engineer-general-agents-enterprise-genai",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4663481005": {
+      "slug": "scale-ai-solutions-engineer-clearance-required",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4673771005": {
+      "slug": "scale-ai-software-engineer-arc-team",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4674913005": {
+      "slug": "scale-ai-staff-software-engineer-public-sector",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4675684005": {
+      "slug": "scale-ai-research-scientist-ai-safety-and-alignment",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4694869005": {
+      "slug": "scale-ai-senior-staff-frontier-agents-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4713597005": {
+      "slug": "scale-ai-senior-data-engineer-public-sector",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4713608005": {
+      "slug": "scale-ai-staff-software-engineer-full-stack-gen-ai",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4714509005": {
+      "slug": "scale-ai-senior-software-engineer-agent-oversight",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4714527005": {
+      "slug": "scale-ai-staff-senior-machine-learning-research-engineer-intelligent-systems",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4717648005": {
+      "slug": "scale-ai-field-engineer-public-sector",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4720050005": {
+      "slug": "scale-ai-staff-applied-ai-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4720422005": {
+      "slug": "scale-ai-senior-mission-software-engineer-public-sector",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4720478005": {
+      "slug": "scale-ai-senior-frontier-agents-engineer-applied-ai",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4720487005": {
+      "slug": "scale-ai-staff-frontier-agents-engineer-applied-ai",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4720573005": {
+      "slug": "scale-ai-frontier-agents-engineer-applied-ai",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4728014005": {
+      "slug": "scale-ai-machine-learning-research-scientist-evaluations",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4729820005": {
+      "slug": "scale-ai-staff-software-engineer-rl-environments",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4730512005": {
+      "slug": "scale-ai-senior-software-engineer-platform",
+      "since": "2026-12-21"
+    },
     "greenhouse-scaleai-4730834005": {
       "slug": "scale-ai-software-engineering-intern-summer-2027",
       "since": "2026-10-23"
@@ -7145,6 +9005,10 @@
       "slug": "scale-ai-software-engineer-new-grad-uk",
       "since": "2026-10-23"
     },
+    "greenhouse-scaleai-4732798005": {
+      "slug": "scale-ai-senior-machine-learning-engineer-public-sector",
+      "since": "2026-12-21"
+    },
     "greenhouse-scaleai-4735665005": {
       "slug": "scale-ai-machine-learning-research-intern-summer-2027",
       "since": "2026-10-23"
@@ -7153,9 +9017,41 @@
       "slug": "scale-ai-software-engineer-public-sector-new-grad",
       "since": "2026-10-23"
     },
+    "greenhouse-scaleai-4739920005": {
+      "slug": "scale-ai-senior-software-engineer-orchestration-platform",
+      "since": "2026-12-21"
+    },
     "greenhouse-scaleai-4744402005": {
       "slug": "scale-ai-ai-safety-residency-slprep",
       "since": "2026-11-07"
+    },
+    "greenhouse-scaleai-4750028005": {
+      "slug": "scale-ai-staff-software-engineer-ai-developer-tooling",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4751059005": {
+      "slug": "scale-ai-applied-ai-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4751081005": {
+      "slug": "scale-ai-senior-applied-ai-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4751149005": {
+      "slug": "scale-ai-senior-applied-ai-engineer-middle-east",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4751159005": {
+      "slug": "scale-ai-principal-software-engineer-gps",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4758377005": {
+      "slug": "scale-ai-senior-quality-software-engineer-agentic-applications",
+      "since": "2026-12-21"
+    },
+    "greenhouse-scaleai-4764342005": {
+      "slug": "scale-ai-senior-full-stack-software-engineer-defense-gps",
+      "since": "2026-12-21"
     },
     "greenhouse-schonfeld-5460823": {
       "slug": "schonfeld-quantitative-researcher-hong-kong",
@@ -7452,6 +9348,70 @@
     "greenhouse-schonfeld-8498389": {
       "slug": "schonfeld-2027-software-engineering-intern-us",
       "since": "2026-12-18"
+    },
+    "greenhouse-snorkelai-6009489004": {
+      "slug": "snorkel-ai-research-scientist-frontier-benchmarks",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6009496004": {
+      "slug": "snorkel-ai-research-scientist-rl-training",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6148958004": {
+      "slug": "snorkel-ai-senior-staff-software-engineer-platform",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6150444004": {
+      "slug": "snorkel-ai-staff-grc-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6185944004": {
+      "slug": "snorkel-ai-staff-software-engineer-ai-platform",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6204036004": {
+      "slug": "snorkel-ai-senior-staff-software-engineer-product-backend-focused",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6204368004": {
+      "slug": "snorkel-ai-senior-staff-applied-ai-engineer-enterprise-ai-solutions",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6208895004": {
+      "slug": "snorkel-ai-research-scientist-human-ai-systems",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6208931004": {
+      "slug": "snorkel-ai-senior-staff-software-engineer-ai-ml",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6254291004": {
+      "slug": "snorkel-ai-senior-software-engineer",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6255083004": {
+      "slug": "snorkel-ai-staff-applied-ai-engineer-pre-sales",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6260926004": {
+      "slug": "snorkel-ai-research-scientist-open-benchmarks-red-team",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6275128004": {
+      "slug": "snorkel-ai-research-internship-open-benchmarks-red-team",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6275141004": {
+      "slug": "snorkel-ai-research-internship-human-ai-systems",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6275583004": {
+      "slug": "snorkel-ai-research-internship-frontier-benchmarks-and-environments",
+      "since": "2026-12-21"
+    },
+    "greenhouse-snorkelai-6277005004": {
+      "slug": "snorkel-ai-research-internship-rl",
+      "since": "2026-12-21"
     },
     "greenhouse-squarepointcapital-1163559": {
       "slug": "squarepoint-capital-senior-quant-researcher-fixed-income",
@@ -8009,6 +9969,114 @@
       "slug": "the-brattle-group-summer-energy-associate-2027",
       "since": "2026-12-15"
     },
+    "greenhouse-thirdbridge-4857124101": {
+      "slug": "third-bridge-associate-intern-korean-speaker-2026",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4905492101": {
+      "slug": "third-bridge-client-services-intern-japan-team-shanghai-based",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4908859101": {
+      "slug": "third-bridge-associate-intern-client-services-japanese-speaker-2028-graduate",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4921747101": {
+      "slug": "third-bridge-graduate-associate-client-services-french-speaker-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4921748101": {
+      "slug": "third-bridge-graduate-associate-client-services-german-speaker-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4921757101": {
+      "slug": "third-bridge-graduate-associate-client-services-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4921762101": {
+      "slug": "third-bridge-graduate-associate-client-services-danish-speaker-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4921763101": {
+      "slug": "third-bridge-graduate-associate-client-services-nordic-languages-speaker-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4921765101": {
+      "slug": "third-bridge-graduate-associate-client-services-norwegian-speaker-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4921766101": {
+      "slug": "third-bridge-graduate-associate-client-services-swedish-speaker-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4921767101": {
+      "slug": "third-bridge-graduate-associate-client-services-polish-speaker-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4921781101": {
+      "slug": "third-bridge-graduate-associate-client-services-m-f-d-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4921782101": {
+      "slug": "third-bridge-graduate-associate-client-services-m-w-d-2027-startdaten",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4926968101": {
+      "slug": "third-bridge-associate-intern-korean-speaker-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4971031101": {
+      "slug": "third-bridge-graduate-associate-client-services-french-speaker",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4971054101": {
+      "slug": "third-bridge-graduate-associate-client-services-german-speaker",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4971060101": {
+      "slug": "third-bridge-graduate-associate-client-services-italian-speaker-january-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4971064101": {
+      "slug": "third-bridge-graduate-associate-client-services-italian-speaker",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4971073101": {
+      "slug": "third-bridge-graduate-associate-client-services-polish-speaker",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4974641101": {
+      "slug": "third-bridge-graduate-associate-client-services-french-speaker-january-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4974644101": {
+      "slug": "third-bridge-graduate-associate-client-services-italian-speaker-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4974650101": {
+      "slug": "third-bridge-graduate-associate-client-services-january-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-4996870101": {
+      "slug": "third-bridge-associate-client-services-summer-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-5018701101": {
+      "slug": "third-bridge-careers-in-asia-uk-graduates-oct-28",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-5055139101": {
+      "slug": "third-bridge-graduate-associate-client-services-korean-speaker-2027-start",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-5071819101": {
+      "slug": "third-bridge-associate-intern-korean-speaker-hong-kong",
+      "since": "2026-12-21"
+    },
+    "greenhouse-thirdbridge-5073287101": {
+      "slug": "third-bridge-graduate-programme-commercial-uae-national-only",
+      "since": "2026-12-21"
+    },
     "greenhouse-towerresearchcapital-16619": {
       "slug": "tower-research-capital-experienced-quantitative-trader",
       "since": "2026-10-23"
@@ -8317,6 +10385,14 @@
       "slug": "twilio-software-engineer-intern-january-12th-start-23-weeks",
       "since": "2026-09-18"
     },
+    "greenhouse-twitch-8886605002": {
+      "slug": "twitch-undergrad-software-engineering-intern-grad-year-winter-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-twitch-8886748002": {
+      "slug": "twitch-undergrad-software-engineering-intern-grad-year-spring-2028",
+      "since": "2026-12-21"
+    },
     "greenhouse-vaticlabs-5114560": {
       "slug": "vatic-labs-ai-researcher",
       "since": "2026-10-23"
@@ -8384,6 +10460,62 @@
     "greenhouse-veritiongroupllcinternships-5275320007": {
       "slug": "verition-fund-management-2027-internship-ai-associate-equity-long-short",
       "since": "2026-10-29"
+    },
+    "greenhouse-verkada-4715534007": {
+      "slug": "verkada-technical-support-engineer-university-graduate-2026",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5056164007": {
+      "slug": "verkada-technical-support-engineering-intern-spring-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5121488007": {
+      "slug": "verkada-technical-support-engineer-university-graduate-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5162206007": {
+      "slug": "verkada-technical-support-engineer-industrial-placement-2027-12-months",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5210813007": {
+      "slug": "verkada-backend-software-engineering-intern-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5210942007": {
+      "slug": "verkada-frontend-software-engineering-intern-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5211595007": {
+      "slug": "verkada-embedded-software-engineering-intern-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5213881007": {
+      "slug": "verkada-security-software-engineering-intern-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5219131007": {
+      "slug": "verkada-mobile-software-engineering-intern-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5226332007": {
+      "slug": "verkada-enterprise-development-representative-december-2026-grads",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5226746007": {
+      "slug": "verkada-dec-2026-grads-sales-development-representative-aae-salt-lake-city",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5280545007": {
+      "slug": "verkada-backend-software-engineer-university-graduate-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5298961007": {
+      "slug": "verkada-embedded-software-engineer-university-graduate-2027",
+      "since": "2026-12-21"
+    },
+    "greenhouse-verkada-5326620007": {
+      "slug": "verkada-product-design-mechanical-engineer-summer-co-op",
+      "since": "2026-12-21"
     },
     "greenhouse-vikingglobalinvestors-6203682004": {
       "slug": "viking-global-investors-public-equity-investment-intern-summer-2027",
@@ -9771,6 +11903,10 @@
     "lever-ion-3ce4e48e-ad33-4492-8109-25b34f34ee41": {
       "slug": "ion-group-software-developer-2027-leadership-development-program-houston",
       "since": "2026-12-09"
+    },
+    "lever-ion-47f3dd5c-a704-4682-a65e-db6454d02836": {
+      "slug": "ion-group-product-management-analyst-2027-leadership-development-program-uniondale",
+      "since": "2026-12-21"
     },
     "lever-ion-4f035685-b326-4aa3-88fb-3a78fd5f6306": {
       "slug": "ion-group-software-developer-2027-leadership-development-program-tokyo",
@@ -12955,6 +15091,10 @@
         "j-p-morgan-2027-global-private-bank-advisor-summer-internship-program-london"
       ]
     },
+    "oracle-jpmc-fa-oraclecloud-com-210773697": {
+      "slug": "jpmorgan-chase-quant-analytics-associate-cards",
+      "since": "2026-12-21"
+    },
     "oracle-jpmc-fa-oraclecloud-com-210773699": {
       "slug": "jpmorgan-chase-systematic-commodities-trader-vice-president",
       "since": "2026-11-10"
@@ -13917,6 +16057,10 @@
     "oracle-jpmc-fa-oraclecloud-com-210788708": {
       "slug": "jpmorgan-chase-trading-services-analyst-us",
       "since": "2026-10-13"
+    },
+    "oracle-jpmc-fa-oraclecloud-com-210788802": {
+      "slug": "jpmorgan-chase-investment-banking-benelux-manda-and-corporate-finance-analyst-amsterdam",
+      "since": "2026-12-21"
     },
     "oracle-jpmc-fa-oraclecloud-com-210788906": {
       "slug": "jpmorgan-chase-lead-credit-officer-special-credits-commercial-and-investment-bank-vice-president",
@@ -14905,6 +17049,10 @@
       "slug": "jpmorgan-chase-time-series-analytics-market-risk-analyst",
       "since": "2026-12-19"
     },
+    "oracle-jpmc-fa-oraclecloud-com-210818242": {
+      "slug": "jpmorgan-chase-commercial-and-investment-bank-corporate-sales-analyst",
+      "since": "2026-12-21"
+    },
     "oracle-jpmc-fa-oraclecloud-com-210818299": {
       "slug": "jpmorgan-chase-market-risk-coverage-associate-equities",
       "since": "2026-12-19"
@@ -14912,6 +17060,666 @@
     "oracle-jpmc-fa-oraclecloud-com-210818353": {
       "slug": "jpmorgan-chase-software-engineer-ii-quant-developer",
       "since": "2026-12-19"
+    },
+    "phenom-boston-consulting-group-26200": {
+      "slug": "boston-consulting-group-visiting-junior-associate-or-visiting-associate-internship-egypt",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-26325": {
+      "slug": "boston-consulting-group-associate-consultant-tel-aviv-israel",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-26382": {
+      "slug": "boston-consulting-group-associate-morocco",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-26386": {
+      "slug": "boston-consulting-group-visiting-associate-internship-morocco",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-38057": {
+      "slug": "boston-consulting-group-ai-tech-associate-graduates-2027-amsterdam-bcg-platinion",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-38075": {
+      "slug": "boston-consulting-group-banco-de-talentos-bcg-brazil-associates-and-interns",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-441": {
+      "slug": "boston-consulting-group-visiting-associate-ai-tech-consulting-all-genders-austria-bcg-platinion",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-52647": {
+      "slug": "boston-consulting-group-consultant-insead-mba-internship-athens-greece",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-52771": {
+      "slug": "boston-consulting-group-visiting-associate-prague",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-53382": {
+      "slug": "boston-consulting-group-visiting-associate-milan-bcg-platinion",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-54077": {
+      "slug": "boston-consulting-group-data-scientist-2027-new-graduate-2027-bcg-x-japan",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-54859": {
+      "slug": "boston-consulting-group-visiting-associate-warsaw",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-55686": {
+      "slug": "boston-consulting-group-associate-t-rkiye",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-55697": {
+      "slug": "boston-consulting-group-associate-prague",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-55945": {
+      "slug": "boston-consulting-group-associate-consultant-full-time-budapest-bucharest",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-55946": {
+      "slug": "boston-consulting-group-visiting-associate-internship-budapest-bucharest",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-55950": {
+      "slug": "boston-consulting-group-visiting-forward-deployed-ai-scientist-internship-middle-east-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-55951": {
+      "slug": "boston-consulting-group-visiting-forward-deployed-ai-engineer-internship-middle-east-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-55991": {
+      "slug": "boston-consulting-group-visiting-forward-deployed-ai-scientist-internship-germany-and-austria-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-55993": {
+      "slug": "boston-consulting-group-visiting-forward-deployed-ai-engineer-internship-germany-and-austria-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56033": {
+      "slug": "boston-consulting-group-forward-deployed-ai-scientist-internship-denmark-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56035": {
+      "slug": "boston-consulting-group-forward-deployed-ai-engineer-internship-denmark-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56037": {
+      "slug": "boston-consulting-group-forward-deployed-ai-engineer-internship-norway-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56039": {
+      "slug": "boston-consulting-group-forward-deployed-ai-scientist-internship-norway-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56042": {
+      "slug": "boston-consulting-group-forward-deployed-ai-scientist-internship-sweden-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56043": {
+      "slug": "boston-consulting-group-forward-deployed-ai-engineer-internship-sweden-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56217": {
+      "slug": "boston-consulting-group-associate-or-consultant-warsaw",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56285": {
+      "slug": "boston-consulting-group-associate-denmark",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56288": {
+      "slug": "boston-consulting-group-visiting-associate-internship-finland",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56308": {
+      "slug": "boston-consulting-group-associate-finland",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56340": {
+      "slug": "boston-consulting-group-delivery-ai-engineering-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56344": {
+      "slug": "boston-consulting-group-business-analyst-internship-indonesia",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56353": {
+      "slug": "boston-consulting-group-visiting-associate-internship-denmark",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56380": {
+      "slug": "boston-consulting-group-associate-norway",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56381": {
+      "slug": "boston-consulting-group-visiting-associate-internship-norway",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56418": {
+      "slug": "boston-consulting-group-associate-sweden",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56419": {
+      "slug": "boston-consulting-group-visiting-associate-internship-sweden",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56428": {
+      "slug": "boston-consulting-group-delivery-ai-science-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56429": {
+      "slug": "boston-consulting-group-delivery-ai-data-engineering-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56464": {
+      "slug": "boston-consulting-group-forward-deployed-ai-engineer-internship-spain-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56555": {
+      "slug": "boston-consulting-group-delivery-ai-ux-design-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56634": {
+      "slug": "boston-consulting-group-forward-deployed-ai-scientist-internship-united-kingdom-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56635": {
+      "slug": "boston-consulting-group-forward-deployed-ai-engineer-internship-united-kingdom-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56647": {
+      "slug": "boston-consulting-group-associates-internship-peru",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56798": {
+      "slug": "boston-consulting-group-forward-deployed-ai-scientist-internship-finland-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-56800": {
+      "slug": "boston-consulting-group-forward-deployed-ai-software-engineer-internship-finland-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-57265": {
+      "slug": "boston-consulting-group-associate-costa-rica-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-57292": {
+      "slug": "boston-consulting-group-forward-deployed-ai-scientist-internship-netherlands-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-57294": {
+      "slug": "boston-consulting-group-forward-deployed-ai-engineer-internship-netherlands-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-57337": {
+      "slug": "boston-consulting-group-visiting-associate-internship-2027-belgium",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-57787": {
+      "slug": "boston-consulting-group-associate-france",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-57788": {
+      "slug": "boston-consulting-group-visiting-associate-internship-france",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-57986": {
+      "slug": "boston-consulting-group-associate-peru",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-57995": {
+      "slug": "boston-consulting-group-associate-oder-consultant-w-m-d-bcg-deutschland-and-sterreich-h2-2026",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58047": {
+      "slug": "boston-consulting-group-associate-2027-belgium",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58197": {
+      "slug": "boston-consulting-group-associate-internship-thailand",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58282": {
+      "slug": "boston-consulting-group-associate-thailand",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58355": {
+      "slug": "boston-consulting-group-associate-experienced-hire-united-states",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58384": {
+      "slug": "boston-consulting-group-visiting-associate-internship-spain",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58408": {
+      "slug": "boston-consulting-group-data-scientist-new-graduate-2028-bcg-x-japan",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58560": {
+      "slug": "boston-consulting-group-consultant-internship-thailand",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58584": {
+      "slug": "boston-consulting-group-associate-internship-malaysia",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58587": {
+      "slug": "boston-consulting-group-associate-vietnam",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58591": {
+      "slug": "boston-consulting-group-associate-internship-vietnam",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58593": {
+      "slug": "boston-consulting-group-business-analyst-internship-vietnam",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58596": {
+      "slug": "boston-consulting-group-business-analyst-internship-malaysia",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58603": {
+      "slug": "boston-consulting-group-associate-singapore-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58604": {
+      "slug": "boston-consulting-group-associate-indonesia-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58605": {
+      "slug": "boston-consulting-group-associate-internship-indonesia",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58606": {
+      "slug": "boston-consulting-group-business-analyst-indonesia-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58609": {
+      "slug": "boston-consulting-group-consultant-internship-indonesia",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58610": {
+      "slug": "boston-consulting-group-associate-philippines-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58611": {
+      "slug": "boston-consulting-group-associate-internship-philippines-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58613": {
+      "slug": "boston-consulting-group-consultant-internship-philippines-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58617": {
+      "slug": "boston-consulting-group-consultant-internship-vietnam",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58629": {
+      "slug": "boston-consulting-group-associate-internship-singapore-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58634": {
+      "slug": "boston-consulting-group-consultant-internship-malaysia",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58704": {
+      "slug": "boston-consulting-group-associate-malaysia-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58724": {
+      "slug": "boston-consulting-group-consultant-internship-singapore-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58801": {
+      "slug": "boston-consulting-group-associate-portugal-2026-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58802": {
+      "slug": "boston-consulting-group-visiting-associate-internship-portugal-2026-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-58822": {
+      "slug": "boston-consulting-group-ai-tech-associate-graduates-2027-brussels-bcg-platinion",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59093": {
+      "slug": "boston-consulting-group-associate-netherlands",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59141": {
+      "slug": "boston-consulting-group-working-student-hr-services-and-compensation-and-benefits-all-genders",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59166": {
+      "slug": "boston-consulting-group-associate-switzerland",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59168": {
+      "slug": "boston-consulting-group-visiting-associate-switzerland",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59248": {
+      "slug": "boston-consulting-group-visiting-associate-internship-2027-south-africa",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59262": {
+      "slug": "boston-consulting-group-visiting-associate-ksa-campus-riyadh",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59284": {
+      "slug": "boston-consulting-group-internship-visiting-associate-netherlands",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59319": {
+      "slug": "boston-consulting-group-internship-talent-and-career-management-assistant-janvier-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59320": {
+      "slug": "boston-consulting-group-internship-junior-financial-analyst-janvier-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59330": {
+      "slug": "boston-consulting-group-forward-deployed-ai-scientist-internship-france-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59331": {
+      "slug": "boston-consulting-group-forward-deployed-ai-engineer-internship-france-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59334": {
+      "slug": "boston-consulting-group-internship-talent-development-and-projects-janvier-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59346": {
+      "slug": "boston-consulting-group-working-student-applied-ai-all-genders",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59410": {
+      "slug": "boston-consulting-group-associate-experienced-hire-canada-i-analyste-candidature-exp-riment-e-canada",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59432": {
+      "slug": "boston-consulting-group-associate-or-consultant-tech-and-digital-advantage",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59436": {
+      "slug": "boston-consulting-group-associate-chile-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59437": {
+      "slug": "boston-consulting-group-associate-argentina-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59438": {
+      "slug": "boston-consulting-group-banco-de-talentos-forward-deployed-ai-scientist-intern-brazil-bcg-x",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59455": {
+      "slug": "boston-consulting-group-associate-internship-argentina-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59456": {
+      "slug": "boston-consulting-group-associate-internship-chile-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59459": {
+      "slug": "boston-consulting-group-banco-de-talentos-delivery-ai-engineering-intern-brazil-x-delivery",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59505": {
+      "slug": "boston-consulting-group-associate-to-consultant-technology-and-digital-advantage-practice",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59514": {
+      "slug": "boston-consulting-group-working-student-bcg-vantage-industrial-goods",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59549": {
+      "slug": "boston-consulting-group-bcg-graduate-associate-2028-australia",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59550": {
+      "slug": "boston-consulting-group-bcg-graduate-associate-2028-new-zealand",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59586": {
+      "slug": "boston-consulting-group-ai-engineer-new-graduate-2028-bcg-x-japan",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59593": {
+      "slug": "boston-consulting-group-associate-colombia-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59596": {
+      "slug": "boston-consulting-group-associate-internship-colombia-2027-2",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59759": {
+      "slug": "boston-consulting-group-intern-t-rkiye",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-59974": {
+      "slug": "boston-consulting-group-women-s-intensiveship-summer-2027-bcg-deutschland-and-sterreich",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60103": {
+      "slug": "boston-consulting-group-working-student-controlling-all-genders",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60184": {
+      "slug": "boston-consulting-group-visiting-associate-greece",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60199": {
+      "slug": "boston-consulting-group-bcg-summer-internship-2027-kazakhstan",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60200": {
+      "slug": "boston-consulting-group-bcg-summer-internship-2027-uzbekistan",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60205": {
+      "slug": "boston-consulting-group-ai-engineer-2027-new-graduate-2027-bcg-x-japan",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60209": {
+      "slug": "boston-consulting-group-bcg-summer-internship-2027-azerbaijan",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60212": {
+      "slug": "boston-consulting-group-internship-greece",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60213": {
+      "slug": "boston-consulting-group-associate-greece",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60230": {
+      "slug": "boston-consulting-group-internship-talent-development-and-projects-janvier-2027-europe",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60235": {
+      "slug": "boston-consulting-group-internship-talent-and-career-management-assistant-janvier-2027-europe",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60266": {
+      "slug": "boston-consulting-group-intern-employer-branding-all-genders",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60315": {
+      "slug": "boston-consulting-group-working-student-marketing-analytics",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60333": {
+      "slug": "boston-consulting-group-emesa-talent-acquisition-sourcing-and-intelligence-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60361": {
+      "slug": "boston-consulting-group-jpn-lcf-2027-summer-associate-class-2028",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60375": {
+      "slug": "boston-consulting-group-intern-bcg-x-product-delivery",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60380": {
+      "slug": "boston-consulting-group-jpn-spring-internship-2027-9-2029-8",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60382": {
+      "slug": "boston-consulting-group-working-student-office-operations-all-genders",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60809": {
+      "slug": "boston-consulting-group-internship-finance-assistant-janvier-2027",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-61009": {
+      "slug": "boston-consulting-group-working-student-strategic-alliances",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-61096": {
+      "slug": "boston-consulting-group-working-student-employer-branding-start-date-01-02-2027-all-genders",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-62786": {
+      "slug": "boston-consulting-group-working-student-learning-and-development",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-63151": {
+      "slug": "boston-consulting-group-associate-mexico-campus",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-64073": {
+      "slug": "boston-consulting-group-hr-shared-services-intern-spanish-speaker",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-64079": {
+      "slug": "boston-consulting-group-visiting-associate-tashkent",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-64082": {
+      "slug": "boston-consulting-group-associate-tashkent",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-64403": {
+      "slug": "boston-consulting-group-hr-and-recruiting-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-64568": {
+      "slug": "boston-consulting-group-visiting-associate-kazakhstan",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-64570": {
+      "slug": "boston-consulting-group-associate-kazakhstan",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-64634": {
+      "slug": "boston-consulting-group-global-marketing-intern-climate-and-sustainability-cands",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-64799": {
+      "slug": "boston-consulting-group-global-strategic-alliances-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-65295": {
+      "slug": "boston-consulting-group-working-student-tax-all-genders",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-65459": {
+      "slug": "boston-consulting-group-visiting-associate-fixed-term-contract-italy",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-65460": {
+      "slug": "boston-consulting-group-consulting-intern-italy",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-65461": {
+      "slug": "boston-consulting-group-associate-generalist-italy",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-67307": {
+      "slug": "boston-consulting-group-inverto-summer-internship-procurement",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-67637": {
+      "slug": "boston-consulting-group-consulting-internship-shanghai-beijing-shenzhen-hong-kong-taipei",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-68264": {
+      "slug": "boston-consulting-group-consulting-internship-europe-campus-greater-china",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-68396": {
+      "slug": "boston-consulting-group-recruiting-intern-chile",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-68627": {
+      "slug": "boston-consulting-group-emesa-recruiting-assistant-events-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-68693": {
+      "slug": "boston-consulting-group-international-campus-recruiting-and-events-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-69452": {
+      "slug": "boston-consulting-group-hr-recruiting-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-696": {
+      "slug": "boston-consulting-group-visiting-associate-ai-tech-architecture-all-genders-bcg-platinion",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-697": {
+      "slug": "boston-consulting-group-visiting-associate-ai-tech-architecture-all-genders-bcg-platinion-vienna-austria",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-70179": {
+      "slug": "boston-consulting-group-bcg-x-emesa-recruiting-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-70442": {
+      "slug": "boston-consulting-group-visiting-associate-bcg-platinion-casablanca",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-70574": {
+      "slug": "boston-consulting-group-people-and-organization-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-70838": {
+      "slug": "boston-consulting-group-intern-recruiting-and-event-management-all-genders",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-71102": {
+      "slug": "boston-consulting-group-working-student-business-services-team",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-71465": {
+      "slug": "boston-consulting-group-leap-automation-and-platform-engineering-intern",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-72719": {
+      "slug": "boston-consulting-group-associate-oder-consultant-w-m-d-bcg-deutschland-and-sterreich",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-72752": {
+      "slug": "boston-consulting-group-visiting-associate-w-m-d-bcg-deutschland-and-sterreich",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-787": {
+      "slug": "boston-consulting-group-associate-enterprise-solutions-focus-sap-all-genders-bcg-platinion",
+      "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-788": {
+      "slug": "boston-consulting-group-associate-enterprise-solutions-focus-sap-all-genders-bcg-platinion-vienna-austria",
+      "since": "2026-12-21"
     },
     "pinpoint-cinven-210850": {
       "slug": "cinven-frankfurt-private-equity-intern",
@@ -15617,6 +18425,10 @@
       "slug": "ey-risk-consulting-intern-digital-risk",
       "since": "2026-12-19"
     },
+    "successfactors-careers-ey-com-1468170833": {
+      "slug": "ey-ey-parthenon-greece-summer-internship-program-2027",
+      "since": "2026-12-21"
+    },
     "successfactors-careers-fitch-group-1413977433": {
       "slug": "fitch-ratings-intern",
       "since": "2026-11-27"
@@ -15704,6 +18516,170 @@
         "blackrock-summer-internship-program-2"
       ]
     },
+    "talnet-evercore-tal-net-3294": {
+      "slug": "evercore-milan-off-cycle-internship-generalist-team-july-december-2027",
+      "since": "2026-12-21"
+    },
+    "talnet-evercore-tal-net-3528": {
+      "slug": "evercore-emea-2027-off-cycle-intern-communications-and-digital-infrastructure-team-paris-july-start",
+      "since": "2026-12-21"
+    },
+    "talnet-evercore-tal-net-3546": {
+      "slug": "evercore-q1-2028-internship-programme-frankfurt",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1769": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-stockholm-q1",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1781": {
+      "slug": "jefferies-2026-equity-sales-trading-intern-brazil",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1799": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-programme-various-groups-london-feb-start-date",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1816": {
+      "slug": "jefferies-2027-summer-analyst-program-investment-banking-japan",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1821": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-programme-paris-generalist-team-january-start",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1822": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-programme-paris-consumer-team-january-start-and-160",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1823": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-madrid-country-coverage-team-february-august-start",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1832": {
+      "slug": "jefferies-2027-investment-banking-internship-frankfurt-manda-q4",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1833": {
+      "slug": "jefferies-2027-investment-banking-internship-frankfurt-equity-capital-markets-july-october-start-dates",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1838": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-programme-dubai-mena-january-june-2027",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1858": {
+      "slug": "jefferies-2027-investment-banking-analyst-houston-energy-group-february-start",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1926": {
+      "slug": "jefferies-tel-aviv-2026-investment-banking-off-cycle-internship-programme-november-start",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1949": {
+      "slug": "jefferies-2027-private-credit-investment-analyst-programme-london",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1952": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-zurich-q1",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1958": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-global-agriculture-team-amsterdam-january-april",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1959": {
+      "slug": "jefferies-2027-human-resources-summer-analyst-program-new-york-campus-recruiting",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-1961": {
+      "slug": "jefferies-2027-human-resources-summer-analyst-program-jersey-city-compensation-and-benefits",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2010": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-milan-q1-february-start",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2013": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-programme-saudi-arabia-mena-january-june",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2015": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-zurich-q2",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2016": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-zurich-q3",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2017": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-zurich-q4",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2018": {
+      "slug": "jefferies-2027-equities-sales-and-trading-summer-analyst-high-touch-trading-hong-kong",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2019": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-programme-paris-consumer-team-july-start",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2020": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-programme-paris-generalist-team-july-start",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2023": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-programme-london-greek-country-coverage-team",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2026": {
+      "slug": "jefferies-2026-human-resources-analyst-new-york-campus-recruiting",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2052": {
+      "slug": "jefferies-2027-information-technology-summer-analyst-infrastructure-hong-kong",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2053": {
+      "slug": "jefferies-2027-information-technology-summer-analyst-equity-technology-hong-kong",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2055": {
+      "slug": "jefferies-2027-investment-banking-off-cycle-internship-programme-london-energy-march-start",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2059": {
+      "slug": "jefferies-2028-fixed-income-sales-and-trading-summer-analyst-new-york",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2060": {
+      "slug": "jefferies-2028-equity-sales-and-trading-quantitative-summer-analyst-new-york",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2061": {
+      "slug": "jefferies-2028-equity-sales-and-trading-summer-analyst-new-york",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2062": {
+      "slug": "jefferies-2028-equity-research-summer-associate-new-york",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2065": {
+      "slug": "jefferies-2027-technology-summer-internship-new-york-and-jersey-city",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2066": {
+      "slug": "jefferies-2027-tax-accounting-internship-new-york",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2067": {
+      "slug": "jefferies-2027-off-cycle-internship-investment-banking-singapore-mid-feb-27-start",
+      "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2069": {
+      "slug": "jefferies-2027-equity-sales-and-trading-quantitative-summer-analyst-new-york",
+      "since": "2026-12-21"
+    },
     "talnet-lek-tal-net-4068": {
       "slug": "l-e-k-consulting-munich-office-life-sciences-associate-m-f-d-entry-level-position-start-march-2027",
       "since": "2026-12-02"
@@ -15759,6 +18735,50 @@
     "talnet-lek-tal-net-4203": {
       "slug": "l-e-k-consulting-life-sciences-knowledge-management-intern-m-f-d-madrid-or-wroclaw-6-months",
       "since": "2026-12-18"
+    },
+    "talnet-moelis-careers-tal-net-389": {
+      "slug": "moelis-2027-analyst-investment-banking-private-capital-advisory-gp-led-new-york",
+      "since": "2026-12-21"
+    },
+    "talnet-moelis-careers-tal-net-509": {
+      "slug": "moelis-2028-summer-analyst-investment-banking-capital-markets-new-york-city",
+      "since": "2026-12-21"
+    },
+    "talnet-moelis-careers-tal-net-510": {
+      "slug": "moelis-2028-summer-analyst-investment-banking-new-york-city",
+      "since": "2026-12-21"
+    },
+    "talnet-moelis-careers-tal-net-511": {
+      "slug": "moelis-2028-summer-analyst-investment-banking-life-sciences-new-york-city",
+      "since": "2026-12-21"
+    },
+    "talnet-moelis-careers-tal-net-512": {
+      "slug": "moelis-2028-summer-analyst-investment-banking-private-capital-advisory-gp-led-new-york-city",
+      "since": "2026-12-21"
+    },
+    "talnet-moelis-careers-tal-net-514": {
+      "slug": "moelis-2028-summer-analyst-investment-banking-private-capital-advisory-co-invest-new-york-city",
+      "since": "2026-12-21"
+    },
+    "talnet-moelis-careers-tal-net-515": {
+      "slug": "moelis-2028-summer-analyst-investment-banking-private-capital-advisory-primary-fundraising-new-york-city",
+      "since": "2026-12-21"
+    },
+    "talnet-moelis-careers-tal-net-516": {
+      "slug": "moelis-2028-summer-analyst-investment-banking-boston",
+      "since": "2026-12-21"
+    },
+    "talnet-moelis-careers-tal-net-517": {
+      "slug": "moelis-2028-summer-analyst-investment-banking-chicago",
+      "since": "2026-12-21"
+    },
+    "talnet-moelis-careers-tal-net-522": {
+      "slug": "moelis-2028-summer-analyst-investment-banking-shareholder-advisory-los-angeles",
+      "since": "2026-12-21"
+    },
+    "talnet-moelis-careers-tal-net-524": {
+      "slug": "moelis-2027-off-cycle-intern-investment-banking-paris",
+      "since": "2026-12-21"
     },
     "talnet-morganstanley-tal-net-20751": {
       "slug": "morgan-stanley-programme-de-finance-quantitative-l-intention-des-associ-s-d-t-de-2027-montr-al-2027-quantitative-finance-summer-associate-program-montreal",
@@ -16615,6 +19635,54 @@
     "talnet-nomuracampus-tal-net-1587": {
       "slug": "nomura-2027-global-markets-off-cycle-internship-madrid",
       "since": "2026-12-18"
+    },
+    "talnet-rothschildandco-tal-net-1027": {
+      "slug": "rothschild-and-co-long-term-esg-internship-global-advisory-juillet-2027",
+      "since": "2026-12-21"
+    },
+    "talnet-rothschildandco-tal-net-1030": {
+      "slug": "rothschild-and-co-long-term-internship-global-advisory-fig-juillet-2027",
+      "since": "2026-12-21"
+    },
+    "talnet-rothschildandco-tal-net-1032": {
+      "slug": "rothschild-and-co-long-term-internship-sovereign-advisory-juillet-septembre-2027",
+      "since": "2026-12-21"
+    },
+    "talnet-rothschildandco-tal-net-1038": {
+      "slug": "rothschild-and-co-long-term-internship-healthcare-coverage-team-global-advisory-juillet-2027",
+      "since": "2026-12-21"
+    },
+    "talnet-rothschildandco-tal-net-1040": {
+      "slug": "rothschild-and-co-global-advisory-internship-poland-2027",
+      "since": "2026-12-21"
+    },
+    "talnet-rothschildandco-tal-net-1056": {
+      "slug": "rothschild-and-co-leveraged-finance-2027-summer-analyst-programme",
+      "since": "2026-12-21"
+    },
+    "talnet-rothschildandco-tal-net-1063": {
+      "slug": "rothschild-and-co-2027-uk-global-advisory-off-cycle-internship",
+      "since": "2026-12-21"
+    },
+    "talnet-rothschildandco-tal-net-1064": {
+      "slug": "rothschild-and-co-uae-dubai-financing-solutions-and-restructuring-long-term-internship",
+      "since": "2026-12-21"
+    },
+    "talnet-rothschildandco-tal-net-966": {
+      "slug": "rothschild-and-co-internship-investment-analyst-five-arrows-growth-partners-january-march-2027",
+      "since": "2026-12-21"
+    },
+    "talnet-rothschildandco-tal-net-969": {
+      "slug": "rothschild-and-co-stage-private-equity-investment-analyst-fapi-janvier-mars-2027",
+      "since": "2026-12-21"
+    },
+    "talnet-rothschildandco-tal-net-987": {
+      "slug": "rothschild-and-co-uk-horizon-women-s-work-experience-programme-summer-2027",
+      "since": "2026-12-21"
+    },
+    "talnet-rothschildandco-tal-net-991": {
+      "slug": "rothschild-and-co-uk-pioneer-work-experience-programme-summer-2027",
+      "since": "2026-12-21"
     },
     "workable-capula-investment-management-ltd-1D78B4440A": {
       "slug": "capula-investment-management-credit-quantitative-analyst",
