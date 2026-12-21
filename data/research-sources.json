@@ -1385,6 +1385,42 @@
       ],
       "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
       "checkedOn": "2026-12-20"
+    },
+    {
+      "id": "sec-investor-days",
+      "name": "Investor days (SEC filings)",
+      "kind": "institution",
+      "type": "investor-presentation",
+      "method": "edgar-investor-days",
+      "home": "https://www.sec.gov/edgar/search/",
+      "feed": "https://efts.sec.gov/LATEST/search-index",
+      "hosts": [
+        "efts.sec.gov",
+        "sec.gov"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "equity-research",
+        "investment-banking",
+        "hedge-funds",
+        "corporate-strategy"
+      ],
+      "atlas": [
+        "capital-allocation",
+        "valuation"
+      ],
+      "basis": "SEC EDGAR full-text search, a public service of a US federal agency, read under the SEC's fair access policy with a declared User-Agent and well under its request rate. Only the company, the filing date and a link to the filing's index on sec.gov are kept; no exhibit is downloaded.",
+      "checkedOn": "2026-12-21"
     }
   ]
 }

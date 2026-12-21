@@ -24,7 +24,24 @@ or shown. The site renders each title as a link to the publisher's own page.
 
 ## The window
 
-Each run merges with the last published file: 120 days, 25 newest per source.
+Each run merges with the last published file: 400 days, 60 newest per source.
+The window is long on purpose: the site opens a dated record to every reader
+at six months old, to Plus at three and to Pro the day it is published, so
+the file has to hold a year of history for the open view to have anything in
+it.
+
+## Investor days
+
+One source, `sec-investor-days`, is not a feed. It runs three phrases ("investor
+day presentation", "analyst day presentation", "capital markets day") through
+SEC EDGAR full-text search over the window, keeps only the 8-K cover documents
+filed under Item 7.01 by a company that one of the managers in
+`data/funds.auto.json` holds (about thirteen hundred tickers), one filing per
+company in any 30 days, and links to the filing's index on sec.gov. The phrase is
+read from the cover document because the exhibits are too often a press release
+that merely mentions an investor day. Nothing is downloaded; the requests carry
+the SEC contact User-Agent (`SEC_USER_AGENT`, as the letters scripts do), a
+second apart, at most nine a run. About thirty a year.
 
 ## Adding or removing a source
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T14:25:11.867Z",
+  "generatedAt": "2026-12-21T07:03:33.171Z",
   "sources": [
     {
       "id": "fed-feds-notes",
@@ -1122,9 +1122,208 @@
         "ai",
         "technology"
       ]
+    },
+    {
+      "id": "sec-investor-days",
+      "name": "Investor days (SEC filings)",
+      "kind": "institution",
+      "type": "investor-presentation",
+      "home": "https://www.sec.gov/edgar/search/",
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "equity-research",
+        "investment-banking",
+        "hedge-funds",
+        "corporate-strategy"
+      ],
+      "atlas": [
+        "capital-allocation",
+        "valuation"
+      ]
     }
   ],
   "items": [
+    {
+      "id": "1e0bd1b8",
+      "sourceId": "nber-working-papers",
+      "title": "A Theory of Complexity Aversion -- by Xavier Gabaix",
+      "url": "https://www.nber.org/papers/w36160",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "1f0bd34b",
+      "sourceId": "nber-working-papers",
+      "title": "Dissecting Treasury Market Resilience -- by Kristy A. E. Jansen, Wenhao Li, Lukas Schmid",
+      "url": "https://www.nber.org/papers/w36161",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "200bd4de",
+      "sourceId": "nber-working-papers",
+      "title": "Regulatory Capability and FinTech Innovation -- by Murillo Campello, Lin William Cong, Diemo Dietrich",
+      "url": "https://www.nber.org/papers/w36162",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "210bd671",
+      "sourceId": "nber-working-papers",
+      "title": "Measuring Hidden Inter-dependence: A Conceptual Framework and an Application to US-China Linkages -- by Kun Cai, Zhi Wang, Shang-Jin Wei, Kunfu Zhu",
+      "url": "https://www.nber.org/papers/w36163",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "220bd804",
+      "sourceId": "nber-working-papers",
+      "title": "Artificial Intelligence and the Brave New World in Finance -- by Markus K. Brunnermeier",
+      "url": "https://www.nber.org/papers/w36164",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "230bd997",
+      "sourceId": "nber-working-papers",
+      "title": "Optimal (Un)Conventional Monetary Policy -- by Andrey Alexandrov, Markus K. Brunnermeier",
+      "url": "https://www.nber.org/papers/w36165",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "240bdb2a",
+      "sourceId": "nber-working-papers",
+      "title": "Where the Young Learn: AI and the Pipeline of Experts -- by Fernando E. Alvarez, Francisco J. Buera, Nicholas Trachter",
+      "url": "https://www.nber.org/papers/w36166",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "8f133f60",
+      "sourceId": "nber-working-papers",
+      "title": "The Age of Unrealized Uncertainty -- by Francesco Bianchi, Sydney C. Ludvigson, Sai Ma, Zhi Quan (Bill) Shu",
+      "url": "https://www.nber.org/papers/w36151",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "901340f3",
+      "sourceId": "nber-working-papers",
+      "title": "Differential Impacts of Medicare, Medicaid, and Private Health Insurance -- by Marcus Dillender",
+      "url": "https://www.nber.org/papers/w36150",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "91134286",
+      "sourceId": "nber-working-papers",
+      "title": "Conduct in U.S. Labor Markets -- by Michael Rubens, Bradley Setzler, Chen Yeh",
+      "url": "https://www.nber.org/papers/w36153",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "9413473f",
+      "sourceId": "nber-working-papers",
+      "title": "Tax Time: The Price Effects of Synchronized Transfers -- by Erich Muehlegger, David S. Rapson",
+      "url": "https://www.nber.org/papers/w36154",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "951348d2",
+      "sourceId": "nber-working-papers",
+      "title": "Numerators and Denominators: The Return to Work and the Labor Supply Elasticities of Unmarried Mothers -- by Jacob Bastian",
+      "url": "https://www.nber.org/papers/w36157",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "97134bf8",
+      "sourceId": "nber-working-papers",
+      "title": "An Experimental Evaluation of Messaging Interventions to Improve Student Attendance and Achievement in a National Charter School Network -- by Catherine Asher, Brian Jacob, Chihiro Tanigawa",
+      "url": "https://www.nber.org/papers/w36159",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "98134d8b",
+      "sourceId": "nber-working-papers",
+      "title": "Creating New Businesses in America: The Determinants of and Returns to Entrepreneurship -- by Raj Chetty, Gaia Dossi, Matthew Smith, John Van Reenen, Owen M. Zidar, Eric Zwick",
+      "url": "https://www.nber.org/papers/w36158",
+      "host": "nber.org",
+      "date": null,
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "7dbdcf31",
+      "sourceId": "employ-america",
+      "title": "Fedviews and Fedspeak Monitor 12/21/26",
+      "url": "https://www.employamerica.org/fedspeak-monitor/fedviews-and-fedspeak-monitor-12-21-26/",
+      "host": "employamerica.org",
+      "date": "2026-12-21T06:33:09.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "e59106fe",
+      "sourceId": "a-wealth-of-common-sense",
+      "title": "How Long Does it Take to Double Your Money in the Stock Market?",
+      "url": "https://awealthofcommonsense.com/2026/12/how-long-does-it-take-to-double-your-money-in-the-stock-market/",
+      "host": "awealthofcommonsense.com",
+      "date": "2026-12-21T03:36:06.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "c3621360",
+      "sourceId": "cepr-voxeu",
+      "title": "When a tariff is not a tariff: How refund expectations muted the 2025 US tariff shock",
+      "url": "https://cepr.org/voxeu/columns/when-tariff-not-tariff-how-refund-expectations-muted-2025-us-tariff-shock",
+      "host": "cepr.org",
+      "date": "2026-12-21T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "ea0a7cb3",
+      "sourceId": "cepr-voxeu",
+      "title": "Market forwards overstate Europe's future borrowing costs",
+      "url": "https://cepr.org/voxeu/columns/market-forwards-overstate-europes-future-borrowing-costs",
+      "host": "cepr.org",
+      "date": "2026-12-21T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "dd472c54",
+      "sourceId": "petition",
+      "title": "🔥Turning Purple🔥",
+      "url": "https://www.petition11.com/p/turning-purple",
+      "host": "petition11.com",
+      "date": "2026-12-20T16:15:36.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
     {
       "id": "231d22b8",
       "sourceId": "nber-working-papers",
@@ -2188,6 +2387,33 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "d070c543",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "From knowledge to innovation - the role of finance",
+      "url": "https://www.bis.org/speeches/20261215-knowledge-innovation-role-finance",
+      "host": "bis.org",
+      "date": "2026-12-15T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "e53b3f03",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Opening remarks - 16th workshop on exchange rates",
+      "url": "https://www.bis.org/speeches/20261215-opening-remarks-16th-workshop-exchange-rates",
+      "host": "bis.org",
+      "date": "2026-12-15T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "e5d882f9",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Keynote address - Standard Chartered Bank’s Annual Global Research Briefing",
+      "url": "https://www.bis.org/speeches/20261215-keynote-address-standard-chartered-banks-annual-global-research-briefing",
+      "host": "bis.org",
+      "date": "2026-12-15T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "02bcb469",
       "sourceId": "employ-america",
       "title": "Fedviews and Fedspeak Monitor 12/14/26",
@@ -2593,6 +2819,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "1f48b1f4",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Closing remarks - “The quantum transition”",
+      "url": "https://www.bis.org/speeches/20261211-closing-remarks-quantum-transition",
+      "host": "bis.org",
+      "date": "2026-12-11T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "57611936",
       "sourceId": "bis-working-papers",
       "title": "AI misalignment and the limits of market discipline",
@@ -2602,6 +2837,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "658735dc",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "The AI opportunity for the euro area and the European Central Bank",
+      "url": "https://www.bis.org/speeches/20261211-ai-opportunity-euro-area-and-european-central-bank",
+      "host": "bis.org",
+      "date": "2026-12-11T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "916f1344",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Launch of IPSA, Albania’s instant payments system",
+      "url": "https://www.bis.org/speeches/20261211-launch-ipsa-albanias-instant-payments-system",
+      "host": "bis.org",
+      "date": "2026-12-11T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "f312da99",
       "sourceId": "cepr-voxeu",
       "title": "The AI capability gap: Why national readiness is not enough",
@@ -2609,6 +2862,15 @@
       "host": "cepr.org",
       "date": "2026-12-11T00:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "f888c985",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Innovation in payments and finance",
+      "url": "https://www.bis.org/speeches/20261211-innovation-payments-and-finance",
+      "host": "bis.org",
+      "date": "2026-12-11T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "b47f5a54",
@@ -2719,6 +2981,105 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "1071606d",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Third-party risk in the digital age - lessons learned from DORA and future challenges",
+      "url": "https://www.bis.org/speeches/20261210-third-party-risk-digital-age-lessons-learned-dora-and-future-challenges",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "14f67ff5",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Japan's economy and monetary policy",
+      "url": "https://www.bis.org/speeches/20261210-japans-economy-and-monetary-policy",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "2437e24f",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+      "url": "https://www.bis.org/speeches/20261210-hearing-committee-economic-and-monetary-affairs-european-parliament",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "36282f6c",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Opening remarks - Inaugural Macro-Finance Conference",
+      "url": "https://www.bis.org/speeches/20261210-opening-remarks-inaugural-macro-finance-conference",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "6df4f92c",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Artificial Intelligence - opportunity, trust and digital sovereignty",
+      "url": "https://www.bis.org/speeches/20261210-artificial-intelligence-opportunity-trust-and-digital-sovereignty",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "76de89cc",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Effective macroprudential policy in an uncertain world",
+      "url": "https://www.bis.org/speeches/20261210-effective-macroprudential-policy-uncertain-world",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "7d62e8a9",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Why financial literacy matters for Europe’s future",
+      "url": "https://www.bis.org/speeches/20261210-why-financial-literacy-matters-europes-future",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "8491e16f",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Statement - European Central Bank General Council Seminar",
+      "url": "https://www.bis.org/speeches/20261210-statement-european-central-bank-general-council-seminar",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "a46703b3",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Presentation of the Financial Stability Report Second Half 2026",
+      "url": "https://www.bis.org/speeches/20261210-presentation-financial-stability-report-second-half-2026",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "a870d1cd",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Can central banks say too much?",
+      "url": "https://www.bis.org/speeches/20261210-can-central-banks-say-too-much",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b3b1ea86",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Advancing intelligent economies through AI, digital transformation, and sustainable innovation",
+      "url": "https://www.bis.org/speeches/20261210-advancing-intelligent-economies-through-ai-digital-transformation-and-sustainable-innovation",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "b4f0316b",
       "sourceId": "cepr-voxeu",
       "title": "Pricing climate risks in European sovereign credit ratings and borrowing costs",
@@ -2726,6 +3087,33 @@
       "host": "cepr.org",
       "date": "2026-12-10T00:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "bacfee63",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Credit (and equity) where it’s due? The evolving financing landscape for Irish businesses",
+      "url": "https://www.bis.org/speeches/20261210-credit-and-equity-where-its-due-evolving-financing-landscape-irish-businesses",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f1ec46a9",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Paving the way for Sri Lanka’s knowledge economy",
+      "url": "https://www.bis.org/speeches/20261210-paving-way-sri-lankas-knowledge-economy",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f7642d08",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "The euro yield curve - 2026 versus 2019",
+      "url": "https://www.bis.org/speeches/20261210-euro-yield-curve-2026-versus-2019",
+      "host": "bis.org",
+      "date": "2026-12-10T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "118b0970",
@@ -2818,6 +3206,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "0782e786",
+      "sourceId": "sec-investor-days",
+      "title": "Marriott Vacations Worldwide Corp investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1524358/000152435826000044/0001524358-26-000044-index.htm",
+      "host": "sec.gov",
+      "date": "2026-12-09",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "89fc0eb1",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "When the policy mix meets supply shocks",
+      "url": "https://www.bis.org/speeches/20261209-when-policy-mix-meets-supply-shocks",
+      "host": "bis.org",
+      "date": "2026-12-09T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "c4fc6b3c",
       "sourceId": "a-wealth-of-common-sense",
       "title": "Markets Are Having a Pop Culture Moment",
@@ -2899,6 +3305,33 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "1ab45d19",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Global financial imbalances - looking back, taking stock, and priorities ahead",
+      "url": "https://www.bis.org/speeches/20261208-global-financial-imbalances-looking-back-taking-stock-and-priorities-ahead",
+      "host": "bis.org",
+      "date": "2026-12-08T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "2364d8f1",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Expanding opportunity through Islamic finance",
+      "url": "https://www.bis.org/speeches/20261208-expanding-opportunity-through-islamic-finance",
+      "host": "bis.org",
+      "date": "2026-12-08T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "2f92032a",
+      "sourceId": "bis-central-bank-speeches",
+      "title": "Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+      "url": "https://www.bis.org/speeches/20261208-hearing-committee-economic-and-monetary-affairs-european-parliament",
+      "host": "bis.org",
+      "date": "2026-12-08T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "b07ce434",
       "sourceId": "cepr-voxeu",
       "title": "The asymmetric and prolonged cost of uncertainty on investment and employment: Evidence from Greece",
@@ -2906,6 +3339,15 @@
       "host": "cepr.org",
       "date": "2026-12-08T00:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "c471d190",
+      "sourceId": "sec-investor-days",
+      "title": "Avantor, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1722482/000094787126001094/0000947871-26-001094-index.htm",
+      "host": "sec.gov",
+      "date": "2026-12-08",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "54e3e84e",
@@ -3673,6 +4115,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "494cce92",
+      "sourceId": "cepr-voxeu",
+      "title": "How labour demand is changing as AI improves",
+      "url": "https://cepr.org/voxeu/columns/how-labour-demand-changing-ai-improves",
+      "host": "cepr.org",
+      "date": "2026-11-29T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b8bed01c",
+      "sourceId": "cepr-voxeu",
+      "title": "Not just another supply shock: Monetary policy trade-offs from climate mitigation policies",
+      "url": "https://cepr.org/voxeu/columns/not-just-another-supply-shock-monetary-policy-trade-offs-climate-mitigation-policies",
+      "host": "cepr.org",
+      "date": "2026-11-29T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "6071618b",
       "sourceId": "construction-physics",
       "title": "Reading List 11/28/2026",
@@ -3689,6 +4149,24 @@
       "host": "exponentialview.co",
       "date": "2026-11-28T07:23:29.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "819c953c",
+      "sourceId": "cepr-voxeu",
+      "title": "Fiscal consolidations and productivity: Evidence from euro area regions",
+      "url": "https://cepr.org/voxeu/columns/fiscal-consolidations-and-productivity-evidence-euro-area-regions",
+      "host": "cepr.org",
+      "date": "2026-11-28T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "d9790f85",
+      "sourceId": "cepr-voxeu",
+      "title": "Helping European firms achieve continental scale: Quantifying the economic gains from a 28th regime",
+      "url": "https://cepr.org/voxeu/columns/helping-european-firms-achieve-continental-scale-quantifying-economic-gains-28th",
+      "host": "cepr.org",
+      "date": "2026-11-28T00:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "98db546a",
@@ -3797,6 +4275,33 @@
       "host": "bis.org",
       "date": "2026-11-27T00:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "5eae3151",
+      "sourceId": "boe-publications",
+      "title": "Bank of England Weekly Report 25 November 2026",
+      "url": "https://www.bankofengland.co.uk/weekly-report/2026/25-november-2026",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-26T15:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "0fae2f83",
+      "sourceId": "boe-publications",
+      "title": "Financial Stability Report - November 2026",
+      "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-26T10:30:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "64e60739",
+      "sourceId": "boe-publications",
+      "title": "Financial Stability in Focus: Outcomes of the FPC’s review of the bank capital framework",
+      "url": "https://www.bankofengland.co.uk/financial-stability-in-focus/2026/fsif-outcomes-of-the-fpcs-review-of-the-bank-capital-framework",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-26T10:30:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "12b16321",
@@ -4168,6 +4673,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "b3b087b6",
+      "sourceId": "boe-publications",
+      "title": "When vacancies become cheap: vacancy posting costs and equilibrium labour market tightness",
+      "url": "https://www.bankofengland.co.uk/working-paper/2026/when-vacancies-become-cheap-vacancy-posting-costs-and-equilibrium-labour-market-tightness",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-20T14:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "f4f52b00",
       "sourceId": "not-boring",
       "title": "Weekly Dose of Optimism #220",
@@ -4211,6 +4725,15 @@
       "host": "kyla.substack.com",
       "date": "2026-11-19T14:28:54.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "31cb28dd",
+      "sourceId": "boe-publications",
+      "title": "Bank of England Weekly Report 18 November 2026",
+      "url": "https://www.bankofengland.co.uk/weekly-report/2026/18-november-2026",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-19T14:12:46.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "91bd25db",
@@ -4267,6 +4790,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "5525f54d",
+      "sourceId": "sec-investor-days",
+      "title": "Gates Industrial Corp Ltd. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1718512/000162828026074972/0001628280-26-074972-index.htm",
+      "host": "sec.gov",
+      "date": "2026-11-19",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "3b76f1b6",
       "sourceId": "in-the-pipeline",
       "title": "Vintage Mistakes",
@@ -4321,6 +4853,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "61e44d70",
+      "sourceId": "boe-publications",
+      "title": "Eleventh edition of the Regulatory Initiatives Grid",
+      "url": "https://www.bankofengland.co.uk/report/regulatory-initiatives-grid",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-17T07:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "e6513216",
       "sourceId": "in-the-pipeline",
       "title": "New Drug Technologies and Their Histories",
@@ -4364,6 +4905,105 @@
       "host": "capitalwars.substack.com",
       "date": "2026-11-16T11:09:17.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "2abb2730",
+      "sourceId": "boe-publications",
+      "title": "Near-final statement of policy: The Bank of England’s approach to supervisory processes (model changes, recognition orders and variations of recognition orders) and margin permissions",
+      "url": "https://www.bankofengland.co.uk/paper/2026/sop/near-final-statement-of-policy-the-boes-approach-to-supervisory-processes-and-margin-permissions",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-16T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "34ab3ace",
+      "sourceId": "boe-publications",
+      "title": "Ensuring the resilience of CCPs: near-final policy statement",
+      "url": "https://www.bankofengland.co.uk/paper/2026/ps/ensuring-the-resilience-of-ccps-near-final-policy-statement",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-16T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "486fecce",
+      "sourceId": "boe-publications",
+      "title": "Near-final Supervisory statement on CCP margin",
+      "url": "https://www.bankofengland.co.uk/paper/2026/ss/near-final-supervisory-statement-on-ccp-margin",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-16T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "81a3d352",
+      "sourceId": "boe-publications",
+      "title": "Near-final Statement of policy: The Bank of England’s approach to tiering non-UK CCPs",
+      "url": "https://www.bankofengland.co.uk/paper/2026/sop/near-final-statement-of-policy-the-boes-approach-to-tiering-non-uk-ccps",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-16T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "81c73b7b",
+      "sourceId": "boe-publications",
+      "title": "The Bank of England’s approach to using its requirements and permissions powers to facilitate mobilisation of new CCPs: Policy statement",
+      "url": "https://www.bankofengland.co.uk/paper/2026/ps/the-boes-approach-to-requirements-and-permissions-to-facilitate-mobilisation-of-new-ccps-ps",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-16T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "97d6ea9e",
+      "sourceId": "boe-publications",
+      "title": "The Bank of England’s approach to rule permissions and waivers: Policy statement",
+      "url": "https://www.bankofengland.co.uk/paper/2026/ps/the-boes-approach-to-rule-permissions-and-waivers-ps",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-16T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "aff4b700",
+      "sourceId": "boe-publications",
+      "title": "Statement of policy: The Bank of England’s approach to rule permissions and waivers",
+      "url": "https://www.bankofengland.co.uk/paper/2026/sop/statement-of-policy-the-boes-approach-to-rule-permissions-waivers",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-16T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b2b833f7",
+      "sourceId": "boe-publications",
+      "title": "Near-final Statement of Policy: The Bank of England’s approach to permissions in relation to CCP rules (disclosure, outsourcing and interoperability arrangements permissions)",
+      "url": "https://www.bankofengland.co.uk/paper/2026/sop/near-final-sop-boes-approach-to-permissions-in-relation-to-ccp-rules",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-16T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "cb3be525",
+      "sourceId": "boe-publications",
+      "title": "Near-final statement of policy: The Bank of England’s approach to comparable compliance permissions",
+      "url": "https://www.bankofengland.co.uk/paper/2026/sop/near-final-statement-of-policy-the-boes-approach-to-comparable-compliance",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-16T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "d746e29e",
+      "sourceId": "boe-publications",
+      "title": "Statement of Policy: The Bank of England's approach to using its requirements and permissions powers to facilitate mobilisation of new CCPs",
+      "url": "https://www.bankofengland.co.uk/paper/2026/sop/the-boes-approach-to-requirements-and-permissions-to-facilitate-mobilisation-of-new-ccps",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-16T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "e6c45be8",
+      "sourceId": "boe-publications",
+      "title": "The impact of default waterfall positioning on pro-rata second skin-in-the-game requirements for central counterparties",
+      "url": "https://www.bankofengland.co.uk/paper/2026/the-impact-of-default-waterfall-positioning-on-pro-rata-second-ssitg-requirements-for-ccp",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-16T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "54dfb1dd",
@@ -4474,6 +5114,33 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "3bd8945e",
+      "sourceId": "boe-publications",
+      "title": "Project Meridian FX APAC: Executive summary and introduction",
+      "url": "https://www.bankofengland.co.uk/payments/payments-innovation/wholesale-experiments-programme/project-meridian-fx-apac-executive-summary-and-introduction",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-13T09:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "ac7053cc",
+      "sourceId": "boe-publications",
+      "title": "Project Meridian FX APAC: Technical Report",
+      "url": "https://www.bankofengland.co.uk/payments/payments-innovation/wholesale-experiments-programme/project-meridian-fx-apac-technical-report",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-13T09:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "bb3a0d3f",
+      "sourceId": "boe-publications",
+      "title": "Project Meridian FX APAC: Policy Report",
+      "url": "https://www.bankofengland.co.uk/payments/payments-innovation/wholesale-experiments-programme/project-meridian-fx-apac-policy-report",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-13T09:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "36c5c57a",
       "sourceId": "in-the-pipeline",
       "title": "Stop It. Just Stop It.",
@@ -4517,6 +5184,15 @@
       "host": "federalreserve.gov",
       "date": "2026-11-12T15:20:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "2d46366a",
+      "sourceId": "boe-publications",
+      "title": "Bank of England Weekly Report 11 November 2026",
+      "url": "https://www.bankofengland.co.uk/weekly-report/2026/11-november-2026",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-12T15:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "5f24233e",
@@ -4598,6 +5274,15 @@
       "host": "bis.org",
       "date": "2026-11-12T00:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "3c646f2c",
+      "sourceId": "sec-investor-days",
+      "title": "KBR, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1357615/000135761526000205/0001357615-26-000205-index.htm",
+      "host": "sec.gov",
+      "date": "2026-11-12",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "ec46944a",
@@ -4690,6 +5375,15 @@
       "firstSeen": "2026-12-20T14:25:11.867Z"
     },
     {
+      "id": "46125ef5",
+      "sourceId": "boe-publications",
+      "title": "Asset Purchase Facility Quarterly Report - 2026 Q3",
+      "url": "https://www.bankofengland.co.uk/asset-purchase-facility/2026/2026-q3",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-10T12:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "3e35fb93",
       "sourceId": "asian-century-stocks",
       "title": "Insider activity October 2026",
@@ -4715,6 +5409,15 @@
       "host": "science.org",
       "date": "2026-11-10T01:33:38.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "2adac1fc",
+      "sourceId": "sec-investor-days",
+      "title": "Entegris Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1101302/000114036126042892/0001140361-26-042892-index.htm",
+      "host": "sec.gov",
+      "date": "2026-11-10",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "e67b556b",
@@ -4870,6 +5573,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "a854e094",
+      "sourceId": "boe-publications",
+      "title": "Price efficiency in securities lending",
+      "url": "https://www.bankofengland.co.uk/working-paper/2026/price-efficiency-in-securities-lending",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-06T14:01:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "49f316d1",
+      "sourceId": "boe-publications",
+      "title": "The aggregate and distributional implications of credit shocks on housing and rental markets",
+      "url": "https://www.bankofengland.co.uk/working-paper/2026/the-aggregate-and-distributional-implications-of-credit-shocks-on-housing-and-rental-markets",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-06T14:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "7efcc003",
       "sourceId": "not-boring",
       "title": "Weekly Dose of Optimism #218",
@@ -4886,6 +5607,15 @@
       "host": "construction-physics.com",
       "date": "2026-11-06T13:01:35.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "962b211f",
+      "sourceId": "boe-publications",
+      "title": "Market Participants Survey results - November 2026",
+      "url": "https://www.bankofengland.co.uk/markets/market-intelligence/survey-results/2026/market-participants-survey-results-november-2026",
+      "host": "bankofengland.co.uk",
+      "date": "2026-11-06T12:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "11efc18d",
@@ -4985,6 +5715,15 @@
       "host": "asiancenturystocks.com",
       "date": "2026-11-04T03:59:57.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "26b5d007",
+      "sourceId": "sec-investor-days",
+      "title": "Enerpac Tool Group Corp investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/6955/000114036126041888/0001140361-26-041888-index.htm",
+      "host": "sec.gov",
+      "date": "2026-11-04",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "eaf611a9",
@@ -5329,6 +6068,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "e492a4a9",
+      "sourceId": "sec-investor-days",
+      "title": "Celestica Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1030894/000110465926118978/0001104659-26-118978-index.htm",
+      "host": "sec.gov",
+      "date": "2026-10-27",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "b09b0e4d",
       "sourceId": "clouded-judgement",
       "title": "Anthropic: Benchmarking the S-1 Data",
@@ -5336,6 +6084,15 @@
       "host": "cloudedjudgement.substack.com",
       "date": "2026-10-26T15:58:04.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "80b94e50",
+      "sourceId": "in-the-pipeline",
+      "title": "What Does It Mean to \"Know Medicinal Chemistry\"?",
+      "url": "https://www.science.org/content/blog-post/what-does-it-mean-know-medicinal-chemistry",
+      "host": "science.org",
+      "date": "2026-10-26T02:53:16.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "0ef69151",
@@ -5455,6 +6212,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "97c225b0",
+      "sourceId": "in-the-pipeline",
+      "title": "The Merck/Moderna Results",
+      "url": "https://www.science.org/content/blog-post/merck-moderna-results",
+      "host": "science.org",
+      "date": "2026-10-23T11:12:46.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "b0840bb8",
       "sourceId": "bis-working-papers",
       "title": "News shocks and inflation: theory and evidence from large oil discoveries",
@@ -5482,6 +6248,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "9c39f455",
+      "sourceId": "in-the-pipeline",
+      "title": "Elevenostat: Don't Believe the Label",
+      "url": "https://www.science.org/content/blog-post/elevenostat-don-t-believe-label",
+      "host": "science.org",
+      "date": "2026-10-22T01:52:09.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "2364afec",
       "sourceId": "semianalysis",
       "title": "The Huawei-DeepSeek Symbiosis",
@@ -5507,6 +6282,15 @@
       "host": "ecb.europa.eu",
       "date": "2026-10-21T09:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "ca9418bc",
+      "sourceId": "in-the-pipeline",
+      "title": "The Case of the Should-Be-Missing Proteins",
+      "url": "https://www.science.org/content/blog-post/case-should-be-missing-proteins",
+      "host": "science.org",
+      "date": "2026-10-21T01:37:19.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "a11e522c",
@@ -5545,6 +6329,15 @@
       "firstSeen": "2026-12-20T14:25:11.867Z"
     },
     {
+      "id": "62b236dd",
+      "sourceId": "in-the-pipeline",
+      "title": "Two Weeks to Go",
+      "url": "https://www.science.org/content/blog-post/two-weeks-go",
+      "host": "science.org",
+      "date": "2026-10-20T11:57:07.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "6c1b9f6a",
       "sourceId": "ecb-blog",
       "title": "Has food inflation lost its bite?",
@@ -5570,6 +6363,15 @@
       "host": "bis.org",
       "date": "2026-10-20T00:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "5e6f47e1",
+      "sourceId": "in-the-pipeline",
+      "title": "Sulfur, Right There All Along",
+      "url": "https://www.science.org/content/blog-post/sulfur-right-there-all-along",
+      "host": "science.org",
+      "date": "2026-10-19T11:31:44.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "168662af",
@@ -5806,6 +6608,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "a1821e81",
+      "sourceId": "in-the-pipeline",
+      "title": "How LLMs Deal With Fraudulent Papers",
+      "url": "https://www.science.org/content/blog-post/how-llms-deal-fraudulent-papers",
+      "host": "science.org",
+      "date": "2026-10-14T02:07:14.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "256a0156",
       "sourceId": "asian-century-stocks",
       "title": "Insider activity September 2026",
@@ -5833,6 +6644,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "84f09429",
+      "sourceId": "in-the-pipeline",
+      "title": "Accelerated Reactions in an Electric Field",
+      "url": "https://www.science.org/content/blog-post/accelerated-reactions-electric-field",
+      "host": "science.org",
+      "date": "2026-10-13T03:34:45.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "ae447dde",
       "sourceId": "the-chip-letter",
       "title": "Pat Gelsinger : Why This is the Best Time to Build Hardware",
@@ -5849,6 +6669,15 @@
       "host": "bis.org",
       "date": "2026-10-13T00:00:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "a3747628",
+      "sourceId": "in-the-pipeline",
+      "title": "The 2026 Nobel Prize in Chemistry: Chirality Abounds",
+      "url": "https://www.science.org/content/blog-post/2026-nobel-prize-chemistry-chirality-abounds",
+      "host": "science.org",
+      "date": "2026-10-12T01:39:55.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "ebced14b",
@@ -6112,6 +6941,24 @@
       "firstSeen": "2026-12-20T14:25:11.867Z"
     },
     {
+      "id": "9dd72921",
+      "sourceId": "nyfed-liberty-street",
+      "title": "The Role of Repos in Monetary Policy Implementation",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/the-role-of-repos-in-monetary-policy-implementation/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-09-30T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "56273f2c",
+      "sourceId": "in-the-pipeline",
+      "title": "Time Off",
+      "url": "https://www.science.org/content/blog-post/timeoff26",
+      "host": "science.org",
+      "date": "2026-09-30T04:36:38.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "57f160c3",
       "sourceId": "fed-working-papers",
       "title": "FEDS Paper: Measuring and Projecting U.S. Investment in Semiconductor Manufacturing Capacity",
@@ -6139,6 +6986,42 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "8b182497",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Follow the Cash! Microstructure of Repo Markets",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/follow-the-cash-microstructure-of-repo-markets/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-09-29T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "a45ff552",
+      "sourceId": "in-the-pipeline",
+      "title": "Hold Up a Minute",
+      "url": "https://www.science.org/content/blog-post/hold-minute",
+      "host": "science.org",
+      "date": "2026-09-29T01:18:22.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "21c248d6",
+      "sourceId": "sec-investor-days",
+      "title": "Alaska Air Group, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/766421/000076642126000043/0000766421-26-000043-index.htm",
+      "host": "sec.gov",
+      "date": "2026-09-29",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f9fe7f39",
+      "sourceId": "sec-investor-days",
+      "title": "MongoDB, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026063850/0001628280-26-063850-index.htm",
+      "host": "sec.gov",
+      "date": "2026-09-29",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "ef3bb5a9",
       "sourceId": "not-boring",
       "title": "Airbound: As We May Move",
@@ -6155,6 +7038,24 @@
       "host": "yetanothervalueblog.com",
       "date": "2026-09-28T11:38:42.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "fcc2c9a1",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Who’s Borrowing and Lending in Repo Markets?",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/whos-borrowing-and-lending-in-repo-markets/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-09-28T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "10d79716",
+      "sourceId": "in-the-pipeline",
+      "title": "Now That's An Impurity Story",
+      "url": "https://www.science.org/content/blog-post/now-s-impurity-story",
+      "host": "science.org",
+      "date": "2026-09-28T02:02:38.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "a1638b56",
@@ -6220,6 +7121,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "dda56d1b",
+      "sourceId": "in-the-pipeline",
+      "title": "AI Help for Biological or Chemical Weapons",
+      "url": "https://www.science.org/content/blog-post/ai-help-biological-or-chemical-weapons",
+      "host": "science.org",
+      "date": "2026-09-24T01:54:59.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "41b3e933",
       "sourceId": "not-boring",
       "title": "Would We Send Our Kids to HAA?",
@@ -6227,6 +7137,24 @@
       "host": "notboring.co",
       "date": "2026-09-23T13:45:43.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "b19ff214",
+      "sourceId": "in-the-pipeline",
+      "title": "As Close to Carbyne As We're Probably Going to Get",
+      "url": "https://www.science.org/content/blog-post/close-carbyne-we-re-probably-going-get",
+      "host": "science.org",
+      "date": "2026-09-23T12:11:45.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "df7efd8c",
+      "sourceId": "sec-investor-days",
+      "title": "Aurora Innovation, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1828108/000182810826000082/0001828108-26-000082-index.htm",
+      "host": "sec.gov",
+      "date": "2026-09-23",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "4ba266fc",
@@ -6238,6 +7166,33 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "0983d7a5",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Treasury Trading at the Close",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/treasury-trading-at-the-close/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-09-22T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "dd6161f9",
+      "sourceId": "in-the-pipeline",
+      "title": "tRNA Therapy",
+      "url": "https://www.science.org/content/blog-post/trna-therapy",
+      "host": "science.org",
+      "date": "2026-09-22T02:55:33.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "edd64eb0",
+      "sourceId": "sec-investor-days",
+      "title": "Labcorp Holdings Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/920148/000092014826000205/0000920148-26-000205-index.htm",
+      "host": "sec.gov",
+      "date": "2026-09-22",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "54dc63df",
       "sourceId": "yet-another-value-blog",
       "title": "If Muse is buying your running shoes, what happens to Nike?",
@@ -6245,6 +7200,15 @@
       "host": "yetanothervalueblog.com",
       "date": "2026-09-21T10:48:42.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "1edb2483",
+      "sourceId": "in-the-pipeline",
+      "title": "Yet Another Attempt to Strangle Scientific Funding",
+      "url": "https://www.science.org/content/blog-post/yet-another-attempt-strangle-scientific-funding",
+      "host": "science.org",
+      "date": "2026-09-21T02:08:34.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "02a050ae",
@@ -6283,6 +7247,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "2a0d73fc",
+      "sourceId": "nyfed-liberty-street",
+      "title": "The New York Fed DSGE Model Forecast—September 2026",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/the-new-york-fed-dsge-model-forecast-september-2026/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-09-18T13:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "d2ed459d",
+      "sourceId": "in-the-pipeline",
+      "title": "Safety Warning: Carborane Mixtures",
+      "url": "https://www.science.org/content/blog-post/safety-warning-carborane-mixtures",
+      "host": "science.org",
+      "date": "2026-09-18T02:29:45.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "5bc5c55c",
       "sourceId": "yet-another-value-blog",
       "title": "The rise (and downsides) of AI agents in investing",
@@ -6290,6 +7272,15 @@
       "host": "yetanothervalueblog.com",
       "date": "2026-09-17T17:32:20.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "bdf1ba99",
+      "sourceId": "in-the-pipeline",
+      "title": "The Latest On CAR-T: Good and Bad",
+      "url": "https://www.science.org/content/blog-post/latest-car-t-good-and-bad",
+      "host": "science.org",
+      "date": "2026-09-17T03:05:38.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "67c171d4",
@@ -6308,6 +7299,24 @@
       "host": "yetanothervalueblog.com",
       "date": "2026-09-15T13:34:31.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "981224ad",
+      "sourceId": "in-the-pipeline",
+      "title": "The ACS Redesign",
+      "url": "https://www.science.org/content/blog-post/acs-redesign",
+      "host": "science.org",
+      "date": "2026-09-15T03:03:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b88f109a",
+      "sourceId": "in-the-pipeline",
+      "title": "Not The Glue They Thought It Was",
+      "url": "https://www.science.org/content/blog-post/not-glue-they-thought-it-was",
+      "host": "science.org",
+      "date": "2026-09-14T10:49:44.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "fcc79a01",
@@ -6364,6 +7373,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "44f632d4",
+      "sourceId": "in-the-pipeline",
+      "title": "The State of AI Antibody Design",
+      "url": "https://www.science.org/content/blog-post/state-ai-antibody-design",
+      "host": "science.org",
+      "date": "2026-09-11T02:29:45.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "64dc3cbb",
       "sourceId": "damodaran",
       "title": "Interest Rates and Stock Prices: An Old Debate Flares up!",
@@ -6382,6 +7400,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "c9347266",
+      "sourceId": "in-the-pipeline",
+      "title": "Phosphorylate and Spare Not",
+      "url": "https://www.science.org/content/blog-post/phosphorylate-and-spare-not",
+      "host": "science.org",
+      "date": "2026-09-10T02:26:27.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "59e7ea76",
+      "sourceId": "sec-investor-days",
+      "title": "Solaredge Technologies, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1419612/000117891326004477/0001178913-26-004477-index.htm",
+      "host": "sec.gov",
+      "date": "2026-09-10",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "6b8bdb70",
       "sourceId": "yet-another-value-blog",
       "title": "September 2026 premium update",
@@ -6389,6 +7425,15 @@
       "host": "yetanothervalueblog.com",
       "date": "2026-09-09T13:32:27.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "4230ccbd",
+      "sourceId": "in-the-pipeline",
+      "title": "More Impossible-to-Ignore Vaccine Effects",
+      "url": "https://www.science.org/content/blog-post/more-impossible-ignore-vaccine-effects",
+      "host": "science.org",
+      "date": "2026-09-09T01:32:14.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "ad3932a4",
@@ -6436,6 +7481,24 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "f2880f5a",
+      "sourceId": "in-the-pipeline",
+      "title": "GLP-1 Drugs for Aging?",
+      "url": "https://www.science.org/content/blog-post/glp-1-drugs-aging",
+      "host": "science.org",
+      "date": "2026-09-03T11:37:08.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "0368ebbe",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Jackson Hole: Exploring the Financial Frontier",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/jackson-hole-exploring-the-financial-frontier/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-09-03T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "b406ee84",
       "sourceId": "damodaran",
       "title": "The Scaling and Profitability Trade off: Venture Capital's Weakest Link!",
@@ -6445,6 +7508,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "446ffe12",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Are Central Banks Moving Out of Dollar Assets?",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/are-central-banks-moving-out-of-dollar-assets/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-09-02T14:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "258182bd",
       "sourceId": "the-chip-letter",
       "title": "Where will RISC-V be in 20 Years? Poll Results",
@@ -6452,6 +7524,42 @@
       "host": "thechipletter.substack.com",
       "date": "2026-09-02T10:21:08.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "420ac15f",
+      "sourceId": "in-the-pipeline",
+      "title": "Mutate 'Em All and See If You Can Sort 'Em Out",
+      "url": "https://www.science.org/content/blog-post/mutate-em-all-and-see-if-you-can-sort-em-out",
+      "host": "science.org",
+      "date": "2026-09-02T03:49:38.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "2c16b07d",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Businesses Are Using AI to Transform Work, Not Cut Jobs",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/businesses-are-using-ai-to-transform-work-not-cut-jobs/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-09-01T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4d36ad53",
+      "sourceId": "in-the-pipeline",
+      "title": "Crappy Antibodies, Made Superficially More Appealing",
+      "url": "https://www.science.org/content/blog-post/crappy-antibodies-made-superficially-more-appealing",
+      "host": "science.org",
+      "date": "2026-09-01T02:47:57.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f88e81c9",
+      "sourceId": "in-the-pipeline",
+      "title": "The Alleged Dimethylmercury Incident",
+      "url": "https://www.science.org/content/blog-post/alleged-dimethylmercury-incident",
+      "host": "science.org",
+      "date": "2026-08-31T01:44:40.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     },
     {
       "id": "e6dfe89c",
@@ -6481,6 +7589,15 @@
       "firstSeen": "2026-12-20T14:23:21.698Z"
     },
     {
+      "id": "4c9a3c1d",
+      "sourceId": "in-the-pipeline",
+      "title": "On vacation until August 31",
+      "url": "https://www.science.org/content/blog-post/vacation-until-august-31",
+      "host": "science.org",
+      "date": "2026-08-25T11:52:13.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
       "id": "cc47aad9",
       "sourceId": "verdad",
       "title": "The Yen Panic",
@@ -6488,6 +7605,1608 @@
       "host": "verdadcap.com",
       "date": "2026-08-24T18:42:00.000Z",
       "firstSeen": "2026-12-20T14:23:21.698Z"
+    },
+    {
+      "id": "30b808b5",
+      "sourceId": "net-interest",
+      "title": "Great Scott",
+      "url": "https://www.netinterest.co/p/great-scott",
+      "host": "netinterest.co",
+      "date": "2026-08-21T17:35:18.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f85ececb",
+      "sourceId": "clouded-judgement",
+      "title": "Clouded Judgement 8.21.26 - What Could Go Right?",
+      "url": "https://cloudedjudgement.substack.com/p/clouded-judgement-82126-what-could",
+      "host": "cloudedjudgement.substack.com",
+      "date": "2026-08-21T13:18:52.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "8c67207f",
+      "sourceId": "damodaran",
+      "title": "AI's Bar Mitzvah Moment: From Hype & Hope to Business Questions!",
+      "url": "https://aswathdamodaran.blogspot.com/2026/08/ais-bar-mitzvah-moment-from-hype-hope.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-08-20T21:18:56.328Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "2e371b44",
+      "sourceId": "in-the-pipeline",
+      "title": "The Fault Is Not In Our Trees, But In Ourselves",
+      "url": "https://www.science.org/content/blog-post/fault-not-our-trees-ourselves",
+      "host": "science.org",
+      "date": "2026-08-20T01:26:27.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "d43de40e",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Has Broader Stock Market Participation Changed How Interest Rates Affect the Economy?",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/08/has-broader-stock-market-participation-changed-how-interest-rates-affect-the-economy/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-08-19T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "7e549ef9",
+      "sourceId": "in-the-pipeline",
+      "title": "Merck and Moderna's Melanoma Results",
+      "url": "https://www.science.org/content/blog-post/merck-and-moderna-s-melanoma-results",
+      "host": "science.org",
+      "date": "2026-08-19T02:29:08.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "d669e1fa",
+      "sourceId": "the-generalist",
+      "title": "38x in Ten Months: Inside One of Fintech’s Fastest-Growing Infrastructure Companies (Farooq Malik, CEO of Rain)",
+      "url": "https://www.generalist.com/p/38x-in-ten-months-inside-one-of-fintechs",
+      "host": "generalist.com",
+      "date": "2026-08-18T12:05:09.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "099dc5c7",
+      "sourceId": "in-the-pipeline",
+      "title": "More Alzheimer's Research Trouble",
+      "url": "https://www.science.org/content/blog-post/more-alzheimer-s-research-trouble",
+      "host": "science.org",
+      "date": "2026-08-18T11:53:24.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "0fa386a3",
+      "sourceId": "the-chip-letter",
+      "title": "RISC-V : What Really Matters",
+      "url": "https://thechipletter.substack.com/p/risc-v-what-really-matters-and-what",
+      "host": "thechipletter.substack.com",
+      "date": "2026-08-16T02:00:38.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "79d15316",
+      "sourceId": "net-interest",
+      "title": "Financing the AI Boom 3",
+      "url": "https://www.netinterest.co/p/financing-the-ai-boom-3",
+      "host": "netinterest.co",
+      "date": "2026-08-14T16:46:59.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "18c81b00",
+      "sourceId": "clouded-judgement",
+      "title": "Clouded Judgement 8.14.26 - Useful Life",
+      "url": "https://cloudedjudgement.substack.com/p/clouded-judgement-81426-useful-life",
+      "host": "cloudedjudgement.substack.com",
+      "date": "2026-08-14T13:05:29.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "70a20167",
+      "sourceId": "kyla-scanlon",
+      "title": "How to Get Rich in America",
+      "url": "https://kyla.substack.com/p/how-to-get-rich-in-america",
+      "host": "kyla.substack.com",
+      "date": "2026-08-13T18:02:20.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "520a57d8",
+      "sourceId": "concoda",
+      "title": "Infographics: The G-SIB Surcharge",
+      "url": "https://www.conks.plumbing/p/infographics-the-g-sib-surcharge",
+      "host": "conks.plumbing",
+      "date": "2026-08-13T16:29:37.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "2c66b24a",
+      "sourceId": "the-generalist",
+      "title": "Saplings: Unstable Ground",
+      "url": "https://www.generalist.com/p/saplings-unstable-ground",
+      "host": "generalist.com",
+      "date": "2026-08-13T16:21:22.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "6d12196a",
+      "sourceId": "fabricated-knowledge",
+      "title": "The Cost of Time and AI Timelines",
+      "url": "https://www.fabricatedknowledge.com/p/the-cost-of-time-and-ai-timelines",
+      "host": "fabricatedknowledge.com",
+      "date": "2026-08-13T15:49:24.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f7cf3f66",
+      "sourceId": "in-the-pipeline",
+      "title": "A New Alzheimer's Therapy - Or Is It?",
+      "url": "https://www.science.org/content/blog-post/new-alzheimer-s-therapy-or-it",
+      "host": "science.org",
+      "date": "2026-08-13T02:36:18.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "18a5c260",
+      "sourceId": "the-chip-letter",
+      "title": "Apple and AI : Siri the Early Years",
+      "url": "https://thechipletter.substack.com/p/apple-and-ai-siri-the-early-years",
+      "host": "thechipletter.substack.com",
+      "date": "2026-08-13T00:01:04.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "571853c5",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Does the Equity Term Structure Respond to Monetary Policy Shocks?",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/08/does-the-equity-term-structure-respond-to-monetary-policy-shocks/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-08-12T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "5eb3a1a9",
+      "sourceId": "nyfed-liberty-street",
+      "title": "How Distressed Are Consumers? Reconciling Diverging Credit Card Delinquency Measures",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/08/how-distressed-are-consumers-reconciling-diverging-credit-card-delinquency-measures/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-08-11T15:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "a3ac05e1",
+      "sourceId": "in-the-pipeline",
+      "title": "The Proposed Changes in Childhood Vaccination: A Strongly Felt Opinion",
+      "url": "https://www.science.org/content/blog-post/proposed-changes-childhood-vaccination-strongly-felt-opinion",
+      "host": "science.org",
+      "date": "2026-08-11T02:58:03.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "1f2ec49e",
+      "sourceId": "damodaran",
+      "title": "The Situational Awareness Blow-up: The Collateral Damage from Investing Conviction!",
+      "url": "https://aswathdamodaran.blogspot.com/2026/08/the-situational-awareness-blow-up.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-08-11T02:15:39.472Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "9834945f",
+      "sourceId": "concoda",
+      "title": "Infographics: TGA Repos",
+      "url": "https://www.conks.plumbing/p/infographics-tga-repos",
+      "host": "conks.plumbing",
+      "date": "2026-08-10T11:58:55.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f93c6dea",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Stripping STRIPs Trading Activity",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/08/stripping-strips-trading-activity/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-08-10T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "cb8ea66c",
+      "sourceId": "in-the-pipeline",
+      "title": "So How Is AI Drug Discovery Doing, Really?",
+      "url": "https://www.science.org/content/blog-post/so-how-ai-drug-discovery-doing-really",
+      "host": "science.org",
+      "date": "2026-08-10T03:34:19.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "19e4f74a",
+      "sourceId": "in-the-pipeline",
+      "title": "This Is Why We Run Trials, Unfortunately",
+      "url": "https://www.science.org/content/blog-post/why-we-run-trials-unfortunately",
+      "host": "science.org",
+      "date": "2026-08-07T12:16:16.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "6e167f80",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Why Do Fewer Renters Expect to Move?",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/08/why-do-fewer-renters-expect-to-move/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-08-06T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4de122cb",
+      "sourceId": "nyfed-liberty-street",
+      "title": "AI’s Impact on Labor and Hiring",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/08/ais-impact-on-labor-and-hiring/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-08-05T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "519a9aa3",
+      "sourceId": "the-generalist",
+      "title": "AI Got Good at Language. Now It’s Learning the Language of Life. (Eric Nguyen, Co-Founder and CEO of Radical Numerics)",
+      "url": "https://www.generalist.com/p/ai-got-good-at-language-now-its-learning",
+      "host": "generalist.com",
+      "date": "2026-08-04T12:03:37.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "45bb4db6",
+      "sourceId": "nyfed-liberty-street",
+      "title": "A Window into Bond Investors’ Uncertainty About R‑Star",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/08/a-window-into-bond-investors-uncertainty-about-r-star/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-08-04T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "58a0ebb2",
+      "sourceId": "net-interest",
+      "title": "Leopold’s Fall",
+      "url": "https://www.netinterest.co/p/leopolds-fall",
+      "host": "netinterest.co",
+      "date": "2026-08-03T10:05:15.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f1b81cb0",
+      "sourceId": "concoda",
+      "title": "Infographics: Modern Bank Regulatory Arbitrage Trades, Flows & Mechanics",
+      "url": "https://www.conks.plumbing/p/infographics-modern-bank-regulatory",
+      "host": "conks.plumbing",
+      "date": "2026-07-31T16:42:03.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "991e4188",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Stablecoins and (Non)Crypto Shocks: A 2026 Update",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/stablecoins-and-noncrypto-shocks-a-2026-update/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-07-31T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "8ef6c780",
+      "sourceId": "damodaran",
+      "title": "Information Timing and Release: The Gaming of Guidance!",
+      "url": "https://aswathdamodaran.blogspot.com/2026/07/information-timing-and-release-gaming.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-07-29T22:06:44.537Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "03ea0736",
+      "sourceId": "fabricated-knowledge",
+      "title": "Close but Not Quite",
+      "url": "https://www.fabricatedknowledge.com/p/close-but-not-quite",
+      "host": "fabricatedknowledge.com",
+      "date": "2026-07-27T20:48:06.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "03ff3163",
+      "sourceId": "sec-investor-days",
+      "title": "Element Solutions Inc investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1590714/000110465926084905/0001104659-26-084905-index.htm",
+      "host": "sec.gov",
+      "date": "2026-07-20",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "567ad988",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Nonbank Subsidiaries and the Hidden Fragility of Internal Capital Markets Reallocation",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/nonbank-subsidiaries-and-the-hidden-fragility-of-internal-capital-markets-reallocation/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-07-17T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "9b26b7f4",
+      "sourceId": "nyfed-liberty-street",
+      "title": "How Basel III Changes Where Capital Sits: Nonbank Subsidiaries as Equity Reservoirs",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/how-basel-iii-changes-where-capital-sits-nonbank-subsidiaries-as-equity-reservoirs/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-07-16T13:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "7f28ed33",
+      "sourceId": "damodaran",
+      "title": "Country Risk: Drivers, Measures and Investment Implications - The 2026 Edition!",
+      "url": "https://aswathdamodaran.blogspot.com/2026/07/country-risk-drivers-measures-and.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-07-15T21:40:14.095Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "88cfcd49",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Capitalizing on Nonbanks: Regulatory Arbitrage Within Bank Holding Companies",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/capitalizing-on-nonbanks-regulatory-arbitrage-within-bank-holding-companies/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-07-15T17:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "d5fd3a9d",
+      "sourceId": "concoda",
+      "title": "Plumbing Notes: The Equity Repo Mania",
+      "url": "https://www.conks.plumbing/p/plumbing-notes-the-equity-repo-mania",
+      "host": "conks.plumbing",
+      "date": "2026-07-12T21:04:48.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "04a04c6b",
+      "sourceId": "the-generalist",
+      "title": "RAM Fever",
+      "url": "https://www.generalist.com/p/generalist-intelligence-july-10",
+      "host": "generalist.com",
+      "date": "2026-07-10T18:09:57.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "1b211289",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Effect of Tariffs on U.S. Small Businesses",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/effect-of-tariffs-on-u-s-small-businesses/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-07-09T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "a70efcd9",
+      "sourceId": "nyfed-liberty-street",
+      "title": "More Tariff Pass‑Through Is in the Pipeline",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/more-tariff-pass-through-is-in-the-pipeline/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-07-08T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "26ed40a0",
+      "sourceId": "nyfed-liberty-street",
+      "title": "What Do Over 3,000 Bank Runs Teach Us About Banking Crises?",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/what-do-over-3000-bank-runs-teach-us-about-banking-crises/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-07-07T14:01:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "7ecb2492",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Using AI to Let History Speak About Bank Runs",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/using-ai-to-let-history-speak-about-bank-runs/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-07-07T14:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "058667d7",
+      "sourceId": "verdad",
+      "title": "Concentrated Co-Investments",
+      "url": "https://verdadcap.com/archive/concentrated-co-investments",
+      "host": "verdadcap.com",
+      "date": "2026-07-06T18:38:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "bd2b170a",
+      "sourceId": "concoda",
+      "title": "Infographics: Trades & Flows In The Equity Repo Complex",
+      "url": "https://www.conks.plumbing/p/infographics-trades-and-flows-in",
+      "host": "conks.plumbing",
+      "date": "2026-07-03T19:44:38.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "178eadd3",
+      "sourceId": "the-generalist",
+      "title": "Welcome to GLP-World",
+      "url": "https://www.generalist.com/p/generalist-intelligence-july-3",
+      "host": "generalist.com",
+      "date": "2026-07-03T17:35:32.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4ac77edf",
+      "sourceId": "nyfed-liberty-street",
+      "title": "The Disappearing Overnight Drift",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-07-01T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4502041f",
+      "sourceId": "the-generalist",
+      "title": "The Token Budget Problem Nobody Is Talking About (Matan Grinberg, Co-Founder & CEO of Factory)",
+      "url": "https://www.generalist.com/p/the-token-budget-problem",
+      "host": "generalist.com",
+      "date": "2026-06-30T12:03:34.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f207545d",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Liquidity Fades as Treasuries Age",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/06/liquidity-fades-as-treasuries-age/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-06-30T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "eb038a69",
+      "sourceId": "verdad",
+      "title": "The Private Equity Consensus Trade",
+      "url": "https://verdadcap.com/archive/the-private-equity-consensus-trade",
+      "host": "verdadcap.com",
+      "date": "2026-06-29T18:34:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "95cdc264",
+      "sourceId": "the-generalist",
+      "title": "America Invents, China Applies",
+      "url": "https://www.generalist.com/p/generalist-intelligence-june-26",
+      "host": "generalist.com",
+      "date": "2026-06-26T15:08:14.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "e0b7e71d",
+      "sourceId": "nyfed-liberty-street",
+      "title": "How Resilient Were Emerging Market Economies Through the 2022‑23 U.S. Monetary Tightening Cycle?",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/06/how-resilient-were-emerging-market-economies-through-the-2022-23-u-s-monetary-tightening-cycle/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-06-26T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f5e3ff5e",
+      "sourceId": "the-generalist",
+      "title": "Saplings: Outsiders",
+      "url": "https://www.generalist.com/p/saplings-outsiders",
+      "host": "generalist.com",
+      "date": "2026-06-25T14:02:53.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "a8e70275",
+      "sourceId": "fabricated-knowledge",
+      "title": "IN-DEPTH: What Unitree's Evolution Means For Robotics",
+      "url": "https://www.fabricatedknowledge.com/p/in-depth-what-unitrees-evolution",
+      "host": "fabricatedknowledge.com",
+      "date": "2026-06-24T20:28:30.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "2389169e",
+      "sourceId": "nyfed-liberty-street",
+      "title": "The Post‑COVID Decline in the Labor Share",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/06/the-post-covid-decline-in-the-labor-share/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-06-24T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "524b08ba",
+      "sourceId": "concoda",
+      "title": "Plumbing Notes: The Repo Rebound",
+      "url": "https://www.conks.plumbing/p/plumbing-notes-the-repo-rebound",
+      "host": "conks.plumbing",
+      "date": "2026-06-23T11:58:16.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "908bdde3",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Synthetic Stablecoins and Financial Stability",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/06/synthetic-stablecoins-and-financial-stability/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-06-23T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "cfcb9b3c",
+      "sourceId": "nyfed-liberty-street",
+      "title": "The New York Fed DSGE Model Forecast—June 2026",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/06/the-new-york-fed-dsge-model-forecast-june-2026/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-06-22T13:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "c5311e46",
+      "sourceId": "the-chip-letter",
+      "title": "The Secret Life of Computers",
+      "url": "https://thechipletter.substack.com/p/the-secret-life-of-computers",
+      "host": "thechipletter.substack.com",
+      "date": "2026-06-22T11:07:02.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "ab4b410f",
+      "sourceId": "damodaran",
+      "title": "SpaceX, OpenAI and Anthropic: The S&P 500 Inclusion Question and Investment Consequences!",
+      "url": "https://aswathdamodaran.blogspot.com/2026/06/indexology-index-mechanics-and.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-06-18T22:07:23.716Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4ae82ca7",
+      "sourceId": "sec-investor-days",
+      "title": "Advanced Drainage Systems, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1604028/000160402826000028/0001604028-26-000028-index.htm",
+      "host": "sec.gov",
+      "date": "2026-06-18",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "6d02eb21",
+      "sourceId": "concoda",
+      "title": "Infographics: The FHLB (Federal Home Loan Bank) Money Market Nexus",
+      "url": "https://www.conks.plumbing/p/infographics-the-fhlb-federal-home",
+      "host": "conks.plumbing",
+      "date": "2026-06-17T22:41:58.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "d1a643ca",
+      "sourceId": "concoda",
+      "title": "Infographics: The Equity Repo Complex",
+      "url": "https://www.conks.plumbing/p/infographics-the-equity-repo-complex",
+      "host": "conks.plumbing",
+      "date": "2026-06-14T22:54:59.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "fde39369",
+      "sourceId": "concoda",
+      "title": "Primer: The SOFR/FF Basis",
+      "url": "https://www.conks.plumbing/p/the-sofr-ff-basis",
+      "host": "conks.plumbing",
+      "date": "2026-06-10T13:50:02.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "8aeff2e6",
+      "sourceId": "damodaran",
+      "title": "Revisiting the SpaceX Valuation: A Post-Prospectus Update!",
+      "url": "https://aswathdamodaran.blogspot.com/2026/06/a-weeks-ago-i-assessed-value-of-spacex.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-06-04T22:43:35.178Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4f603919",
+      "sourceId": "nyfed-liberty-street",
+      "title": "The Unintended Effects of Interest Rate Caps: Credit Reallocation to Safer Borrowers",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/06/the-unintended-effects-of-interest-rate-caps-credit-reallocation-to-safer-borrowers/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-06-03T11:01:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "ebbc609c",
+      "sourceId": "nyfed-liberty-street",
+      "title": "The Unintended Effects of Interest Rate Caps: Credit Rationing for Risky Borrowers",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/06/the-unintended-effects-of-interest-rate-caps-credit-rationing-for-risky-borrowers/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-06-03T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "c3c2bc36",
+      "sourceId": "the-chip-letter",
+      "title": "Floating Point: The Origin Story",
+      "url": "https://thechipletter.substack.com/p/floating-point-the-origin-story",
+      "host": "thechipletter.substack.com",
+      "date": "2026-06-03T00:01:28.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "e37a99c0",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Struggling Regional Small Businesses Deeply Pessimistic About 2026 Prospects",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/06/struggling-regional-small-businesses-deeply-pessimistic-about-2026-prospects/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-06-02T11:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "e47d8195",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Remote Work Leaves Younger Workers Sidelined",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/06/remote-work-leaves-younger-workers-sidelined/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-06-01T14:30:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "cebeaf20",
+      "sourceId": "sec-investor-days",
+      "title": "D-Wave Quantum Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000078/0001907982-26-000078-index.htm",
+      "host": "sec.gov",
+      "date": "2026-06-01",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "0a0fda1a",
+      "sourceId": "kyla-scanlon",
+      "title": "Is AI Going to Destroy Our Lives or Not?",
+      "url": "https://kyla.substack.com/p/is-ai-going-to-destroy-our-lives",
+      "host": "kyla.substack.com",
+      "date": "2026-05-28T17:58:49.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "eb09b588",
+      "sourceId": "nyfed-liberty-street",
+      "title": "The Regional Side of the Story: K‑Shaped Pattern in Region, Wider Gap in Gas Spending",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/05/the-regional-side-of-the-story-k-shaped-pattern-in-region-wider-gap-in-gas-spending/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-05-28T14:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "ae8c1b4f",
+      "sourceId": "sec-investor-days",
+      "title": "Hyatt Hotels Corp investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1468174/000110465926067209/0001104659-26-067209-index.htm",
+      "host": "sec.gov",
+      "date": "2026-05-28",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f7644c81",
+      "sourceId": "nyfed-liberty-street",
+      "title": "Food Insecurity and Consumer Pessimism",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/05/food-insecurity-and-consumer-pessimism/",
+      "host": "libertystreeteconomics.newyorkfed.org",
+      "date": "2026-05-27T14:30:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "938171b0",
+      "sourceId": "concoda",
+      "title": "Plumbing Notes: The Fed's Overshoot",
+      "url": "https://www.conks.plumbing/p/plumbing-notes-the-feds-overshoot",
+      "host": "conks.plumbing",
+      "date": "2026-05-24T19:28:38.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "16c86fdc",
+      "sourceId": "sec-investor-days",
+      "title": "Garrett Motion Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1735707/000095014226001458/0000950142-26-001458-index.htm",
+      "host": "sec.gov",
+      "date": "2026-05-20",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f860e869",
+      "sourceId": "sec-investor-days",
+      "title": "Euronet Worldwide, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1029199/000155485526001090/0001554855-26-001090-index.htm",
+      "host": "sec.gov",
+      "date": "2026-05-20",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "37b9597b",
+      "sourceId": "fabricated-knowledge",
+      "title": "Nvidia should buyback stock",
+      "url": "https://www.fabricatedknowledge.com/p/nvidia-should-buyback-stock",
+      "host": "fabricatedknowledge.com",
+      "date": "2026-05-19T14:34:11.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "5deb2ae8",
+      "sourceId": "verdad",
+      "title": "Priced for Perfection",
+      "url": "https://verdadcap.com/archive/priced-for-perfection",
+      "host": "verdadcap.com",
+      "date": "2026-05-18T18:45:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "3dbae98d",
+      "sourceId": "sec-investor-days",
+      "title": "AAR Corp investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926058989/0001104659-26-058989-index.htm",
+      "host": "sec.gov",
+      "date": "2026-05-12",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "7d2b3110",
+      "sourceId": "the-chip-letter",
+      "title": "Arm, the UK and Apple",
+      "url": "https://thechipletter.substack.com/p/arm-the-uk-and-apple",
+      "host": "thechipletter.substack.com",
+      "date": "2026-05-10T07:28:59.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f09a521a",
+      "sourceId": "sec-investor-days",
+      "title": "Molina Healthcare, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1179929/000143774926015766/0001437749-26-015766-index.htm",
+      "host": "sec.gov",
+      "date": "2026-05-08",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "041e8bd4",
+      "sourceId": "damodaran",
+      "title": "An Ode to Restraint: Lessons from the Tim Cook Legacy",
+      "url": "https://aswathdamodaran.blogspot.com/2026/05/an-ode-to-restraint-lessons-from-tim.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-05-06T21:47:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "3f1a3c4d",
+      "sourceId": "verdad",
+      "title": "Japan's Big Equity Bet",
+      "url": "https://verdadcap.com/archive/japans-big-equity-bet",
+      "host": "verdadcap.com",
+      "date": "2026-05-04T20:05:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4b8538bd",
+      "sourceId": "apricitas",
+      "title": "America's Electricity Gap",
+      "url": "https://www.apricitas.io/p/americas-electricity-gap",
+      "host": "apricitas.io",
+      "date": "2026-05-03T13:31:02.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "2514709e",
+      "sourceId": "the-chip-letter",
+      "title": "Intel Inside the Micro Revolution: 8008 Origins",
+      "url": "https://thechipletter.substack.com/p/intel-inside-the-micro-revolution",
+      "host": "thechipletter.substack.com",
+      "date": "2026-05-02T08:48:50.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "45cddb8c",
+      "sourceId": "verdad",
+      "title": "Racing the Bear",
+      "url": "https://verdadcap.com/archive/racing-the-bear",
+      "host": "verdadcap.com",
+      "date": "2026-04-27T20:04:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "5601b1f8",
+      "sourceId": "damodaran",
+      "title": "To a Trillion(s) Dollars and beyond: A SpaceX IPO Odyssey!",
+      "url": "https://aswathdamodaran.blogspot.com/2026/04/to-trillion-dollars-and-beyond-spacex.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-04-23T21:20:00.004Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "212cea40",
+      "sourceId": "verdad",
+      "title": "The Reflexivity of Credit Markets",
+      "url": "https://verdadcap.com/archive/the-reflexivity-of-credit-markets",
+      "host": "verdadcap.com",
+      "date": "2026-04-20T20:02:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "fa65d3e0",
+      "sourceId": "elad-gil",
+      "title": "Random thoughts while gazing at the misty AI Frontier",
+      "url": "https://blog.eladgil.com/p/random-thoughts-while-gazing-at-the",
+      "host": "blog.eladgil.com",
+      "date": "2026-04-20T16:21:23.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "74af93c3",
+      "sourceId": "elad-gil",
+      "title": "Unicorn Market Cap 2026: SF is the GenAI Super Cluster",
+      "url": "https://blog.eladgil.com/p/unicorn-market-cap-2026-sf-is-the",
+      "host": "blog.eladgil.com",
+      "date": "2026-04-16T22:05:55.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "d73f64b5",
+      "sourceId": "fabricated-knowledge",
+      "title": "Engels' Pause and the Permanent Underclass",
+      "url": "https://www.fabricatedknowledge.com/p/mythos-and-engels-pause",
+      "host": "fabricatedknowledge.com",
+      "date": "2026-04-15T19:15:28.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "31ae2ac2",
+      "sourceId": "verdad",
+      "title": "March Madness",
+      "url": "https://verdadcap.com/archive/march-madness",
+      "host": "verdadcap.com",
+      "date": "2026-04-13T20:00:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "1bc5777d",
+      "sourceId": "the-chip-letter",
+      "title": "The Infinity Man",
+      "url": "https://thechipletter.substack.com/p/the-infinity-man",
+      "host": "thechipletter.substack.com",
+      "date": "2026-04-11T08:57:21.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "6e6b0e95",
+      "sourceId": "verdad",
+      "title": "Echoes of Junk Bonds Past",
+      "url": "https://verdadcap.com/archive/echoes-of-junk-bonds-past",
+      "host": "verdadcap.com",
+      "date": "2026-04-06T19:58:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b12bcea4",
+      "sourceId": "damodaran",
+      "title": "Oil, War and the Global Economy: The Market's Narrative in March 2026",
+      "url": "https://aswathdamodaran.blogspot.com/2026/04/oil-war-and-global-economy-markets.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-04-01T21:33:00.003Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "7e94f37c",
+      "sourceId": "the-chip-letter",
+      "title": "Arm Makes Chips!",
+      "url": "https://thechipletter.substack.com/p/arm-makes-chips",
+      "host": "thechipletter.substack.com",
+      "date": "2026-04-01T00:01:34.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "a8a1ad2c",
+      "sourceId": "sec-investor-days",
+      "title": "Hershey Co investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/47111/000162828026022272/0001628280-26-022272-index.htm",
+      "host": "sec.gov",
+      "date": "2026-03-31",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "82766847",
+      "sourceId": "verdad",
+      "title": "Family Wealth",
+      "url": "https://verdadcap.com/archive/family-wealth",
+      "host": "verdadcap.com",
+      "date": "2026-03-30T19:55:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f21765ba",
+      "sourceId": "kyla-scanlon",
+      "title": "The Ozempicization of the Economy",
+      "url": "https://kyla.substack.com/p/the-ozempicization-of-the-economy",
+      "host": "kyla.substack.com",
+      "date": "2026-03-26T15:31:10.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "003d61eb",
+      "sourceId": "sec-investor-days",
+      "title": "Dana Inc investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/26780/000119312526122764/0001193125-26-122764-index.htm",
+      "host": "sec.gov",
+      "date": "2026-03-25",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4af0599b",
+      "sourceId": "damodaran",
+      "title": "Finding your investing lodestar: In Search of an Investment Philosophy",
+      "url": "https://aswathdamodaran.blogspot.com/2026/03/finding-your-investing-lodestar-in.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-03-24T17:23:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "dfe71a63",
+      "sourceId": "verdad",
+      "title": "Distribution of Global Value",
+      "url": "https://verdadcap.com/archive/distribution-of-global-value",
+      "host": "verdadcap.com",
+      "date": "2026-03-23T19:52:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "7761bbe6",
+      "sourceId": "verdad",
+      "title": "Hope Springs Eternal",
+      "url": "https://verdadcap.com/archive/hope-springs-eternal",
+      "host": "verdadcap.com",
+      "date": "2026-03-16T19:50:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b7fa1026",
+      "sourceId": "damodaran",
+      "title": "The Price of Risk: An Equity Risk Premium Monologue!",
+      "url": "https://aswathdamodaran.blogspot.com/2026/03/the-price-of-risk-equity-risk-premium.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-03-15T23:05:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "3389689e",
+      "sourceId": "sec-investor-days",
+      "title": "Vulcan Materials Co investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1396009/000114036126009178/0001140361-26-009178-index.htm",
+      "host": "sec.gov",
+      "date": "2026-03-12",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "a182d432",
+      "sourceId": "sec-investor-days",
+      "title": "Lucid Group, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1811210/000162828026017231/0001628280-26-017231-index.htm",
+      "host": "sec.gov",
+      "date": "2026-03-12",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "bd0e8a2a",
+      "sourceId": "the-chip-letter",
+      "title": "Compatibility and Fragmentation in the AI Era",
+      "url": "https://thechipletter.substack.com/p/compatibility-and-fragmentation-in",
+      "host": "thechipletter.substack.com",
+      "date": "2026-03-11T01:01:15.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "396634a9",
+      "sourceId": "sec-investor-days",
+      "title": "TransUnion investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1552033/000155203326000019/0001552033-26-000019-index.htm",
+      "host": "sec.gov",
+      "date": "2026-03-10",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "5edeb5d9",
+      "sourceId": "verdad",
+      "title": "What Higher Oil Volatility Means for Equity Markets",
+      "url": "https://verdadcap.com/archive/what-higher-oil-volatility-means-for-equity-markets",
+      "host": "verdadcap.com",
+      "date": "2026-03-09T19:48:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "31533434",
+      "sourceId": "apricitas",
+      "title": "Taiwan's Modern Miracle",
+      "url": "https://www.apricitas.io/p/taiwans-modern-miracle",
+      "host": "apricitas.io",
+      "date": "2026-03-05T13:31:25.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b25dbfa1",
+      "sourceId": "damodaran",
+      "title": "AI Scenarios: From Doomsday Destruction to Do-Nothing Bots!",
+      "url": "https://aswathdamodaran.blogspot.com/2026/03/ai-scenarios-from-economic-doomsday-to.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-03-04T22:10:00.003Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "307736a0",
+      "sourceId": "the-chip-letter",
+      "title": "Nvidia's Groq Plot Thickens",
+      "url": "https://thechipletter.substack.com/p/nvidias-groq-plot-thickens",
+      "host": "thechipletter.substack.com",
+      "date": "2026-03-04T14:31:09.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "48a1e89b",
+      "sourceId": "verdad",
+      "title": "The Rise of Chinese Biotech",
+      "url": "https://verdadcap.com/archive/the-rise-of-chinese-biotech",
+      "host": "verdadcap.com",
+      "date": "2026-03-02T20:46:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "9a595f0a",
+      "sourceId": "sec-investor-days",
+      "title": "Lightpath Technologies Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/889971/000143774926006130/0001437749-26-006130-index.htm",
+      "host": "sec.gov",
+      "date": "2026-02-27",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "8549256a",
+      "sourceId": "sec-investor-days",
+      "title": "Procept BioRobotics Corp investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1588978/000158897826000007/0001588978-26-000007-index.htm",
+      "host": "sec.gov",
+      "date": "2026-02-26",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "e81fd08e",
+      "sourceId": "damodaran",
+      "title": "Data Update 8 for 2026: Time for Harvesting - Dividends and Buybacks",
+      "url": "https://aswathdamodaran.blogspot.com/2026/02/data-update-8-for-2026-time-for.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-02-24T23:45:00.003Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b0f4793a",
+      "sourceId": "verdad",
+      "title": "Revaluation in Japan",
+      "url": "https://verdadcap.com/archive/revaluation-in-japan",
+      "host": "verdadcap.com",
+      "date": "2026-02-23T20:43:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "ab78bded",
+      "sourceId": "apricitas",
+      "title": "The Supreme Court Ruled Against Trump's Tariffs. Now What?",
+      "url": "https://www.apricitas.io/p/the-supreme-court-ruled-against-trumps",
+      "host": "apricitas.io",
+      "date": "2026-02-21T17:41:03.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "43b6db1b",
+      "sourceId": "damodaran",
+      "title": "Data Update 7 for 2026: Debt and Taxes",
+      "url": "https://aswathdamodaran.blogspot.com/2026/02/data-update-7-for-2026-debt-and-taxes.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-02-20T16:48:00.004Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "c2537bd4",
+      "sourceId": "verdad",
+      "title": "Weaponized Risk Models",
+      "url": "https://verdadcap.com/archive/weaponized-risk-models",
+      "host": "verdadcap.com",
+      "date": "2026-02-17T20:41:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "7c93a355",
+      "sourceId": "damodaran",
+      "title": "Data Update 6 for 2026: In Search of Profitability!",
+      "url": "https://aswathdamodaran.blogspot.com/2026/02/data-update-6-for-2026-in-search-of.html",
+      "host": "aswathdamodaran.blogspot.com",
+      "date": "2026-02-16T20:12:00.003Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "9c69878a",
+      "sourceId": "fabricated-knowledge",
+      "title": "Another Conversation with Val Bercovici Memory Markets",
+      "url": "https://www.fabricatedknowledge.com/p/another-conversation-with-val-bercovici",
+      "host": "fabricatedknowledge.com",
+      "date": "2026-02-16T17:13:23.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "ee67ec89",
+      "sourceId": "kyla-scanlon",
+      "title": "Buying Futures, Renting the Past: How Speculation and Nostalgia Became the Economy",
+      "url": "https://kyla.substack.com/p/buying-futures-renting-the-past-how",
+      "host": "kyla.substack.com",
+      "date": "2026-02-12T15:36:02.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "7e9e7cf1",
+      "sourceId": "the-chip-letter",
+      "title": "The Origins and Limitations of AMD's Historic Revival",
+      "url": "https://thechipletter.substack.com/p/the-origins-and-limitations-of-amds",
+      "host": "thechipletter.substack.com",
+      "date": "2026-02-12T08:37:32.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "183181e2",
+      "sourceId": "apricitas",
+      "title": "America's $1T AI Gamble",
+      "url": "https://www.apricitas.io/p/americas-1t-ai-gamble",
+      "host": "apricitas.io",
+      "date": "2026-02-10T13:30:25.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "61fbea4d",
+      "sourceId": "verdad",
+      "title": "Why Hedge Funds Got Better While Private Equity Just Got Bigger",
+      "url": "https://verdadcap.com/archive/why-hedge-funds-got-better-while-private-equity-just-got-bigger",
+      "host": "verdadcap.com",
+      "date": "2026-02-09T20:39:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "ec50cac8",
+      "sourceId": "verdad",
+      "title": "The Golden Tree of Life",
+      "url": "https://verdadcap.com/archive/the-golden-tree-of-life",
+      "host": "verdadcap.com",
+      "date": "2026-02-02T19:23:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "c8d111c8",
+      "sourceId": "verdad",
+      "title": "The Inferno",
+      "url": "https://verdadcap.com/archive/the-inferno",
+      "host": "verdadcap.com",
+      "date": "2026-01-26T19:19:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "d8a96fe9",
+      "sourceId": "the-chip-letter",
+      "title": "Intel's Larabee Legacy",
+      "url": "https://thechipletter.substack.com/p/larabees-long-shadow",
+      "host": "thechipletter.substack.com",
+      "date": "2026-01-24T23:30:23.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "5a9fc50c",
+      "sourceId": "kyla-scanlon",
+      "title": "The Great Entertainment",
+      "url": "https://kyla.substack.com/p/the-great-entertainment",
+      "host": "kyla.substack.com",
+      "date": "2026-01-21T17:00:29.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "3dd94a9a",
+      "sourceId": "apricitas",
+      "title": "The Economic Legacy of DOGE",
+      "url": "https://www.apricitas.io/p/the-economic-legacy-of-doge",
+      "host": "apricitas.io",
+      "date": "2026-01-20T13:03:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "100ba899",
+      "sourceId": "verdad",
+      "title": "The Waste Land",
+      "url": "https://verdadcap.com/archive/the-waste-land",
+      "host": "verdadcap.com",
+      "date": "2026-01-19T19:17:00.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "58fda873",
+      "sourceId": "fabricated-knowledge",
+      "title": "The Death of Software 2.0 (A Better Analogy!)",
+      "url": "https://www.fabricatedknowledge.com/p/the-death-of-software-20-a-better",
+      "host": "fabricatedknowledge.com",
+      "date": "2026-01-16T14:26:18.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "9092ebab",
+      "sourceId": "the-chip-letter",
+      "title": "Qualcomm's Ventana RISC-V Acquisition",
+      "url": "https://thechipletter.substack.com/p/qualcomms-risc-ventana-fusion",
+      "host": "thechipletter.substack.com",
+      "date": "2026-01-13T23:33:22.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "1f917442",
+      "sourceId": "calculated-risk",
+      "title": "This is the End and a New Beginning",
+      "url": "https://www.calculatedriskblog.com/2026/01/this-is-end-and-new-beginning.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-12T13:21:00.005Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "992634e7",
+      "sourceId": "calculated-risk",
+      "title": "Sunday Night Futures",
+      "url": "https://www.calculatedriskblog.com/2026/01/sunday-night-futures_11.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-12T00:50:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "eea889dc",
+      "sourceId": "apricitas",
+      "title": "The 'No Hire' Economy",
+      "url": "https://www.apricitas.io/p/the-no-hire-economy",
+      "host": "apricitas.io",
+      "date": "2026-01-11T14:31:01.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "55cb666e",
+      "sourceId": "calculated-risk",
+      "title": "Hotels: Occupancy Rate Increased 4.4% Year-over-year",
+      "url": "https://www.calculatedriskblog.com/2026/01/hotels-occupancy-rate-increased-44-year.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-11T13:12:00.005Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "cac77568",
+      "sourceId": "calculated-risk",
+      "title": "Real Estate Newsletter Articles this Week:Housing Starts Decreased to 1.246 million Annual Rate",
+      "url": "https://www.calculatedriskblog.com/2026/01/real-estate-newsletter-articles-this_050832638.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-10T19:11:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b220ad1d",
+      "sourceId": "calculated-risk",
+      "title": "Schedule for Week of January 11, 2026",
+      "url": "https://www.calculatedriskblog.com/2026/01/schedule-for-week-of-january-11-2026.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-10T13:11:00.050Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "759c3585",
+      "sourceId": "calculated-risk",
+      "title": "The \"Home ATM\" Mostly Closed in Q3",
+      "url": "https://www.calculatedriskblog.com/2026/01/the-home-atm-mostly-closed-in-q3.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-09T19:15:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "2a293cf1",
+      "sourceId": "calculated-risk",
+      "title": "Fed's Flow of Funds: Household Net Worth Increased $6.1 Trillion in Q3",
+      "url": "https://www.calculatedriskblog.com/2026/01/feds-flow-of-funds-household-net-worth.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-09T18:12:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "80ea5360",
+      "sourceId": "calculated-risk",
+      "title": "Newsletter: Housing Starts Decreased to 1.246 million Annual Rate in October",
+      "url": "https://www.calculatedriskblog.com/2026/01/newsletter-housing-starts-decreased-to.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-09T15:34:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "7bb69d60",
+      "sourceId": "calculated-risk",
+      "title": "Housing Starts Decreased to 1.246 million Annual Rate in October",
+      "url": "https://www.calculatedriskblog.com/2026/01/housing-starts-decreased-to-1246.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-09T14:59:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "892815a2",
+      "sourceId": "kyla-scanlon",
+      "title": "San Francisco Fed President Mary Daly and Richmond Fed President Tom Barkin on What's Actually Happening in the Economy",
+      "url": "https://kyla.substack.com/p/san-francisco-fed-president-mary",
+      "host": "kyla.substack.com",
+      "date": "2026-01-09T14:41:13.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f56b6478",
+      "sourceId": "calculated-risk",
+      "title": "Comments on December Employment Report",
+      "url": "https://www.calculatedriskblog.com/2026/01/comments-on-december-employment-report.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-09T14:20:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "ac3c5260",
+      "sourceId": "calculated-risk",
+      "title": "December Employment Report: 50 thousand Jobs, 4.4% Unemployment Rate",
+      "url": "https://www.calculatedriskblog.com/2026/01/december-employment-report-50-thousand.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-09T13:30:00.057Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "4f3f8b8d",
+      "sourceId": "calculated-risk",
+      "title": "Friday: Employment Report, Housing Starts, Flow of Funds",
+      "url": "https://www.calculatedriskblog.com/2026/01/friday-employment-report-housing-starts.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-09T01:03:00.006Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f9601c43",
+      "sourceId": "calculated-risk",
+      "title": "December Employment Preview",
+      "url": "https://www.calculatedriskblog.com/2026/01/december-employment-preview.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-08T19:16:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "1ee42805",
+      "sourceId": "calculated-risk",
+      "title": "Wholesale Used Car Prices Increased Slightly in December; Up 0.4% Year-over-year",
+      "url": "https://www.calculatedriskblog.com/2026/01/wholesale-used-car-prices-increased.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-08T15:52:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "5901375e",
+      "sourceId": "calculated-risk",
+      "title": "Trade Deficit Decreased to $29.4 Billion in October",
+      "url": "https://www.calculatedriskblog.com/2026/01/trade-deficit-decreased-to-294-billion.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-08T13:48:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "2a99fc64",
+      "sourceId": "calculated-risk",
+      "title": "Weekly Initial Unemployment Claims Increase to 208,000",
+      "url": "https://www.calculatedriskblog.com/2026/01/weekly-initial-unemployment-claims.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-08T13:30:00.012Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "6801f248",
+      "sourceId": "calculated-risk",
+      "title": "Thursday: Trade Deficit, Unemployment Claims",
+      "url": "https://www.calculatedriskblog.com/2026/01/thursday-trade-deficit-unemployment.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-08T00:48:00.005Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "fa741cb4",
+      "sourceId": "fabricated-knowledge",
+      "title": "2026 AI & Semiconductor Outlook",
+      "url": "https://www.fabricatedknowledge.com/p/2026-ai-and-semiconductor-outlook",
+      "host": "fabricatedknowledge.com",
+      "date": "2026-01-07T21:37:33.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "c8751874",
+      "sourceId": "calculated-risk",
+      "title": "1st Look at Local Housing Markets in December",
+      "url": "https://www.calculatedriskblog.com/2026/01/1st-look-at-local-housing-markets-in.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-07T17:37:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "f23f57e8",
+      "sourceId": "calculated-risk",
+      "title": "ISM® Services Index Increased to 54.4% in December",
+      "url": "https://www.calculatedriskblog.com/2026/01/ism-services-index-increased-to-544-in.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-07T15:12:00.003Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "a26c5f12",
+      "sourceId": "calculated-risk",
+      "title": "BLS: Job Openings Declined to 7.1 million in November",
+      "url": "https://www.calculatedriskblog.com/2026/01/bls-job-openings-declined-to-71-million.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-07T15:00:00.019Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "215ce017",
+      "sourceId": "calculated-risk",
+      "title": "ADP: Private Employment Increased 41,000 in December",
+      "url": "https://www.calculatedriskblog.com/2026/01/adp-private-employment-increased-41000.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-07T13:15:00.010Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "62f55280",
+      "sourceId": "calculated-risk",
+      "title": "MBA: Mortgage Applications Decreased Over a Two-Week Period",
+      "url": "https://www.calculatedriskblog.com/2026/01/mba-mortgage-applications-decreased.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-07T12:00:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "a9e6f957",
+      "sourceId": "calculated-risk",
+      "title": "Wednesday: ADP Employment, Job Openings, ISM Services",
+      "url": "https://www.calculatedriskblog.com/2026/01/wednesday-adp-employment-job-openings.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-07T01:04:00.016Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b0d1df3d",
+      "sourceId": "calculated-risk",
+      "title": "Light Vehicle Sales Increased to 16.0 Million SAAR in December",
+      "url": "https://www.calculatedriskblog.com/2026/01/light-vehicle-sales-increased-to-160.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-06T18:21:00.003Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "5ea10aa9",
+      "sourceId": "calculated-risk",
+      "title": "Heavy Truck Sales Collapsed in Q4; Down 32.5% Year-over-year in December",
+      "url": "https://www.calculatedriskblog.com/2026/01/heavy-truck-sales-collapsed-in-q4-down.html",
+      "host": "calculatedriskblog.com",
+      "date": "2026-01-06T15:54:00.001Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "1f088077",
+      "sourceId": "apricitas",
+      "title": "America is Losing Blue Collar Jobs",
+      "url": "https://www.apricitas.io/p/america-is-losing-blue-collar-jobs",
+      "host": "apricitas.io",
+      "date": "2026-01-06T13:31:43.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "da941260",
+      "sourceId": "the-chip-letter",
+      "title": "Jensen Groks Groq",
+      "url": "https://thechipletter.substack.com/p/jensen-groks-groq",
+      "host": "thechipletter.substack.com",
+      "date": "2025-12-31T23:59:06.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "b35bf3f7",
+      "sourceId": "fabricated-knowledge",
+      "title": "Lessons from History: The Great Railroad Buildout",
+      "url": "https://www.fabricatedknowledge.com/p/lessons-from-history-the-great-railroad",
+      "host": "fabricatedknowledge.com",
+      "date": "2025-12-17T17:09:33.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "aa2fffec",
+      "sourceId": "kyla-scanlon",
+      "title": "Everyone is Gambling and No One is Happy",
+      "url": "https://kyla.substack.com/p/everyone-is-gambling-and-no-one-is",
+      "host": "kyla.substack.com",
+      "date": "2025-12-11T17:14:43.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "53ef552e",
+      "sourceId": "sec-investor-days",
+      "title": "Weyerhaeuser Co investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/106535/000119312525315157/0001193125-25-315157-index.htm",
+      "host": "sec.gov",
+      "date": "2025-12-11",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "d6139b13",
+      "sourceId": "sec-investor-days",
+      "title": "Azenta, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/933974/000143774925037345/0001437749-25-037345-index.htm",
+      "host": "sec.gov",
+      "date": "2025-12-10",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "59c448f9",
+      "sourceId": "sec-investor-days",
+      "title": "Andersons, Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/821026/000082102625000214/0000821026-25-000214-index.htm",
+      "host": "sec.gov",
+      "date": "2025-12-09",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "41d4921f",
+      "sourceId": "sec-investor-days",
+      "title": "Denali Therapeutics Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1714899/000171489925000209/0001714899-25-000209-index.htm",
+      "host": "sec.gov",
+      "date": "2025-12-04",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "3d2383ed",
+      "sourceId": "apricitas",
+      "title": "America is Flying Blind on Immigration",
+      "url": "https://www.apricitas.io/p/america-is-flying-blind-on-immigration",
+      "host": "apricitas.io",
+      "date": "2025-12-02T13:15:47.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "cfe3f9c3",
+      "sourceId": "fabricated-knowledge",
+      "title": "Market Volatility: Some Thoughts",
+      "url": "https://www.fabricatedknowledge.com/p/market-volatility-some-thoughts",
+      "host": "fabricatedknowledge.com",
+      "date": "2025-11-24T14:53:13.000Z",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "cb142ea8",
+      "sourceId": "sec-investor-days",
+      "title": "Quantum-Si Inc investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1816431/000181643125000071/0001816431-25-000071-index.htm",
+      "host": "sec.gov",
+      "date": "2025-11-20",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
+    },
+    {
+      "id": "c6c4c45d",
+      "sourceId": "sec-investor-days",
+      "title": "Invitation Homes Inc. investor day presentation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1687229/000168722925000055/0001687229-25-000055-index.htm",
+      "host": "sec.gov",
+      "date": "2025-11-17",
+      "firstSeen": "2026-12-21T07:03:33.171Z"
     }
   ]
 }

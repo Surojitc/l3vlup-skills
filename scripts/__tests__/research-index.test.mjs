@@ -26,6 +26,11 @@ import {
   robotsAllows,
   runVerdict,
   WINDOW_DAYS,
+  filingIndexUrl,
+  heldTickers,
+  investorDayItems,
+  investorDaySearchUrl,
+  tidyCompanyName,
 } from '../../lib/research-index.mjs';
 import { verdictFor } from '../../lib/restricted-hosts.mjs';
 import { CONTRACTS, contractProblems } from '../publication-contracts.mjs';
@@ -136,6 +141,29 @@ for (const s of registry) {
 }
 check('registry: McKinsey, on the do-not-request list, is not read', !registry.some((s) => s.hosts.some((h) => h.includes('mckinsey'))));
 eq('the published source carries no feed URL, hosts or basis', Object.keys(publicSource(registry[0])).filter((k) => ['feed', 'hosts', 'basis', 'include'].includes(k)), []);
+eq('the investor-day source publishes no method, feed or hosts', Object.keys(publicSource(registry.find((x) => x.method === 'edgar-investor-days'))).filter((k) => ['feed', 'hosts', 'basis', 'method'].includes(k)), []);
+check('an unknown method is refused', registryProblems({ ...registry[0], method: 'scrape' }).includes('unknown method'));
+
+// --- investor days from EDGAR ----------------------------------------------------------------
+check('the window keeps a six-month archive and more', WINDOW_DAYS >= 365);
+eq('EDGAR names read as people write them', ['ALASKA AIR GROUP, INC.', 'KBR, INC.', 'SLB LIMITED/NV', 'AT&T INC.', 'PROCTER & GAMBLE CO', 'MongoDB, Inc.'].map(tidyCompanyName), ['Alaska Air Group, Inc.', 'KBR, Inc.', 'SLB Limited', 'AT&T Inc.', 'Procter & Gamble Co', 'MongoDB, Inc.']);
+eq('the filing index URL', filingIndexUrl('0001357615', '0001357615-26-000205'), 'https://www.sec.gov/Archives/edgar/data/1357615/000135761526000205/0001357615-26-000205-index.htm');
+const searchUrl = new URL(investorDaySearchUrl('"investor day presentation"', new Date('2026-12-21T00:00:00Z'), 100));
+eq('the search asks for 8-Ks over the window, paged', [searchUrl.host, searchUrl.searchParams.get('forms'), searchUrl.searchParams.get('startdt'), searchUrl.searchParams.get('enddt'), searchUrl.searchParams.get('from')], ['efts.sec.gov', '8-K', new Date(Date.parse('2026-12-21') - WINDOW_DAYS * 86400e3).toISOString().slice(0, 10), '2026-12-21', '100']);
+const held = heldTickers({ managers: [{ latest: { holdings: [{ ticker: 'KBR' }, { ticker: 'hsy' }] } }, { latest: null }] });
+eq('held tickers come from every manager, upper-cased', [...held].sort(), ['HSY', 'KBR']);
+const hit = (o) => ({ _source: { file_type: '8-K', items: ['7.01', '9.01'], adsh: '0001357615-26-000205', ciks: ['0001357615'], file_date: '2026-11-12', display_names: ['KBR, INC.  (KBR)  (CIK 0001357615)'], ...o } });
+const src = { id: 'sec-investor-days' };
+const got = investorDayItems(src, [{ hits: { hits: [
+  hit({}),
+  hit({ adsh: '0001357615-26-000207', file_date: '2026-11-10' }),
+  hit({ adsh: '0000047111-26-000001', ciks: ['0000047111'], display_names: ['HERSHEY CO  (HSY)  (CIK 0000047111)'], file_type: 'EX-99.1' }),
+  hit({ adsh: '0000047111-26-000002', ciks: ['0000047111'], display_names: ['HERSHEY CO  (HSY)  (CIK 0000047111)'], items: ['8.01'] }),
+  hit({ adsh: '0000000001-26-000003', ciks: ['0000000001'], display_names: ['TINY CO  (TNY)  (CIK 0000000001)'] }),
+  hit({ adsh: '0000047111-26-000004', ciks: ['0000047111'], display_names: ['HERSHEY CO  (HSY)  (CIK 0000047111)'], file_date: '2026-03-31' }),
+] } }], held, new Date('2026-12-21T00:00:00Z'));
+eq('only an Item 7.01 cover document of a held company, one per company in 30 days', got.map((i) => [i.title, i.date]), [['KBR, Inc. investor day presentation', '2026-11-12'], ['Hershey Co investor day presentation', '2026-03-31']]);
+check('an investor day carries only the allowed fields and links to sec.gov', got.every((i) => Object.keys(i).sort().join() === 'date,firstSeen,host,id,sourceId,title,url' && i.url.startsWith('https://www.sec.gov/Archives/edgar/data/')));
 
 // --- what was published --------------------------------------------------------------------
 const OUT = 'data/research-index.auto.json';

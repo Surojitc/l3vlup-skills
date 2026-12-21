@@ -23,12 +23,15 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { itemsFromFeed, mergeItems, publicSource, registryProblems, robotsAllows, runVerdict } from '../lib/research-index.mjs';
+import { heldTickers, investorDayItems, investorDaySearchUrl, INVESTOR_DAY_QUERIES, itemsFromFeed, mergeItems, publicSource, registryProblems, robotsAllows, runVerdict } from '../lib/research-index.mjs';
 import { verdictFor } from '../lib/restricted-hosts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'data', 'research-index.auto.json');
 const UA = 'L3VLUP-research-index/1.0 (+https://www.l3vlup.com/research; titles and links only)';
+// The SEC asks automated clients to name a contact; the same convention as the
+// letters scripts, overridable from the environment.
+const SEC_UA = process.env.SEC_USER_AGENT || 'L3VLUP Research (contact: suro@l3vlup.com)';
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const onlyArg = args.find((a) => a.startsWith('--only'));
@@ -36,11 +39,11 @@ const only = onlyArg ? new Set((onlyArg.includes('=') ? onlyArg.split('=')[1] : 
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function get(url) {
+async function get(url, ua = UA) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 20000);
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5' }, signal: ctl.signal, redirect: 'follow' });
+    const res = await fetch(url, { headers: { 'User-Agent': ua, Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5' }, signal: ctl.signal, redirect: 'follow' });
     return { status: res.status, text: res.ok ? await res.text() : '' };
   } finally {
     clearTimeout(timer);
@@ -91,6 +94,39 @@ for (const source of registry) {
   }
   attempted += 1;
   process.stdout.write(`[${source.id}] `);
+  if (source.method === 'edgar-investor-days') {
+    // EDGAR full-text search, three phrases, up to three pages of 100 each.
+    // See investorDayItems in lib/research-index.mjs for what is kept.
+    try {
+      let funds = null;
+      try {
+        funds = JSON.parse(readFileSync(join(ROOT, 'data', 'funds.auto.json'), 'utf8'));
+      } catch {
+        /* no holdings, no investor days */
+      }
+      const held = heldTickers(funds);
+      if (!held.size) throw new Error('no fund holdings to filter by');
+      const responses = [];
+      for (const q of INVESTOR_DAY_QUERIES) {
+        for (let from = 0; from < 300; from += 100) {
+          const r = await get(investorDaySearchUrl(q, now, from), SEC_UA);
+          await sleep(1000);
+          if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
+          const json = JSON.parse(r.text);
+          responses.push(json);
+          if ((json?.hits?.hits ?? []).length < 100) break;
+        }
+      }
+      const items = investorDayItems(source, responses, held, now);
+      if (!items.length) throw new Error('0 items');
+      answered += 1;
+      fresh.push(...items);
+      console.log(`${items.length} items`);
+    } catch (err) {
+      console.log(`FAILED: ${err.message}`);
+    }
+    continue;
+  }
   try {
     const r = await get(source.feed);
     if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
