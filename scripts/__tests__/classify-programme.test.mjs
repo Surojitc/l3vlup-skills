@@ -6,19 +6,8 @@
  * titles also contains "program" or "intern", so a loose pattern would file
  * ordinary summer internships as insight programmes and quietly corrupt the
  * tracker's biggest category.
- *
- * The function is lifted out of the sync script rather than imported, because
- * sync-ats.mjs runs network fetches at module load.
  */
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const src = readFileSync(join(ROOT, 'scripts/sync-ats.mjs'), 'utf8');
-const body = src.slice(src.indexOf('function inferProgrammeAndLevel'));
-const fn = body.slice(0, body.indexOf('\n}\n') + 3);
-const inferProgrammeAndLevel = new Function(`${fn}; return inferProgrammeAndLevel;`)();
+import { inferProgrammeAndLevel } from '../sync-ats.mjs';
 
 const cases = [
   ['Sophomore Insight Program - Investment Banking', 'Insight Program'],
@@ -29,6 +18,9 @@ const cases = [
   ['First-Year Analyst Insight Series', 'Insight Program'],
   ['Spring Week - Investment Banking', 'Spring Week'],
   ['Spring Insight Week 2027', 'Spring Week'],
+  ['Discover DRW - London', 'Insight Program'],
+  ['FutureFocus: Quants 2027', 'Insight Program'],
+  ['Placement, Client Service, 2027', 'Summer Internship'],
   // Must NOT be swallowed by the insight branch:
   ['Investment Banking Summer Analyst Intern 2027', 'Summer Internship'],
   ['Quantitative Research Intern', 'Summer Internship'],

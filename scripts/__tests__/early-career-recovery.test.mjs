@@ -10,7 +10,7 @@
  * campus word), and each negative below is a title that carries one of the
  * two and must not be promoted on it.
  */
-import { isEarlyCareer, toExperiencedOpportunity } from '../sync-ats.mjs';
+import { isEarlyCareer, toExperiencedOpportunity, toOpportunity } from '../sync-ats.mjs';
 
 let pass = 0;
 let fail = 0;
@@ -126,6 +126,40 @@ check('Insights Program Manager', false, 'a manager');
 check('Market Insights Events Coordinator', false, 'events are not admitted on this word');
 check('Software Engineer, Insight Partners Portfolio Support', false, 'a firm name');
 check('Discovery Platform Engineer', false);
+
+// ── Campus programmes known only by the firm's own name (22 December 2026) ───
+// Real titles, live on the firms' boards and refused until now.
+check('Discover DRW - London', true, 'DRW');
+check('Discover DRW Trading - Singapore', true, 'DRW');
+check('FutureFocus: Quants 2027', true, 'Optiver');
+check('QuantFocus: Performance Research (2027)', true, 'Optiver');
+check('Career Kickstarter: Women in Tech 2027', true, 'Optiver');
+check('Trading Sneak Peek Program: August 2027', true, 'Akuna Capital');
+check('QT Connect 2027 - EU/UK', true, 'Five Rings');
+check('2027 Launchpad Quant Trading Program', true, 'IMC Trading');
+check('Placement, Client Service, 2027', true, 'AlphaSights');
+// The ordinary words in those names admit nothing alone.
+check('Discover Card Operations Analyst', false);
+check('Connect Platform Engineer', false);
+check('Product Focus Lead', false, 'senior');
+check('Launchpad Program Manager', false, 'a manager');
+check('Placement Officer', false);
+for (const [title, vertical, type] of [
+  ['Discover DRW - London', 'Quant', 'Insight Program'],
+  ['Discover DRW Technology', 'Software Engineering', 'Insight Program'],
+  ['Discover DRW Trading', 'Sales & Trading', 'Insight Program'],
+  ['FutureFocus: Quants 2027', 'Quant', 'Insight Program'],
+  ['FutureFocus: Tech 2027', 'Software Engineering', 'Insight Program'],
+  ['QT Connect 2027 - US', 'Quant', 'Insight Program'],
+]) {
+  const row = toOpportunity(
+    { id: '1', title, location: 'London', url: 'https://example.invalid/1' },
+    { firm: 'DRW', ats: 'greenhouse', token: 'drweng', tier: 'Trading Tech' },
+  );
+  const ok = row?.vertical === vertical && row?.programmeType === type;
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${title} is ${type}, ${vertical}${ok ? '' : ` (got ${row?.programmeType}, ${row?.vertical})`}`);
+  ok ? pass++ : fail++;
+}
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

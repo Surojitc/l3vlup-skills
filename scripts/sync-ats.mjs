@@ -260,6 +260,22 @@ const STRONG_EARLY_CAREER =
  */
 const INSIGHT_PROGRAMME =
   /\b(?:insights?|discovery)\b(?:\s+[\w&+/-]+){0,3}?\s+(?:days?|weeks?|series|program(?:me)?s?)\b|\btaster\s+(?:days?|weeks?)\b/i;
+/**
+ * Campus programmes known only by the name the firm gave them (22 December 2026).
+ *
+ * "Discover DRW - London", Optiver's "FutureFocus: Quants 2027" and "Career
+ * Kickstarter", Akuna's "Trading Sneak Peek Program", Five Rings' "QT Connect
+ * 2027" and IMC's "2027 Launchpad Quant Trading Program" are selective student
+ * programmes with an application and a stated graduation window, several of
+ * them a route to the internship. None carries a word the rules above know, so
+ * every one was refused. Each is matched on its own name: "discover", "connect"
+ * and "focus" are ordinary words and admit nothing alone. Also here, a
+ * year-long "Placement, <function>, 2027", which the placement tokens above
+ * miss because the word comes first.
+ */
+const NAMED_CAMPUS_PROGRAMME =
+  /^discover\s+drw\b|\b(?:future|quant)focus\s*:|\bcareer\s+kickstarter\b|\bsneak\s+peek\s+program(?:me)?\b|\bqt\s+connect\s+20[2-3]\d\b|\blaunchpad\b.*\bprogram(?:me)?\b/i;
+const PLACEMENT_FIRST = /^placement\s*,.*\b20[2-3]\d\b/i;
 const FOR_EXPERIENCED = /\b(experienced\s+(?:professionals?|hires?)|experience\s+required|lateral)\b/i;
 const JUNIOR_FRONT_OFFICE = /\bjunior\s+(?:[a-z&+/-]+\s+){0,2}?(?:quant\w*|traders?|trading)\b/i;
 const CLASS_YEAR = /\b20[2-3]\d\b/;
@@ -286,7 +302,7 @@ export function earlyCareerAdmission(title) {
   if (FOR_EXPERIENCED.test(title)) return null;
   if (MANAGER.test(title) && !STRONG_EARLY_CAREER.test(title)) return null;
   const campus = (t) =>
-    EARLY_CAREER.test(t) || INSIGHT_PROGRAMME.test(t) || JUNIOR_FRONT_OFFICE.test(t) ||
+    EARLY_CAREER.test(t) || INSIGHT_PROGRAMME.test(t) || NAMED_CAMPUS_PROGRAMME.test(t) || PLACEMENT_FIRST.test(t) || JUNIOR_FRONT_OFFICE.test(t) ||
     (CLASS_YEAR.test(t) && CLASS_YEAR_CAMPUS.test(t));
   if (!campus(title)) return null;
   return campus(title.replace(STATED_LEVEL_ONLY, ' ')) ? 'campus' : 'stated-level';
@@ -686,6 +702,14 @@ export function inferVertical(title, ctx = {}) {
   const consulting = consultingVerdict(title, ctx);
   if (consulting) return consulting;
 
+  // A named campus programme says its subject in the firm's shorthand: "Tech"
+  // is engineering, and the rest are the trading firms' quant programmes
+  // ("QT Connect", "FutureFocus: Quants", "Discover DRW - London").
+  if (NAMED_CAMPUS_PROGRAMME.test(t)) {
+    if (/\b(?:tech(?:nology)?|software)\b/.test(t)) return 'Software Engineering';
+    if (!/\btrading\b/.test(t) || /\bquant/.test(t)) return 'Quant';
+  }
+
   if (/\b(quant|quantitative)\b/.test(t)) return 'Quant';
 
   // Before the AI and data rules: at a ratings, data or index firm a "Data
@@ -879,6 +903,7 @@ export function inferProgrammeAndLevel(title) {
   // Checked before the generic intern match, because most of these titles also
   // contain "intern" or "program" and would otherwise be filed as internships.
   if (
+    NAMED_CAMPUS_PROGRAMME.test(t) ||
     /\b(sophomore|freshman|first[- ]year)\b/.test(t) ||
     /\b(insight|early insights?|discovery|explore|exploration|immersion|launchpad|springboard)\b.*\b(program|programme|day|series|summit|experience)\b/.test(t) ||
     /\b(program|programme|summit)\b.*\b(insight|discovery|immersion)\b/.test(t)
@@ -888,7 +913,7 @@ export function inferProgrammeAndLevel(title) {
   if (/spring\s*(week|insight)/.test(t)) return { programmeType: 'Spring Week', level: 'Internship' };
   // Word-bounded, as EARLY_CAREER is: a bare substring read "Internal Audit
   // Analyst Program" and "International Private Bank" as internships.
-  if (/\bintern(?:s|ships?)?\b|co-op|coop|\bstudent\b/.test(t)) return { programmeType: 'Summer Internship', level: 'Internship' };
+  if (/\bintern(?:s|ships?)?\b|co-op|coop|\bstudent\b/.test(t) || PLACEMENT_FIRST.test(t)) return { programmeType: 'Summer Internship', level: 'Internship' };
   // A summer analyst or summer associate is an internship, MBA summer
   // associates included, whether or not the title also says "intern"; so is a
   // seat named for a summer with its class year ("Data Science - Summer
