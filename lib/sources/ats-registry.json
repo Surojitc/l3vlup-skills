@@ -2593,6 +2593,348 @@
       "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/benchling",
       "discoveredAt": "2026-12-20",
       "postingsAtDiscovery": 58
+    },
+    {
+      "firm": "Keyrock",
+      "ats": "ashby",
+      "token": "keyrock",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/keyrock",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 12
+    },
+    {
+      "firm": "Old Mission",
+      "ats": "ashby",
+      "token": "old-mission-capital",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/old-mission-capital",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 36
+    },
+    {
+      "firm": "TransMarket Group",
+      "ats": "greenhouse",
+      "token": "transmarketgroup",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/transmarketgroup/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 17
+    },
+    {
+      "firm": "Eclipse Trading",
+      "ats": "greenhouse",
+      "token": "eclipsetrading",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/eclipsetrading/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 17
+    },
+    {
+      "firm": "Selini Capital",
+      "ats": "greenhouse",
+      "token": "selinicapital",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/selinicapital/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 4
+    },
+    {
+      "firm": "Gelber Group",
+      "ats": "greenhouse",
+      "token": "gelbergroup",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/gelbergroup/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 14
+    },
+    {
+      "firm": "B2C2",
+      "ats": "greenhouse",
+      "token": "b2c2",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/b2c2/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 5
+    },
+    {
+      "firm": "FalconX",
+      "ats": "greenhouse",
+      "token": "falconx",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/falconx/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 16
+    },
+    {
+      "firm": "IEX",
+      "ats": "greenhouse",
+      "token": "iex",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/iex/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 8
+    },
+    {
+      "firm": "3Red Partners",
+      "ats": "greenhouse",
+      "token": "3redpartners",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/3redpartners/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 5
+    },
+    {
+      "firm": "Battery Ventures",
+      "ats": "greenhouse",
+      "token": "batteryventures",
+      "tier": "Growth Equity",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/batteryventures/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 1
+    },
+    {
+      "firm": "Upstart",
+      "ats": "greenhouse",
+      "token": "upstart",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/upstart/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 56
+    },
+    {
+      "firm": "Oscar Health",
+      "ats": "greenhouse",
+      "token": "oscar",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/oscar/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 161
+    },
+    {
+      "firm": "Thunes",
+      "ats": "greenhouse",
+      "token": "thunes",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/thunes/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 39
+    },
+    {
+      "firm": "Clara",
+      "ats": "greenhouse",
+      "token": "clara",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/clara/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 116
+    },
+    {
+      "firm": "Wayve",
+      "ats": "ashby",
+      "token": "wayve",
+      "tier": "AI Lab",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/wayve",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 134
+    },
+    {
+      "firm": "Helsing",
+      "ats": "greenhouse",
+      "token": "helsing",
+      "tier": "AI Lab",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/helsing/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 152
+    },
+    {
+      "firm": "Etched",
+      "ats": "ashby",
+      "token": "etched",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/etched",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 128
+    },
+    {
+      "firm": "Crusoe",
+      "ats": "ashby",
+      "token": "crusoe",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/crusoe",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 235
+    },
+    {
+      "firm": "Mercor",
+      "ats": "ashby",
+      "token": "mercor",
+      "tier": "AI Lab",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/mercor",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 93
+    },
+    {
+      "firm": "Waymo",
+      "ats": "greenhouse",
+      "token": "waymo",
+      "tier": "Big Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/waymo/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 310
+    },
+    {
+      "firm": "Skydio",
+      "ats": "ashby",
+      "token": "skydio",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/skydio",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 194
+    },
+    {
+      "firm": "Rubrik",
+      "ats": "greenhouse",
+      "token": "rubrik",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/rubrik/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 239
+    },
+    {
+      "firm": "Celonis",
+      "ats": "greenhouse",
+      "token": "celonis",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/celonis/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 251
+    },
+    {
+      "firm": "Wolt",
+      "ats": "greenhouse",
+      "token": "wolt",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/wolt/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 185
+    },
+    {
+      "firm": "Riot Games",
+      "ats": "greenhouse",
+      "token": "riotgames",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/riotgames/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 189
+    },
+    {
+      "firm": "Epic Games",
+      "ats": "greenhouse",
+      "token": "epicgames",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/epicgames/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 105
+    },
+    {
+      "firm": "Quora",
+      "ats": "ashby",
+      "token": "quora",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/quora",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 7
+    },
+    {
+      "firm": "SeatGeek",
+      "ats": "greenhouse",
+      "token": "seatgeek",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/seatgeek/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 34
+    },
+    {
+      "firm": "Hex",
+      "ats": "ashby",
+      "token": "hex",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/hex",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 42
+    },
+    {
+      "firm": "Tanium",
+      "ats": "greenhouse",
+      "token": "tanium",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/tanium/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 72
+    },
+    {
+      "firm": "Axon",
+      "ats": "greenhouse",
+      "token": "axon",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/axon/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 433
+    },
+    {
+      "firm": "Sigma Computing",
+      "ats": "greenhouse",
+      "token": "sigmacomputing",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/sigmacomputing/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 74
+    },
+    {
+      "firm": "Cresta",
+      "ats": "greenhouse",
+      "token": "cresta",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/cresta/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 58
+    },
+    {
+      "firm": "Braze",
+      "ats": "greenhouse",
+      "token": "braze",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/braze/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 385
+    },
+    {
+      "firm": "Moloco",
+      "ats": "greenhouse",
+      "token": "moloco",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/moloco/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 46
+    },
+    {
+      "firm": "Doctolib",
+      "ats": "ashby",
+      "token": "doctolib",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/doctolib",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 115
+    },
+    {
+      "firm": "HelloFresh",
+      "ats": "greenhouse",
+      "token": "hellofresh",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs",
+      "discoveredAt": "2026-12-22",
+      "postingsAtDiscovery": 331
     }
   ]
 }
