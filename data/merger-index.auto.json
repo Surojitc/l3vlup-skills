@@ -1,6 +1,13 @@
 {
- "generatedAt": "2026-12-05T05:35:33Z",
- "source": "https://www.sec.gov/Archives/edgar/full-index/<year>/QTR<n>/form.idx, DEFM14A and DEFM14C and SC 13E3 rows only",
+ "generatedAt": "2026-12-22T13:46:01Z",
+ "source": "https://www.sec.gov/Archives/edgar/full-index/<year>/QTR<n>/form.idx, DEFM14A and DEFM14C and PREM14A and PREM14C and SC 13E3 rows only",
+ "forms": [
+  "DEFM14A",
+  "DEFM14C",
+  "PREM14A",
+  "PREM14C",
+  "SC 13E3"
+ ],
  "readOn": {
   "2010Q1": "2010-03-31+",
   "2010Q2": "2010-06-30+",
@@ -65,11 +72,11 @@
   "2025Q1": "2025-03-31+",
   "2025Q2": "2025-06-30+",
   "2025Q3": "2025-09-30+",
-  "2025Q4": "2026-12-05",
-  "2026Q1": "2026-12-05",
-  "2026Q2": "2026-12-05",
-  "2026Q3": "2026-12-05",
-  "2026Q4": "2026-12-05"
+  "2025Q4": "2026-12-22",
+  "2026Q1": "2026-12-22",
+  "2026Q2": "2026-12-22",
+  "2026Q3": "2026-12-22",
+  "2026Q4": "2026-12-22"
  },
  "quarters": {
   "2010Q1": [
@@ -34736,6 +34743,398 @@
     "file": "edgar/data/1721741/0001140361-25-039361.txt"
    },
    {
+    "form": "PREM14A",
+    "name": "AIR LEASE CORP",
+    "cik": "0001487712",
+    "filed": "2025-10-15",
+    "accession": "0001193125-25-240402",
+    "file": "edgar/data/1487712/0001193125-25-240402.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "APARTMENT INVESTMENT & MANAGEMENT CO",
+    "cik": "0000922864",
+    "filed": "2025-12-15",
+    "accession": "0001193125-25-319425",
+    "file": "edgar/data/922864/0001193125-25-319425.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "AVADEL PHARMACEUTICALS PLC",
+    "cik": "0001012477",
+    "filed": "2025-11-13",
+    "accession": "0001104659-25-110705",
+    "file": "edgar/data/1012477/0001104659-25-110705.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Akero Therapeutics, Inc.",
+    "cik": "0001744659",
+    "filed": "2025-10-24",
+    "accession": "0001140361-25-039249",
+    "file": "edgar/data/1744659/0001140361-25-039249.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Aptose Biosciences Inc.",
+    "cik": "0000882361",
+    "filed": "2025-12-05",
+    "accession": "0001193125-25-309635",
+    "file": "edgar/data/882361/0001193125-25-309635.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Avidity Biosciences, Inc.",
+    "cik": "0001599901",
+    "filed": "2025-11-24",
+    "accession": "0001193125-25-293850",
+    "file": "edgar/data/1599901/0001193125-25-293850.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Brighthouse Financial, Inc.",
+    "cik": "0001685040",
+    "filed": "2025-12-23",
+    "accession": "0001140361-25-046438",
+    "file": "edgar/data/1685040/0001140361-25-046438.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "CRAWFORD UNITED Corp",
+    "cik": "0000047307",
+    "filed": "2025-12-23",
+    "accession": "0001437749-25-038690",
+    "file": "edgar/data/47307/0001437749-25-038690.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "CSG SYSTEMS INTERNATIONAL INC",
+    "cik": "0001005757",
+    "filed": "2025-12-02",
+    "accession": "0001140361-25-044040",
+    "file": "edgar/data/1005757/0001140361-25-044040.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Coeur Mining, Inc.",
+    "cik": "0000215466",
+    "filed": "2025-12-03",
+    "accession": "0001140361-25-044044",
+    "file": "edgar/data/215466/0001140361-25-044044.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "CompoSecure, Inc.",
+    "cik": "0001823144",
+    "filed": "2025-11-13",
+    "accession": "0001104659-25-110538",
+    "file": "edgar/data/1823144/0001104659-25-110538.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Confluent, Inc.",
+    "cik": "0001699838",
+    "filed": "2025-12-23",
+    "accession": "0001104659-25-124316",
+    "file": "edgar/data/1699838/0001104659-25-124316.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "DENNY'S Corp",
+    "cik": "0000852772",
+    "filed": "2025-11-18",
+    "accession": "0001193125-25-286223",
+    "file": "edgar/data/852772/0001193125-25-286223.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "ELECTRONIC ARTS INC.",
+    "cik": "0000712515",
+    "filed": "2025-11-10",
+    "accession": "0001140361-25-041416",
+    "file": "edgar/data/712515/0001140361-25-041416.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "EXACT SCIENCES CORP",
+    "cik": "0001124140",
+    "filed": "2025-12-29",
+    "accession": "0001193125-25-332421",
+    "file": "edgar/data/1124140/0001193125-25-332421.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Forge Global Holdings, Inc.",
+    "cik": "0001827821",
+    "filed": "2025-12-05",
+    "accession": "0001140361-25-044598",
+    "file": "edgar/data/1827821/0001140361-25-044598.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "GOLDEN ENTERTAINMENT, INC.",
+    "cik": "0001071255",
+    "filed": "2025-12-05",
+    "accession": "0001193125-25-309856",
+    "file": "edgar/data/1071255/0001193125-25-309856.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "GUESS INC",
+    "cik": "0000912463",
+    "filed": "2025-10-03",
+    "accession": "0001193125-25-230369",
+    "file": "edgar/data/912463/0001193125-25-230369.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "GULF ISLAND FABRICATION INC",
+    "cik": "0001031623",
+    "filed": "2025-11-21",
+    "accession": "0001140361-25-042977",
+    "file": "edgar/data/1031623/0001140361-25-042977.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "HEIDRICK & STRUGGLES INTERNATIONAL INC",
+    "cik": "0001066605",
+    "filed": "2025-10-24",
+    "accession": "0001193125-25-249412",
+    "file": "edgar/data/1066605/0001193125-25-249412.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "HOLOGIC INC",
+    "cik": "0000859737",
+    "filed": "2025-12-12",
+    "accession": "0001140361-25-045387",
+    "file": "edgar/data/859737/0001140361-25-045387.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Hillenbrand, Inc.",
+    "cik": "0001417398",
+    "filed": "2025-11-19",
+    "accession": "0001140361-25-042755",
+    "file": "edgar/data/1417398/0001140361-25-042755.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "IF Bancorp, Inc.",
+    "cik": "0001514743",
+    "filed": "2025-12-08",
+    "accession": "0001193125-25-311440",
+    "file": "edgar/data/1514743/0001193125-25-311440.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Inspirato Inc",
+    "cik": "0001820566",
+    "filed": "2025-12-31",
+    "accession": "0001820566-25-000226",
+    "file": "edgar/data/1820566/0001820566-25-000226.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "International Money Express, Inc.",
+    "cik": "0001683695",
+    "filed": "2025-10-21",
+    "accession": "0001140361-25-038818",
+    "file": "edgar/data/1683695/0001140361-25-038818.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Jamf Holding Corp.",
+    "cik": "0001721947",
+    "filed": "2025-11-28",
+    "accession": "0001104659-25-116983",
+    "file": "edgar/data/1721947/0001104659-25-116983.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Merus N.V.",
+    "cik": "0001651311",
+    "filed": "2025-10-31",
+    "accession": "0001193125-25-260837",
+    "file": "edgar/data/1651311/0001193125-25-260837.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Metsera, Inc.",
+    "cik": "0002040807",
+    "filed": "2025-10-06",
+    "accession": "0001193125-25-230880",
+    "file": "edgar/data/2040807/0001193125-25-230880.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "ODP Corp",
+    "cik": "0000800240",
+    "filed": "2025-10-15",
+    "accession": "0001140361-25-038230",
+    "file": "edgar/data/800240/0001140361-25-038230.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Ovid Therapeutics Inc.",
+    "cik": "0001636651",
+    "filed": "2025-10-27",
+    "accession": "0001140361-25-039497",
+    "file": "edgar/data/1636651/0001140361-25-039497.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "PIXELWORKS, INC",
+    "cik": "0001040161",
+    "filed": "2025-10-17",
+    "accession": "0001193125-25-242574",
+    "file": "edgar/data/1040161/0001193125-25-242574.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "PROS Holdings, Inc.",
+    "cik": "0001392972",
+    "filed": "2025-10-22",
+    "accession": "0001193125-25-247024",
+    "file": "edgar/data/1392972/0001193125-25-247024.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Paramount Group, Inc.",
+    "cik": "0001605607",
+    "filed": "2025-10-29",
+    "accession": "0001193125-25-256282",
+    "file": "edgar/data/1605607/0001193125-25-256282.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Plymouth Industrial REIT, Inc.",
+    "cik": "0001515816",
+    "filed": "2025-12-08",
+    "accession": "0001193125-25-310005",
+    "file": "edgar/data/1515816/0001193125-25-310005.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Premier, Inc.",
+    "cik": "0001577916",
+    "filed": "2025-10-08",
+    "accession": "0001193125-25-234680",
+    "file": "edgar/data/1577916/0001193125-25-234680.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Repare Therapeutics Inc.",
+    "cik": "0001808158",
+    "filed": "2025-12-03",
+    "accession": "0001193125-25-306948",
+    "file": "edgar/data/1808158/0001193125-25-306948.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "SEMrush Holdings, Inc.",
+    "cik": "0001831840",
+    "filed": "2025-12-18",
+    "accession": "0001628280-25-057789",
+    "file": "edgar/data/1831840/0001628280-25-057789.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "SONIM TECHNOLOGIES INC",
+    "cik": "0001178697",
+    "filed": "2025-11-24",
+    "accession": "0001493152-25-024848",
+    "file": "edgar/data/1178697/0001493152-25-024848.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "SYNCHRONOSS TECHNOLOGIES INC",
+    "cik": "0001131554",
+    "filed": "2025-12-23",
+    "accession": "0001140361-25-046473",
+    "file": "edgar/data/1131554/0001140361-25-046473.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Sotherly Hotels Inc.",
+    "cik": "0001301236",
+    "filed": "2025-12-01",
+    "accession": "0001193125-25-303842",
+    "file": "edgar/data/1301236/0001193125-25-303842.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "THUMZUP MEDIA Corp",
+    "cik": "0001853825",
+    "filed": "2025-10-17",
+    "accession": "0001493152-25-018488",
+    "file": "edgar/data/1853825/0001493152-25-018488.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "TIPTREE INC.",
+    "cik": "0001393726",
+    "filed": "2025-10-17",
+    "accession": "0001140361-25-038514",
+    "file": "edgar/data/1393726/0001140361-25-038514.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Telomir Pharmaceuticals, Inc.",
+    "cik": "0001971532",
+    "filed": "2025-11-20",
+    "accession": "0001493152-25-024463",
+    "file": "edgar/data/1971532/0001493152-25-024463.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "TreeHouse Foods, Inc.",
+    "cik": "0001320695",
+    "filed": "2025-12-17",
+    "accession": "0001140361-25-045761",
+    "file": "edgar/data/1320695/0001140361-25-045761.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "TrueCar, Inc.",
+    "cik": "0001327318",
+    "filed": "2025-11-13",
+    "accession": "0001104659-25-111498",
+    "file": "edgar/data/1327318/0001104659-25-111498.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Vimeo, Inc.",
+    "cik": "0001837686",
+    "filed": "2025-10-06",
+    "accession": "0001104659-25-096869",
+    "file": "edgar/data/1837686/0001104659-25-096869.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "BKV Corp",
+    "cik": "0001838406",
+    "filed": "2025-12-19",
+    "accession": "0001104659-25-123121",
+    "file": "edgar/data/1838406/0001104659-25-123121.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "INTEGRAL AD SCIENCE HOLDING CORP.",
+    "cik": "0001842718",
+    "filed": "2025-10-27",
+    "accession": "0001140361-25-039498",
+    "file": "edgar/data/1842718/0001140361-25-039498.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "Lazydays Holdings, Inc.",
+    "cik": "0001721741",
+    "filed": "2025-10-15",
+    "accession": "0001140361-25-038119",
+    "file": "edgar/data/1721741/0001140361-25-038119.txt"
+   },
+   {
     "form": "SC 13E3",
     "name": "5&2 Studios, Inc.",
     "cik": "0001733443",
@@ -35402,6 +35801,350 @@
     "file": "edgar/data/1265521/0001493152-26-009880.txt"
    },
    {
+    "form": "PREM14A",
+    "name": "AMICUS THERAPEUTICS, INC.",
+    "cik": "0001178879",
+    "filed": "2026-01-21",
+    "accession": "0001140361-26-001852",
+    "file": "edgar/data/1178879/0001140361-26-001852.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Alexander & Baldwin, Inc.",
+    "cik": "0001545654",
+    "filed": "2026-01-13",
+    "accession": "0001104659-26-002968",
+    "file": "edgar/data/1545654/0001104659-26-002968.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Apollo Commercial Real Estate Finance, Inc.",
+    "cik": "0001467760",
+    "filed": "2026-03-09",
+    "accession": "0001193125-26-098816",
+    "file": "edgar/data/1467760/0001193125-26-098816.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Bakkt, Inc.",
+    "cik": "0001820302",
+    "filed": "2026-02-04",
+    "accession": "0001193125-26-036881",
+    "file": "edgar/data/1820302/0001193125-26-036881.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "BioAtla, Inc.",
+    "cik": "0001826892",
+    "filed": "2026-01-30",
+    "accession": "0001539497-26-000230",
+    "file": "edgar/data/1826892/0001539497-26-000230.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Clearwater Analytics Holdings, Inc.",
+    "cik": "0001866368",
+    "filed": "2026-02-24",
+    "accession": "0001193125-26-067016",
+    "file": "edgar/data/1866368/0001193125-26-067016.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Contango ORE, Inc.",
+    "cik": "0001502377",
+    "filed": "2026-01-09",
+    "accession": "0001193125-26-009119",
+    "file": "edgar/data/1502377/0001193125-26-009119.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "DIAMOND HILL INVESTMENT GROUP INC",
+    "cik": "0000909108",
+    "filed": "2026-01-16",
+    "accession": "0001140361-26-001516",
+    "file": "edgar/data/909108/0001140361-26-001516.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "DILLARD'S, INC.",
+    "cik": "0000028917",
+    "filed": "2026-03-27",
+    "accession": "0001104659-26-036197",
+    "file": "edgar/data/28917/0001104659-26-036197.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "DigitalBridge Group, Inc.",
+    "cik": "0001679688",
+    "filed": "2026-03-06",
+    "accession": "0001104659-26-024792",
+    "file": "edgar/data/1679688/0001104659-26-024792.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "ENVIRI Corp",
+    "cik": "0000045876",
+    "filed": "2026-03-25",
+    "accession": "0001628280-26-020930",
+    "file": "edgar/data/45876/0001628280-26-020930.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Enhabit, Inc.",
+    "cik": "0001803737",
+    "filed": "2026-03-30",
+    "accession": "0001193125-26-130513",
+    "file": "edgar/data/1803737/0001193125-26-130513.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "European Wax Center, Inc.",
+    "cik": "0001856236",
+    "filed": "2026-03-11",
+    "accession": "0001193125-26-102359",
+    "file": "edgar/data/1856236/0001193125-26-102359.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Eventbrite, Inc.",
+    "cik": "0001475115",
+    "filed": "2026-01-02",
+    "accession": "0001140361-26-000200",
+    "file": "edgar/data/1475115/0001140361-26-000200.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "FARMER BROTHERS CO",
+    "cik": "0000034563",
+    "filed": "2026-03-17",
+    "accession": "0001104659-26-029601",
+    "file": "edgar/data/34563/0001104659-26-029601.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "FONAR CORP",
+    "cik": "0000355019",
+    "filed": "2026-02-26",
+    "accession": "0001193125-26-072842",
+    "file": "edgar/data/355019/0001193125-26-072842.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "JANUS HENDERSON GROUP PLC",
+    "cik": "0001274173",
+    "filed": "2026-01-30",
+    "accession": "0001104659-26-008727",
+    "file": "edgar/data/1274173/0001104659-26-008727.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Kennedy-Wilson Holdings, Inc.",
+    "cik": "0001408100",
+    "filed": "2026-03-20",
+    "accession": "0001140361-26-010566",
+    "file": "edgar/data/1408100/0001140361-26-010566.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Laird Superfood, Inc.",
+    "cik": "0001650696",
+    "filed": "2026-01-30",
+    "accession": "0001437749-26-002544",
+    "file": "edgar/data/1650696/0001437749-26-002544.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Lifeward Ltd.",
+    "cik": "0001607962",
+    "filed": "2026-01-28",
+    "accession": "0001178913-26-000246",
+    "file": "edgar/data/1607962/0001178913-26-000246.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "MASIMO CORP",
+    "cik": "0000937556",
+    "filed": "2026-03-18",
+    "accession": "0001104659-26-031261",
+    "file": "edgar/data/937556/0001104659-26-031261.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "NATHANS FAMOUS, INC.",
+    "cik": "0000069733",
+    "filed": "2026-03-06",
+    "accession": "0001104659-26-024713",
+    "file": "edgar/data/69733/0001104659-26-024713.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "ON24 INC.",
+    "cik": "0001110611",
+    "filed": "2026-02-09",
+    "accession": "0001193125-26-043033",
+    "file": "edgar/data/1110611/0001193125-26-043033.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Peakstone Realty Trust",
+    "cik": "0001600626",
+    "filed": "2026-03-05",
+    "accession": "0001140361-26-008099",
+    "file": "edgar/data/1600626/0001140361-26-008099.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "ProCap Financial, Inc.",
+    "cik": "0002076163",
+    "filed": "2026-02-19",
+    "accession": "0001493152-26-007489",
+    "file": "edgar/data/2076163/0001493152-26-007489.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Quipt Home Medical Corp.",
+    "cik": "0001540013",
+    "filed": "2026-01-13",
+    "accession": "0001104659-26-003014",
+    "file": "edgar/data/1540013/0001104659-26-003014.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "SEALED AIR CORP/DE",
+    "cik": "0001012100",
+    "filed": "2026-01-12",
+    "accession": "0001193125-26-010471",
+    "file": "edgar/data/1012100/0001193125-26-010471.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "SILICON LABORATORIES INC.",
+    "cik": "0001038074",
+    "filed": "2026-03-13",
+    "accession": "0001193125-26-106334",
+    "file": "edgar/data/1038074/0001193125-26-106334.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "STRATUS PROPERTIES INC",
+    "cik": "0000885508",
+    "filed": "2026-03-30",
+    "accession": "0001193125-26-132081",
+    "file": "edgar/data/885508/0001193125-26-132081.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "SunOpta Inc.",
+    "cik": "0000351834",
+    "filed": "2026-02-27",
+    "accession": "0001193125-26-083205",
+    "file": "edgar/data/351834/0001193125-26-083205.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Tamboran Resources Corp",
+    "cik": "0001997652",
+    "filed": "2026-01-14",
+    "accession": "0001193125-26-012025",
+    "file": "edgar/data/1997652/0001193125-26-012025.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Tri Pointe Homes, Inc.",
+    "cik": "0001561680",
+    "filed": "2026-03-04",
+    "accession": "0001193125-26-091525",
+    "file": "edgar/data/1561680/0001193125-26-091525.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Ventyx Biosciences, Inc.",
+    "cik": "0001851194",
+    "filed": "2026-01-22",
+    "accession": "0001193125-26-019700",
+    "file": "edgar/data/1851194/0001193125-26-019700.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Veris Residential, Inc.",
+    "cik": "0000924901",
+    "filed": "2026-03-25",
+    "accession": "0001104659-26-034614",
+    "file": "edgar/data/924901/0001104659-26-034614.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Vine Hill Capital Investment Corp.",
+    "cik": "0002025396",
+    "filed": "2026-03-06",
+    "accession": "0001213900-26-024672",
+    "file": "edgar/data/2025396/0001213900-26-024672.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Warner Bros. Discovery, Inc.",
+    "cik": "0001437107",
+    "filed": "2026-01-20",
+    "accession": "0001193125-26-015959",
+    "file": "edgar/data/1437107/0001193125-26-015959.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Warner Bros. Discovery, Inc.",
+    "cik": "0001437107",
+    "filed": "2026-03-16",
+    "accession": "0001193125-26-108369",
+    "file": "edgar/data/1437107/0001193125-26-108369.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "Apimeds Pharmaceuticals US, Inc.",
+    "cik": "0001894525",
+    "filed": "2026-01-16",
+    "accession": "0001213900-26-005174",
+    "file": "edgar/data/1894525/0001213900-26-005174.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "EKSO BIONICS HOLDINGS, INC.",
+    "cik": "0001549084",
+    "filed": "2026-03-20",
+    "accession": "0001437749-26-009267",
+    "file": "edgar/data/1549084/0001437749-26-009267.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "HWH International Inc.",
+    "cik": "0001897245",
+    "filed": "2026-02-06",
+    "accession": "0001493152-26-005415",
+    "file": "edgar/data/1897245/0001493152-26-005415.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "OneStream, Inc.",
+    "cik": "0001889956",
+    "filed": "2026-02-17",
+    "accession": "0001193125-26-052105",
+    "file": "edgar/data/1889956/0001193125-26-052105.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "PEDEVCO CORP",
+    "cik": "0001141197",
+    "filed": "2026-01-16",
+    "accession": "0001654954-26-000429",
+    "file": "edgar/data/1141197/0001654954-26-000429.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "United Homes Group, Inc.",
+    "cik": "0001830188",
+    "filed": "2026-03-31",
+    "accession": "0001140361-26-012084",
+    "file": "edgar/data/1830188/0001140361-26-012084.txt"
+   },
+   {
     "form": "SC 13E3",
     "name": "Aptose Biosciences Inc.",
     "cik": "0000882361",
@@ -36028,6 +36771,342 @@
     "file": "edgar/data/1830188/0001140361-26-014128.txt"
    },
    {
+    "form": "PREM14A",
+    "name": "AES CORP",
+    "cik": "0000874761",
+    "filed": "2026-05-04",
+    "accession": "0001140361-26-018881",
+    "file": "edgar/data/874761/0001140361-26-018881.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "AIR INDUSTRIES GROUP",
+    "cik": "0001009891",
+    "filed": "2026-05-05",
+    "accession": "0001213900-26-052296",
+    "file": "edgar/data/1009891/0001213900-26-052296.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "AVANOS MEDICAL, INC.",
+    "cik": "0001606498",
+    "filed": "2026-05-29",
+    "accession": "0001104659-26-068378",
+    "file": "edgar/data/1606498/0001104659-26-068378.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Affinity Bancshares, Inc.",
+    "cik": "0001823406",
+    "filed": "2026-05-06",
+    "accession": "0001193125-26-209019",
+    "file": "edgar/data/1823406/0001193125-26-209019.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Allbirds, Inc.",
+    "cik": "0001653909",
+    "filed": "2026-04-15",
+    "accession": "0001193125-26-155866",
+    "file": "edgar/data/1653909/0001193125-26-155866.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Amneal Pharmaceuticals, Inc.",
+    "cik": "0001723128",
+    "filed": "2026-06-18",
+    "accession": "0001140361-26-025784",
+    "file": "edgar/data/1723128/0001140361-26-025784.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Ascend Wellness Holdings, Inc.",
+    "cik": "0001756390",
+    "filed": "2026-06-25",
+    "accession": "0001104659-26-077794",
+    "file": "edgar/data/1756390/0001104659-26-077794.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Aterian, Inc.",
+    "cik": "0001757715",
+    "filed": "2026-05-15",
+    "accession": "0001437749-26-017434",
+    "file": "edgar/data/1757715/0001437749-26-017434.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "CATALYST PHARMACEUTICALS, INC.",
+    "cik": "0001369568",
+    "filed": "2026-05-28",
+    "accession": "0001193125-26-245426",
+    "file": "edgar/data/1369568/0001193125-26-245426.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "CROSS COUNTRY HEALTHCARE INC",
+    "cik": "0001141103",
+    "filed": "2026-06-03",
+    "accession": "0001140361-26-023880",
+    "file": "edgar/data/1141103/0001140361-26-023880.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "CUMBERLAND PHARMACEUTICALS INC",
+    "cik": "0001087294",
+    "filed": "2026-05-15",
+    "accession": "0001104659-26-062617",
+    "file": "edgar/data/1087294/0001104659-26-062617.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Centessa Pharmaceuticals plc",
+    "cik": "0001847903",
+    "filed": "2026-04-17",
+    "accession": "0001193125-26-161682",
+    "file": "edgar/data/1847903/0001193125-26-161682.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Clear Channel Outdoor Holdings, Inc.",
+    "cik": "0001334978",
+    "filed": "2026-04-02",
+    "accession": "0001213900-26-039329",
+    "file": "edgar/data/1334978/0001213900-26-039329.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "ELECTRO SENSORS INC",
+    "cik": "0000351789",
+    "filed": "2026-05-28",
+    "accession": "0001140361-26-023178",
+    "file": "edgar/data/351789/0001140361-26-023178.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Esperion Therapeutics, Inc.",
+    "cik": "0001434868",
+    "filed": "2026-05-29",
+    "accession": "0001104659-26-068371",
+    "file": "edgar/data/1434868/0001104659-26-068371.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "FIRST REAL ESTATE INVESTMENT TRUST OF NEW JERSEY, INC.",
+    "cik": "0000036840",
+    "filed": "2026-05-20",
+    "accession": "0002077096-26-000132",
+    "file": "edgar/data/36840/0002077096-26-000132.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "First Seacoast Bancorp, Inc.",
+    "cik": "0001943802",
+    "filed": "2026-06-23",
+    "accession": "0001193125-26-279596",
+    "file": "edgar/data/1943802/0001193125-26-279596.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "GOLD RESOURCE CORP",
+    "cik": "0001160791",
+    "filed": "2026-05-15",
+    "accession": "0001104659-26-062722",
+    "file": "edgar/data/1160791/0001104659-26-062722.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Global Business Travel Group, Inc.",
+    "cik": "0001820872",
+    "filed": "2026-05-28",
+    "accession": "0001140361-26-023175",
+    "file": "edgar/data/1820872/0001140361-26-023175.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "HEALTHY CHOICE WELLNESS CORP.",
+    "cik": "0001948864",
+    "filed": "2026-05-29",
+    "accession": "0001493152-26-026421",
+    "file": "edgar/data/1948864/0001493152-26-026421.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "INTERPACE BIOSCIENCES, INC.",
+    "cik": "0001054102",
+    "filed": "2026-06-25",
+    "accession": "0001493152-26-029987",
+    "file": "edgar/data/1054102/0001493152-26-029987.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "KORE Group Holdings, Inc.",
+    "cik": "0001855457",
+    "filed": "2026-04-14",
+    "accession": "0001140361-26-014625",
+    "file": "edgar/data/1855457/0001140361-26-014625.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "LiveRamp Holdings, Inc.",
+    "cik": "0000733269",
+    "filed": "2026-06-24",
+    "accession": "0001104659-26-077011",
+    "file": "edgar/data/733269/0001104659-26-077011.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "MARCHEX INC",
+    "cik": "0001224133",
+    "filed": "2026-05-26",
+    "accession": "0002077096-26-000175",
+    "file": "edgar/data/1224133/0002077096-26-000175.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Nuveen Churchill BDC V",
+    "cik": "0002071136",
+    "filed": "2026-04-02",
+    "accession": "0002071136-26-000017",
+    "file": "edgar/data/2071136/0002071136-26-000017.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Organon & Co.",
+    "cik": "0001821825",
+    "filed": "2026-06-01",
+    "accession": "0001193125-26-249541",
+    "file": "edgar/data/1821825/0001193125-26-249541.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "SELECT MEDICAL HOLDINGS CORP",
+    "cik": "0001320414",
+    "filed": "2026-04-15",
+    "accession": "0001104659-26-043505",
+    "file": "edgar/data/1320414/0001104659-26-043505.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Sila Realty Trust, Inc.",
+    "cik": "0001567925",
+    "filed": "2026-05-05",
+    "accession": "0001140361-26-019138",
+    "file": "edgar/data/1567925/0001140361-26-019138.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Skye Bioscience, Inc.",
+    "cik": "0001516551",
+    "filed": "2026-04-06",
+    "accession": "0001628280-26-023908",
+    "file": "edgar/data/1516551/0001628280-26-023908.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Sphere 3D Corp.",
+    "cik": "0001591956",
+    "filed": "2026-04-07",
+    "accession": "0001185185-26-001290",
+    "file": "edgar/data/1591956/0001185185-26-001290.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "TWO HARBORS INVESTMENT CORP.",
+    "cik": "0001465740",
+    "filed": "2026-04-10",
+    "accession": "0001140361-26-014238",
+    "file": "edgar/data/1465740/0001140361-26-014238.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Talkspace, Inc.",
+    "cik": "0001803901",
+    "filed": "2026-04-07",
+    "accession": "0001193125-26-144257",
+    "file": "edgar/data/1803901/0001193125-26-144257.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Taylor Morrison Home Corp",
+    "cik": "0001562476",
+    "filed": "2026-06-12",
+    "accession": "0001193125-26-269722",
+    "file": "edgar/data/1562476/0001193125-26-269722.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Transocean Ltd.",
+    "cik": "0001451505",
+    "filed": "2026-05-19",
+    "accession": "0001104659-26-063815",
+    "file": "edgar/data/1451505/0001104659-26-063815.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "TruBridge, Inc.",
+    "cik": "0001169445",
+    "filed": "2026-05-21",
+    "accession": "0001193125-26-234588",
+    "file": "edgar/data/1169445/0001193125-26-234588.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "USA Rare Earth, Inc.",
+    "cik": "0001970622",
+    "filed": "2026-05-13",
+    "accession": "0001213900-26-055508",
+    "file": "edgar/data/1970622/0001213900-26-055508.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Valaris Ltd",
+    "cik": "0000314808",
+    "filed": "2026-05-19",
+    "accession": "0001140361-26-022083",
+    "file": "edgar/data/314808/0001140361-26-022083.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Whitestone REIT",
+    "cik": "0001175535",
+    "filed": "2026-05-08",
+    "accession": "0001193125-26-214612",
+    "file": "edgar/data/1175535/0001193125-26-214612.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Zoned Properties, Inc.",
+    "cik": "0001279620",
+    "filed": "2026-06-12",
+    "accession": "0001213900-26-068342",
+    "file": "edgar/data/1279620/0001213900-26-068342.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "Emerald Holding, Inc.",
+    "cik": "0001579214",
+    "filed": "2026-06-05",
+    "accession": "0001193125-26-259608",
+    "file": "edgar/data/1579214/0001193125-26-259608.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "Mister Car Wash, Inc.",
+    "cik": "0001853513",
+    "filed": "2026-04-03",
+    "accession": "0001193125-26-142150",
+    "file": "edgar/data/1853513/0001193125-26-142150.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "OLAPLEX HOLDINGS, INC.",
+    "cik": "0001868726",
+    "filed": "2026-04-24",
+    "accession": "0001193125-26-177760",
+    "file": "edgar/data/1868726/0001193125-26-177760.txt"
+   },
+   {
     "form": "SC 13E3",
     "name": "COSCIENS Biopharma Inc.",
     "cik": "0001113423",
@@ -36646,6 +37725,342 @@
     "file": "edgar/data/1692427/0001104659-26-085849.txt"
    },
    {
+    "form": "PREM14A",
+    "name": "Apogee Therapeutics, Inc.",
+    "cik": "0001974640",
+    "filed": "2026-07-02",
+    "accession": "0001140361-26-027469",
+    "file": "edgar/data/1974640/0001140361-26-027469.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Apollo Commercial Real Estate Finance, Inc.",
+    "cik": "0001467760",
+    "filed": "2026-07-14",
+    "accession": "0001193125-26-302255",
+    "file": "edgar/data/1467760/0001193125-26-302255.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Arcosa, Inc.",
+    "cik": "0001739445",
+    "filed": "2026-07-24",
+    "accession": "0001140361-26-029608",
+    "file": "edgar/data/1739445/0001140361-26-029608.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "AstroNova, Inc.",
+    "cik": "0000008146",
+    "filed": "2026-07-16",
+    "accession": "0001193125-26-306199",
+    "file": "edgar/data/8146/0001193125-26-306199.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "AtaiBeckley Inc.",
+    "cik": "0002081043",
+    "filed": "2026-07-30",
+    "accession": "0001140361-26-030109",
+    "file": "edgar/data/2081043/0001140361-26-030109.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Atkore Inc.",
+    "cik": "0001666138",
+    "filed": "2026-08-28",
+    "accession": "0001140361-26-034771",
+    "file": "edgar/data/1666138/0001140361-26-034771.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "BEAZER HOMES USA INC",
+    "cik": "0000915840",
+    "filed": "2026-09-03",
+    "accession": "0001104659-26-105071",
+    "file": "edgar/data/915840/0001104659-26-105071.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "BIO-TECHNE Corp",
+    "cik": "0000842023",
+    "filed": "2026-08-10",
+    "accession": "0001140361-26-032037",
+    "file": "edgar/data/842023/0001140361-26-032037.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Bowhead Specialty Holdings Inc.",
+    "cik": "0002002473",
+    "filed": "2026-08-28",
+    "accession": "0001140361-26-034858",
+    "file": "edgar/data/2002473/0001140361-26-034858.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Bowman Consulting Group Ltd.",
+    "cik": "0001847590",
+    "filed": "2026-09-25",
+    "accession": "0001140361-26-037722",
+    "file": "edgar/data/1847590/0001140361-26-037722.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "CBIZ, Inc.",
+    "cik": "0000944148",
+    "filed": "2026-08-27",
+    "accession": "0001193125-26-371546",
+    "file": "edgar/data/944148/0001193125-26-371546.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Caesars Entertainment, Inc.",
+    "cik": "0001590895",
+    "filed": "2026-08-12",
+    "accession": "0001193125-26-345336",
+    "file": "edgar/data/1590895/0001193125-26-345336.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Crinetics Pharmaceuticals, Inc.",
+    "cik": "0001658247",
+    "filed": "2026-07-21",
+    "accession": "0001140361-26-029134",
+    "file": "edgar/data/1658247/0001140361-26-029134.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "DESTINATION XL GROUP, INC.",
+    "cik": "0000813298",
+    "filed": "2026-07-17",
+    "accession": "0001193125-26-307826",
+    "file": "edgar/data/813298/0001193125-26-307826.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Distribution Solutions Group, Inc.",
+    "cik": "0000703604",
+    "filed": "2026-09-01",
+    "accession": "0001193125-26-377452",
+    "file": "edgar/data/703604/0001193125-26-377452.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "DoubleVerify Holdings, Inc.",
+    "cik": "0001819928",
+    "filed": "2026-09-11",
+    "accession": "0001104659-26-107126",
+    "file": "edgar/data/1819928/0001104659-26-107126.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "GRAN TIERRA ENERGY INC.",
+    "cik": "0001273441",
+    "filed": "2026-08-28",
+    "accession": "0001193125-26-374524",
+    "file": "edgar/data/1273441/0001193125-26-374524.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "HeartSciences Inc.",
+    "cik": "0001468492",
+    "filed": "2026-07-27",
+    "accession": "0001213900-26-081847",
+    "file": "edgar/data/1468492/0001213900-26-081847.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Identiv, Inc.",
+    "cik": "0001036044",
+    "filed": "2026-07-17",
+    "accession": "0001193125-26-307972",
+    "file": "edgar/data/1036044/0001193125-26-307972.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Integer Holdings Corp",
+    "cik": "0001114483",
+    "filed": "2026-09-03",
+    "accession": "0001140361-26-035627",
+    "file": "edgar/data/1114483/0001140361-26-035627.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "LUXFER HOLDINGS PLC",
+    "cik": "0001096056",
+    "filed": "2026-08-26",
+    "accession": "0002077096-26-000240",
+    "file": "edgar/data/1096056/0002077096-26-000240.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "LXP Industrial Trust",
+    "cik": "0000910108",
+    "filed": "2026-09-04",
+    "accession": "0001104659-26-105505",
+    "file": "edgar/data/910108/0001104659-26-105505.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Lantheus Holdings, Inc.",
+    "cik": "0001521036",
+    "filed": "2026-08-26",
+    "accession": "0001193125-26-365886",
+    "file": "edgar/data/1521036/0001193125-26-365886.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "LogicMark, Inc.",
+    "cik": "0001566826",
+    "filed": "2026-08-14",
+    "accession": "0001213900-26-089404",
+    "file": "edgar/data/1566826/0001213900-26-089404.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "MARINEMAX INC",
+    "cik": "0001057060",
+    "filed": "2026-09-22",
+    "accession": "0001193125-26-397899",
+    "file": "edgar/data/1057060/0001193125-26-397899.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "MARKETAXESS HOLDINGS INC",
+    "cik": "0001278021",
+    "filed": "2026-09-04",
+    "accession": "0001193125-26-383841",
+    "file": "edgar/data/1278021/0001193125-26-383841.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Modern Capital Funds Trust",
+    "cik": "0001815608",
+    "filed": "2026-07-22",
+    "accession": "0001398344-26-012461",
+    "file": "edgar/data/1815608/0001398344-26-012461.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "NOVAGOLD RESOURCES INC",
+    "cik": "0001173420",
+    "filed": "2026-09-11",
+    "accession": "0001104659-26-107053",
+    "file": "edgar/data/1173420/0001104659-26-107053.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "NSTS Bancorp, Inc.",
+    "cik": "0001881592",
+    "filed": "2026-08-19",
+    "accession": "0001437749-26-028538",
+    "file": "edgar/data/1881592/0001437749-26-028538.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Origin Materials, Inc.",
+    "cik": "0001802457",
+    "filed": "2026-07-10",
+    "accession": "0001802457-26-000036",
+    "file": "edgar/data/1802457/0001802457-26-000036.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Payoneer Global Inc.",
+    "cik": "0001845815",
+    "filed": "2026-07-31",
+    "accession": "0001104659-26-089247",
+    "file": "edgar/data/1845815/0001104659-26-089247.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "SAFETY INSURANCE GROUP INC",
+    "cik": "0001172052",
+    "filed": "2026-09-03",
+    "accession": "0001104659-26-105083",
+    "file": "edgar/data/1172052/0001104659-26-105083.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Senti Biosciences Holdings, Inc.",
+    "cik": "0001854270",
+    "filed": "2026-07-21",
+    "accession": "0001140361-26-029160",
+    "file": "edgar/data/1854270/0001140361-26-029160.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Simulations Plus, Inc.",
+    "cik": "0001023459",
+    "filed": "2026-07-09",
+    "accession": "0001023459-26-000036",
+    "file": "edgar/data/1023459/0001023459-26-000036.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Sunrise Realty Trust, Inc.",
+    "cik": "0002012706",
+    "filed": "2026-09-08",
+    "accession": "0001140361-26-035943",
+    "file": "edgar/data/2012706/0001140361-26-035943.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Swarmer, Inc",
+    "cik": "0002092574",
+    "filed": "2026-09-25",
+    "accession": "0001104659-26-111047",
+    "file": "edgar/data/2092574/0001104659-26-111047.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Theravance Biopharma, Inc.",
+    "cik": "0001583107",
+    "filed": "2026-08-11",
+    "accession": "0001104659-26-093784",
+    "file": "edgar/data/1583107/0001104659-26-093784.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Utz Brands, Inc.",
+    "cik": "0001739566",
+    "filed": "2026-08-24",
+    "accession": "0001193125-26-361757",
+    "file": "edgar/data/1739566/0001193125-26-361757.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Varex Imaging Corp",
+    "cik": "0001681622",
+    "filed": "2026-09-08",
+    "accession": "0001104659-26-105957",
+    "file": "edgar/data/1681622/0001104659-26-105957.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Weave Communications, Inc.",
+    "cik": "0001609151",
+    "filed": "2026-09-15",
+    "accession": "0001140361-26-036669",
+    "file": "edgar/data/1609151/0001140361-26-036669.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "XWELL, Inc.",
+    "cik": "0001410428",
+    "filed": "2026-07-27",
+    "accession": "0001104659-26-086712",
+    "file": "edgar/data/1410428/0001104659-26-086712.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "DOMO, INC.",
+    "cik": "0001505952",
+    "filed": "2026-08-12",
+    "accession": "0001104659-26-094949",
+    "file": "edgar/data/1505952/0001104659-26-094949.txt"
+   },
+   {
     "form": "SC 13E3",
     "name": "Bowhead Specialty Holdings Inc.",
     "cik": "0002002473",
@@ -36761,6 +38176,14 @@
    },
    {
     "form": "DEFM14A",
+    "name": "BARNWELL INDUSTRIES INC",
+    "cik": "0000010048",
+    "filed": "2026-12-15",
+    "accession": "0001140361-26-048185",
+    "file": "edgar/data/10048/0001140361-26-048185.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "BLUE RIDGE BANKSHARES, INC.",
     "cik": "0000842717",
     "filed": "2026-11-03",
@@ -36782,6 +38205,14 @@
     "filed": "2026-10-23",
     "accession": "0001185185-26-004976",
     "file": "edgar/data/2059654/0001185185-26-004976.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "Blueport Acquisition Ltd",
+    "cik": "0002064177",
+    "filed": "2026-12-10",
+    "accession": "0001185185-26-005943",
+    "file": "edgar/data/2064177/0001185185-26-005943.txt"
    },
    {
     "form": "DEFM14A",
@@ -36822,6 +38253,14 @@
     "filed": "2026-10-07",
     "accession": "0001140361-26-038922",
     "file": "edgar/data/798359/0001140361-26-038922.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "Capital Bancorp Inc",
+    "cik": "0001419536",
+    "filed": "2026-12-14",
+    "accession": "0001193125-26-495955",
+    "file": "edgar/data/1419536/0001193125-26-495955.txt"
    },
    {
     "form": "DEFM14A",
@@ -37001,6 +38440,14 @@
    },
    {
     "form": "DEFM14A",
+    "name": "Newbury Street II Acquisition Corp",
+    "cik": "0002028027",
+    "filed": "2026-12-21",
+    "accession": "0001185185-26-006170",
+    "file": "edgar/data/2028027/0001185185-26-006170.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "Option Care Health, Inc.",
     "cik": "0001014739",
     "filed": "2026-11-09",
@@ -37041,6 +38488,14 @@
    },
    {
     "form": "DEFM14A",
+    "name": "Priority Technology Holdings, Inc.",
+    "cik": "0001653558",
+    "filed": "2026-12-10",
+    "accession": "0001213900-26-128438",
+    "file": "edgar/data/1653558/0001213900-26-128438.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "RREEF Property Trust, Inc.",
     "cik": "0001542447",
     "filed": "2026-11-09",
@@ -37049,11 +38504,27 @@
    },
    {
     "form": "DEFM14A",
+    "name": "RXO, Inc.",
+    "cik": "0001929561",
+    "filed": "2026-12-10",
+    "accession": "0001140361-26-047703",
+    "file": "edgar/data/1929561/0001140361-26-047703.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "SYNAPTICS Inc",
     "cik": "0000817720",
     "filed": "2026-10-19",
     "accession": "0001140361-26-039983",
     "file": "edgar/data/817720/0001140361-26-039983.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "Silence Therapeutics plc",
+    "cik": "0001479615",
+    "filed": "2026-12-08",
+    "accession": "0001193125-26-489943",
+    "file": "edgar/data/1479615/0001193125-26-489943.txt"
    },
    {
     "form": "DEFM14A",
@@ -37070,6 +38541,14 @@
     "filed": "2026-10-06",
     "accession": "0001104659-26-114040",
     "file": "edgar/data/2092574/0001104659-26-114040.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "TRUSTMARK CORP",
+    "cik": "0000036146",
+    "filed": "2026-12-14",
+    "accession": "0001140361-26-048033",
+    "file": "edgar/data/36146/0001140361-26-048033.txt"
    },
    {
     "form": "DEFM14A",
@@ -37097,6 +38576,14 @@
    },
    {
     "form": "DEFM14A",
+    "name": "VISTA GOLD CORP",
+    "cik": "0000783324",
+    "filed": "2026-12-07",
+    "accession": "0001104659-26-135282",
+    "file": "edgar/data/783324/0001104659-26-135282.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "Valaris Ltd",
     "cik": "0000314808",
     "filed": "2026-10-14",
@@ -37118,6 +38605,270 @@
     "filed": "2026-11-04",
     "accession": "0001140361-26-041902",
     "file": "edgar/data/936528/0001140361-26-041902.txt"
+   },
+   {
+    "form": "DEFM14C",
+    "name": "Bumble Inc.",
+    "cik": "0001830043",
+    "filed": "2026-12-18",
+    "accession": "0001193125-26-502443",
+    "file": "edgar/data/1830043/0001193125-26-502443.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "ADT Inc.",
+    "cik": "0001703056",
+    "filed": "2026-11-20",
+    "accession": "0001628280-26-075319",
+    "file": "edgar/data/1703056/0001628280-26-075319.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "ALTA EQUIPMENT GROUP INC.",
+    "cik": "0001759824",
+    "filed": "2026-11-23",
+    "accession": "0001193125-26-472630",
+    "file": "edgar/data/1759824/0001193125-26-472630.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Accelerant Holdings",
+    "cik": "0001997350",
+    "filed": "2026-10-30",
+    "accession": "0001104659-26-120661",
+    "file": "edgar/data/1997350/0001104659-26-120661.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "BARNWELL INDUSTRIES INC",
+    "cik": "0000010048",
+    "filed": "2026-11-13",
+    "accession": "0001140361-26-043824",
+    "file": "edgar/data/10048/0001140361-26-043824.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "BILL Holdings, Inc.",
+    "cik": "0001786352",
+    "filed": "2026-12-18",
+    "accession": "0001193125-26-502188",
+    "file": "edgar/data/1786352/0001193125-26-502188.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Baldwin Insurance Group, Inc.",
+    "cik": "0001781755",
+    "filed": "2026-10-15",
+    "accession": "0001140361-26-039669",
+    "file": "edgar/data/1781755/0001140361-26-039669.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Braze, Inc.",
+    "cik": "0001676238",
+    "filed": "2026-11-20",
+    "accession": "0001140361-26-045107",
+    "file": "edgar/data/1676238/0001140361-26-045107.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "CCC Intelligent Solutions Holdings Inc.",
+    "cik": "0001818201",
+    "filed": "2026-11-20",
+    "accession": "0001140361-26-045013",
+    "file": "edgar/data/1818201/0001140361-26-045013.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "GoPro, Inc.",
+    "cik": "0001500435",
+    "filed": "2026-10-19",
+    "accession": "0001628280-26-066233",
+    "file": "edgar/data/1500435/0001628280-26-066233.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "HERON THERAPEUTICS, INC. /DE/",
+    "cik": "0000818033",
+    "filed": "2026-12-21",
+    "accession": "0001140361-26-048915",
+    "file": "edgar/data/818033/0001140361-26-048915.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "INSMED Inc",
+    "cik": "0001104506",
+    "filed": "2026-12-14",
+    "accession": "0001140361-26-047921",
+    "file": "edgar/data/1104506/0001140361-26-047921.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "LIFECORE BIOMEDICAL, INC. \\DE\\",
+    "cik": "0001005286",
+    "filed": "2026-10-30",
+    "accession": "0001140361-26-041332",
+    "file": "edgar/data/1005286/0001140361-26-041332.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Mistras Group, Inc.",
+    "cik": "0001436126",
+    "filed": "2026-10-15",
+    "accession": "0001140361-26-039782",
+    "file": "edgar/data/1436126/0001140361-26-039782.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Nine Energy Service, Inc.",
+    "cik": "0001532286",
+    "filed": "2026-12-16",
+    "accession": "0001213900-26-130143",
+    "file": "edgar/data/1532286/0001213900-26-130143.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Option Care Health, Inc.",
+    "cik": "0001014739",
+    "filed": "2026-10-28",
+    "accession": "0001140361-26-041055",
+    "file": "edgar/data/1014739/0001140361-26-041055.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "PENSKE AUTOMOTIVE GROUP, INC.",
+    "cik": "0001019849",
+    "filed": "2026-11-24",
+    "accession": "0001140361-26-045385",
+    "file": "edgar/data/1019849/0001140361-26-045385.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "PTC INC.",
+    "cik": "0000857005",
+    "filed": "2026-11-03",
+    "accession": "0001140361-26-041824",
+    "file": "edgar/data/857005/0001140361-26-041824.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Priority Technology Holdings, Inc.",
+    "cik": "0001653558",
+    "filed": "2026-10-30",
+    "accession": "0001213900-26-114372",
+    "file": "edgar/data/1653558/0001213900-26-114372.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "RREEF Property Trust, Inc.",
+    "cik": "0001542447",
+    "filed": "2026-10-28",
+    "accession": "0001542447-26-000115",
+    "file": "edgar/data/1542447/0001542447-26-000115.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Research Solutions, Inc.",
+    "cik": "0001386301",
+    "filed": "2026-12-18",
+    "accession": "0001140361-26-048888",
+    "file": "edgar/data/1386301/0001140361-26-048888.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "SYNAPTICS Inc",
+    "cik": "0000817720",
+    "filed": "2026-10-08",
+    "accession": "0001140361-26-039142",
+    "file": "edgar/data/817720/0001140361-26-039142.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "SYNLOGIC, INC.",
+    "cik": "0001527599",
+    "filed": "2026-11-30",
+    "accession": "0001193125-26-482319",
+    "file": "edgar/data/1527599/0001193125-26-482319.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Silence Therapeutics plc",
+    "cik": "0001479615",
+    "filed": "2026-11-23",
+    "accession": "0001193125-26-472683",
+    "file": "edgar/data/1479615/0001193125-26-472683.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Skye Bioscience, Inc.",
+    "cik": "0001516551",
+    "filed": "2026-10-26",
+    "accession": "0001628280-26-067322",
+    "file": "edgar/data/1516551/0001628280-26-067322.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Summit Healthcare REIT, Inc",
+    "cik": "0001310383",
+    "filed": "2026-12-18",
+    "accession": "0001104659-26-139194",
+    "file": "edgar/data/1310383/0001104659-26-139194.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Surgery Partners, Inc.",
+    "cik": "0001638833",
+    "filed": "2026-12-03",
+    "accession": "0001104659-26-134329",
+    "file": "edgar/data/1638833/0001104659-26-134329.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "VARONIS SYSTEMS INC",
+    "cik": "0001361113",
+    "filed": "2026-11-06",
+    "accession": "0001213900-26-116540",
+    "file": "edgar/data/1361113/0001213900-26-116540.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "VISTA GOLD CORP",
+    "cik": "0000783324",
+    "filed": "2026-10-19",
+    "accession": "0001104659-26-116922",
+    "file": "edgar/data/783324/0001104659-26-116922.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "Victory Capital Holdings, Inc.",
+    "cik": "0001570827",
+    "filed": "2026-10-02",
+    "accession": "0001104659-26-112931",
+    "file": "edgar/data/1570827/0001104659-26-112931.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "WAFD INC",
+    "cik": "0000936528",
+    "filed": "2026-10-22",
+    "accession": "0001140361-26-040429",
+    "file": "edgar/data/936528/0001140361-26-040429.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "Bumble Inc.",
+    "cik": "0001830043",
+    "filed": "2026-11-20",
+    "accession": "0001193125-26-470223",
+    "file": "edgar/data/1830043/0001193125-26-470223.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "Global Arena Holding, Inc.",
+    "cik": "0001138724",
+    "filed": "2026-12-16",
+    "accession": "0001493152-26-057043",
+    "file": "edgar/data/1138724/0001493152-26-057043.txt"
    },
    {
     "form": "SC 13E3",
