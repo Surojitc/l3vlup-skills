@@ -4,6 +4,7 @@
  * cannot stop the tracker publishing.
  *
  *   node scripts/hold-back-side-datasets.mjs --producer tracker [--output "$GITHUB_OUTPUT"]
+ *   node scripts/hold-back-side-datasets.mjs --producer open-data [--output "$GITHUB_OUTPUT"]
  *
  * WHY
  * ---
@@ -36,6 +37,24 @@ export const SIDE_DATASETS = {
   tracker: [
     { path: 'data/econ.auto.json', check: (o) => (o?.sofr?.rate ? [] : ['SOFR missing']) },
     { path: 'data/erp.auto.json', check: (o) => ((o?.countries?.length ?? 0) >= 100 ? [] : ['country premium table looks truncated']) },
+  ],
+  // The open-data collection has no main feed: every file is its own
+  // dataset, read on its own page. Until December 2026 the gate refused the
+  // whole run for any one of them. On 14 December two 13F symbol files lost a
+  // quarter and the Monday's macro chartbook and board-book index went
+  // unpublished with them; on 21 December the economic calendar's ceiling
+  // held back a fresh deal tape, news map, chartbook and board-book index
+  // alike, by which time the two weekly sources were 312 hours old. The 13F
+  // data already has its own hold-back in collect.yml ("Check the 13F data
+  // before it is published"). These five are single files whose collector
+  // reads nothing but its own last copy, so main's copy is a safe place for
+  // tomorrow's run to start from. Their contract is the whole check.
+  'open-data': [
+    { path: 'data/calendar.auto.json', check: () => [] },
+    { path: 'data/deals.auto.json', check: () => [] },
+    { path: 'data/newsflow.auto.json', check: () => [] },
+    { path: 'data/macro.auto.json', check: () => [] },
+    { path: 'data/decks.auto.json', check: () => [] },
   ],
 };
 

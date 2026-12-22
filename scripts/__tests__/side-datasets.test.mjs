@@ -47,6 +47,41 @@ eq('a file older than main\'s copy is held back rather than refusing the run', j
 eq('the tracker feed is never a side dataset: its gate stands', SIDE_DATASETS.tracker.map((s) => s.path).includes('data/opportunities.auto.json'), false);
 eq('every side dataset is optional in the contract, so holding it back leaves a publishable run', SIDE_DATASETS.tracker.every((s) => CONTRACTS.tracker.files.find((f) => f.path === s.path)?.optional === true), true);
 
+// ── the open-data collection: one dataset's refusal is that dataset's ────
+// 21 December 2026: the calendar's ceiling refused the whole run and a fresh
+// deal tape, news map, chartbook and board-book index went with it.
+{
+  const at = '2026-12-21T17:00:00Z';
+  const clock = new Date('2026-12-21T17:05:00Z');
+  const ev = (i) => ({ date: '2027-01-08', title: `Release ${i}`, country: 'US', source: 'BLS', url: 'https://example.invalid' });
+  const item = (i, extra = {}) => ({ date: '2026-12-21', title: `Deal ${i}`, link: `https://example.invalid/${i}`, source: 'Wire', ...extra });
+  const cal = (n, gen = at) => ({ generatedAt: gen, events: Array.from({ length: n }, (_, i) => ev(i)) });
+  const deals = (n, gen = at) => ({ generatedAt: gen, items: Array.from({ length: n }, (_, i) => item(i)) });
+  const prev = {
+    'data/calendar.auto.json': cal(16, '2026-12-21T06:00:00Z'),
+    'data/deals.auto.json': deals(40, '2026-12-21T06:00:00Z'),
+  };
+  const judgeOpen = (files) =>
+    sideDatasetHoldBacks('open-data', { changed: Object.keys(files), read: (p) => files[p], readPrev: (p) => prev[p] ?? null }, clock).map((h) => [h.path, h.problems]);
+  eq('open-data: a good calendar and deal tape hold nothing back', judgeOpen({ 'data/calendar.auto.json': cal(20), 'data/deals.auto.json': deals(42) }), []);
+  eq(
+    'open-data: a calendar past its ceiling against a fresh copy is held back, and the deal tape beside it is not',
+    judgeOpen({ 'data/calendar.auto.json': cal(80), 'data/deals.auto.json': deals(42) }),
+    [['data/calendar.auto.json', ['the economic calendar rose from 16 to 80, past its 3x ceiling']]],
+  );
+  eq('open-data: a deal tape cut off mid-write is held back on its own', judgeOpen({ 'data/calendar.auto.json': cal(20), 'data/deals.auto.json': null }).map(([p]) => p), ['data/deals.auto.json']);
+  eq(
+    'open-data: the five held-back candidates are single files, each optional in the contract',
+    SIDE_DATASETS['open-data'].every((d) => CONTRACTS['open-data'].files.find((f) => f.path === d.path)?.optional === true),
+    true,
+  );
+  eq(
+    'open-data: no 13F file and no file family is ever a side dataset (13F has its own hold-back)',
+    SIDE_DATASETS['open-data'].some((d) => /funds/.test(d.path) || !CONTRACTS['open-data'].files.some((f) => f.path === d.path)),
+    false,
+  );
+}
+
 // ── the CLI, in a real repository ────────────────────────────────────────
 {
   const dir = mkdtempSync(join(tmpdir(), 'side-'));
@@ -81,6 +116,13 @@ eq('every side dataset is optional in the contract, so holding it back leaves a 
   eq('the econ and premium tables no longer fail the integrity step', /append\('SOFR missing'\)|append\('country premium table looks truncated'\)|econ\['sofr'\]/.test(wf), false);
   eq('the tracker\'s own floor still does', /tracker collapsed to/.test(wf), true);
   eq('no workbooks is reported after publication, never before it', [/if \[ "\$count" -eq 0 \]; then\n\s+echo "::warning::/.test(wf), /WORKBOOKS:-0\}" = "0" \]; then[\s\S]*?exit 1/.test(wf)], [true, true]);
+}
+
+{
+  const wf = readFileSync('.github/workflows/collect.yml', 'utf8');
+  const hold = wf.indexOf('node scripts/hold-back-side-datasets.mjs --producer open-data --output "$GITHUB_OUTPUT"');
+  eq('collect.yml holds back a failing dataset before the freshness sweep and before staging', hold > -1 && hold < wf.indexOf('- name: Check how fresh every source is') && hold < wf.indexOf('- name: Stage the collection'), true);
+  eq('...and hands both hold-backs to the health job', /held_back: \$\{\{[^\n]*steps\.thirteenf_gate\.outputs\.held_back[^\n]*steps\.holdback\.outputs\.held_back[^\n]*\}\}/.test(wf), true);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

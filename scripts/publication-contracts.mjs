@@ -53,6 +53,13 @@
  *                normal and only a file that IS staged is checked
  *   shapeOnly    bookkeeping this repository writes and nothing renders: it
  *                must parse, and nothing more is claimed about it
+ *   ratiosNeedFreshBaseline
+ *                minRatio and maxRatio are judged only against a last
+ *                published copy that is itself inside `maxAgeHours`. A copy
+ *                older than that is one this contract would refuse as a
+ *                leftover, so it is no measure of what a normal day looks
+ *                like; see the note on the economic calendar below. The
+ *                floor, the fields, the stamp and `neverShrinks` still apply
  */
 
 /** Tracker fields the site indexes a row by. A row missing one renders wrong. */
@@ -141,15 +148,26 @@ export const CONTRACTS = {
         label: 'the economic calendar',
         rows: 'events',
         min: 8,
-        // A rolling two-week window of scheduled releases. It genuinely
-        // thins towards a holiday and fills again after one, so the band is
-        // wide on purpose; what it is really catching is a feed that came
-        // back empty or a parser that started duplicating.
+        // A rolling window of scheduled releases (120 days since the
+        // collector was written; the note here once said two weeks). It
+        // genuinely thins towards a holiday and fills again after one, so the
+        // band is wide on purpose; what it is really catching is a feed that
+        // came back empty or a parser that started duplicating.
         minRatio: 0.35,
         maxRatio: 3.0,
         required: ['date', 'title', 'country', 'source', 'url'],
         stamp: 'generatedAt',
         maxAgeHours: 36,
+        // Only against a fresh baseline. From October to December 2026 the
+        // BLS calendar file ran out with the year and the ECB and BEA pages
+        // changed shape, and the calendar decayed from 31 entries to 7. The
+        // readers were fixed on 21 December (#451) and the first good run
+        // read 50, every one a real release; judged against the broken copy
+        // of 18 December (8 entries, 77 hours old) it was "past its 3x
+        // ceiling", and the guard that exists to catch a broken calendar
+        // kept the broken one on main. A copy past this file's own horizon
+        // is not a baseline.
+        ratiosNeedFreshBaseline: true,
         optional: true,
       },
       {
@@ -164,6 +182,7 @@ export const CONTRACTS = {
         required: ['date', 'title', 'link', 'source'],
         stamp: 'generatedAt',
         maxAgeHours: 36,
+        ratiosNeedFreshBaseline: true,
         optional: true,
       },
       {
@@ -191,6 +210,8 @@ export const CONTRACTS = {
         // is not evidence that a wire went dark. The comparison resumes the
         // day after the first publication, and every other check still runs.
         groups: { by: 'vertical', floor: 15, minRatio: 0.5, freshBaselineOnly: true },
+        // The same reasoning for the whole map's count as for its verticals.
+        ratiosNeedFreshBaseline: true,
         optional: true,
       },
       {
@@ -1271,15 +1292,20 @@ export function fileProblems(spec, next, prev, now = new Date()) {
   // run says so rather than passing quietly.
   let staleBaseline = false;
   let baselineAgeHours = null;
+  // Set when `ratiosNeedFreshBaseline` set the count band aside.
+  let staleRatioBaseline = null;
   if (before !== null && before > 0) {
     const ratio = n / before;
     if (spec.neverShrinks && n < before) {
       problems.push(`${name} lost entries, ${before} to ${n}; it only ever grows`);
     }
-    if (spec.minRatio !== undefined && ratio < spec.minRatio) {
+    const prevAge = spec.ratiosNeedFreshBaseline ? stampAgeHours(prev, spec.stamp, now) : null;
+    const ratiosJudged = !(prevAge !== null && spec.maxAgeHours !== undefined && prevAge > spec.maxAgeHours);
+    if (!ratiosJudged) staleRatioBaseline = { ageHours: Math.round(prevAge), limitHours: spec.maxAgeHours, before };
+    if (ratiosJudged && spec.minRatio !== undefined && ratio < spec.minRatio) {
       problems.push(`${name} fell from ${before} to ${n}, past its ${Math.round(spec.minRatio * 100)}% floor`);
     }
-    if (spec.maxRatio !== undefined && ratio > spec.maxRatio) {
+    if (ratiosJudged && spec.maxRatio !== undefined && ratio > spec.maxRatio) {
       problems.push(`${name} rose from ${before} to ${n}, past its ${spec.maxRatio}x ceiling`);
     }
     if (spec.groups) {
@@ -1307,6 +1333,7 @@ export function fileProblems(spec, next, prev, now = new Date()) {
       stamp: spec.stamp ? (next?.[spec.stamp] ?? null) : null,
       movement,
       ...(staleBaseline ? { staleBaseline: { ageHours: Math.round(baselineAgeHours), limitHours: spec.maxAgeHours } } : {}),
+      ...(staleRatioBaseline ? { staleRatioBaseline } : {}),
     },
   };
 }

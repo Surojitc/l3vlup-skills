@@ -109,7 +109,10 @@ jobs:
       blocking: ${{ steps.freshness.outputs.blocking }}
       degraded: ${{ steps.freshness.outputs.degraded }}
       changed: ${{ steps.stage.outputs.changed }}
-      held_back: ${{ steps.thirteenf_gate.outputs.held_back }}
+      # Either hold-back may fire, or both: the 13F data (its own suite) and
+      # any single dataset that failed its contract (hold-back-side-datasets).
+      # Empty when neither did, which is what the health job reads as "none".
+      held_back: ${{ (steps.thirteenf_gate.outputs.held_back && steps.holdback.outputs.held_back && format('{0}; {1}', steps.thirteenf_gate.outputs.held_back, steps.holdback.outputs.held_back)) || steps.thirteenf_gate.outputs.held_back || steps.holdback.outputs.held_back }}
     steps:
       # From main as it is when this job starts, not the commit the run was
       # dispatched on. Runs queue behind each other (the concurrency group
@@ -478,6 +481,20 @@ jobs:
         env:
           SEC_USER_AGENT: 'L3VLUP Research (contact: suro@l3vlup.com)'
         run: python3 scripts/sync_peers.py --budget-minutes 60
+
+      # One dataset that fails its own contract goes back to main's copy and
+      # is named; the others still publish. Until December 2026 the gate
+      # below refused the whole run for any one file: on 14 December two 13F
+      # symbol files kept the Monday's macro chartbook and board-book index
+      # off main, and on 21 December the economic calendar's ceiling held
+      # back a fresh deal tape, news map, chartbook and board-book index with
+      # it. The same script the tracker collection uses for its side
+      # datasets, with the open-data list in SIDE_DATASETS. Before the
+      # freshness sweep, so a dataset held back reads as what main has, and
+      # the `health` job turns the run red for it after publication.
+      - name: Hold back a dataset that fails its own checks
+        id: holdback
+        run: node scripts/hold-back-side-datasets.mjs --producer open-data --output "$GITHUB_OUTPUT"
 
       # ── freshness ──────────────────────────────────────────────────────
       # Every source this producer owns, whether or not this run touched it.
