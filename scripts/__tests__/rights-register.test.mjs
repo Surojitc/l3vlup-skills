@@ -66,6 +66,7 @@ const FETCHES_NOTHING_EXTERNAL = {
 const OUTBOUND_OR_PROCESSOR_ONLY = {
   'scripts/daily-post.mjs': 'posts the day\'s own data to Discord, Slack, Telegram, Bluesky and X; reads only committed files',
   'scripts/data-health.mjs': 'reads one public page of L3VLUP\'s own site to compare with main; collects no data',
+  'scripts/data-incident.mjs': 'reads this repository\'s own workflow runs and keeps one issue through the GitHub REST API with the run\'s token; collects no data',
   'scripts/revalidate_13f.py': 'compares two committed copies of this repository\'s own 13F file and tells L3VLUP\'s own site which pages moved; collects no data',
   'scripts/explain-gaps.mjs': 'reads this repository\'s own run history from the GitHub Actions API to explain a missing board-check day; collects no third-party data',
   'scripts/thesis-auth-check.mjs': 'asks the Anthropic Models API to accept the federated identity; a processor, collects no data',
