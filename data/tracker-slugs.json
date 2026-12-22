@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T10:56:12.262Z",
-  "count": 8591,
+  "generatedAt": "2026-12-22T14:33:12.894Z",
+  "count": 8642,
   "roles": {
     "ashby-airwallex-39651124-122a-4033-91a2-af2687b83441": {
       "slug": "airwallex-software-engineer-intern-jan-to-jun-2027",
@@ -175,6 +175,10 @@
     "ashby-langchain-0f35c8e1-9318-411d-929b-04c60e6d8522": {
       "slug": "langchain-deployed-engineer-early-career-sf",
       "since": "2026-12-21"
+    },
+    "ashby-ledger-387e4c6d-1697-4073-a18d-929dee252505": {
+      "slug": "ledger-commercial-legal-intern",
+      "since": "2026-12-22"
     },
     "ashby-ledger-8147f1f8-bbe5-4c63-b1b6-115eaf6efad2": {
       "slug": "ledger-products-analytics-engineer-internship",
@@ -543,6 +547,10 @@
     "ashby-openai-3c67f712-697d-48d8-b05c-01be896e61da": {
       "slug": "openai-software-engineer-scaled-abuse",
       "since": "2026-12-21"
+    },
+    "ashby-openai-3f99bfef-5b1a-48ea-aed0-2dbd57b12722": {
+      "slug": "openai-firmware-engineer-robotics",
+      "since": "2026-12-22"
     },
     "ashby-perplexity-0190699f-010b-44f2-8399-278899fef018": {
       "slug": "perplexity-member-of-technical-staff-machine-learning-engineer-search",
@@ -2160,6 +2168,14 @@
       "slug": "airbnb-legal-intern-general-counsel",
       "since": "2026-12-02"
     },
+    "greenhouse-airbnb-8501658": {
+      "slug": "airbnb-legal-intern-policy",
+      "since": "2026-12-22"
+    },
+    "greenhouse-airbnb-8506861": {
+      "slug": "airbnb-data-science-intern-guest-and-host-phd",
+      "since": "2026-12-22"
+    },
     "greenhouse-akunacapital-6527972": {
       "slug": "akuna-capital-quantitative-trader",
       "since": "2026-10-12"
@@ -2303,6 +2319,10 @@
     "greenhouse-akunacapital-8403931": {
       "slug": "akuna-capital-software-engineer-python-agentic-systems",
       "since": "2026-12-17"
+    },
+    "greenhouse-akunacapital-8473866": {
+      "slug": "akuna-capital-quantitative-researcher-strategy-research-options-trading",
+      "since": "2026-12-22"
     },
     "greenhouse-alixpartners-6254480003": {
       "slug": "alixpartners-risk-advisory-intern",
@@ -2995,6 +3015,10 @@
     "greenhouse-aqr-7957728": {
       "slug": "aqr-capital-management-2027-research-and-portfolio-management-engineering-summer-analyst",
       "since": "2026-09-18"
+    },
+    "greenhouse-aqr-7995183": {
+      "slug": "aqr-capital-management-portfolio-implementation-analyst-stock-selection",
+      "since": "2026-12-22"
     },
     "greenhouse-aqr-8003642": {
       "slug": "aqr-capital-management-portfolio-analytics-engineer-vice-president",
@@ -4900,6 +4924,10 @@
       "slug": "figure-ai-embedded-software-engineering-intern-summer-2027",
       "since": "2026-12-21"
     },
+    "greenhouse-figureai-4737891006": {
+      "slug": "figure-ai-firmware-engineer",
+      "since": "2026-12-22"
+    },
     "greenhouse-fiveringsllc-4017982008": {
       "slug": "five-rings-campus-full-time-2027-trading-operations-engineer",
       "since": "2026-12-21"
@@ -4951,6 +4979,10 @@
     "greenhouse-flexport-5850324": {
       "slug": "flexport-inbound-sales-development-representative-new-grad",
       "since": "2026-09-18"
+    },
+    "greenhouse-flexport-8040751": {
+      "slug": "flexport-operations-associate-graduates-welcome",
+      "since": "2026-12-22"
     },
     "greenhouse-flexport-8070269": {
       "slug": "flexport-area-manager-new-grad",
@@ -5885,6 +5917,10 @@
       "slug": "imc-trading-hardware-engineer-us",
       "since": "2026-11-22"
     },
+    "greenhouse-imc-4987753101": {
+      "slug": "imc-trading-trader-equity-options",
+      "since": "2026-12-22"
+    },
     "greenhouse-imc-4988565101": {
       "slug": "imc-trading-software-engineer-java-research-data-platform",
       "since": "2026-11-19"
@@ -5924,6 +5960,18 @@
     "greenhouse-imc-5058661101": {
       "slug": "imc-trading-data-engineer-platform-architecture",
       "since": "2026-12-08"
+    },
+    "greenhouse-imc-5072958101": {
+      "slug": "imc-trading-trader-etfs",
+      "since": "2026-12-22"
+    },
+    "greenhouse-imc-5072959101": {
+      "slug": "imc-trading-trader-index-options",
+      "since": "2026-12-22"
+    },
+    "greenhouse-imc-5072968101": {
+      "slug": "imc-trading-trader-equities",
+      "since": "2026-12-22"
     },
     "greenhouse-instacart-8487902": {
       "slug": "instacart-machine-learning-engineer-phd-intern",
@@ -6552,6 +6600,18 @@
     "greenhouse-lincolninternational-8468318": {
       "slug": "lincoln-international-international-brussels-belgium-associate-manda",
       "since": "2026-12-10"
+    },
+    "greenhouse-lincolninternational-8506359": {
+      "slug": "lincoln-international-intern-manda",
+      "since": "2026-12-22"
+    },
+    "greenhouse-lincolninternational-8506995": {
+      "slug": "lincoln-international-associate-business-services-manda-2",
+      "since": "2026-12-22"
+    },
+    "greenhouse-lincolninternational-8508833": {
+      "slug": "lincoln-international-financial-sponsors-group-fsg-internship-q1-2027",
+      "since": "2026-12-22"
     },
     "greenhouse-liontree-5153692007": {
       "slug": "liontree-capital-markets-research-associate",
@@ -7795,6 +7855,10 @@
     "greenhouse-point72-8389431002": {
       "slug": "point72-fund-flow-quantitative-researcher",
       "since": "2026-10-12"
+    },
+    "greenhouse-point72-8389781002": {
+      "slug": "point72-software-engineer-bpm",
+      "since": "2026-12-22"
     },
     "greenhouse-point72-8408288002": {
       "slug": "point72-quant-library-developer-macro-technology",
@@ -10517,6 +10581,14 @@
       "slug": "verkada-product-design-mechanical-engineer-summer-co-op",
       "since": "2026-12-21"
     },
+    "greenhouse-verkada-5331169007": {
+      "slug": "verkada-supply-chain-internship-taiwan",
+      "since": "2026-12-22"
+    },
+    "greenhouse-verkada-5331186007": {
+      "slug": "verkada-hardware-engineer-summer-co-op-2027",
+      "since": "2026-12-22"
+    },
     "greenhouse-vikingglobalinvestors-6203682004": {
       "slug": "viking-global-investors-public-equity-investment-intern-summer-2027",
       "since": "2026-11-27"
@@ -11181,6 +11253,10 @@
       "slug": "william-blair-london-investment-banking-summer-analyst-fund-placement",
       "since": "2026-12-18"
     },
+    "greenhouse-williamblair-5331089007": {
+      "slug": "william-blair-london-investment-banking-summer-analyst-debt-advisory",
+      "since": "2026-12-22"
+    },
     "greenhouse-winton-4725821101": {
       "slug": "winton-senior-full-stack-software-developer-post-trade",
       "since": "2026-10-23"
@@ -11300,6 +11376,10 @@
     "greenhouse-worldquant-4379256006": {
       "slug": "worldquant-quantitative-python-developer",
       "since": "2026-11-22"
+    },
+    "greenhouse-worldquant-4388442006": {
+      "slug": "worldquant-full-stack-engineer-front-end-focus",
+      "since": "2026-12-22"
     },
     "greenhouse-worldquant-4408547006": {
       "slug": "worldquant-junior-execution-trader",
@@ -11912,6 +11992,10 @@
       "slug": "ion-group-software-developer-2027-leadership-development-program-tokyo",
       "since": "2026-11-22"
     },
+    "lever-ion-50fd812c-dded-459b-925a-d10c7eeb0a98": {
+      "slug": "ion-group-software-developer-2027-leadership-development-program-uniondale",
+      "since": "2026-12-22"
+    },
     "lever-ion-526fb83f-2779-44cd-b31f-e15253b74fe7": {
       "slug": "ion-group-rotational-analyst-2027-leadership-development-program-tokyo",
       "since": "2026-11-22"
@@ -11919,6 +12003,10 @@
     "lever-ion-5fd7a2ad-6759-4e56-a991-fde231e08828": {
       "slug": "ion-group-business-analyst-graduate-development-program",
       "since": "2026-11-22"
+    },
+    "lever-ion-619d22de-14cc-486e-89eb-929f783621a6": {
+      "slug": "ion-group-product-management-quantitative-analyst-2027-leadership-development-program-uniondale",
+      "since": "2026-12-22"
     },
     "lever-ion-63dc58c8-c9e8-4172-850d-cbd39ff55cb4": {
       "slug": "ion-group-senior-data-ai-engineer",
@@ -17045,9 +17133,21 @@
       "slug": "jpmorgan-chase-global-corporate-banking-mid-cap-sponsors-coverage-vice-president-london",
       "since": "2026-12-19"
     },
+    "oracle-jpmc-fa-oraclecloud-com-210816650": {
+      "slug": "jpmorgan-chase-quant-analytics-multiple-positions-available-4",
+      "since": "2026-12-22"
+    },
     "oracle-jpmc-fa-oraclecloud-com-210817076": {
       "slug": "jpmorgan-chase-time-series-analytics-market-risk-analyst",
       "since": "2026-12-19"
+    },
+    "oracle-jpmc-fa-oraclecloud-com-210817320": {
+      "slug": "jpmorgan-chase-trading-services-analyst-5",
+      "since": "2026-12-22"
+    },
+    "oracle-jpmc-fa-oraclecloud-com-210817824": {
+      "slug": "jpmorgan-chase-2027-applied-research-internship-associate-program",
+      "since": "2026-12-22"
     },
     "oracle-jpmc-fa-oraclecloud-com-210818242": {
       "slug": "jpmorgan-chase-commercial-and-investment-bank-corporate-sales-analyst",
@@ -17057,9 +17157,17 @@
       "slug": "jpmorgan-chase-market-risk-coverage-associate-equities",
       "since": "2026-12-19"
     },
+    "oracle-jpmc-fa-oraclecloud-com-210818313": {
+      "slug": "jpmorgan-chase-asset-management-global-alternatives-market-strategist-executive-director",
+      "since": "2026-12-22"
+    },
     "oracle-jpmc-fa-oraclecloud-com-210818353": {
       "slug": "jpmorgan-chase-software-engineer-ii-quant-developer",
       "since": "2026-12-19"
+    },
+    "oracle-jpmc-fa-oraclecloud-com-210818702": {
+      "slug": "jpmorgan-chase-quant-analytics-multiple-positions-available-5",
+      "since": "2026-12-22"
     },
     "phenom-boston-consulting-group-26200": {
       "slug": "boston-consulting-group-visiting-junior-associate-or-visiting-associate-internship-egypt",
@@ -17076,6 +17184,10 @@
     "phenom-boston-consulting-group-26386": {
       "slug": "boston-consulting-group-visiting-associate-internship-morocco",
       "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-33": {
+      "slug": "boston-consulting-group-visiting-associate-ai-tech-consulting-all-genders-bcg-platinion",
+      "since": "2026-12-22"
     },
     "phenom-boston-consulting-group-38057": {
       "slug": "boston-consulting-group-ai-tech-associate-graduates-2027-amsterdam-bcg-platinion",
@@ -17361,6 +17473,10 @@
       "slug": "boston-consulting-group-consultant-internship-vietnam",
       "since": "2026-12-21"
     },
+    "phenom-boston-consulting-group-58628": {
+      "slug": "boston-consulting-group-business-analyst-inverto-associate-consultant-malaysia-2027",
+      "since": "2026-12-22"
+    },
     "phenom-boston-consulting-group-58629": {
       "slug": "boston-consulting-group-associate-internship-singapore-2027",
       "since": "2026-12-21"
@@ -17541,6 +17657,10 @@
       "slug": "boston-consulting-group-associate-greece",
       "since": "2026-12-21"
     },
+    "phenom-boston-consulting-group-60222": {
+      "slug": "boston-consulting-group-associate-or-consultant-tech-and-digital-advantage-erp",
+      "since": "2026-12-22"
+    },
     "phenom-boston-consulting-group-60230": {
       "slug": "boston-consulting-group-internship-talent-development-and-projects-janvier-2027-europe",
       "since": "2026-12-21"
@@ -17548,6 +17668,10 @@
     "phenom-boston-consulting-group-60235": {
       "slug": "boston-consulting-group-internship-talent-and-career-management-assistant-janvier-2027-europe",
       "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-60265": {
+      "slug": "boston-consulting-group-working-student-recruiting-all-genders",
+      "since": "2026-12-22"
     },
     "phenom-boston-consulting-group-60266": {
       "slug": "boston-consulting-group-intern-employer-branding-all-genders",
@@ -17596,6 +17720,18 @@
     "phenom-boston-consulting-group-63151": {
       "slug": "boston-consulting-group-associate-mexico-campus",
       "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-63644": {
+      "slug": "boston-consulting-group-hr-working-student-all-genders",
+      "since": "2026-12-22"
+    },
+    "phenom-boston-consulting-group-64040": {
+      "slug": "boston-consulting-group-visiting-associate-baku",
+      "since": "2026-12-22"
+    },
+    "phenom-boston-consulting-group-64042": {
+      "slug": "boston-consulting-group-associate-baku",
+      "since": "2026-12-22"
     },
     "phenom-boston-consulting-group-64073": {
       "slug": "boston-consulting-group-hr-shared-services-intern-spanish-speaker",
@@ -17652,6 +17788,18 @@
     "phenom-boston-consulting-group-67637": {
       "slug": "boston-consulting-group-consulting-internship-shanghai-beijing-shenzhen-hong-kong-taipei",
       "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-678": {
+      "slug": "boston-consulting-group-visiting-associate-enterprise-solutions-focus-sap-all-genders-bcg-platinion",
+      "since": "2026-12-22"
+    },
+    "phenom-boston-consulting-group-67835": {
+      "slug": "boston-consulting-group-working-student-finance-time-and-billing-all-genders",
+      "since": "2026-12-22"
+    },
+    "phenom-boston-consulting-group-679": {
+      "slug": "boston-consulting-group-visiting-associate-enterprise-solutions-focus-sap-all-genders-bcg-platinion-vienna-austria",
+      "since": "2026-12-22"
     },
     "phenom-boston-consulting-group-68264": {
       "slug": "boston-consulting-group-consulting-internship-europe-campus-greater-china",
@@ -17712,6 +17860,10 @@
     "phenom-boston-consulting-group-72752": {
       "slug": "boston-consulting-group-visiting-associate-w-m-d-bcg-deutschland-and-sterreich",
       "since": "2026-12-21"
+    },
+    "phenom-boston-consulting-group-738": {
+      "slug": "boston-consulting-group-female-talent-internship-bcg-platinion-all-genders",
+      "since": "2026-12-22"
     },
     "phenom-boston-consulting-group-787": {
       "slug": "boston-consulting-group-associate-enterprise-solutions-focus-sap-all-genders-bcg-platinion",
@@ -18088,6 +18240,14 @@
     "smartrecruiters-rolandberger-744000167911489": {
       "slug": "roland-berger-gap-year-program-2027-2028",
       "since": "2026-12-19"
+    },
+    "smartrecruiters-rolandberger-744000168472641": {
+      "slug": "roland-berger-junior-office-coordinator-full-time-on-site-immediate-start-open-to-different-levels-of-experience",
+      "since": "2026-12-22"
+    },
+    "smartrecruiters-rolandberger-744000168529685": {
+      "slug": "roland-berger-stage-2a-polytechnique-consultant-e-stagiaire-f-h-2027-europe",
+      "since": "2026-12-22"
     },
     "successfactors-careers-ey-com-1080295501": {
       "slug": "ey-consultant-technology-risk-emeia-financial-services-in-geneva-graduate",
@@ -18528,6 +18688,10 @@
       "slug": "evercore-q1-2028-internship-programme-frankfurt",
       "since": "2026-12-21"
     },
+    "talnet-evercore-tal-net-3560": {
+      "slug": "evercore-pca-capital-formation-off-cycle-internship",
+      "since": "2026-12-22"
+    },
     "talnet-jefferies-tal-net-1769": {
       "slug": "jefferies-2027-investment-banking-off-cycle-internship-stockholm-q1",
       "since": "2026-12-21"
@@ -18636,6 +18800,10 @@
       "slug": "jefferies-2026-human-resources-analyst-new-york-campus-recruiting",
       "since": "2026-12-21"
     },
+    "talnet-jefferies-tal-net-2042": {
+      "slug": "jefferies-2028-investment-banking-summer-analyst-program-toronto",
+      "since": "2026-12-22"
+    },
     "talnet-jefferies-tal-net-2052": {
       "slug": "jefferies-2027-information-technology-summer-analyst-infrastructure-hong-kong",
       "since": "2026-12-21"
@@ -18735,6 +18903,18 @@
     "talnet-lek-tal-net-4203": {
       "slug": "l-e-k-consulting-life-sciences-knowledge-management-intern-m-f-d-madrid-or-wroclaw-6-months",
       "since": "2026-12-18"
+    },
+    "talnet-lek-tal-net-4207": {
+      "slug": "l-e-k-consulting-paris-office-generalist-associate-intern-m-f-d-july-2027-end-of-studies-internship-stage-de-fin-d-tudes",
+      "since": "2026-12-22"
+    },
+    "talnet-lek-tal-net-4208": {
+      "slug": "l-e-k-consulting-paris-office-generalist-associate-intern-m-f-d-july-2027-gap-year-internship-stage-de-c-sure",
+      "since": "2026-12-22"
+    },
+    "talnet-lek-tal-net-4209": {
+      "slug": "l-e-k-consulting-paris-office-life-sciences-associate-intern-m-f-d-start-july-2027",
+      "since": "2026-12-22"
     },
     "talnet-moelis-careers-tal-net-389": {
       "slug": "moelis-2027-analyst-investment-banking-private-capital-advisory-gp-led-new-york",
@@ -19011,6 +19191,10 @@
     "talnet-morganstanley-tal-net-21513": {
       "slug": "morgan-stanley-2027-financial-resources-and-strategy-industrial-placement-internship-london",
       "since": "2026-09-18"
+    },
+    "talnet-morganstanley-tal-net-21517": {
+      "slug": "morgan-stanley-2027-equity-research-off-cycle-internship-london",
+      "since": "2026-12-22"
     },
     "talnet-morganstanley-tal-net-21520": {
       "slug": "morgan-stanley-2027-technology-summer-analyst-programme-london",
@@ -23613,6 +23797,14 @@
     "workday-capitalone-R1007531": {
       "slug": "capital-one-sr-associate-students-and-grads-analyst-program-talent-development",
       "since": "2026-12-12"
+    },
+    "workday-capitalone-R1007784-1": {
+      "slug": "capital-one-kippsdesanto-investment-banking-associate",
+      "since": "2026-12-22"
+    },
+    "workday-capitalone-R1007930-1": {
+      "slug": "capital-one-tripletree-investment-banking-associate-us",
+      "since": "2026-12-22"
     },
     "workday-capitalone-R1008043-1": {
       "slug": "capital-one-sr-associate-students-and-grads-early-internship-program-manager",
@@ -33873,6 +34065,18 @@
     "workday-trinitylifesciences-JR100881": {
       "slug": "trinity-life-sciences-data-science-intern",
       "since": "2026-10-28"
+    },
+    "workday-trinitylifesciences-JR100934": {
+      "slug": "trinity-life-sciences-summer-intern-insights-london-hybrid",
+      "since": "2026-12-22"
+    },
+    "workday-trinitylifesciences-JR100935": {
+      "slug": "trinity-life-sciences-summer-associate-value-access-and-pricing-london-hybrid",
+      "since": "2026-12-22"
+    },
+    "workday-trinitylifesciences-JR100936": {
+      "slug": "trinity-life-sciences-summer-intern-commercial-strategy-london-hybrid",
+      "since": "2026-12-22"
     },
     "workday-troweprice-80630": {
       "slug": "t-rowe-price-equity-research-internship-opportunity-summer-2027",
