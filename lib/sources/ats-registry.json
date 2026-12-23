@@ -2724,6 +2724,141 @@
       "postingsAtDiscovery": 3
     },
     {
+      "firm": "Dataiku",
+      "ats": "greenhouse",
+      "token": "dataiku",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/dataiku/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 32
+    },
+    {
+      "firm": "Graphcore",
+      "ats": "greenhouse",
+      "token": "graphcore",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/graphcore/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 135
+    },
+    {
+      "firm": "Blockchain.com",
+      "ats": "greenhouse",
+      "token": "blockchain",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/blockchain/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 47
+    },
+    {
+      "firm": "Lightmatter",
+      "ats": "greenhouse",
+      "token": "lightmatter",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/lightmatter/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 80
+    },
+    {
+      "firm": "Mirakl",
+      "ats": "greenhouse",
+      "token": "mirakl",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/mirakl/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 23
+    },
+    {
+      "firm": "Vestwell",
+      "ats": "greenhouse",
+      "token": "vestwell",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/vestwell/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 31
+    },
+    {
+      "firm": "SumUp",
+      "ats": "greenhouse",
+      "token": "sumup",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/sumup/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 317
+    },
+    {
+      "firm": "Samaya AI",
+      "ats": "greenhouse",
+      "token": "samayaai",
+      "tier": "AI Lab",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/samayaai/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 3
+    },
+    {
+      "firm": "Pigment",
+      "ats": "lever",
+      "token": "pigment",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.lever.co/v0/postings/pigment",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 118
+    },
+    {
+      "firm": "H Company",
+      "ats": "ashby",
+      "token": "hcompany",
+      "tier": "AI Lab",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/hcompany",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 25
+    },
+    {
+      "firm": "Alma",
+      "ats": "ashby",
+      "token": "alma",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/alma",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 28
+    },
+    {
+      "firm": "Back Market",
+      "ats": "ashby",
+      "token": "backmarket",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/backmarket",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 24
+    },
+    {
+      "firm": "Pika",
+      "ats": "ashby",
+      "token": "pika",
+      "tier": "AI Lab",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/pika",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 12
+    },
+    {
+      "firm": "Mollie",
+      "ats": "ashby",
+      "token": "mollie",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/mollie",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 42
+    },
+    {
+      "firm": "Helion Energy",
+      "ats": "ashby",
+      "token": "helion",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/helion",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 57
+    },
+    {
       "firm": "Upstart",
       "ats": "greenhouse",
       "token": "upstart",

@@ -117,3 +117,17 @@ employers were looked at. Terms were read before any was added:
 
 326 more finance names were tried on Greenhouse and Ashby, and most of them on
 Lever; the two new rows above are what met the bar.
+
+## Venture portfolios and start-up boards (23 December 2026)
+
+Portfolio companies mostly hire on Greenhouse, Ashby and Lever, which publish
+their postings for reading, so the company's own board is read and the start-up
+job site is not needed. Several hundred venture-backed names were tried on the
+three; the 15 rows added are those with an internship or graduate programme.
+
+- **Wellfound (once AngelList Talent):** terms forbid harvesting and competitive
+  use. Not read. **We Work Remotely:** API only, no storing. Not read.
+- **Nomads and Remote OK:** Remote OK's API is open if each role carries a
+  followed link and its name. Its latest 100 roles held no internship, graduate
+  or junior title on the day, so it is not added.
+- Fund portfolio boards run by Getro and Consider stay unread, as before.

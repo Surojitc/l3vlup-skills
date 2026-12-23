@@ -270,11 +270,12 @@ const INSIGHT_PROGRAMME =
  * them a route to the internship. None carries a word the rules above know, so
  * every one was refused. Each is matched on its own name: "discover", "connect"
  * and "focus" are ordinary words and admit nothing alone. Also here, a
+ * "Early Careers Program 2027" as a whole title (Blockchain.com), and a
  * year-long "Placement, <function>, 2027", which the placement tokens above
  * miss because the word comes first.
  */
 const NAMED_CAMPUS_PROGRAMME =
-  /^discover\s+drw\b|\b(?:future|quant)focus\s*:|\bcareer\s+kickstarter\b|\bsneak\s+peek\s+program(?:me)?\b|\bqt\s+connect\s+20[2-3]\d\b|\blaunchpad\b.*\bprogram(?:me)?\b/i;
+  /^discover\s+drw\b|\b(?:future|quant)focus\s*:|\bcareer\s+kickstarter\b|\bsneak\s+peek\s+program(?:me)?\b|\bqt\s+connect\s+20[2-3]\d\b|\blaunchpad\b.*\bprogram(?:me)?\b|^early\s+careers\s+program(?:me)?\s+20[2-3]\d\b/i;
 const PLACEMENT_FIRST = /^placement\s*,.*\b20[2-3]\d\b/i;
 const FOR_EXPERIENCED = /\b(experienced\s+(?:professionals?|hires?)|experience\s+required|lateral)\b/i;
 const JUNIOR_FRONT_OFFICE = /\bjunior\s+(?:[a-z&+/-]+\s+){0,2}?(?:quant\w*|traders?|trading)\b/i;

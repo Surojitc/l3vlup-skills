@@ -132,6 +132,7 @@ check('Discovery Platform Engineer', false);
 check('Discover DRW - London', true, 'DRW');
 check('Discover DRW Trading - Singapore', true, 'DRW');
 check('FutureFocus: Quants 2027', true, 'Optiver');
+check('Early Careers Program 2027 🚀', true, 'Blockchain.com');
 check('QuantFocus: Performance Research (2027)', true, 'Optiver');
 check('Career Kickstarter: Women in Tech 2027', true, 'Optiver');
 check('Trading Sneak Peek Program: August 2027', true, 'Akuna Capital');
