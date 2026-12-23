@@ -500,10 +500,14 @@
     },
     {
       "firm": "Santander",
-      "ats": "workday",
-      "host": "santander.wd3.myworkdayjobs.com",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "santander",
-      "site": "SantanderCareers",
+      "sitemap": "https://www.santandercareers.com/sitemap.xml",
+      "jobPath": "^https://www\\.santandercareers\\.com/job/[^/]+/([^/]+)/\\d+/\\d+",
+      "discoveredVia": "https://www.santandercareers.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 183,
       "tier": "Middle Market"
     },
     {
@@ -729,11 +733,16 @@
     },
     {
       "firm": "HSBC",
-      "ats": "avature",
-      "host": "mycareer.hsbc.com",
-      "tier": "Bulge Bracket",
-      "parked": true,
-      "parkedReason": "mycareer.hsbc.com publishes an RSS feed at /en_GB/external/SearchJobs/feed/, but it is hard capped at 20 items and ignores pipelineRecordsPerPage, jobOffset and every keyword parameter tried (probed 2026-08-31). The HTML search behind it is experienced-hire: the early-career-looking slugs are 'Credit Risk Senior Analyst' and similar. HSBC's graduate programmes are not on this board."
+      "ats": "employersite",
+      "idAts": "successfactors",
+      "markup": "microdata",
+      "host": "apply.careers.hsbc.com",
+      "sitemap": "https://apply.careers.hsbc.com/sitemap.xml",
+      "jobPath": "^https://apply\\.careers\\.hsbc\\.com/emergingtalent/job/([^/]+)/\\d+",
+      "discoveredVia": "https://apply.careers.hsbc.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 18,
+      "tier": "Bulge Bracket"
     },
     {
       "firm": "Societe Generale",
