@@ -598,7 +598,7 @@ const isBankLenderInsurer = firmMatcher(BANK_LENDER_INSURER_FIRMS);
  * by name for rows that arrive without one.
  */
 const FUND_SEAT =
-  /sector (analyst|specialist)|fundamental (research|researcher|analyst|equit)|investment (analyst|associate|intern|internship|team|professional|program|programme)|investing|\binvestor\b|academy|public equit|long[\s-]?only|equity analyst|macro (analyst|research)|\beconomist\b|portfolio (analyst|manager)|deal team/;
+  /sector (analyst|specialist)|fundamental (research|researcher|analyst|equit)|\bfundamental$|investment (analyst|associate|intern|internship|team|professional|program|programme)|investing|\binvestor\b|academy|public equit|long[\s-]?only|equity analyst|macro (analyst|research)|\beconomist\b|portfolio (analyst|manager)|deal team/;
 // Asset classes that name an investing seat only at a private fund. At a hedge
 // fund "infrastructure" is a technology team (Squarepoint's "Trading
 // Infrastructure Specialist") and "credit" is as likely a risk seat.
@@ -611,6 +611,22 @@ const NOT_FUND_SEAT =
 
 const HEDGE_FUND_TIERS = new Set(['Multi-Manager', 'Single-Manager']);
 const PRIVATE_FUND_TIERS = new Set(['Megafund', 'Mid-Market']);
+
+/**
+ * "2028 Roark Summer Analyst", "2028 US Analyst Program (Full-Time)": a title
+ * that names no team at all. At a multi-strategy house that could be any desk,
+ * so it stays unread there; at a firm whose one business is buyouts it is the
+ * investing class. Read at the mid-market tier and at the named buyout houses.
+ */
+const SINGLE_STRATEGY_BUYOUT = new Set(['warburg pincus']);
+function isBareFundClass(t, ctx) {
+  const firm = String(ctx.firm || '').toLowerCase();
+  if (ctx.tier !== 'Mid-Market' && !SINGLE_STRATEGY_BUYOUT.has(firm)) return false;
+  const firmWords = new Set(firm.split(/[^a-z0-9]+/).filter(Boolean));
+  const rest = t.split(/[^a-z0-9]+/).filter((w) => w && !firmWords.has(w)
+    && !/^(20\d\d|us|uk|full|time|program|programme|class|of)$/.test(w));
+  return /^(summer )?analyst$/.test(rest.join(' '));
+}
 
 /**
  * Venture firms, for the same reason. A venture fund's entry seats are "Investment
@@ -644,6 +660,7 @@ export function fundSeatVerdict(title, ctx = {}) {
   if (PRIVATE_FUND_TIERS.has(tier) && (FUND_SEAT.test(t) || PRIVATE_FUND_SEAT.test(t))) {
     return /\bcredit\b/.test(t) ? 'Private Credit' : 'Private Equity';
   }
+  if (isBareFundClass(t, ctx)) return 'Private Equity';
   if (FUND_SEAT.test(t) && (HEDGE_FUND_TIERS.has(tier) || isHedgeFundFirm(ctx.firm))) return 'Hedge Fund';
   return null;
 }

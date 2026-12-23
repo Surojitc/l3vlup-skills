@@ -131,3 +131,21 @@ three; the 15 rows added are those with an internship or graduate programme.
   followed link and its name. Its latest 100 roles held no internship, graduate
   or junior title on the day, so it is not added.
 - Fund portfolio boards run by Getro and Consider stay unread, as before.
+
+## Banks, funds and trading firms, name by name (23 December 2026)
+
+A list of about 390 core banks, private equity firms, hedge funds, trading firms
+and venture funds was checked one firm at a time for the site's firm checklists.
+Twelve public Greenhouse boards came out of it with a student or graduate role
+on them that day: Graham Capital Management, Norwest, Flagship Pioneering,
+Solomon Partners, Roark Capital, Maven Securities, Da Vinci, Headlands
+Technologies, Warburg Pincus, Chicago Trading Company's campus board and two
+Marshall Wace campus boards. Several firms keep students on a second board the
+main careers page does not name, so a firm with a row here can still be missing
+its internships: search for the campus board before concluding it has none.
+
+- A summer analyst title that names no team reads as Private Equity at a
+  single-strategy buyout house and stays Other at a multi-strategy one.
+- Sculptor stays parked: its robots.txt still disallows the career site.
+- Firms with a programme on a page and no board are entered by hand in L3vlup's
+  `data/opportunities.curated.json`.

@@ -2718,10 +2718,118 @@
       "firm": "Weiss Asset Management",
       "ats": "greenhouse",
       "token": "weissassetmanagement",
-      "tier": "Hedge Fund",
+      "tier": "Single-Manager",
       "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/weissassetmanagement/jobs",
       "discoveredAt": "2026-12-23",
       "postingsAtDiscovery": 3
+    },
+    {
+      "firm": "Norwest",
+      "ats": "greenhouse",
+      "token": "norwestinternships",
+      "tier": "Growth Equity",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/norwestinternships/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 1
+    },
+    {
+      "firm": "Flagship Pioneering",
+      "ats": "greenhouse",
+      "token": "flagshippioneeringinc",
+      "tier": "Growth Equity",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/flagshippioneeringinc/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 118
+    },
+    {
+      "firm": "Solomon Partners",
+      "ats": "greenhouse",
+      "token": "solomonpartnersstudentsgraduates",
+      "tier": "Elite Boutique",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/solomonpartnersstudentsgraduates/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 3
+    },
+    {
+      "firm": "Roark Capital",
+      "ats": "greenhouse",
+      "token": "roarkcapitalgroup",
+      "tier": "Mid-Market",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/roarkcapitalgroup/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 6
+    },
+    {
+      "firm": "Maven Securities",
+      "ats": "greenhouse",
+      "token": "mavensecuritiesholdingltd",
+      "tier": "Prop Trading",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/mavensecuritiesholdingltd/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 35
+    },
+    {
+      "firm": "Da Vinci",
+      "ats": "greenhouse",
+      "token": "davinciderivatives",
+      "tier": "Prop Trading",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/davinciderivatives/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 22
+    },
+    {
+      "firm": "Headlands Technologies",
+      "ats": "greenhouse",
+      "token": "headlandstechnologiesllc",
+      "tier": "Prop Trading",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/headlandstechnologiesllc/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 8
+    },
+    {
+      "firm": "Marshall Wace",
+      "ats": "greenhouse",
+      "token": "mwinternshipprogram",
+      "tier": "Multi-Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/mwinternshipprogram/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 7
+    },
+    {
+      "firm": "Marshall Wace",
+      "ats": "greenhouse",
+      "token": "mw-tech-grad",
+      "tier": "Multi-Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/mw-tech-grad/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 3
+    },
+    {
+      "firm": "Warburg Pincus",
+      "ats": "greenhouse",
+      "token": "warburgpincusllc",
+      "tier": "Megafund",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/warburgpincusllc/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 5
+    },
+    {
+      "firm": "Chicago Trading Company",
+      "ats": "greenhouse",
+      "token": "chicagotradingcampus",
+      "tier": "Prop Trading",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/chicagotradingcampus/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 4
+    },
+    {
+      "firm": "Graham Capital Management",
+      "ats": "greenhouse",
+      "token": "grahamcapitalmanagement",
+      "tier": "Single-Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/grahamcapitalmanagement/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 13
     },
     {
       "firm": "Dataiku",

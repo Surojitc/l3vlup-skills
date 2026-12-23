@@ -315,6 +315,12 @@ at('Public Equity Investment Intern - Summer 2027', 'Viking Global Investors', '
 at('Private Equity Investment Intern - Summer 2027', 'Viking Global Investors', 'Single-Manager', 'Private Equity');
 at('2027 Blackstone Credit & Insurance Summer Analyst, Tokyo', 'Blackstone', 'Megafund', 'Private Credit');
 at('2027 Blackstone Strategic Partners Off Cycle Intern (London)', 'Blackstone', 'Megafund', 'Private Equity');
+// A bare class title is the investing class at a single-strategy buyout house, and stays unread at a multi-strategy one.
+at('2028 Roark Summer Analyst', 'Roark Capital', 'Mid-Market', 'Private Equity');
+at('2028 US Analyst Program (Full-Time)', 'Warburg Pincus', 'Megafund', 'Private Equity');
+at('Summer 2028 Internship - Fundamental', 'Weiss Asset Management', 'Single-Manager', 'Hedge Fund');
+at('2027 Summer Analyst', 'Apollo', 'Megafund', 'Other');
+at('Information Technology Summer Analyst', 'Roark Capital', 'Mid-Market', 'Software Engineering');
 at('Investment Analyst Intern', 'Andreessen Horowitz', 'Growth Equity', 'Venture Capital');
 at('Platform Associate, Summer 2027', 'Index Ventures', 'Growth Equity', 'Venture Capital');
 at('Venture Investment Intern', 'Some Corporate', 'Other', 'Venture Capital');
