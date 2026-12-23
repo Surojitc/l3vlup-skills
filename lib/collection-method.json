@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-23c",
+  "current": "2026-12-23d",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -175,6 +175,11 @@
     "fbc42c6699c304d4": {
       "method": "2026-12-23c",
       "note": "HSBC's early-careers site and Santander's own careers site are read; portfolio management at a private-markets firm, leveraged finance at a boutique and HSBC's coverage and wealth titles change vertical",
+      "recorded": "2026-12-23"
+    },
+    "fa58c268df82d8ab": {
+      "method": "2026-12-23d",
+      "note": "218 employers added; internship titles in other languages and PhD class years admitted; talent-community and spontaneous-application forms refused",
       "recorded": "2026-12-23"
     }
   }

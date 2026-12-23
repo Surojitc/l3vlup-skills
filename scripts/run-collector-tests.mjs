@@ -55,6 +55,7 @@ export const SUITES = [
   'avature',
   'phenom',
   'employer-site',
+  'employer-survey',
   'successfactors',
   'source-registry',
   'restricted-hosts',
