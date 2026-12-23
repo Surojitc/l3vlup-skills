@@ -78,6 +78,7 @@ export const SUITES = [
   'complete-board',
   'ats-discover',
   'slug-registry',
+  'filing-watch',
   'validate-publication',
   'publication-contracts',
   'side-datasets',
