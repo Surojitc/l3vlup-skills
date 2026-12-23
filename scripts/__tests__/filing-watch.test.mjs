@@ -72,7 +72,11 @@ eq('something that is not a form is null', form4Trades('<html>', '9'), null);
 /* ── the committed copy ── */
 const universe = JSON.parse(readFileSync('data/filing-watch.universe.json', 'utf8')).companies;
 const w = JSON.parse(readFileSync('data/filing-watch.auto.json', 'utf8'));
-eq('every company in the list has a row, and no other', w.companies.map((c) => c.ticker).sort(), universe.map((c) => c.ticker).sort());
+// The collector reads the list from main, so a company joins the list one run before it has a row.
+const listed = new Set(universe.map((c) => c.ticker)); const rows = new Set(w.companies.map((c) => c.ticker));
+eq('no row for a company that is not in the list, and none twice', [w.companies.filter((c) => !listed.has(c.ticker)).map((c) => c.ticker), rows.size], [[], w.companies.length]);
+const waiting = [...listed].filter((t) => !rows.has(t));
+eq(`every company in the list has a row, but for at most three awaiting their first run${waiting.length ? ` (${waiting.join(', ')})` : ''}`, waiting.length <= 3, true);
 eq('every company number is ten digits, once', [universe.every((c) => /^\d{10}$/.test(c.cik)), new Set(universe.map((c) => c.cik)).size], [true, universe.length]);
 eq('every change has a known kind and a link to sec.gov', w.companies.flatMap((c) => c.events).filter((e) => !EVENT_KINDS.includes(e.kind) || !e.url.startsWith('https://www.sec.gov/')).length, 0);
 eq('no quotation is a table of contents or an empty line', w.companies.flatMap((c) => c.events).filter((e) => e.quote !== undefined && (e.quote.length < 40 || /SIGNATURE|Table of Contents/.test(e.quote))).map((e) => e.url), []);
