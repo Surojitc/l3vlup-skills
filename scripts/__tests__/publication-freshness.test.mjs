@@ -129,6 +129,7 @@ const feed = (over = {}) => ({
   'data/deals.auto.json': { generatedAt: hoursAgo(1) },
   'data/newsflow.auto.json': { generatedAt: hoursAgo(1) },
   'data/research-index.auto.json': { generatedAt: hoursAgo(1) },
+  'data/filing-watch.auto.json': { generatedAt: hoursAgo(1) },
   'data/research-discovery.auto.json': { generatedAt: hoursAgo(1) },
   'data/macro.auto.json': { generatedAt: hoursAgo(20) },
   'data/decks.auto.json': { generatedAt: hoursAgo(20) },

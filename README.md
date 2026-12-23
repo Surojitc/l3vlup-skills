@@ -21,6 +21,7 @@ signup, no rate limit, no account. If it is useful to you, take it.
 
 | Dataset | Contents | Updated |
 |---|---|---|
+| [`data/filing-watch.auto.json`](data/filing-watch.auto.json) | 62 listed companies: leadership, auditor, restructuring and listing changes from their 8-Ks, days taken to report beside a year before, and open-market insider trades by role (no names), each linked to its SEC filing | Daily |
 | [`data/macro.auto.json`](data/macro.auto.json) | 11 series: US Treasury 10Y and 2Y, the 2s10s curve, CPI and unemployment; Eurozone HICP, ECB deposit rate and 10Y AAA yield; UK CPI, Bank Rate and 10Y gilt | Weekly |
 | [`data/calendar.auto.json`](data/calendar.auto.json) | Upcoming economic releases and central-bank rate decisions for the US, Eurozone and UK, with times and market-mover flags | Daily |
 | [`data/deals.auto.json`](data/deals.auto.json) | Announced M&A and private-equity deals, with transaction values where the release discloses one | Daily |

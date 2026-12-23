@@ -37,7 +37,8 @@
         "scripts/letters-queue.mjs",
         "skills/company-profile/build.py",
         "skills/comps-set-builder/build.py",
-        "scripts/sync-market-reference.mjs"
+        "scripts/sync-market-reference.mjs",
+        "scripts/sync-filing-watch.mjs"
       ],
       "outputs": [
         "data/funds.auto.json",
@@ -56,6 +57,7 @@
         "data/letters.exhibits.json",
         "data/letters.review-queue.json",
         "data/market-reference.auto.json",
+        "data/filing-watch.auto.json",
         "samples/"
       ],
       "termsUrl": "https://www.sec.gov/privacy.htm",
@@ -86,7 +88,8 @@
         "scripts/select-letters.mjs",
         "scripts/letters-thumbnails.mjs",
         "scripts/thesis-pilot.mjs",
-        "scripts/sync-market-reference.mjs"
+        "scripts/sync-market-reference.mjs",
+        "scripts/sync-filing-watch.mjs"
       ],
       "outputs": [
         "data/decks.auto.json",
@@ -97,7 +100,8 @@
         "data/letters.thumbnails.json",
         "data/letters/thumbs/",
         "data/thesis/claims.pending.json",
-        "data/market-reference.auto.json"
+        "data/market-reference.auto.json",
+        "data/filing-watch.auto.json"
       ],
       "termsUrl": "https://www.sec.gov/privacy.htm",
       "termsReadUrls": [
