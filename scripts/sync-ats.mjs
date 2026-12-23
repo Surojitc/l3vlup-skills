@@ -950,7 +950,7 @@ const REGION_PATTERNS = [
   ['Remote', /\bremote\b|work from home|virtual/],
   [
     'Europe',
-    /\beurope\b|\bemea\b|dublin|ireland|amsterdam|netherlands|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|zurich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjavik|iceland|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
+    /\beurope\b|\bemea\b|dublin|ireland|amsterdam|netherlands|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|zurich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjavik|iceland|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
   ],
   [
     'Asia',
@@ -2016,7 +2016,7 @@ const PHENOM_MAX_PAGES = 200;
 async function fetchPhenom(f, stats = newRequestStats()) {
   const get = async (url) => {
     stats.attempts++;
-    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xml' }, redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xml,*/*;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!res.ok) {
       stats.failures++;
       throw new Error(`${res.status}`);

@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-23",
+  "current": "2026-12-23a",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -135,6 +135,16 @@
     "9ab0c8e533751da3": {
       "method": "2026-12-23",
       "note": "23 Dec 2026: State Street, BMO, Marsh McLennan (Oliver Wyman and NERA) and G-Research read from their own careers sites' job sitemaps instead of Workday, keeping their ids; Financial Technology Partners and Amber Group added; a single place naming the United States is US whatever its city.",
+      "recorded": "2026-12-23"
+    },
+    "26422b63e0f1278e": {
+      "method": "2026-12-23a",
+      "note": "Barclays and Wells Fargo read on their own careers sites, keeping their Workday ids; three funds on Greenhouse",
+      "recorded": "2026-12-23"
+    },
+    "2a96934858ee18ce": {
+      "method": "2026-12-23a",
+      "note": "Same method: Porto the city no longer matches Portola Valley, CA",
       "recorded": "2026-12-23"
     }
   }

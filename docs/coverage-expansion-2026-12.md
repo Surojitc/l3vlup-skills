@@ -101,9 +101,17 @@ employers were looked at. Terms were read before any was added:
 - **Refused, so not read:** Citi, RBC, Fidelity, Mastercard, U.S. Bank, and NVIDIA
   (terms forbid any robot or automatic device; its Eightfold feed answered 403 to
   the one request made).
-- **Ready, waiting on a decision:** Barclays (423 postings in its sitemap, about
-  57 with a campus word), Wells Fargo and Manulife. Robots.txt allows the pages;
-  the parent site's terms restrict copying or commercial use of content.
+- **Added on the owner's decision, 23 December:** Barclays (84 candidate postings,
+  56 early-career in a live read) and Wells Fargo (73 and 11). Robots.txt allows
+  the pages; the parent sites' terms restrict copying or commercial use of
+  content, so only a posting's facts are kept, with a link to it.
+- **Refuses us now:** Manulife answers 403 to every automated request,
+  robots.txt included. Not worked round.
+- **Competitors are not a source.** Trackr, CareerHound and Simplify each
+  forbid automated reading in their terms, and are on the restricted list.
+  Open web search finds an employer or a board; the employer's own page or
+  public board decides whether a role is published. Three funds came in that
+  way: G2 Venture Partners, Lexington Partners and Weiss Asset Management.
 - **No usable job sitemap found:** Intel, Lloyds, Bank of America (search pages
   only), Invesco, TD, Travelers, Vanguard, Allstate, Northern Trust, Aviva.
 

@@ -310,12 +310,15 @@
     },
     {
       "firm": "Barclays",
-      "collect": "complete",
-      "ats": "workday",
+      "ats": "phenom",
+      "idAts": "workday",
       "tenant": "barclays",
-      "shard": "wd3",
-      "site": "External_Career_Site_Barclays",
-      "tier": "Bulge Bracket"
+      "sitemap": "https://search.jobs.barclays/sitemap.xml",
+      "postingPath": "^https://search\\.jobs\\.barclays/job/[^/]+/(?<slug>[^/]+)/\\d+/(?<id>\\d+)$",
+      "tier": "Bulge Bracket",
+      "discoveredVia": "https://search.jobs.barclays/robots.txt",
+      "postingsAtDiscovery": 415,
+      "discoveredAt": "2026-12-23"
     },
     {
       "firm": "PJT Partners",
@@ -398,11 +401,15 @@
     },
     {
       "firm": "Wells Fargo",
-      "ats": "workday",
-      "host": "wf.wd1.myworkdayjobs.com",
+      "ats": "phenom",
+      "idAts": "workday",
       "tenant": "wf",
-      "site": "wellsfargojobs",
-      "tier": "Middle Market"
+      "sitemap": "https://www.wellsfargojobs.com/sitemap.xml",
+      "postingPath": "/en/jobs/(?<id>r-\\d+)/(?<slug>[^/]+)/$",
+      "tier": "Middle Market",
+      "discoveredVia": "https://www.wellsfargojobs.com/robots.txt",
+      "postingsAtDiscovery": 1500,
+      "discoveredAt": "2026-12-23"
     },
     {
       "firm": "Blackstone",
@@ -2688,6 +2695,33 @@
       "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/batteryventures/jobs",
       "discoveredAt": "2026-12-22",
       "postingsAtDiscovery": 1
+    },
+    {
+      "firm": "G2 Venture Partners",
+      "ats": "greenhouse",
+      "token": "g2vp",
+      "tier": "Growth Equity",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/g2vp/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 3
+    },
+    {
+      "firm": "Lexington Partners",
+      "ats": "greenhouse",
+      "token": "lexingtonpartners",
+      "tier": "Megafund",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/lexingtonpartners/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 1
+    },
+    {
+      "firm": "Weiss Asset Management",
+      "ats": "greenhouse",
+      "token": "weissassetmanagement",
+      "tier": "Hedge Fund",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/weissassetmanagement/jobs",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 3
     },
     {
       "firm": "Upstart",

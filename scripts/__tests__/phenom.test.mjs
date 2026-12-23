@@ -56,12 +56,21 @@ eq('a recruiting internship at a consultancy is not a consulting seat', recruiti
 eq('an own-site posting is recognised by its registry path', phenomJobRef('https://www.gresearch.com/vacancies/quant-research-internship/', '/vacancies/')?.slugTitle, 'quant research internship');
 eq('the vacancies index page is not a posting', phenomJobRef('https://www.gresearch.com/vacancies/', '/vacancies/'), null);
 eq('the Workday id is read off the apply link, copy number and all', ['https://mmc.wd1.myworkdayjobs.com/MMC/job/Berlin/Consulting---Intern--m-f-d----Berlin_R_366549-1/apply', 'https://statestreet.wd1.myworkdayjobs.com/Global/job/Quincy/Intern--Jan---June-2027-_R-801232/apply'].map((u) => workdayIdFromApply(`<a href="${u}">Apply</a>`)), ['366549-1', 'R-801232']);
+const pathOf = (firm) => registry.firms.find((f) => f.firm === firm).postingPath;
+const refOf = (url, firm) => { const r = phenomJobRef(url, pathOf(firm)); return r && [r.id, r.slugTitle]; };
+eq('a path that names its groups reads the id and the slug wherever they sit', [
+  refOf('https://search.jobs.barclays/job/london/quantitative-analytics-summer-internship-programme-2027-london/13015/88899900', 'Barclays'),
+  refOf('https://www.wellsfargojobs.com/en/jobs/r-588577/2028-investment-banking-summer-internship-early-careers/', 'Wells Fargo'),
+  refOf('https://search.jobs.barclays/search-jobs/analyst', 'Barclays'),
+], [['88899900', 'quantitative analytics summer internship programme 2027 london'], ['r-588577', '2028 investment banking summer internship early careers'], null]);
+const shout = parsePhenomJob(`<script type="application/ld+json">${JSON.stringify({ '@type': 'JobPosting', title: 'Banking &#8211; Summer Analyst', identifier: 'R-1', jobLocation: { address: [{ addressLocality: 'NEW YORK', addressCountry: 'United States' }] } })}</script>`, '');
+eq('a string identifier, a list of addresses and a shouted city are read', [shout?.id, shout?.title, shout?.location], ['R-1', 'Banking \u2013 Summer Analyst', 'New York, United States']);
 eq('no apply link, no id', workdayIdFromApply('<a href="/apply">Apply</a>'), null);
 const moved = registry.firms.filter((f) => f.ats === 'phenom' && f.idAts === 'workday');
-eq('each firm that moved keeps the tenant its ids were built from', moved.map((f) => [f.firm, f.tenant]).sort(), [['BMO Capital Markets', 'bmo'], ['G-Research', 'gresearch'], ['Marsh McLennan', 'mmc'], ['State Street', 'statestreet']]);
+eq('each firm that moved keeps the tenant its ids were built from', moved.map((f) => [f.firm, f.tenant]).sort(), [['BMO Capital Markets', 'bmo'], ['Barclays', 'barclays'], ['G-Research', 'gresearch'], ['Marsh McLennan', 'mmc'], ['State Street', 'statestreet'], ['Wells Fargo', 'wf']]);
 const ow = toOpportunity({ ...job, id: '363389-1', title: 'Oliver Wyman - Summer Internship 2027 - London', location: 'London, United Kingdom' }, registry.firms.find((f) => f.firm === 'Marsh McLennan'));
 eq('an Oliver Wyman posting on the group site is an Oliver Wyman row under its old id', [ow?.id, ow?.firm, ow?.vertical, ow?.region], ['workday-mmc-363389-1', 'Oliver Wyman', 'Consulting', 'UK']);
-eq('a place that names the United States is in the US, whatever its city', ['Cambridge, United States of America', 'Cambridge, United Kingdom', 'Remote, United States', 'London; Boston, United States'].map(inferRegion), ['US', 'UK', 'Remote', 'UK']);
+eq('a place that names the United States is in the US, whatever its city', ['Cambridge, United States of America', 'Cambridge, United Kingdom', 'Remote, United States', 'London; Boston, United States', 'Portola Valley, CA', 'Porto, Portugal'].map(inferRegion), ['US', 'UK', 'Remote', 'UK', 'US', 'Europe']);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
