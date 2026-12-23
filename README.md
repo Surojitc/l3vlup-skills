@@ -1,11 +1,11 @@
 <div align="center">
 
-# L3VLUP Open Data & Skills
+# L3VLUP Data & Skills
 
-**Open finance data and free career skills from [L3VLUP](https://www.l3vlup.com), the career platform for finance and tech.**
+**Free finance data and career skills from [L3VLUP](https://www.l3vlup.com), the career platform for finance and tech.**
 
 [![Collect open data](https://github.com/Surojitc/l3vlup-skills/actions/workflows/collect.yml/badge.svg)](https://github.com/Surojitc/l3vlup-skills/actions/workflows/collect.yml)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-1E40AF.svg)](LICENSE)
+[![Licence: free for personal use](https://img.shields.io/badge/licence-free%20for%20personal%20use-1E40AF.svg)](LICENSE)
 [![Data sources](https://img.shields.io/badge/sources-official%20primary-0F172A.svg)](#sources-and-method)
 [![No API key](https://img.shields.io/badge/API%20key-none%20required-16A34A.svg)](#using-the-data)
 
@@ -17,7 +17,7 @@
 
 Five datasets, collected on their own schedule from the agencies and wires that
 publish them, normalised into plain JSON and committed here. No API key, no
-signup, no rate limit, no account. If it is useful to you, take it.
+signup, no account. Free for your own study, research or job search.
 
 | Dataset | Contents | Updated |
 |---|---|---|
@@ -360,6 +360,7 @@ everything else here, which is an official primary source or nothing.
 
 ## Licence
 
-Code is [MIT](LICENSE). The data files redistribute public-domain source data as-is;
-the statistical agencies that publish it set the binding terms. Attribution is
-appreciated, never required.
+Free to read, and free to use for your own study, research or job search. Not open
+source: copying, republishing, commercial use, bulk extraction of the data and building a
+competing database need written permission. See [LICENSE](LICENSE). Official statistics and
+filings belong to nobody here; the agencies that publish them set the terms for those.

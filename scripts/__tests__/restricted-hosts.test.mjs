@@ -12,7 +12,8 @@ const check = (name, ok) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`); o
 
 for (const u of ['https://jobs.sequoiacap.com/jobs', 'jobs.lsvp.com', 'https://careers.balderton.com/', 'https://jobs.accel.com/companies',
   'https://vistaequitypartners.getro.com/jobs', 'https://www.linkedin.com/jobs/view/1', 'https://api.smartrecruiters.com/v1/companies/x/postings',
-  'https://www.mckinsey.com/careers/search-jobs', 'https://www.alvarezandmarsal.com/careers']) {
+  'https://www.mckinsey.com/careers/search-jobs', 'https://www.alvarezandmarsal.com/careers',
+  'https://app.the-trackr.com/uk-finance', 'https://careerhound.io/', 'https://jobs.citi.com/', 'https://careers.manulife.com/robots.txt']) {
   check(`blocked before any request: ${u}`, verdictFor(u) === 'blocked');
 }
 check('Workday is ask, not allowed', verdictFor('https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers') === 'ask');

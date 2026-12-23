@@ -261,6 +261,23 @@ const STRONG_EARLY_CAREER =
  */
 const INSIGHT_PROGRAMME =
   /\b(?:insights?|discovery)\b(?:\s+[\w&+/-]+){0,3}?\s+(?:days?|weeks?|series|program(?:me)?s?)\b|\btaster\s+(?:days?|weeks?)\b/i;
+/**
+ * Campus programmes known only by the name the firm gave them (22 December 2026).
+ *
+ * "Discover DRW - London", Optiver's "FutureFocus: Quants 2027" and "Career
+ * Kickstarter", Akuna's "Trading Sneak Peek Program", Five Rings' "QT Connect
+ * 2027" and IMC's "2027 Launchpad Quant Trading Program" are selective student
+ * programmes with an application and a stated graduation window, several of
+ * them a route to the internship. None carries a word the rules above know, so
+ * every one was refused. Each is matched on its own name: "discover", "connect"
+ * and "focus" are ordinary words and admit nothing alone. Also here, a
+ * "Early Careers Program 2027" as a whole title (Blockchain.com), and a
+ * year-long "Placement, <function>, 2027", which the placement tokens above
+ * miss because the word comes first.
+ */
+const NAMED_CAMPUS_PROGRAMME =
+  /^discover\s+drw\b|\b(?:future|quant)focus\s*:|\bcareer\s+kickstarter\b|\bsneak\s+peek\s+program(?:me)?\b|\bqt\s+connect\s+20[2-3]\d\b|\blaunchpad\b.*\bprogram(?:me)?\b|^early\s+careers\s+program(?:me)?\s+20[2-3]\d\b/i;
+const PLACEMENT_FIRST = /^placement\s*,.*\b20[2-3]\d\b/i;
 const FOR_EXPERIENCED = /\b(experienced\s+(?:professionals?|hires?)|experience\s+required|lateral)\b/i;
 const JUNIOR_FRONT_OFFICE = /\bjunior\s+(?:[a-z&+/-]+\s+){0,2}?(?:quant\w*|traders?|trading)\b/i;
 const CLASS_YEAR = /\b20[2-3]\d\b/;
@@ -287,7 +304,7 @@ export function earlyCareerAdmission(title) {
   if (FOR_EXPERIENCED.test(title)) return null;
   if (MANAGER.test(title) && !STRONG_EARLY_CAREER.test(title)) return null;
   const campus = (t) =>
-    EARLY_CAREER.test(t) || INSIGHT_PROGRAMME.test(t) || JUNIOR_FRONT_OFFICE.test(t) ||
+    EARLY_CAREER.test(t) || INSIGHT_PROGRAMME.test(t) || NAMED_CAMPUS_PROGRAMME.test(t) || PLACEMENT_FIRST.test(t) || JUNIOR_FRONT_OFFICE.test(t) ||
     (CLASS_YEAR.test(t) && CLASS_YEAR_CAMPUS.test(t));
   if (!campus(title)) return null;
   return campus(title.replace(STATED_LEVEL_ONLY, ' ')) ? 'campus' : 'stated-level';
@@ -582,7 +599,7 @@ const isBankLenderInsurer = firmMatcher(BANK_LENDER_INSURER_FIRMS);
  * by name for rows that arrive without one.
  */
 const FUND_SEAT =
-  /sector (analyst|specialist)|fundamental (research|researcher|analyst|equit)|investment (analyst|associate|intern|internship|team|professional|program|programme)|investing|\binvestor\b|academy|public equit|long[\s-]?only|equity analyst|macro (analyst|research)|\beconomist\b|portfolio (analyst|manager)|deal team/;
+  /sector (analyst|specialist)|fundamental (research|researcher|analyst|equit)|\bfundamental$|investment (analyst|associate|intern|internship|team|professional|program|programme)|investing|\binvestor\b|academy|public equit|long[\s-]?only|equity analyst|macro (analyst|research)|\beconomist\b|portfolio (analyst|manager)|deal team/;
 // Asset classes that name an investing seat only at a private fund. At a hedge
 // fund "infrastructure" is a technology team (Squarepoint's "Trading
 // Infrastructure Specialist") and "credit" is as likely a risk seat.
@@ -595,6 +612,22 @@ const NOT_FUND_SEAT =
 
 const HEDGE_FUND_TIERS = new Set(['Multi-Manager', 'Single-Manager']);
 const PRIVATE_FUND_TIERS = new Set(['Megafund', 'Mid-Market']);
+
+/**
+ * "2028 Roark Summer Analyst", "2028 US Analyst Program (Full-Time)": a title
+ * that names no team at all. At a multi-strategy house that could be any desk,
+ * so it stays unread there; at a firm whose one business is buyouts it is the
+ * investing class. Read at the mid-market tier and at the named buyout houses.
+ */
+const SINGLE_STRATEGY_BUYOUT = new Set(['warburg pincus']);
+function isBareFundClass(t, ctx) {
+  const firm = String(ctx.firm || '').toLowerCase();
+  if (ctx.tier !== 'Mid-Market' && !SINGLE_STRATEGY_BUYOUT.has(firm)) return false;
+  const firmWords = new Set(firm.split(/[^a-z0-9]+/).filter(Boolean));
+  const rest = t.split(/[^a-z0-9]+/).filter((w) => w && !firmWords.has(w)
+    && !/^(20\d\d|us|uk|full|time|program|programme|class|of)$/.test(w));
+  return /^(summer )?analyst$/.test(rest.join(' '));
+}
 
 /**
  * Venture firms, for the same reason. A venture fund's entry seats are "Investment
@@ -628,6 +661,7 @@ export function fundSeatVerdict(title, ctx = {}) {
   if (PRIVATE_FUND_TIERS.has(tier) && (FUND_SEAT.test(t) || PRIVATE_FUND_SEAT.test(t))) {
     return /\bcredit\b/.test(t) ? 'Private Credit' : 'Private Equity';
   }
+  if (isBareFundClass(t, ctx)) return 'Private Equity';
   if (FUND_SEAT.test(t) && (HEDGE_FUND_TIERS.has(tier) || isHedgeFundFirm(ctx.firm))) return 'Hedge Fund';
   return null;
 }
@@ -686,6 +720,14 @@ export function inferVertical(title, ctx = {}) {
   // It answers null for anything it is not sure about, so the chain is intact.
   const consulting = consultingVerdict(title, ctx);
   if (consulting) return consulting;
+
+  // A named campus programme says its subject in the firm's shorthand: "Tech"
+  // is engineering, and the rest are the trading firms' quant programmes
+  // ("QT Connect", "FutureFocus: Quants", "Discover DRW - London").
+  if (NAMED_CAMPUS_PROGRAMME.test(t)) {
+    if (/\b(?:tech(?:nology)?|software)\b/.test(t)) return 'Software Engineering';
+    if (!/\btrading\b/.test(t) || /\bquant/.test(t)) return 'Quant';
+  }
 
   if (/\b(quant|quantitative)\b/.test(t)) return 'Quant';
 
@@ -880,6 +922,7 @@ export function inferProgrammeAndLevel(title) {
   // Checked before the generic intern match, because most of these titles also
   // contain "intern" or "program" and would otherwise be filed as internships.
   if (
+    NAMED_CAMPUS_PROGRAMME.test(t) ||
     /\b(sophomore|freshman|first[- ]year)\b/.test(t) ||
     /\b(insight|early insights?|discovery|explore|exploration|immersion|launchpad|springboard)\b.*\b(program|programme|day|series|summit|experience)\b/.test(t) ||
     /\b(program|programme|summit)\b.*\b(insight|discovery|immersion)\b/.test(t)
@@ -889,7 +932,7 @@ export function inferProgrammeAndLevel(title) {
   if (/spring\s*(week|insight)/.test(t)) return { programmeType: 'Spring Week', level: 'Internship' };
   // Word-bounded, as EARLY_CAREER is: a bare substring read "Internal Audit
   // Analyst Program" and "International Private Bank" as internships.
-  if (/\bintern(?:s|ships?)?\b|co-op|coop|\bstudent\b/.test(t)) return { programmeType: 'Summer Internship', level: 'Internship' };
+  if (/\bintern(?:s|ships?)?\b|co-op|coop|\bstudent\b/.test(t) || PLACEMENT_FIRST.test(t)) return { programmeType: 'Summer Internship', level: 'Internship' };
   // A summer analyst or summer associate is an internship, MBA summer
   // associates included, whether or not the title also says "intern"; so is a
   // seat named for a summer with its class year ("Data Science - Summer
@@ -926,7 +969,7 @@ const REGION_PATTERNS = [
   ['Remote', /\bremote\b|work from home|virtual/],
   [
     'Europe',
-    /\beurope\b|\bemea\b|dublin|ireland|amsterdam|netherlands|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|zurich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjavik|iceland|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
+    /\beurope\b|\bemea\b|dublin|ireland|amsterdam|netherlands|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|zurich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjavik|iceland|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
   ],
   [
     'Asia',
@@ -1030,6 +1073,9 @@ export function placeInTitle(title) {
 
 export function inferRegion(location) {
   const l = (location || '').toLowerCase();
+  // One place that names its country: "Cambridge, United States of America" is
+  // Massachusetts, whatever the city pattern below would say.
+  if (/^(?!remote)[^;|/]+,\s*(?:united states(?: of america)?|usa)$/.test(l)) return 'US';
   for (const [region, pattern] of REGION_PATTERNS) {
     if (pattern.test(l)) return region;
   }
@@ -1989,26 +2035,31 @@ const PHENOM_MAX_PAGES = 200;
 async function fetchPhenom(f, stats = newRequestStats()) {
   const get = async (url) => {
     stats.attempts++;
-    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xml' }, redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xml,*/*;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!res.ok) {
       stats.failures++;
       throw new Error(`${res.status}`);
     }
     return res.text();
   };
+  // A Phenom posting sits under /job/; another employer's own site says where (`postingPath`).
+  const isPosting = (u) => phenomJobRef(u, f.postingPath) !== null;
   // The index, then each sitemap it names; a sitemap that is itself the list is read as one.
   const index = sitemapLocs(await get(f.sitemap));
-  const maps = index.some((u) => /\/job\//.test(u)) ? [f.sitemap] : index;
+  const maps = index.some(isPosting) ? [f.sitemap] : index;
   const refs = new Map();
   for (const m of maps) {
-    const locs = m === f.sitemap && maps.length === 1 && index.some((u) => /\/job\//.test(u)) ? index : sitemapLocs(await get(m));
+    const locs = m === f.sitemap && maps.length === 1 && index.some(isPosting) ? index : sitemapLocs(await get(m));
     for (const u of locs) {
-      const ref = phenomJobRef(u);
+      const ref = phenomJobRef(u, f.postingPath);
       if (ref && !refs.has(ref.id)) refs.set(ref.id, ref);
     }
   }
   if (!refs.size) throw new Error('no posting in the job sitemap: the sitemap has changed shape');
-  const wanted = [...refs.values()].filter(phenomSlugWanted);
+  // A group site can carry one brand the tracker covers among many it does not
+  // (Oliver Wyman on Marsh McLennan's): `slugMatch` reads only that brand's postings.
+  const brand = f.slugMatch ? new RegExp(f.slugMatch, 'i') : null;
+  const wanted = [...refs.values()].filter((r) => phenomSlugWanted(r) && (!brand || brand.test(r.slugTitle)));
   const budget = f.maxPages ?? PHENOM_MAX_PAGES;
   if (wanted.length > budget) stats.capped = true;
   const jobs = [];
@@ -2016,6 +2067,7 @@ async function fetchPhenom(f, stats = newRequestStats()) {
   for (const ref of wanted.slice(0, budget)) {
     try {
       const job = parsePhenomJob(await get(ref.url), ref.url);
+      if (job && f.idAts === 'workday' && job.workdayId) job.id = job.workdayId;
       // A firm's own name for its graduate grade ("Associate" at BCG), named
       // on its registry row: confirmed early career, as Jane Street's field is.
       if (job && f.campusTitle && new RegExp(f.campusTitle, 'i').test(job.title)) job.earlyCareerConfirmed = true;
