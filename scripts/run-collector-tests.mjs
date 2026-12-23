@@ -90,6 +90,7 @@ export const SUITES = [
   'letters-queue',
   'research-index',
   'data-health',
+  'incidents',
   'cusip-tickers',
   'market-reference',
   'fx-rates',

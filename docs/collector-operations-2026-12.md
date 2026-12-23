@@ -13,6 +13,42 @@ yesterday's. **Data health** is the one view from outside every collector.
 It runs once a day, checks what `main` holds against each producer's
 freshness horizon, and checks what the live site serves.
 
+### Since 22 December 2026: one incident issue
+
+From 18 November Data health was red every day, so the open-data outage that
+began around 16 December sent the same email as the known IEX block and went
+unread for days. The alert is now an issue labelled `data-incident`, kept by
+`scripts/data-incident.mjs` and decided by `lib/incidents.mjs`:
+
+- **What it covers.** Every required source past its own horizon (each
+  file's `maxAgeHours` in `scripts/publication-contracts.mjs`, else its
+  cadence's), even when its collector reports success; a degraded 13F
+  source; the live 13F pages lagging `main`; the board-check record; a
+  tracker source read against its terms; a watched scheduled workflow with no
+  success on `main` for 36 hours or no completed run for longer than its
+  schedule allows; and a dataset held back from publication in the latest
+  `collect.yml` or `build-samples.yml` run (their health job's "Say whether a
+  dataset was held back" step). Warnings stay in the run summary and never
+  reach the issue.
+- **When it speaks.** It opens the issue when something unacknowledged goes
+  wrong, comments only when a problem appears or is resolved, and edits the
+  body silently on a day nothing changed. GitHub emails watchers on the open
+  and on each comment, so watch the repository (at least Issues).
+- **When it closes.** Only when a later check of `main` and the live site
+  finds nothing active. A problem it could not re-examine (the Actions API
+  did not answer, or the check itself died) is carried, marked as not
+  re-checked, never read as fixed.
+- **Known problems.** `lib/sources/incident-acknowledgements.json` holds
+  `{ key, reason, until, owner }`; the key is printed beside each problem in
+  the issue (a trailing `*` matches a prefix). An acknowledged problem is
+  listed in amber and neither alerts nor turns the run red; once `until`
+  passes it is active again and says it was acknowledged and is still not
+  fixed. The IEX block is acknowledged to 31 January 2027.
+- **The run** stays red while anything unacknowledged is active. Its token
+  holds `contents: read`, `actions: read` and `issues: write`, on that job
+  alone (approved 22 December 2026), and the script refuses any API call
+  outside its own list.
+
 ## The workflows
 
 | Workflow | When (UTC) | Writes | Red means |
@@ -20,7 +56,7 @@ freshness horizon, and checks what the live site serves.
 | Collect and build (`build-samples.yml`) | daily 06:30 and 14:15 (whichever starts first); Saturday 17:00 | the tracker feed, board checks, slug registry, archive, deadline ledger, Workday shard record, econ backdrop, risk premiums | collection failed, a required source is stale, or the board-check record is not whole |
 | Collect open data (`collect.yml`) | daily 06:00 (board books included); Monday 07:00 adds the macro chartbook and the precedents | calendar, deal tape, 13F, precedents and merger index (weekly, preliminary proxies from the last nine months included) | a source is stale or publication failed |
 | Publish collected data (`publish-data.yml`) | called by the two above | the one writer to `main`: a branch, a pull request, a squash merge | the data pull request could not be opened or merged |
-| Data health (`data-health.yml`) | daily 17:41 | nothing | something on `main` is past its horizon, or the site serves something else |
+| Data health (`data-health.yml`) | daily 17:41 | the `data-incident` issue only | something unacknowledged is wrong: a source on `main` past its horizon, the site serving something else, a scheduled workflow failing or silent, a dataset held back |
 | Market reference prices (`market-reference.yml`) | Tue to Sat 11:40 and 17:40 | `market-reference.auto.json`, `market-history/` | IEX HIST could not be read |
 | Exchange rates (`fx-rates.yml`) | Monday 17:17 | `fx.auto.json` | the run failed; the file's header says what it checks |
 | Letters, weekly check (`letters-discover.yml`) | Tuesday 09:17 | nothing (read-only) | the run failed; see the file's header |

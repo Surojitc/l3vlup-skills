@@ -1,0 +1,8 @@
+[
+  {
+    "key": "stale:market-reference:data/market-reference.auto.json",
+    "reason": "IEX HIST has answered 403 since 18 November 2026, so the IEX reference prices cannot be refreshed. The site falls back to consolidated closes (L3vlup PR #1278); this is a known block, not a new outage.",
+    "until": "2027-01-31",
+    "owner": "Suro"
+  }
+]
