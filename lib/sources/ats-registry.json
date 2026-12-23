@@ -302,20 +302,29 @@
     },
     {
       "firm": "Mastercard",
-      "ats": "workday",
-      "host": "mastercard.wd1.myworkdayjobs.com",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "mastercard",
-      "site": "CorporateCareers",
-      "tier": "Fintech"
+      "sitemap": "https://careers.mastercard.com/us/en/sitemap.xml",
+      "jobPath": "/us/en/job/[^/]+/([^/?#]+)",
+      "tier": "Fintech",
+      "discoveredVia": "https://careers.mastercard.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 480
     },
     {
       "firm": "Barclays",
       "collect": "complete",
-      "ats": "workday",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "barclays",
-      "shard": "wd3",
-      "site": "External_Career_Site_Barclays",
-      "tier": "Bulge Bracket"
+      "sitemap": "https://search.jobs.barclays/sitemap.xml",
+      "jobPath": "^https://search\\.jobs\\.barclays/job/[^/]+/([^/]+)/\\d+/\\d+",
+      "maxPages": 350,
+      "tier": "Bulge Bracket",
+      "discoveredVia": "https://search.jobs.barclays/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 415
     },
     {
       "firm": "PJT Partners",
@@ -397,11 +406,15 @@
     },
     {
       "firm": "Wells Fargo",
-      "ats": "workday",
-      "host": "wf.wd1.myworkdayjobs.com",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "wf",
-      "site": "wellsfargojobs",
-      "tier": "Middle Market"
+      "sitemap": "https://www.wellsfargojobs.com/sitemap.xml",
+      "jobPath": "^https://www\\.wellsfargojobs\\.com/en/jobs/r-\\d+/([^/]+)",
+      "tier": "Middle Market",
+      "discoveredVia": "https://www.wellsfargojobs.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 4413
     },
     {
       "firm": "Blackstone",
@@ -448,11 +461,16 @@
     {
       "firm": "ING",
       "collect": "complete",
-      "ats": "workday",
-      "host": "ing.wd3.myworkdayjobs.com",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "ing",
-      "site": "ICSGBLCOR",
-      "tier": "Middle Market"
+      "sitemap": "https://careers.ing.com/sitemap.xml",
+      "jobPath": "^https://careers\\.ing\\.com/en/job/[^/]+/([^/]+)/\\d+/\\d+",
+      "maxPages": 350,
+      "tier": "Middle Market",
+      "discoveredVia": "https://careers.ing.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 560
     },
     {
       "firm": "Capital One",
@@ -497,11 +515,15 @@
     },
     {
       "firm": "OMERS",
-      "ats": "workday",
-      "host": "omers.wd3.myworkdayjobs.com",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "omers",
-      "site": "OMERS_External",
-      "tier": "Asset Manager"
+      "sitemap": "https://careers.omers.com/ca/en/sitemap.xml",
+      "jobPath": "/ca/en/job/[^/]+/([^/?#]+)",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://careers.omers.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 40
     },
     {
       "firm": "CIBC",
@@ -988,14 +1010,15 @@
     },
     {
       "firm": "State Street",
-      "ats": "workday",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "statestreet",
-      "shard": "wd1",
-      "site": "Global",
+      "sitemap": "https://careers.statestreet.com/global/en/sitemap_index.xml",
+      "jobPath": "/global/en/job/[^/]+/([^/?#]+)",
       "tier": "Middle Market",
-      "discoveredVia": "https://careers.statestreet.com/",
-      "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 1324
+      "discoveredVia": "https://careers.statestreet.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 835
     },
     {
       "firm": "StepStone Group",
@@ -1062,14 +1085,15 @@
     },
     {
       "firm": "U.S. Bank",
-      "ats": "workday",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "usbank",
-      "shard": "wd1",
-      "site": "US_Bank_Careers",
+      "sitemap": "https://careers.usbank.com/global/en/sitemap_index.xml",
+      "jobPath": "/global/en/job/[^/]+/([^/?#]+)",
       "tier": "Middle Market",
-      "discoveredVia": "https://careers.usbank.com/",
-      "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 1275
+      "discoveredVia": "https://careers.usbank.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 1249
     },
     {
       "firm": "Vercel",
@@ -1297,14 +1321,16 @@
     },
     {
       "firm": "G-Research",
-      "ats": "workday",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "gresearch",
-      "shard": "wd103",
-      "site": "G-Research",
+      "sitemap": "https://www.gresearch.com/sitemap_index.xml",
+      "sitemapPath": "vacanc|job",
+      "jobPath": "^https://www\\.gresearch\\.com/vacancies/([^/]+)",
       "tier": "Systematic",
-      "discoveredVia": "https://www.gresearch.com/vacancies/",
-      "discoveredAt": "2026-10-24",
-      "postingsAtDiscovery": 65
+      "discoveredVia": "https://www.gresearch.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 61
     },
     {
       "firm": "Geneva Trading",
@@ -1481,14 +1507,15 @@
     },
     {
       "firm": "TIAA",
-      "ats": "workday",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "tiaa",
-      "shard": "wd1",
-      "site": "Search",
+      "sitemap": "https://careers.tiaa.org/sitemap.xml",
+      "jobPath": "^https://careers\\.tiaa\\.org/([^/]+)/job/[0-9A-F]+",
       "tier": "Asset Manager",
-      "discoveredVia": "https://careers.nuveen.com/",
-      "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 166
+      "discoveredVia": "https://careers.tiaa.org/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 154
     },
     {
       "firm": "3i",
@@ -1525,14 +1552,15 @@
     },
     {
       "firm": "Fidelity Investments",
-      "ats": "workday",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "fmr",
-      "shard": "wd1",
-      "site": "FidelityCareers",
+      "sitemap": "https://jobs.fidelity.com/sitemap.xml",
+      "jobPath": "^https://jobs\\.fidelity\\.com/en/jobs/\\d+/([^/]+)",
       "tier": "Asset Manager",
-      "discoveredVia": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers",
-      "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 805
+      "discoveredVia": "https://jobs.fidelity.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 800
     },
     {
       "firm": "Ameriprise Financial",
@@ -1867,14 +1895,15 @@
     },
     {
       "firm": "Assurant",
-      "ats": "workday",
+      "ats": "employersite",
+      "idAts": "workday",
       "tenant": "assurant",
-      "shard": "wd1",
-      "site": "Assurant_Careers",
+      "sitemap": "https://jobs.assurant.com/sitemap.xml",
+      "jobPath": "^https://jobs\\.assurant\\.com/en/jobs/job/([^/]+)",
       "tier": "Other",
-      "discoveredVia": "https://assurant.wd1.myworkdayjobs.com/Assurant_Careers",
-      "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 123
+      "discoveredVia": "https://jobs.assurant.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 473
     },
     {
       "firm": "Globe Life",

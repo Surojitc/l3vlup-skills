@@ -201,6 +201,52 @@ Considered and not done:
   that dominate the shards, and testing a combined search needs agent
   requests to Workday. The slice achieves the same reduction in load.
 
+### The employer's own careers site (23 December 2026)
+
+Several employers on the refused shards run a careers site of their own in
+front of Workday, publish a sitemap of every posting on it, and allow the
+posting paths in robots.txt. Those pages are the employer's, on the employer's
+domain, so reading them neither touches Workday nor passes its challenge. Each
+page's Apply button links to the Workday posting, and the number at the end of
+that link is the id the Workday reader gave the row, so a role read this way is
+the same row at the same tracker URL, confirmed again (`lib/employer-site.mjs`,
+`ats: "employersite"`).
+
+Read live on 23 December through the collector's own `FETCHERS` and
+`toOpportunity`. "Back" counts roles that had left the feed unverified and are
+still on the employer's site. Nothing has been through a publishing run.
+
+| Firm | Pages read | Early career | Back |
+|---|---|---|---|
+| Barclays | 85 | 56 | 46 |
+| ING | 113 | 37 | 16 |
+| State Street | 90 | 18 | 0 |
+| Wells Fargo | 74 | 11 | 10 |
+| G-Research | 20 | 10 | 9 |
+| Mastercard | 25 | 10 | 1 |
+| Assurant | 26 | 8 | 7 |
+| U.S. Bank | 83 | 1 | 0 |
+| Fidelity Investments | 62 | 1 | 0 |
+| OMERS | 11 | 1 | 0 |
+| TIAA | 32 | 0 | 0 |
+| **Total** | **621** | **153** | **89** |
+
+Barclays and ING are also read for experienced seats, as they were on Workday,
+which costs more pages than the table shows.
+
+Looked at and not added:
+
+- **NVIDIA** (121 roles lost, the largest): its careers site disallows every
+  path to general agents.
+- **Accenture**: its sitemap lists a site per country; the part read held no
+  early-career posting. Worth a proper look.
+- **Visa, Intel, Houlihan Lokey, Prudential plc, Baird, PJT Partners,
+  Northern Trust**: no posting list of their own was found.
+- **Lloyds, Vanguard, Travelers, TD, Invesco, Allstate, Northwestern Mutual**:
+  their sitemaps list articles, not postings.
+- **Manulife, Aviva, Nationwide, Carlyle, S&P Global**: the site refused the
+  request. Not retried.
+
 ### What a carried role looks like now
 
 Every published row has `verification` (`verified` this run, or

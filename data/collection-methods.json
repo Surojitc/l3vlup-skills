@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-20a",
+  "current": "2026-12-23",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -126,6 +126,11 @@
       "method": "2026-12-20a",
       "note": "20 Dec 2026: BCG (Phenom sitemap reader) and Two Sigma (Avature OpenRoles) added; Moelis student board added and Evercore, Jefferies and Rothschild tal.net boards un-parked on board 2, with board-column deadlines, title places and Crawl-delay honoured; AlphaSights, Third Bridge and Guidepoint under Consulting with client-service seats; advisory boutiques' generic programmes read as investment banking; AI labs give experienced research and engineering rows; xAI parked (board 404); duplicate Perplexity row removed.",
       "recorded": "2026-12-20"
+    },
+    "fb01bbc3e1f82b84": {
+      "method": "2026-12-23",
+      "note": "Eleven firms whose applications run on Workday are read from their own careers sites (Barclays, ING, Wells Fargo, Mastercard, State Street, U.S. Bank, Fidelity, OMERS, TIAA, G-Research, Assurant; lib/employer-site.mjs). Only postings whose slug could be a covered seat are fetched, so days either side do not compare for them.",
+      "recorded": "2026-12-23"
     }
   }
 }
