@@ -10,8 +10,32 @@ name: Data health
 #   - the live 13F pages serve a collection older than main's, six hours
 #     after main's copy landed.
 #
-# Read-only. It reads main and one public page, and writes only its summary.
-# The checks are scripts/data-health.mjs and lib/data-health.mjs.
+# The checks are scripts/data-health.mjs and lib/data-health.mjs. It reads
+# main and one public page.
+#
+# WHO IS TOLD, AND HOW (since 22 December 2026)
+# ---------------------------------------------
+# From 18 November this run failed every day, and GitHub's failure email was
+# the only alert: a known block (IEX HIST answering 403; the site falls back
+# to consolidated closes) and a new outage (the open-data collection stale
+# from about 16 December) sent the same email. So the alert is now one issue,
+# labelled `data-incident`, kept by scripts/data-incident.mjs and decided by
+# lib/incidents.mjs: opened when something unacknowledged goes wrong, a
+# comment only when a problem appears or is resolved, never on an unchanged
+# day, and closed only when a later check of main and the live site finds
+# nothing active. GitHub emails watchers on the open and on each comment.
+# Known problems are listed, with an owner and an expiry, in
+# lib/sources/incident-acknowledgements.json: shown in amber, they neither
+# alert nor fail the run until the acknowledgement expires. The run stays red
+# while anything unacknowledged is active.
+#
+# The token: contents: read for the checkout, actions: read for the scheduled
+# workflows' runs (a collector failing, a schedule dropped, a dataset held
+# back from publication) and issues: write for the one issue, and only on
+# this job. Approved by the owner on 22 December 2026 for data-health
+# incident management, and held to exactly that by
+# scripts/__tests__/workflow-permissions.test.mjs. The script refuses any
+# API call outside its own short list (ALLOWED in scripts/data-incident.mjs).
 
 on:
   schedule:
@@ -34,6 +58,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      actions: read
+      issues: write
     steps:
       # Full history is not needed, but the commit of each data file is: the
       # freshness rules read when a stampless file last landed.
@@ -47,5 +73,14 @@ jobs:
         with:
           node-version: 22
 
+      # Writes every failure, keyed, and exits 0 once it has finished; the
+      # verdict is the next step's. A check that dies leaves no file, which
+      # the next step reads as nothing verified, never as nothing wrong.
       - name: Check
-        run: node scripts/data-health.mjs --summary "$GITHUB_STEP_SUMMARY"
+        run: node scripts/data-health.mjs --summary "$GITHUB_STEP_SUMMARY" --problems "$RUNNER_TEMP/problems.json"
+
+      - name: Open, update or close the incident
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/data-incident.mjs --problems "$RUNNER_TEMP/problems.json" --summary "$GITHUB_STEP_SUMMARY"

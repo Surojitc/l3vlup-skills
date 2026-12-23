@@ -132,9 +132,16 @@
     "phenom": {
       "endpoint": "{host}/{locale}/sitemap_index.xml, then the posting pages it lists",
       "permitted": true,
-      "basis": "The employer's own Phenom career site: the job sitemap its robots.txt declares and the posting pages it lists, each carrying schema.org JobPosting markup. robots.txt on careers.bcg.com disallows the apply, job cart, chatbot and tracking paths and not /job/ (read 20 December 2026); the reader never requests an apply path. The same reader serves any employer's own site that publishes a job sitemap and JobPosting markup. Added 23 December 2026 after reading robots.txt and the terms found: State Street, BMO (no terms page could be reached on either careers site), Marsh McLennan (US terms forbid circumventing robots.txt, which this does not) and G-Research (terms say nothing on automated access). Barclays (search.jobs.barclays) and Wells Fargo (wellsfargojobs.com) added the same day on the owner's decision: robots.txt allows the job pages and each publishes a job sitemap, while the parent site's terms restrict copying or commercial use of content, so only the facts of a posting are kept, never its text, with a link to it.",
+      "basis": "The employer's own Phenom career site: the job sitemap its robots.txt declares and the posting pages it lists, each carrying schema.org JobPosting markup. robots.txt on careers.bcg.com disallows the apply, job cart, chatbot and tracking paths and not /job/ (read 20 December 2026); the reader never requests an apply path. The same reader serves any employer's own site that publishes a job sitemap and JobPosting markup. Added 23 December 2026 after reading robots.txt and the terms found: BMO (no terms page could be reached) and Marsh McLennan (US terms forbid circumventing robots.txt, which this does not). Terms at firms the employersite reader covers: State Street (no terms page could be reached), G-Research (nothing on automated access). Barclays (search.jobs.barclays) and Wells Fargo (wellsfargojobs.com) added the same day on the owner's decision: robots.txt allows the job pages and each publishes a job sitemap, while the parent site's terms restrict copying or commercial use of content, so only the facts of a posting are kept, never its text, with a link to it.",
       "attribution": "Link each role to the employer's own posting page.",
       "limitations": "Only postings whose slug could be early career are fetched (lib/phenom.mjs); a firm is held to its maxPages (default 200) a run, half a second apart. A deadline is read only where the posting states one, in validThrough or in its text."
+    },
+    "employersite": {
+      "endpoint": "{employer's careers domain}/sitemap.xml, then the posting pages it lists",
+      "permitted": true,
+      "basis": "The employer's own careers site, for firms whose applications run on Workday: the sitemap it publishes and the posting pages in it. robots.txt was read on 23 December 2026 at each of the eleven sites in the registry and none disallows the sitemap or the posting paths. No Workday host is requested: the Workday number is read from the Apply link as text, and a redirect to Workday ends the read.",
+      "attribution": "Link each role to the employer's own posting page.",
+      "limitations": "Only postings whose slug could be a seat the tracker covers are fetched (lib/employer-site.mjs); a firm is held to its maxPages (default 200) a run, half a second apart. A page that does not state its Workday number is not published. NVIDIA's careers site disallows every path to general agents and must not be added. Terms found on 23 December 2026 at three of the eleven restrict automated reading although robots.txt allows the pages: Fidelity (automated means), Mastercard (robots and spiders) and U.S. Bank (automated tools only through methods it provides). They are read on the owner's merge of #463 and are the first to take off if the employer objects."
     }
   },
   "notRead": {
@@ -146,9 +153,6 @@
     "alvarezandmarsal.com": "Refuses automated requests (HTTP 403); respected.",
     "jobs.citi.com": "Citi's terms prohibit data scraping (read 23 December 2026). Not read without permission.",
     "jobs.rbc.com": "RBC's legal terms prohibit spiders and screen scraping without consent (read 23 December 2026).",
-    "jobs.fidelity.com": "The careers site's terms of use prohibit automated means (read 23 December 2026).",
-    "careers.mastercard.com": "Mastercard's terms prohibit robots and spiders (read 23 December 2026).",
-    "careers.usbank.com": "U.S. Bank's terms allow automated tools only through access methods it makes available (read 23 December 2026).",
     "careers.manulife.com": "Robots.txt allowed the job pages when first read, but the site has since answered 403 to automated requests, robots.txt included (23 December 2026); respected.",
     "the-trackr.com": "Terms 11.3 prohibit scraping, copying or extracting data by automated or systematic means (read 23 December 2026). Never read, nor used as a source by hand.",
     "careerhound.io": "Terms prohibit automated access, copying and building a competing database (read 23 December 2026). Never read.",

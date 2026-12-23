@@ -46,13 +46,14 @@ export const SIDE_DATASETS = {
   // held back a fresh deal tape, news map, chartbook and board-book index
   // alike, by which time the two weekly sources were 312 hours old. The 13F
   // data already has its own hold-back in collect.yml ("Check the 13F data
-  // before it is published"). These five are single files whose collector
+  // before it is published"). These six are single files whose collector
   // reads nothing but its own last copy, so main's copy is a safe place for
   // tomorrow's run to start from. Their contract is the whole check.
   'open-data': [
     { path: 'data/calendar.auto.json', check: () => [] },
     { path: 'data/deals.auto.json', check: () => [] },
     { path: 'data/newsflow.auto.json', check: () => [] },
+    { path: 'data/filing-watch.auto.json', check: () => [] },
     { path: 'data/macro.auto.json', check: () => [] },
     { path: 'data/decks.auto.json', check: () => [] },
   ],

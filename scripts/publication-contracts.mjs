@@ -234,6 +234,25 @@ export const CONTRACTS = {
         optional: true,
       },
       {
+        // The filing watch (scripts/sync-filing-watch.mjs): one row a company
+        // in data/filing-watch.universe.json, which is edited by hand, so the
+        // count is flat and a fall is a run that lost companies. A company that
+        // fails keeps its last published row, so even a poor run is complete.
+        // Not a required source: a day without it degrades the run, and the page
+        // prints the date its filings were read to.
+        path: 'data/filing-watch.auto.json', freshness: { cadence: 'daily', from: 'generatedAt' },
+        label: 'the filing watch',
+        rows: 'companies',
+        min: 50,
+        minRatio: 0.9,
+        maxRatio: 1.5,
+        required: ['ticker', 'cik', 'name', 'events', 'reports', 'trades'],
+        eachRow: { key: 'reports', minLength: 1 },
+        stamp: 'generatedAt',
+        maxAgeHours: 36,
+        optional: true,
+      },
+      {
         path: 'data/macro.auto.json', freshness: { cadence: 'weekly', required: true, from: 'generatedAt' },
         label: 'the macro chartbook',
         rows: 'series',

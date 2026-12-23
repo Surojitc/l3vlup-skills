@@ -3,7 +3,11 @@
  * Is what the collectors published actually fresh, and is it what the site
  * is serving?
  *
- *   node scripts/data-health.mjs [--summary "$GITHUB_STEP_SUMMARY"] [--site https://www.l3vlup.com]
+ *   node scripts/data-health.mjs [--summary "$GITHUB_STEP_SUMMARY"] [--site https://www.l3vlup.com] [--problems problems.json]
+ *
+ * With --problems it writes every failure, keyed, for the incident step
+ * (scripts/data-incident.mjs, lib/incidents.mjs) and exits 0 once it has
+ * finished: that step decides what is acknowledged and what fails the job.
  *
  * WHY
  * ---
@@ -29,7 +33,7 @@
  * public page, and writes only the job summary.
  */
 
-import { appendFileSync, readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { CONTRACTS, freshnessReport } from './publication-contracts.mjs';
 import { productionLag, letterFunnel } from '../lib/data-health.mjs';
@@ -70,6 +74,14 @@ function committedAt(path) {
 
 const failures = [];
 const warnings = [];
+// The same failures, each with a key that names it the same way tomorrow, for
+// the incident issue (lib/incidents.mjs). A message carries ages and counts
+// that change daily; a key never does.
+const problems = [];
+const fail = (key, message, since) => {
+  failures.push(message);
+  problems.push({ key, message, ...(since ? { since } : {}) });
+};
 const lines = ['## Data health', ''];
 
 // 1. Every producer's sources, as main holds them.
@@ -79,9 +91,13 @@ for (const producer of Object.keys(CONTRACTS)) {
   const stale = report.sources.filter((s) => s.state === 'stale');
   const degraded = report.sources.filter((s) => s.state === 'degraded');
   lines.push(`| ${producer} | ${stale.map((s) => s.label).join(', ') || 'none'} | ${degraded.map((s) => s.label).join(', ') || 'none'} |`);
-  for (const s of stale) failures.push(`${producer}: ${s.label} is stale (${s.ageHours}h)`);
+  for (const s of stale) {
+    fail(`stale:${producer}:${s.path}`, `${producer}: ${s.label} is stale (${s.ageHours === undefined ? s.note : `${s.ageHours}h, past its ${s.horizon}h horizon`})`, s.lastSuccess);
+  }
   for (const s of degraded) {
-    (/13F/.test(s.label) ? failures : warnings).push(`${producer}: ${s.label} is degraded${s.note ? `, ${s.note}` : ''}`);
+    const message = `${producer}: ${s.label} is degraded${s.note ? `, ${s.note}` : ''}`;
+    if (/13F/.test(s.label)) fail(`degraded:${producer}:${s.path}`, message, s.lastSuccess);
+    else warnings.push(message);
   }
 }
 
@@ -100,14 +116,18 @@ try {
 }
 const lag = productionLag({ main: funds?.generatedAt, mainCommitted: committedAt('data/funds.auto.json'), live, now: new Date() });
 lines.push('', `13F on main: ${funds?.generatedAt ?? 'unreadable'} · live: ${live ?? 'not found on the page'} · ${lag.verdict}`);
-if (lag.problem) failures.push(lag.problem);
+if (lag.problem) fail('live-lag:13f', lag.problem, funds?.generatedAt);
 else if (lag.warning) warnings.push(lag.warning);
 
 // 3. The Hiring Pulse's board-check record, as main holds it.
 const pulse = boardCheckHealth({ ...readRecord(process.cwd()), through: resolveThrough('yesterday'), now: new Date() });
 lines.push('', `Board checks: newest ${pulse.latest ?? 'none'} (${pulse.ageHours ?? '?'}h)` +
   (pulse.coverage ? ` · ${pulse.coverage.ok} boards read completely, trailing median ${pulse.coverage.median ?? 'n/a'}` : ''));
-for (const p of pulse.problems) failures.push(`board checks: ${p.code}: ${p.detail}`);
+for (const p of pulse.problems) {
+  // A missing or unreadable day is its own problem, named by its date; the rest are one condition each.
+  const day = ['missing-day', 'unreadable-day', 'no-fingerprint'].includes(p.code) ? /\d{4}-\d{2}-\d{2}/.exec(p.detail)?.[0] : null;
+  fail(`board-checks:${p.code}${day ? `:${day}` : ''}`, `board checks: ${p.code}: ${p.detail}`);
+}
 // A known condition persisting no worse (degraded coverage): named, not red.
 for (const d of pulse.degraded) warnings.push(`board checks: ${d.code}: ${d.detail}`);
 for (const g of pulse.gapsExplained) lines.push(`Gap ${g.date} explained by the Actions record (${g.cause}).`);
@@ -134,7 +154,10 @@ for (const g of pulse.gapsExplained) lines.push(`Gap ${g.date} explained by the 
   const alerts = sourceAlerts(records, { today: new Date().toISOString().slice(0, 10) });
   const active = records.filter((r) => r.active);
   lines.push('', `Tracker sources: ${active.length} active, ${records.length - active.length} parked · ${alerts.filter((a) => a.level === 'problem').length} problems, ${alerts.filter((a) => a.level === 'warning').length} warnings`);
-  for (const a of alerts) (a.kind === 'not-permitted' ? failures : warnings).push(`tracker source, ${a.kind}: ${a.message}`);
+    for (const a of alerts) {
+    if (a.kind === 'not-permitted') fail(`source-not-permitted:${a.firm}`, `tracker source, ${a.kind}: ${a.message}`);
+    else warnings.push(`tracker source, ${a.kind}: ${a.message}`);
+  }
 }
 
 // 5. The letters funnel, for the record.
@@ -148,6 +171,17 @@ if (!failures.length && !warnings.length) lines.push('Everything is fresh and li
 const text = `${lines.join('\n')}\n`;
 console.log(text);
 if (summary) appendFileSync(summary, text);
+const problemsOut = arg('problems');
 for (const w of warnings) console.log(`::warning::${w}`);
-for (const f of failures) console.log(`::error::${f}`);
+// With --problems the incident step annotates what is active; an acknowledged
+// problem must not be drawn as an error here and as known there.
+if (!problemsOut) for (const f of failures) console.log(`::error::${f}`);
+// With --problems the verdict is the incident step's (scripts/data-incident.mjs),
+// which knows what is acknowledged; this run only says it finished. Written
+// last, so a check that died part-way leaves no file and is never read as
+// having found nothing.
+if (problemsOut) {
+  writeFileSync(problemsOut, `${JSON.stringify({ complete: true, checkedAt: new Date().toISOString(), problems, warnings: warnings.length }, null, 2)}\n`);
+  process.exit(0);
+}
 process.exit(failures.length ? 1 : 0);

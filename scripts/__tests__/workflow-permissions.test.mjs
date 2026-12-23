@@ -263,6 +263,26 @@ eq('only the tracker watchdog may start a workflow', holding('actions'), ['colle
   const dispatches = job.scripts.join('\n').split('\n').filter((l) => /dispatches/.test(l)).map((l) => l.trim());
   eq('...and dispatches build-samples.yml on main and nothing else', dispatches, ['gh api -X POST "repos/$REPO/actions/workflows/build-samples.yml/dispatches" -f ref=main']);
 }
+// The data-health check is the one job that may write issues, approved by the
+// owner on 22 December 2026 for data-health incident management and nothing
+// else: one issue under one label (lib/incidents.mjs). It reads main and the
+// Actions record, can write no code or data, open no pull request and start
+// no workflow, and the script it runs refuses any API call outside its own
+// list (ALLOWED in scripts/data-incident.mjs, pinned in incidents.test.mjs).
+eq('only the data-health check may write issues', holding('issues'), ['data-health.yml:check']);
+{
+  const w = workflows.find((x) => x.file === 'data-health.yml');
+  const job = w.jobs.find((j) => j.name === 'check');
+  eq('...and it holds exactly that, a read of the Actions record and a read-only token', job.permissions, { contents: 'read', actions: 'read', issues: 'write' });
+  eq('...the grant is the job\'s, never the workflow\'s', w.top, { contents: 'read' });
+  const steps = job.body.filter((l) => /^ {6}- name: /.test(l)).map((l) => l.trim());
+  eq('...the token reaches one step, the incident step, and the check itself runs without it', [job.body.filter((l) => /GITHUB_TOKEN|GH_TOKEN/.test(l)).length, steps], [1, ['- name: Check', '- name: Open, update or close the incident']]);
+  eq('...and the job runs the check and the incident script, nothing else', job.body.filter((l) => /^\s+run:/.test(l)).map((l) => l.trim()), [
+    'run: node scripts/data-health.mjs --summary "$GITHUB_STEP_SUMMARY" --problems "$RUNNER_TEMP/problems.json"',
+    'run: node scripts/data-incident.mjs --problems "$RUNNER_TEMP/problems.json" --summary "$GITHUB_STEP_SUMMARY"',
+  ]);
+  check('...the checkout keeps no credential for git', /persist-credentials: false/.test(job.body.join('\n')));
+}
 {
   const job = workflows.find((w) => w.file === 'build-samples.yml').jobs.find((j) => j.name === 'workbooks');
   eq('build-samples.yml:workbooks holds no token at all', job.permissions, {});

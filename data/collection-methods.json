@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-23a",
+  "current": "2026-12-23b",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -160,6 +160,16 @@
     "2347e719ce3d0b10": {
       "method": "2026-12-23a",
       "note": "Twelve boards added from the firm checklist work, and a summer analyst title that names no team, or only Fundamental, reads as the fund's investing seat",
+      "recorded": "2026-12-23"
+    },
+    "fb01bbc3e1f82b84": {
+      "method": "2026-12-23",
+      "note": "Eleven firms whose applications run on Workday are read from their own careers sites (Barclays, ING, Wells Fargo, Mastercard, State Street, U.S. Bank, Fidelity, OMERS, TIAA, G-Research, Assurant; lib/employer-site.mjs). Only postings whose slug could be a covered seat are fetched, so days either side do not compare for them.",
+      "recorded": "2026-12-23"
+    },
+    "69f7fc57386472a5": {
+      "method": "2026-12-23b",
+      "note": "Merge of the employer-site reader (eleven firms) with the added boards, BMO and Marsh McLennan on their own sites, and the named campus programmes",
       "recorded": "2026-12-23"
     }
   }
