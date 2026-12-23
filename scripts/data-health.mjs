@@ -41,6 +41,7 @@ import { readdirSync } from 'node:fs';
 import { buildSourceRegistry, sourceAlerts } from '../lib/source-registry.mjs';
 import { boardCheckHealth, coverageState } from '../lib/board-check-health.mjs';
 import { trackerStatus } from '../lib/run-status.mjs';
+import { feedQualityReport } from '../lib/feed-quality.mjs';
 import { readRecord, resolveThrough } from './check-board-checks.mjs';
 
 const argv = process.argv.slice(2);
@@ -157,6 +158,40 @@ for (const g of pulse.gapsExplained) lines.push(`Gap ${g.date} explained by the 
     for (const a of alerts) {
     if (a.kind === 'not-permitted') fail(`source-not-permitted:${a.firm}`, `tracker source, ${a.kind}: ${a.message}`);
     else warnings.push(`tracker source, ${a.kind}: ${a.message}`);
+  }
+}
+
+// 4b. The feed's own rows (lib/feed-quality.mjs): a board that answers with
+// far fewer roles than it has been holding, rows past their closing date,
+// repeats, drift in what the classifiers return against the feed main held
+// before this one, and a tracker slug that moved. Every finding is a warning:
+// a count that fell may be a season ending, and nothing here is a closure.
+{
+  const feed = read('data/opportunities.auto.json');
+  let previous = [];
+  try {
+    const shas = execFileSync('git', ['log', '-2', '--format=%H', '--', 'data/opportunities.auto.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split('\n');
+    if (shas[1]) previous = JSON.parse(execFileSync('git', ['show', `${shas[1]}:data/opportunities.auto.json`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] })).opportunities ?? [];
+  } catch {
+    // A shallow checkout holds no earlier feed: drift and moved slugs are not measured, and the line says 0 compared.
+  }
+  let files = [];
+  try {
+    files = readdirSync('data/board-checks').filter((f) => f.endsWith('.json')).sort().slice(-20);
+  } catch {
+    // Reported by section 4.
+  }
+  if (Array.isArray(feed?.opportunities)) {
+    const quality = feedQualityReport({
+      rows: feed.opportunities,
+      previous,
+      checks: files.map((f) => read(`data/board-checks/${f}`)).filter(Boolean),
+      today: new Date().toISOString().slice(0, 10),
+    });
+    lines.push('', ...quality.lines);
+    warnings.push(...quality.warnings);
+  } else {
+    warnings.push('feed quality: data/opportunities.auto.json is unreadable, so its rows were not measured');
   }
 }
 
