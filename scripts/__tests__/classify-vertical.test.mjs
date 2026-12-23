@@ -509,5 +509,16 @@ at('Portfolio Management Intern', 'Morningstar', RR, 'Asset Management');
 at('Research Analyst Intern', 'Goldman Sachs', 'Bulge Bracket', 'Equity Research');
 at('Ratings Analyst Intern', 'Goldman Sachs', 'Bulge Bracket', 'Other');
 
+// 23 December: a published comparison of trackers showed Blackstone's real
+// estate seat under Hedge Fund on ours.
+at('2027 Summer Associate – Real Estate Portfolio Management (Insights & Reporting)', 'Blackstone', 'Megafund', 'Private Equity');
+at('Credit Portfolio Management Analyst', 'Ares Management', 'Mid-Market', 'Private Credit');
+at('Portfolio Management Intern', 'Point72', 'Multi-Manager', 'Hedge Fund');
+at('Leveraged Finance 2027 Summer Analyst Programme', 'Rothschild & Co', 'Elite Boutique', 'Investment Banking');
+at('Relationship Management - Corporate and Institutional Banking - Internship', 'HSBC', 'Bulge Bracket', 'Corporate Banking');
+at('HSBC Infrastructure Finance and Sustainability - Internship', 'HSBC', 'Bulge Bracket', 'Investment Banking');
+at('Business Analyst - International Wealth and Premier Banking - Graduate', 'HSBC', 'Bulge Bracket', 'Wealth Management');
+at('Investment Banking - Internship', 'HSBC', 'Bulge Bracket', 'Investment Banking');
+
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);
