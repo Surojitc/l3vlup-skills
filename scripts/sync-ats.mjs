@@ -168,7 +168,10 @@ export function experiencedAllowance(firm) {
 // Word-boundaried so "Internal"/"International" do NOT match "intern".
 const EARLY_CAREER =
   /\b(intern|interns|internship|internships|new[\s-]?grad|newgrad|undergraduate|graduate|graduates|university\s+(grad|graduate|hire)|campus|apprentice|apprenticeship|early[\s-]?careers?|entry[\s-]?level|(?:industrial|summer|year[\s-]?long|12[\s-]?month)\s+placements?|placements?\s+(?:year|scheme|program(?:me)?|student)|co-?op|student|students|rotational|residency|apm|rpm|step|summer\s+analyst|summer\s+associate|analyst\s+program(?:me)?|off[\s-]?cycle|spring\s+(weeks?|insights?))\b/i;
-const SENIOR = /\b(senior|staff|principal|director|distinguished|vp|head\s+of|lead)\b/i;
+// "Sr." is "senior" (Capital One's "Sr. Associate - Students & Grads - Early
+// Internship Program Manager" was published as an internship on 22 December 2026).
+// Followed by a space, so Intel's "(SR-IOV) Intern" is not a senior anything.
+const SENIOR = /\b(senior|staff|principal|director|distinguished|vp|head\s+of|lead)\b|\bsr\.?\s/i;
 
 /**
  * 'manager' is a seniority signal, and it is the one that needed an exception.
@@ -284,6 +287,17 @@ const CLASS_YEAR = /\b20[2-3]\d\b/;
 const CLASS_YEAR_CAMPUS =
   /\b(grads?|analysts?|summer|(?:engineer(?:ing)?|trainee(?:ship)?|development)\s+program(?:me)?)\b/i;
 
+/**
+ * Whether a registry row's `campusTitle` (a firm's own name for its graduate
+ * grade, "Associate" at BCG) confirms this title as early career. Never when
+ * the title says it is for experienced hires: "Associate, Experienced Hire,
+ * United States" was published as a graduate seat on 22 December 2026.
+ */
+export function campusTitleConfirms(title, campusTitle) {
+  if (!campusTitle || !title) return false;
+  return new RegExp(campusTitle, 'i').test(title) && !FOR_EXPERIENCED.test(title);
+}
+
 export function isEarlyCareer(title) {
   return earlyCareerAdmission(title) !== null;
 }
@@ -299,12 +313,27 @@ export function isEarlyCareer(title) {
  * engineer, so those rows must also name work this tracker is for.
  */
 const STATED_LEVEL_ONLY = /\b(entry[\s-]?level|early[\s-]?careers)\b/gi;
-export function earlyCareerAdmission(title) {
-  if (SENIOR.test(title)) return null;
-  if (FOR_EXPERIENCED.test(title)) return null;
+/**
+ * The people who run campus hiring are not campus hires (23 December 2026).
+ *
+ * "Campus Recruiter" (Qube), "Campus Recruiting Associate - Commercial &
+ * Investment Bank Risk" (JPMorgan, published as a Risk graduate seat),
+ * "Campus Talent Associate" (Bridgewater) and "Intern Program Manager"
+ * (Cloudflare) were each admitted on the one word that names whom they hire.
+ * Twelve such rows were on the board on 22 December. The phrase is taken out
+ * and the title asked again: Piper Sandler's "Campus Recruiting – 2028
+ * Investment Banking Summer Analyst" still says Summer Analyst, and "Recruiting
+ * Intern" was never touched, so a real seat in or beside recruiting stays.
+ */
+const CAMPUS_STAFF =
+  /\b(?:campus|university|students?\s*(?:&|and)\s*grad(?:uate)?s)\s+(?:recruit(?:er|ers|ing|ment)|talent)\b|\b(?:intern(?:ship)?s?|graduates?|early[\s-]?careers?|campus)\s+program(?:me)?s?\s+(?:manager|lead|coordinator|specialist)\b/gi;
+export function earlyCareerAdmission(rawTitle) {
+  if (SENIOR.test(rawTitle)) return null;
+  if (FOR_EXPERIENCED.test(rawTitle)) return null;
+  const title = String(rawTitle).replace(CAMPUS_STAFF, ' ');
   if (MANAGER.test(title) && !STRONG_EARLY_CAREER.test(title)) return null;
   const campus = (t) =>
-    EARLY_CAREER.test(t) || INSIGHT_PROGRAMME.test(t) || NAMED_CAMPUS_PROGRAMME.test(t) || PLACEMENT_FIRST.test(t) || JUNIOR_FRONT_OFFICE.test(t) ||
+    EARLY_CAREER.test(t) || INSIGHT_PROGRAMME.test(t) || NAMED_CAMPUS_PROGRAMME.test(t) || PLACEMENT_FIRST.test(t) || JUNIOR_FRONT_OFFICE.test(t) || FOREIGN_INTERNSHIP.test(t) ||
     (CLASS_YEAR.test(t) && CLASS_YEAR_CAMPUS.test(t));
   if (!campus(title)) return null;
   return campus(title.replace(STATED_LEVEL_ONLY, ' ')) ? 'campus' : 'stated-level';
@@ -731,6 +760,21 @@ export function inferVertical(title, ctx = {}) {
 
   if (/\b(quant|quantitative)\b/.test(t)) return 'Quant';
 
+  // Assurance is the audit service line, whatever it assures. BDO's "Assurance
+  // Associate, Technology Risk Assurance" was Software Engineering on the word
+  // technology, and nine "Assurance Intern" rows at BDO and EY sat in Other
+  // (22 December 2026). Quality assurance in engineering is not this. And a
+  // tax consultant's LLM is a law degree, not a language model (Deloitte).
+  // Only where assurance is the job, not a word in a team's or a company's
+  // name ("Standards Assurance and Risk Monitoring", "Prudential Assurance
+  // Company").
+  if (
+    /^(?:[\w&]+\s+){0,2}assurance\b|\bassurance\s+(?:intern|associate|analyst|services|graduate|trainee)/.test(t) &&
+    !/quality assurance|\bqa\b|software|engineer/.test(t)
+  )
+    return 'Finance & Accounting';
+  if (/\btax\b.*\bllm\b|\bllm\b.*\btax\b/.test(t)) return 'Finance & Accounting';
+
   // Before the AI and data rules: at a ratings, data or index firm a "Data
   // Analyst" is a data content seat, not data science (researchRatingsVerdict).
   const researchRatings = researchRatingsVerdict(title, ctx);
@@ -928,6 +972,14 @@ export function inferVertical(title, ctx = {}) {
   return 'Other';
 }
 
+// An internship in the language of the office that posted it. "Werkstudent"
+// and "Praktikum" (Roland Berger, AlphaSights, EY in Zürich) and "Stagiaire"
+// or a title that opens "Stage" (Roland Berger Paris, Rothschild & Co) were
+// filed as graduate programmes: 19 rows on 22 December 2026. "Stage" counts
+// only as the first word, or followed by its French preposition, so "Late
+// Stage Investor" and "Early-Stage Analyst Programme" are untouched.
+const FOREIGN_INTERNSHIP = /\bwerkstudent\w*|\bpraktik(?:um|ant\w*)\b|\bstagiaires?\b|^stage\b|\bstage\s+(?:de|en|fin)\b/i;
+const GRADUATING_CLASS = /\b(?:summer|spring|fall|autumn|winter)\s+20[2-3]\d\s+grad(?:uate)?s\b|\bgraduation\s+dates?\b/i;
 export function inferProgrammeAndLevel(title) {
   const t = title.toLowerCase();
   // Checked before the generic intern match, because most of these titles also
@@ -943,7 +995,13 @@ export function inferProgrammeAndLevel(title) {
   if (/spring\s*(week|insight)/.test(t)) return { programmeType: 'Spring Week', level: 'Internship' };
   // Word-bounded, as EARLY_CAREER is: a bare substring read "Internal Audit
   // Analyst Program" and "International Private Bank" as internships.
-  if (/\bintern(?:s|ships?)?\b|co-op|coop|\bstudent\b/.test(t) || PLACEMENT_FIRST.test(t)) return { programmeType: 'Summer Internship', level: 'Internship' };
+  if (/\bintern(?:s|ships?)?\b|co-op|coop|\bstudent\b/.test(t) || PLACEMENT_FIRST.test(t) || FOREIGN_INTERNSHIP.test(t)) return { programmeType: 'Summer Internship', level: 'Internship' };
+  // A graduating class or a graduation window names when people finish, not a
+  // summer job: Datadog's "Sales Development Representative - Summer 2027
+  // Graduates" and DoorDash's "Software Engineer I, Entry-Level (Graduation
+  // Date: Fall 2026-Summer 2027)" were filed as internships by the summer rule
+  // below. A summer analyst or associate is still decided there.
+  if (GRADUATING_CLASS.test(t) && !/\bsummer\s+(analyst|associate)s?\b/.test(t)) return { programmeType: 'Graduate Programme', level: 'Graduate' };
   // A summer analyst or summer associate is an internship, MBA summer
   // associates included, whether or not the title also says "intern"; so is a
   // seat named for a summer with its class year ("Data Science - Summer
@@ -980,19 +1038,19 @@ const REGION_PATTERNS = [
   ['Remote', /\bremote\b|work from home|virtual/],
   [
     'Europe',
-    /\beurope\b|\bemea\b|dublin|ireland|amsterdam|netherlands|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|zurich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjavik|iceland|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
+    /\beurope\b|\bemea\b|dublin|ireland|amsterdam|netherlands|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|z[uü]rich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjav[ií]k|iceland|cyprus|nicosia|limassol|trento|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
   ],
   [
     'Asia',
-    /\basia\b|\bapac\b|singapore|hong kong|tokyo|osaka|japan|bangalore|bengaluru|mumbai|hyderabad|pune|chennai|gurgaon|gurugram|noida|\bdelhi\b|\bindia\b|shanghai|beijing|shenzhen|\bchina\b|taiwan|taipei|hsinchu|seoul|korea|sydney|melbourne|brisbane|perth|australia|auckland|new zealand|kuala lumpur|malaysia|jakarta|indonesia|bangkok|thailand|manila|philippines|hanoi|ho chi minh|vietnam|putrajaya|cyberjaya|penang|cebu|chengdu|guangzhou|hangzhou|suzhou|dalian|kolkata|ahmedabad|coimbatore|jaipur|chandigarh|nagoya|fukuoka|yokohama|busan|canberra|adelaide|christchurch/,
+    /\basia\b|\bapac\b|singapore|hong kong|tokyo|osaka|japan|bangalore|bengaluru|mumbai|hyderabad|pune|chennai|gurgaon|gurugram|noida|\bdelhi\b|\bindia\b|gift city|gandhinagar|shanghai|beijing|shenzhen|\bchina\b|taiwan|taipei|hsinchu|seoul|korea|sydney|melbourne|brisbane|perth|australia|auckland|new zealand|kuala lumpur|malaysia|jakarta|indonesia|bangkok|thailand|manila|philippines|hanoi|ho chi minh|vietnam|putrajaya|cyberjaya|penang|cebu|chengdu|guangzhou|hangzhou|suzhou|dalian|kolkata|ahmedabad|coimbatore|jaipur|chandigarh|nagoya|fukuoka|yokohama|busan|canberra|adelaide|christchurch/,
   ],
   [
     'Middle East',
-    /dubai|abu dhabi|riyadh|qatar|doha|\buae\b|saudi|bahrain|kuwait|\boman\b|tel aviv|israel|amman|jordan/,
+    /dubai|abu dhabi|riyadh|qatar|doha|\buae\b|saudi|bahrain|kuwait|\boman\b|tel aviv|ramat gan|herzliya|haifa|israel|amman|jordan/,
   ],
   [
     'UK',
-    /london|united kingdom|\buk\b|\bu\.k\b|england|scotland|(?<!new south )\bwales\b|northern ireland|edinburgh|glasgow|cardiff|belfast|canary wharf|milton keynes|knutsford|northampton|radbroke|bournemouth|leicester|coventry|swindon|guildford|basingstoke|southampton|aberdeen|dundee|swansea|peterborough|watford|st albans|wolverhampton|warrington|salford/,
+    /london|united kingdom|\buk\b|\bu\.k\b|england|scotland|(?<!new south )\bwales\b|northern ireland|edinburgh|glasgow|cardiff|belfast|canary wharf|milton keynes|knutsford|northampton|radbroke|bournemouth|leicester|coventry|swindon|guildford|basingstoke|southampton|aberdeen|dundee|swansea|peterborough|watford|st albans|wolverhampton|warrington|salford|woking/,
   ],
   // Canada and Latin America before the US state codes, which would otherwise
   // read a province code ("Toronto, ON") as nothing or a state. A province
@@ -1080,6 +1138,31 @@ export function placeInTitle(title) {
   if (!best) return '';
   const lead = best.text.length - best.text.trimStart().length;
   return raw.slice(best.index + lead, best.index + best.text.trimEnd().length).replace(/^[^A-Za-z]+|[^A-Za-z.]+$/g, '');
+}
+
+/**
+ * The region of a posting whose location column may not be a place.
+ *
+ * Cloudflare's column holds the working pattern ("In-Office", "Hybrid") and
+ * the title holds the city ("Software Engineer Intern (2027) - London, UK"),
+ *  so nine of its internships, in London, Lisbon and Austin alike, were US by
+ * the fallback (22 December 2026). So were rows whose column says "2
+ * Locations" or nothing. When the location is not a place at all and the title
+ * names one, the title's place decides the region. The location
+ * text is published as the board wrote it, and a location that is a place is
+ * never overruled.
+ */
+const NOT_A_PLACE = /^(?:see listing|in[\s-]?office|on[\s-]?site|hybrid|\d+\s+locations?|multiple\s+locations?)?$/i;
+export function regionFor(location, title) {
+  // Only for a column that is plainly not a place. A town the table does not
+  // know ("Fremont") is still a place, and the title must not answer for it:
+  // "turin" is inside "Manufacturing". The place must also stand as a word.
+  if (NOT_A_PLACE.test(String(location ?? '').trim())) {
+    const place = placeInTitle(title);
+    const whole = place && new RegExp(`(?:^|[^\\p{L}])${place.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:[^\\p{L}]|$)`, 'iu').test(String(title));
+    if (whole) return inferRegion(place);
+  }
+  return inferRegion(location);
 }
 
 export function inferRegion(location) {
@@ -1261,10 +1344,14 @@ export function toOpportunity(job, board) {
   // seat this tracker covers, so "Entry-Level Specialist" in collections or a
   // manufacturing technician is not published (A0 decisions, 13 October).
   if (admission === 'stated-level' && (vertical === 'Other' || namesNonTargetFunction(job.title))) return null;
-  const { programmeType, level } = inferProgrammeAndLevel(job.title);
+  // A source that states the level in a field of its own (Jane Street's
+  // `availability`) is believed over the title, which there says nothing.
+  const { programmeType, level } = job.programme ?? inferProgrammeAndLevel(job.title);
   const tags = ['Auto-sourced'];
   if (job.department) tags.push(job.department);
-  const extracted = job.deadline ? {} : extractDeadline(job.description || '');
+  // The posting's date lets a deadline written without a year ("apply by
+  // January 3rd") be read as the first such day after it went up.
+  const extracted = job.deadline ? {} : extractDeadline(job.description || '', { postedAt: toIsoDate(job.postedAt) });
   if (extracted.rolling) tags.push('Rolling');
   const atsDate = toIsoDate(job.deadline, { allowFuture: true });
   return {
@@ -1278,7 +1365,7 @@ export function toOpportunity(job, board) {
     programmeType,
     tier: firm.tier,
     location: (job.location || '').trim() || 'See listing',
-    region: inferRegion(job.location),
+    region: regionFor(job.location, job.title),
     level,
     // A stated deadline, in order of trust: the ATS field if a board bothers
     // to populate it, otherwise one the posting states in prose. Never inferred.
@@ -2081,7 +2168,7 @@ async function fetchPhenom(f, stats = newRequestStats()) {
       if (job && f.idAts === 'workday' && job.workdayId) job.id = job.workdayId;
       // A firm's own name for its graduate grade ("Associate" at BCG), named
       // on its registry row: confirmed early career, as Jane Street's field is.
-      if (job && f.campusTitle && new RegExp(f.campusTitle, 'i').test(job.title)) job.earlyCareerConfirmed = true;
+      if (job && campusTitleConfirms(job.title, f.campusTitle)) job.earlyCareerConfirmed = true;
       if (job) jobs.push(job);
       else unread++;
     } catch {
