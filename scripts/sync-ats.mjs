@@ -32,6 +32,7 @@ import { parseRolandBergerJobs, ROLAND_BERGER_JOBS_URL } from '../lib/rolandberg
 import { descriptionFiles, permissionFor } from '../lib/description-permissions.mjs';
 import { avatureSearchUrl, parseAvatureSearch, isAvatureEmptyShell, AVATURE_PAGE } from '../lib/avature.mjs';
 import { sitemapLocs, phenomJobRef, parsePhenomJob, phenomSlugWanted } from '../lib/phenom.mjs';
+import { employerJobRefs, employerSitemaps, employerSlugWanted, isWorkdayUrl, parseEmployerJob } from '../lib/employer-site.mjs';
 import { successFactorsSearchUrl, parseSuccessFactorsSearch, isSuccessFactorsEmptyShell, SUCCESSFACTORS_PAGE } from '../lib/successfactors.mjs';
 import { eightfoldToJob, eightfoldUrl, paginateEightfold } from '../lib/eightfold.mjs';
 import { parseJaneStreetFeed } from '../lib/janestreet.mjs';
@@ -2049,7 +2050,65 @@ async function fetchJaneStreet() {
 // for roughly one role. Recorded here so the next person can see it was
 // measured rather than missed.
 
-export const FETCHERS = { greenhouse: fetchGreenhouse, ashby: fetchAshby, lever: fetchLever, workday: fetchWorkday, oracle: fetchOracle, talnet: fetchTalnet, eightfold: fetchEightfold, janestreet: fetchJaneStreet, smartrecruiters: fetchSmartRecruiters, rolandberger: fetchRolandBerger, avature: fetchAvature, phenom: fetchPhenom, successfactors: fetchSuccessFactors, recruitee: fetchRecruitee, pinpoint: fetchPinpoint, workable: fetchWorkable };
+/* ------------------------- Employers' careers sites ------------------------ */
+// Firms whose applications run on Workday and whose own site publishes every
+// posting for search engines (lib/employer-site.mjs). The employer's domain is
+// the only host asked: a redirect to Workday ends the read.
+const EMPLOYER_MAX_PAGES = 200;
+
+async function fetchEmployerSite(f, stats = newRequestStats()) {
+  const get = async (url, hops = 0) => {
+    if (isWorkdayUrl(url)) throw new Error('the page redirects to Workday, which is not asked');
+    if (!hops) stats.attempts++;
+    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xml,*/*;q=0.8' }, redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const next = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
+    if (next && hops < 4) return get(new URL(next, url).href, hops + 1);
+    if (!res.ok) throw new Error(`${res.status}`);
+    return res.text();
+  };
+  const read = async (url) => {
+    try {
+      return await get(url);
+    } catch (e) {
+      stats.failures++;
+      throw e;
+    }
+  };
+  const top = sitemapLocs(await read(f.sitemap));
+  let refs = employerJobRefs(top, f.jobPath);
+  if (!refs.length) {
+    const locs = [];
+    for (const m of employerSitemaps(top, f.sitemapPath)) locs.push(...sitemapLocs(await read(m)));
+    refs = employerJobRefs(locs, f.jobPath);
+  }
+  if (!refs.length) throw new Error('no posting in the job sitemap: the sitemap has changed shape');
+  // Where the board is also read for experienced seats (registry `collect:
+  // "complete"`), the collector's own rules decide on the slug's title: a seat
+  // skipped here would leave the feed as though the employer had closed it.
+  const experienced = (ref) => readsExperienced(f) && toExperiencedOpportunity({ id: ref.url, title: ref.slugTitle, url: ref.url }, f) !== null;
+  const wanted = refs.filter((ref) => employerSlugWanted(ref) || experienced(ref));
+  const budget = f.maxPages ?? EMPLOYER_MAX_PAGES;
+  if (wanted.length > budget) stats.capped = true;
+  const jobs = new Map();
+  let answered = 0;
+  for (const ref of wanted.slice(0, budget)) {
+    try {
+      const html = await read(ref.url);
+      answered++;
+      const job = parseEmployerJob(html, ref.url, f);
+      if (job && !jobs.has(job.id)) jobs.set(job.id, job);
+    } catch {
+      /* counted by read(): some pages failing makes the check partial */
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  // Every page failing, or none carrying its Workday number, is a broken
+  // reader and never a firm with nothing open.
+  if (wanted.length && !jobs.size) throw new Error(answered ? 'no posting page carried its Workday number: the page has changed shape' : 'no posting page could be read');
+  return [...jobs.values()];
+}
+
+export const FETCHERS = { greenhouse: fetchGreenhouse, ashby: fetchAshby, lever: fetchLever, workday: fetchWorkday, oracle: fetchOracle, talnet: fetchTalnet, eightfold: fetchEightfold, janestreet: fetchJaneStreet, smartrecruiters: fetchSmartRecruiters, rolandberger: fetchRolandBerger, avature: fetchAvature, phenom: fetchPhenom, employersite: fetchEmployerSite, successfactors: fetchSuccessFactors, recruitee: fetchRecruitee, pinpoint: fetchPinpoint, workable: fetchWorkable };
 
 /**
  * Write a file the way a consumer may read it at any moment.

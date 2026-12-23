@@ -54,6 +54,7 @@ export const SUITES = [
   'rolandberger',
   'avature',
   'phenom',
+  'employer-site',
   'successfactors',
   'source-registry',
   'restricted-hosts',

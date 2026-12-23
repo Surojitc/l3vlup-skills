@@ -135,6 +135,13 @@
       "basis": "The employer's own Phenom career site: the job sitemap its robots.txt declares and the posting pages it lists, each carrying schema.org JobPosting markup. robots.txt on careers.bcg.com disallows the apply, job cart, chatbot and tracking paths and not /job/ (read 20 December 2026); the reader never requests an apply path.",
       "attribution": "Link each role to the employer's own posting page.",
       "limitations": "Only postings whose slug could be early career are fetched (lib/phenom.mjs); a firm is held to its maxPages (default 200) a run, half a second apart. A deadline is read only where the posting states one, in validThrough or in its text."
+    },
+    "employersite": {
+      "endpoint": "{employer's careers domain}/sitemap.xml, then the posting pages it lists",
+      "permitted": true,
+      "basis": "The employer's own careers site, for firms whose applications run on Workday: the sitemap it publishes and the posting pages in it. robots.txt was read on 23 December 2026 at each of the eleven sites in the registry and none disallows the sitemap or the posting paths. No Workday host is requested: the Workday number is read from the Apply link as text, and a redirect to Workday ends the read.",
+      "attribution": "Link each role to the employer's own posting page.",
+      "limitations": "Only postings whose slug could be a seat the tracker covers are fetched (lib/employer-site.mjs); a firm is held to its maxPages (default 200) a run, half a second apart. A page that does not state its Workday number is not published. NVIDIA's careers site disallows every path to general agents and must not be added."
     }
   },
   "notRead": {
