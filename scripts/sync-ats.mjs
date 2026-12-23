@@ -280,12 +280,13 @@ const INSIGHT_PROGRAMME =
  */
 const NAMED_CAMPUS_PROGRAMME =
   /^discover\s+drw\b|\b(?:future|quant)focus\s*:|\bcareer\s+kickstarter\b|\bsneak\s+peek\s+program(?:me)?\b|\bqt\s+connect\s+20[2-3]\d\b|\blaunchpad\b.*\bprogram(?:me)?\b|^early\s+careers\s+program(?:me)?\s+20[2-3]\d\b/i;
+const TRAINEE = /\btrainee(?:ship)?s?\b/i;
 const PLACEMENT_FIRST = /^placement\s*,.*\b20[2-3]\d\b/i;
 const FOR_EXPERIENCED = /\b(experienced\s+(?:professionals?|hires?)|experience\s+required|lateral)\b/i;
 const JUNIOR_FRONT_OFFICE = /\bjunior\s+(?:[a-z&+/-]+\s+){0,2}?(?:quant\w*|traders?|trading)\b/i;
 const CLASS_YEAR = /\b20[2-3]\d\b/;
 const CLASS_YEAR_CAMPUS =
-  /\b(grads?|analysts?|summer|(?:engineer(?:ing)?|trainee(?:ship)?|development)\s+program(?:me)?)\b/i;
+  /\b(grads?|analysts?|summer|ph\.?d'?s?|quantitative\s+(?:trader|researcher|developer)|(?:engineer(?:ing)?|trainee(?:ship)?|development)\s+program(?:me)?)\b/i;
 
 /**
  * Whether a registry row's `campusTitle` (a firm's own name for its graduate
@@ -334,6 +335,7 @@ export function earlyCareerAdmission(rawTitle) {
   if (MANAGER.test(title) && !STRONG_EARLY_CAREER.test(title)) return null;
   const campus = (t) =>
     EARLY_CAREER.test(t) || INSIGHT_PROGRAMME.test(t) || NAMED_CAMPUS_PROGRAMME.test(t) || PLACEMENT_FIRST.test(t) || JUNIOR_FRONT_OFFICE.test(t) || FOREIGN_INTERNSHIP.test(t) ||
+    TRAINEE.test(t) ||
     (CLASS_YEAR.test(t) && CLASS_YEAR_CAMPUS.test(t));
   if (!campus(title)) return null;
   return campus(title.replace(STATED_LEVEL_ONLY, ' ')) ? 'campus' : 'stated-level';
@@ -396,6 +398,8 @@ const CONSULTING_FIRMS = [
   // answer it, running the project to a deadline. Candidates weigh them
   // against strategy firms, so they sit under Consulting.
   'alphasights', 'third bridge', 'guidepoint',
+  // Disputes, economic and asset management consultancies (23 December 2026).
+  'secretariat', 'integra fec', 'alpha fmc',
 ];
 
 /**
@@ -513,6 +517,9 @@ export function consultingVerdict(title, ctx = {}) {
   const t = `${String(title || '')} ${String(ctx.department || '')}`.toLowerCase();
   if (!t.trim()) return null;
 
+  // Damages work is the expert-witness practice of an economic or disputes
+  // consultancy (Secretariat), not a banker's valuation.
+  if (/\bdamages\b/.test(t) && isConsultingFirm(ctx.firm)) return 'Consulting';
   // A consulting firm's own corporate functions (Roland Berger tags them
   // "Corporate Functions" on its jobs page: HR, communications, marketing,
   // apprenticeships) are not client work, whatever the title says.
@@ -653,8 +660,11 @@ function isBareFundClass(t, ctx) {
   const firm = String(ctx.firm || '').toLowerCase();
   if (ctx.tier !== 'Mid-Market' && !SINGLE_STRATEGY_BUYOUT.has(firm)) return false;
   const firmWords = new Set(firm.split(/[^a-z0-9]+/).filter(Boolean));
-  const rest = t.split(/[^a-z0-9]+/).filter((w) => w && !firmWords.has(w)
-    && !/^(20\d\d|us|uk|full|time|program|programme|class|of)$/.test(w));
+  // "Off-Cycle Analyst Intern – Paris" (IK Partners): the place says nothing about the team.
+  const place = /^(.*?)\s+[–-]\s+([\p{L} ]+)$/u.exec(t);
+  const named = place && isKnownPlace(place[2]) ? place[1] : t;
+  const rest = named.split(/[^a-z0-9]+/).filter((w) => w && !firmWords.has(w)
+    && !/^(20\d\d|us|uk|full|time|program|programme|class|of|off|cycle|intern|internship)$/.test(w));
   return /^(summer )?analyst$/.test(rest.join(' '));
 }
 
@@ -737,7 +747,7 @@ export function isHedgeFundSeat(t, firm, tier) {
   // At an asset manager or a pension fund (PIMCO, PSP Investments) portfolio
   // management is the firm's own long-only or real-asset book, which the asset
   // management rule below reads, not a hedge fund seat.
-  return /portfolio management/.test(title) && !isBankLenderInsurer(firm) && tier !== 'Asset Manager' && tier !== RESEARCH_RATINGS_TIER;
+  return /portfolio management/.test(title) && !isBankLenderInsurer(firm) && tier !== 'Asset Manager' && tier !== 'Consulting' && tier !== RESEARCH_RATINGS_TIER;
 }
 
 export function inferVertical(title, ctx = {}) {
@@ -831,7 +841,7 @@ export function inferVertical(title, ctx = {}) {
     if (ctx.tier === 'Research & Ratings' && !/equity research/.test(t)) return 'Other';
     return 'Equity Research';
   }
-  if (/private equity|\bbuyout\b/.test(t)) return 'Private Equity';
+  if (/private equity|\bbuyout\b|capital privado/.test(t)) return 'Private Equity';
   if (/venture capital|\bvc\b\s|growth equity|venture (investing|investment|associate|analyst|fellow|scout|partner)|ventures? (fellowship|scout)/.test(t)) return 'Venture Capital';
   // A credit risk seat or a trading desk that names private credit is risk or
   // markets, not a lending seat: Santander's "Credit Risk - Leveraged Finance
@@ -845,14 +855,14 @@ export function inferVertical(title, ctx = {}) {
     /leveraged finance/.test(t) && !/private credit|direct lending|credit investment/.test(t) &&
     (/investment bank/.test(t) || LARGE_BANK_TIERS.has(ctx.tier) || ctx.tier === 'Elite Boutique' || isBankLenderInsurer(ctx.firm));
   if (bankLevFin && ctx.tier === 'Elite Boutique' && !/\brisk\b/.test(t)) return 'Investment Banking';
-  if (!bankLevFin && /private credit|direct lending|leveraged finance|credit investment/.test(t) && !/\brisk\b|trading|\btrader\b|global markets/.test(t)) return 'Private Credit';
+  if (!bankLevFin && /private (?:credit|debt)|direct lending|leveraged finance|credit investment/.test(t) && !/\brisk\b|trading|\btrader\b|global markets/.test(t)) return 'Private Credit';
   // Portfolio management at a private-markets firm is the ownership of its own
   // buildings and companies: Blackstone's "Real Estate Portfolio Management"
   // was published as a hedge fund seat.
   if (PRIVATE_FUND_TIERS.has(ctx.tier) && !HEDGE_FUND_TOKEN.test(t) && !isHedgeFundFirm(ctx.firm) && isHedgeFundSeat(t, ctx.firm, ctx.tier))
     return /\bcredit\b/.test(t) ? 'Private Credit' : 'Private Equity';
   if (isHedgeFundSeat(t, ctx.firm, ctx.tier)) return 'Hedge Fund';
-  if ((ctx.tier === 'Asset Manager' || ctx.tier === RESEARCH_RATINGS_TIER) && /portfolio (?:management|manager|analyst)/.test(t)) return 'Asset Management';
+  if ((ctx.tier === 'Asset Manager' || ctx.tier === 'Consulting' || ctx.tier === RESEARCH_RATINGS_TIER) && /portfolio (?:management|manager|analyst)/.test(t)) return 'Asset Management';
   // The fund's own investing seat, read beside the employer (fundSeatVerdict).
   const fundSeat = fundSeatVerdict(title, ctx);
   if (fundSeat) return fundSeat;
@@ -885,6 +895,8 @@ export function inferVertical(title, ctx = {}) {
   // falling through to the risk rule below.
   if (/\bpayments?\b|treasury services|cash management|\bmerchant\b/.test(core) && !/\brisk\b|\bfraud\b|\bcompliance\b/.test(core))
     return 'Corporate Banking';
+  // A crypto or payments firm's own banking desk (StraitsX) runs accounts, not deals.
+  if (/\bbanking operations\b/.test(core)) return 'Operations';
   // Custody and fund services are an operations business, not a market seat.
   if (/securities services|\bcustody\b|fund services|fund administration/.test(core)) return 'Operations';
   // HSBC names its lending and coverage bankers by the division: "Relationship
@@ -940,6 +952,8 @@ export function inferVertical(title, ctx = {}) {
   )
     return 'Investment Banking';
 
+  // "Software Engineer Intern, Trading" (Talos) names the team, not the seat.
+  if (/\b(?:software|test|platform|infrastructure|reliability|backend|frontend|full[ -]?stack)(?: development)? engineer/.test(t)) return 'Software Engineering';
   if (
     /sales (and|&) trading|\bs&t\b|global markets|\bmarkets\b|trading|\btrader\b|securities|structuring|fixed income|equities desk/.test(t)
   )
@@ -956,7 +970,7 @@ export function inferVertical(title, ctx = {}) {
 
   if (/\brisk\b|credit analysis|\bcredit analyst\b/.test(t)) return 'Risk';
   if (/compliance|\blegal\b|financial crime|\bkyc\b|anti[\s-]?money/.test(t)) return 'Compliance & Legal';
-  if (/\baudit\b|\btax\b|accounting|\bfinance\b|treasury|controller/.test(t)) return 'Finance & Accounting';
+  if (/\baudit\b|\btax\b|accounting|finan[çc]as|contabilidade|\bfp&a\b|\bfinance\b|treasury|controller/.test(t)) return 'Finance & Accounting';
   if (/operations|\bops\b|middle office|back office|business management/.test(t)) return 'Operations';
 
   if (
@@ -977,8 +991,10 @@ export function inferVertical(title, ctx = {}) {
 // or a title that opens "Stage" (Roland Berger Paris, Rothschild & Co) were
 // filed as graduate programmes: 19 rows on 22 December 2026. "Stage" counts
 // only as the first word, or followed by its French preposition, so "Late
-// Stage Investor" and "Early-Stage Analyst Programme" are untouched.
-const FOREIGN_INTERNSHIP = /\bwerkstudent\w*|\bpraktik(?:um|ant\w*)\b|\bstagiaires?\b|^stage\b|\bstage\s+(?:de|en|fin)\b/i;
+// Stage Investor" and "Early-Stage Analyst Programme" are untouched. Dutch,
+// Italian, Spanish and Portuguese joined on 23 December 2026: "Stagiair Private
+// Equity" at Egeria, a run of "Estágio" at BTG Pactual.
+const FOREIGN_INTERNSHIP = /\bwerkstudent\w*|\bpraktik(?:um|ant\w*)\b|\bstagiaires?\b|^stage\b|\bstage\s+(?:de|en|fin)\b|\b(?:stagiair|stagista|tirocinio|working\s+students?|alternan(?:ce|te?)|becari[oa]|estagi[aá]ri[oa]|est[aá]gio)(?![\p{L}])/iu;
 const GRADUATING_CLASS = /\b(?:summer|spring|fall|autumn|winter)\s+20[2-3]\d\s+grad(?:uate)?s\b|\bgraduation\s+dates?\b/i;
 export function inferProgrammeAndLevel(title) {
   const t = title.toLowerCase();
@@ -1038,7 +1054,7 @@ const REGION_PATTERNS = [
   ['Remote', /\bremote\b|work from home|virtual/],
   [
     'Europe',
-    /\beurope\b|\bemea\b|dublin|ireland|amsterdam|netherlands|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|z[uü]rich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjav[ií]k|iceland|cyprus|nicosia|limassol|trento|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
+    /\beurope\b|\bemea\b|dublin|ireland|amsterdam|netherlands|nederland|deutschland|österreich|schweiz|suisse|españa|italia|belgique|reykjavik|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|z[uü]rich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjav[ií]k|iceland|cyprus|nicosia|limassol|trento|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
   ],
   [
     'Asia',
@@ -1288,7 +1304,7 @@ export function firmKey(firm) {
  * one row and nothing else; insight days and spring weeks are programmes with
  * an application and stay.
  */
-const NOT_A_POSTING = /\b(club|webinar|workshop|masterclass|open day|info(?:rmation)? session|networking event|boost your)\b/i;
+const NOT_A_POSTING = /\b(club|webinar|workshop|masterclass|open day|info(?:rmation)? session|networking event|boost your|spontaneous application|interest form|talent community|invite only)\b/i;
 export function isNotAPosting(title) {
   return NOT_A_POSTING.test(String(title || ''));
 }

@@ -178,3 +178,37 @@ Workday's, and no new Workday board is added while its terms are unanswered
 The same article showed Blackstone's real estate portfolio management seat
 under Hedge Fund. Portfolio management at a private-markets firm now reads as
 Private Equity.
+
+## 218 employers found from the open web index and employers' own sites (23 December 2026)
+
+**Where the names came from.** Nothing was taken from another tracker.
+
+1. Common Crawl's public index (October to December 2026) lists the board
+   addresses it has seen: 6,325 on Greenhouse, 2,073 on Ashby, 267 on Lever.
+2. `scripts/survey-employer-sites.mjs` read 6,691 finance firms' own websites
+   once, honouring robots.txt, and recorded the hiring system each links to.
+   5,997 answered. Most small funds link to none.
+
+**What was asked.** Each Greenhouse, Ashby and Lever board was read once
+through its documented public API (`lib/sources/source-terms.json`, permitted).
+Five Recruitee boards were read the same way. Boards on Workable and Pinpoint,
+whose terms are unclear, were left out; so was every Workday tenant.
+
+**What was kept.** Chosen by hand: finance firms whether or not a student role
+is open today, and technology and AI employers with one open now. Left out:
+civil engineering, manufacturing, retail and charity boards; paid placement
+schemes that call themselves internships; invitation-only and single-university
+boards; an "expression of interest" board; Dimensional, a robotics firm that
+shares a name with the fund manager.
+
+**Trial read, 23 December.** 218 boards answered in about a minute. They held
+733 early-career roles and 371 experienced ones. 210 of the early-career roles
+are software engineering and 240 fit no area we name.
+
+**Recruitee needs the employer's token from 10 February 2027.** The five boards
+stop then unless the employer issues one.
+
+**Titles.** "Praktikum", "Stagiair", "Estágio", "Werkstudent", "Trainee" and
+the PhD class-year titles were refused by the early-career rule and are now
+read. The effect on every published title was checked: no early-career row in
+the feed was lost except one "Talent Community" form.

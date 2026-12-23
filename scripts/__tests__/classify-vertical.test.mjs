@@ -520,5 +520,16 @@ at('HSBC Infrastructure Finance and Sustainability - Internship', 'HSBC', 'Bulge
 at('Business Analyst - International Wealth and Premier Banking - Graduate', 'HSBC', 'Bulge Bracket', 'Wealth Management');
 at('Investment Banking - Internship', 'HSBC', 'Bulge Bracket', 'Investment Banking');
 
+// 23 December: read off the boards added that day.
+at('Off-Cycle Analyst Intern – Paris', 'IK Partners', 'Mid-Market', 'Private Equity');
+at('Off-Cycle Analyst Intern – Finance', 'IK Partners', 'Mid-Market', 'Finance & Accounting');
+at('Summer Analyst, Private Debt (2028)', 'Audax Private Debt', 'Asset Manager', 'Private Credit');
+at('Intern, Damages & Valuations (Summer 2027)', 'Secretariat', 'Consulting', 'Consulting');
+at('(SUMMER) Research Analyst Intern', 'Integra FEC', 'Consulting', 'Consulting');
+at('2027 Summer Intern, Investments & Portfolio Management', 'RCLCO', 'Consulting', 'Asset Management');
+at('Software Engineer Intern, Trading', 'Talos', 'Trading Tech', 'Software Engineering');
+at('Banking Operations Intern', 'StraitsX', 'Fintech', 'Operations');
+at('Estágio Regular em Capital Privado', 'BTG Pactual', 'Middle Market', 'Private Equity');
+
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

@@ -162,5 +162,28 @@ for (const [title, vertical, type] of [
   ok ? pass++ : fail++;
 }
 
+// ── 23 December 2026: the same seats under their local names, read off live boards ──
+for (const t of [
+  'Stagiair Private Equity June 2027', 'Praktikum im Consulting - Risk Advisory (m/w/d)', 'DSP Engineer - Werkstudent',
+  "Transaction Services & Restructuring - Stagiaire de fin d'études", 'Estágio Regular em Capital Privado', 'Estagiário Jurídico | Corretora',
+  'Stage - Strategy & Operations (x/f/m) - mars 2027', 'Financial Planning and Analysis (FP&A) - Trainee (12 months)',
+  'Algorithm Developer (Quant Research & Trading) – 2027 PhDs', 'Associate, PhD - Finance Focus (2027)', 'Quantitative Trader/Researcher - 2027',
+]) check(t, true, 'local name or PhD class year');
+for (const t of [
+  'Early Stage Investor', 'Growth Stage Partnerships', 'Stage Manager', 'Quantitative Researcher (PhD)', 'Quantitative Researcher',
+  'Praktikumsbetreuer', 'Senior Quantitative Researcher - 2027', 'PhD Sourcing Specialist',
+]) check(t, false, 'no signal, or only one');
+for (const t of ['Spontaneous application - temporary roles (internships/apprenticeships)', '2027 EU Campus Programme Talent Community', '2027 US Chess Academy Interest Form']) {
+  const row = toOpportunity({ id: '1', title: t, location: 'Paris', url: 'https://example.invalid/1' }, { firm: 'X', ats: 'greenhouse', token: 'x', tier: 'Asset Manager' });
+  console.log(`${row ? 'FAIL' : 'PASS'}  not a posting: ${t}`);
+  row ? fail++ : pass++;
+}
+{
+  const row = toOpportunity({ id: '1', title: 'Stagiair Private Equity June 2027', location: 'Nederland', url: 'https://example.invalid/1' }, { firm: 'Egeria', ats: 'recruitee', token: 'egeria', tier: 'Mid-Market' });
+  const ok = row?.region === 'Europe' && row?.vertical === 'Private Equity' && row?.level === 'Internship';
+  console.log(`${ok ? 'PASS' : 'FAIL'}  a Dutch buyout internship is a European private equity internship`);
+  ok ? pass++ : fail++;
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
