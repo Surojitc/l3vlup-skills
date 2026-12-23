@@ -68,3 +68,44 @@ postings naming the firm.
   Machines and others. Re-probe when their graduate roles open.
 - **Early-career roles outside the covered seats:** SumUp, Vestwell, Enova,
   Strava, Back Market, ClickHouse, AppLovin, Labelbox, Nuro.
+
+# Workday's bot check, what it cost, and the way round that is not one (23 December 2026)
+
+Since 2 December the shared Workday shards answer the collector with a
+Cloudflare challenge (`lib/host-throttle.mjs`). 92 or 93 of 100 Workday boards
+have failed every day since at least 9 December. The roles were carried as
+unconfirmed for 14 days from their last read on 6 December, and on 21 December
+**543 roles, 527 of them early-career, left the feed together**: NVIDIA 121,
+Intel 57, Barclays 55, Prudential plc 33, Accenture 27 and 42 more firms. The
+archive marks each `expired`, which means unread, never closed.
+
+The challenge is not worked round. Many of the same employers publish the same
+postings on a careers site of their own, with a job sitemap and schema.org
+JobPosting markup, both made for machines to read. The Phenom reader already
+did exactly this for BCG. It now also reads any such site (`postingPath`), one
+brand of a group site (`slugMatch`), and keeps Workday ids (`idAts`), so a role
+that comes back comes back at its old URL.
+
+| Firm | Before | Early-career roles, live read 23 December |
+|---|---|---|
+| Marsh McLennan (Oliver Wyman, NERA) | parked | 29 |
+| State Street | failing | 22 |
+| G-Research | failing | 8 |
+| BMO Capital Markets | parked | 5 |
+| Financial Technology Partners (Greenhouse, new) | not tracked | 4 |
+| Amber Group (Lever, new) | not tracked | 1 |
+
+69 in all, a projection until a publishing run. The careers sites of about 50
+employers were looked at. Terms were read before any was added:
+
+- **Refused, so not read:** Citi, RBC, Fidelity, Mastercard, U.S. Bank, and NVIDIA
+  (terms forbid any robot or automatic device; its Eightfold feed answered 403 to
+  the one request made).
+- **Ready, waiting on a decision:** Barclays (423 postings in its sitemap, about
+  57 with a campus word), Wells Fargo and Manulife. Robots.txt allows the pages;
+  the parent site's terms restrict copying or commercial use of content.
+- **No usable job sitemap found:** Intel, Lloyds, Bank of America (search pages
+  only), Invesco, TD, Travelers, Vanguard, Allstate, Northern Trust, Aviva.
+
+326 more finance names were tried on Greenhouse and Ashby, and most of them on
+Lever; the two new rows above are what met the bar.

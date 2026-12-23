@@ -387,13 +387,14 @@
     },
     {
       "firm": "BMO Capital Markets",
-      "ats": "workday",
-      "host": "bmo.wd3.myworkdayjobs.com",
+      "ats": "phenom",
+      "idAts": "workday",
       "tenant": "bmo",
-      "site": "Privileged",
+      "sitemap": "https://jobs.bmo.com/ca/en/sitemap_index.xml",
       "tier": "Middle Market",
-      "parked": true,
-      "parkedReason": "Suspended 27 November 2026: the employer's own bmo.wd3.myworkdayjobs.com/robots.txt has \"Disallow: /Privileged/\", the career site this row reads, and Workday's Online Terms of Service forbid bypassing robots.txt. Reading it through /wday/cxs/, a path the file does not name, would be against the employer's stated wishes. Authorised route to look at: the employer's own career domain or the job sitemap its robots.txt declares. See L3vlup docs/tracker-coverage-consulting-vc-2026-11.md, section 10."
+      "discoveredVia": "https://jobs.bmo.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 595
     },
     {
       "firm": "Wells Fargo",
@@ -988,14 +989,14 @@
     },
     {
       "firm": "State Street",
-      "ats": "workday",
+      "ats": "phenom",
+      "idAts": "workday",
       "tenant": "statestreet",
-      "shard": "wd1",
-      "site": "Global",
+      "sitemap": "https://careers.statestreet.com/global/en/sitemap_index.xml",
       "tier": "Middle Market",
-      "discoveredVia": "https://careers.statestreet.com/",
-      "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 1324
+      "discoveredVia": "https://careers.statestreet.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 838
     },
     {
       "firm": "StepStone Group",
@@ -1297,14 +1298,15 @@
     },
     {
       "firm": "G-Research",
-      "ats": "workday",
+      "ats": "phenom",
+      "idAts": "workday",
       "tenant": "gresearch",
-      "shard": "wd103",
-      "site": "G-Research",
+      "sitemap": "https://www.gresearch.com/vacancies-sitemap.xml",
+      "postingPath": "/vacancies/",
       "tier": "Systematic",
-      "discoveredVia": "https://www.gresearch.com/vacancies/",
-      "discoveredAt": "2026-10-24",
-      "postingsAtDiscovery": 65
+      "discoveredVia": "https://www.gresearch.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 61
     },
     {
       "firm": "Geneva Trading",
@@ -2103,10 +2105,11 @@
     },
     {
       "firm": "Marsh McLennan",
-      "ats": "workday",
+      "ats": "phenom",
+      "idAts": "workday",
       "tenant": "mmc",
-      "shard": "wd1",
-      "site": "MMC",
+      "sitemap": "https://careers.marsh.com/global/en/sitemap_index.xml",
+      "slugMatch": "\\b(oliver wyman|nera)\\b",
       "tier": "Other",
       "titleBrands": [
         {
@@ -2120,16 +2123,9 @@
           "tier": "Consulting"
         }
       ],
-      "discoveredVia": "https://careers.marsh.com/global/en/oliver-wyman-search",
-      "discoveredAt": "2026-11-25",
-      "postingsAtDiscovery": 252,
-      "appliedFacets": {
-        "jobFamilyGroup": [
-          "840296504fcf0181b2674312de4a0685"
-        ]
-      },
-      "parked": true,
-      "parkedReason": "Suspended 27 November 2026: the employer's own mmc.wd1.myworkdayjobs.com/robots.txt has \"Disallow: /MMC/\", the career site this row reads, and Workday's Online Terms of Service forbid bypassing robots.txt. Reading it through /wday/cxs/, a path the file does not name, would be against the employer's stated wishes. Authorised route to look at: the employer's own career domain or the job sitemap its robots.txt declares. See L3vlup docs/tracker-coverage-consulting-vc-2026-11.md, section 10."
+      "discoveredVia": "https://careers.marsh.com/robots.txt",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 1598
     },
     {
       "firm": "L.E.K. Consulting",
@@ -2935,6 +2931,24 @@
       "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/hellofresh/jobs",
       "discoveredAt": "2026-12-22",
       "postingsAtDiscovery": 331
+    },
+    {
+      "firm": "Financial Technology Partners",
+      "ats": "greenhouse",
+      "token": "financialtechnologypartners",
+      "tier": "Elite Boutique",
+      "discoveredVia": "https://job-boards.greenhouse.io/financialtechnologypartners",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 23
+    },
+    {
+      "firm": "Amber Group",
+      "ats": "lever",
+      "token": "ambergroup",
+      "tier": "Trading Tech",
+      "discoveredVia": "https://jobs.lever.co/ambergroup",
+      "discoveredAt": "2026-12-23",
+      "postingsAtDiscovery": 3
     }
   ]
 }

@@ -1054,6 +1054,9 @@ export function placeInTitle(title) {
 
 export function inferRegion(location) {
   const l = (location || '').toLowerCase();
+  // One place that names its country: "Cambridge, United States of America" is
+  // Massachusetts, whatever the city pattern below would say.
+  if (/^(?!remote)[^;|/]+,\s*(?:united states(?: of america)?|usa)$/.test(l)) return 'US';
   for (const [region, pattern] of REGION_PATTERNS) {
     if (pattern.test(l)) return region;
   }
@@ -2020,19 +2023,24 @@ async function fetchPhenom(f, stats = newRequestStats()) {
     }
     return res.text();
   };
+  // A Phenom posting sits under /job/; another employer's own site says where (`postingPath`).
+  const isPosting = (u) => phenomJobRef(u, f.postingPath) !== null;
   // The index, then each sitemap it names; a sitemap that is itself the list is read as one.
   const index = sitemapLocs(await get(f.sitemap));
-  const maps = index.some((u) => /\/job\//.test(u)) ? [f.sitemap] : index;
+  const maps = index.some(isPosting) ? [f.sitemap] : index;
   const refs = new Map();
   for (const m of maps) {
-    const locs = m === f.sitemap && maps.length === 1 && index.some((u) => /\/job\//.test(u)) ? index : sitemapLocs(await get(m));
+    const locs = m === f.sitemap && maps.length === 1 && index.some(isPosting) ? index : sitemapLocs(await get(m));
     for (const u of locs) {
-      const ref = phenomJobRef(u);
+      const ref = phenomJobRef(u, f.postingPath);
       if (ref && !refs.has(ref.id)) refs.set(ref.id, ref);
     }
   }
   if (!refs.size) throw new Error('no posting in the job sitemap: the sitemap has changed shape');
-  const wanted = [...refs.values()].filter(phenomSlugWanted);
+  // A group site can carry one brand the tracker covers among many it does not
+  // (Oliver Wyman on Marsh McLennan's): `slugMatch` reads only that brand's postings.
+  const brand = f.slugMatch ? new RegExp(f.slugMatch, 'i') : null;
+  const wanted = [...refs.values()].filter((r) => phenomSlugWanted(r) && (!brand || brand.test(r.slugTitle)));
   const budget = f.maxPages ?? PHENOM_MAX_PAGES;
   if (wanted.length > budget) stats.capped = true;
   const jobs = [];
@@ -2040,6 +2048,7 @@ async function fetchPhenom(f, stats = newRequestStats()) {
   for (const ref of wanted.slice(0, budget)) {
     try {
       const job = parsePhenomJob(await get(ref.url), ref.url);
+      if (job && f.idAts === 'workday' && job.workdayId) job.id = job.workdayId;
       // A firm's own name for its graduate grade ("Associate" at BCG), named
       // on its registry row: confirmed early career, as Jane Street's field is.
       if (job && f.campusTitle && new RegExp(f.campusTitle, 'i').test(job.title)) job.earlyCareerConfirmed = true;

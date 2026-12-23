@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-22",
+  "current": "2026-12-23",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -131,6 +131,11 @@
       "method": "2026-12-22",
       "note": "Named campus programmes admitted by name (Discover DRW, FutureFocus, QuantFocus, Career Kickstarter, Sneak Peek Program, QT Connect, Launchpad) and year-long 'Placement, <function>, <year>' titles. No other title in the feed or archive changes.",
       "recorded": "2026-12-22"
+    },
+    "9ab0c8e533751da3": {
+      "method": "2026-12-23",
+      "note": "23 Dec 2026: State Street, BMO, Marsh McLennan (Oliver Wyman and NERA) and G-Research read from their own careers sites' job sitemaps instead of Workday, keeping their ids; Financial Technology Partners and Amber Group added; a single place naming the United States is US whatever its city.",
+      "recorded": "2026-12-23"
     }
   }
 }

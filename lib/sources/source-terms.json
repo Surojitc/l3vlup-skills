@@ -130,9 +130,9 @@
       "limitations": "Search is fuzzy; the early-career filter decides. 25 a page; a firm is held to 40 pages a run, half a second apart."
     },
     "phenom": {
-      "endpoint": "{host}/{locale}/sitemap_index.xml, then {host}/{locale}/job/{id}/{slug}",
+      "endpoint": "{host}/{locale}/sitemap_index.xml, then the posting pages it lists",
       "permitted": true,
-      "basis": "The employer's own Phenom career site: the job sitemap its robots.txt declares and the posting pages it lists, each carrying schema.org JobPosting markup. robots.txt on careers.bcg.com disallows the apply, job cart, chatbot and tracking paths and not /job/ (read 20 December 2026); the reader never requests an apply path.",
+      "basis": "The employer's own Phenom career site: the job sitemap its robots.txt declares and the posting pages it lists, each carrying schema.org JobPosting markup. robots.txt on careers.bcg.com disallows the apply, job cart, chatbot and tracking paths and not /job/ (read 20 December 2026); the reader never requests an apply path. The same reader serves any employer's own site that publishes a job sitemap and JobPosting markup. Added 23 December 2026 after reading robots.txt and the terms found: State Street, BMO (no terms page could be reached on either careers site), Marsh McLennan (US terms forbid circumventing robots.txt, which this does not) and G-Research (terms say nothing on automated access).",
       "attribution": "Link each role to the employer's own posting page.",
       "limitations": "Only postings whose slug could be early career are fetched (lib/phenom.mjs); a firm is held to its maxPages (default 200) a run, half a second apart. A deadline is read only where the posting states one, in validThrough or in its text."
     }
@@ -143,6 +143,13 @@
     "linkedin": "Never read.",
     "indeed": "Never read.",
     "mckinsey.com": "Refuses automated requests (HTTP 503); respected.",
-    "alvarezandmarsal.com": "Refuses automated requests (HTTP 403); respected."
+    "alvarezandmarsal.com": "Refuses automated requests (HTTP 403); respected.",
+    "jobs.citi.com": "Citi's terms prohibit data scraping (read 23 December 2026). Not read without permission.",
+    "jobs.rbc.com": "RBC's legal terms prohibit spiders and screen scraping without consent (read 23 December 2026).",
+    "jobs.fidelity.com": "The careers site's terms of use prohibit automated means (read 23 December 2026).",
+    "careers.mastercard.com": "Mastercard's terms prohibit robots and spiders (read 23 December 2026).",
+    "careers.usbank.com": "U.S. Bank's terms allow automated tools only through access methods it makes available (read 23 December 2026).",
+    "search.jobs.barclays, wellsfargojobs.com, careers.manulife.com": "Robots.txt allows the job pages and each publishes a job sitemap, but the parent site's terms restrict copying or commercial use of content (read 23 December 2026). Technically ready through the phenom reader; owed an owner's decision or the employer's permission.",
+    "jobs.nvidia.com": "NVIDIA's terms of service prohibit robots and other automatic devices, although the careers host's robots.txt allows /api/apply; the feed answered 403 to one request (read 23 December 2026). Not read without permission."
   }
 }

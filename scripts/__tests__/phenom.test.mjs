@@ -6,8 +6,8 @@
  *   node scripts/__tests__/phenom.test.mjs
  */
 import { readFileSync } from 'node:fs';
-import { sitemapLocs, phenomJobRef, parsePhenomJob, phenomSlugWanted } from '../../lib/phenom.mjs';
-import { toOpportunity } from '../sync-ats.mjs';
+import { sitemapLocs, phenomJobRef, parsePhenomJob, phenomSlugWanted, workdayIdFromApply } from '../../lib/phenom.mjs';
+import { inferRegion, toOpportunity } from '../sync-ats.mjs';
 
 let pass = 0, fail = 0;
 const eq = (name, got, want) => {
@@ -51,6 +51,17 @@ const row = toOpportunity({ ...job, earlyCareerConfirmed: campus.test(job.title)
 eq('BCG\'s Associate 2027 is an early-career Consulting row in Europe, linked to its posting', [row?.id, row?.vertical, row?.region, row?.applicationUrl, row?.openingDate], ['phenom-boston-consulting-group-58047', 'Consulting', 'Europe', 'https://careers.bcg.com/global/en/job/58047/Associate-2027-Belgium', '2026-12-18']);
 const recruiting = toOpportunity({ ...job, title: 'EMESA Talent Acquisition Sourcing & Intelligence Intern' }, board);
 eq('a recruiting internship at a consultancy is not a consulting seat', recruiting === null || recruiting.vertical !== 'Consulting', true);
+
+// An employer that left Workday's hosts for its own careers site (23 December 2026).
+eq('an own-site posting is recognised by its registry path', phenomJobRef('https://www.gresearch.com/vacancies/quant-research-internship/', '/vacancies/')?.slugTitle, 'quant research internship');
+eq('the vacancies index page is not a posting', phenomJobRef('https://www.gresearch.com/vacancies/', '/vacancies/'), null);
+eq('the Workday id is read off the apply link, copy number and all', ['https://mmc.wd1.myworkdayjobs.com/MMC/job/Berlin/Consulting---Intern--m-f-d----Berlin_R_366549-1/apply', 'https://statestreet.wd1.myworkdayjobs.com/Global/job/Quincy/Intern--Jan---June-2027-_R-801232/apply'].map((u) => workdayIdFromApply(`<a href="${u}">Apply</a>`)), ['366549-1', 'R-801232']);
+eq('no apply link, no id', workdayIdFromApply('<a href="/apply">Apply</a>'), null);
+const moved = registry.firms.filter((f) => f.ats === 'phenom' && f.idAts === 'workday');
+eq('each firm that moved keeps the tenant its ids were built from', moved.map((f) => [f.firm, f.tenant]).sort(), [['BMO Capital Markets', 'bmo'], ['G-Research', 'gresearch'], ['Marsh McLennan', 'mmc'], ['State Street', 'statestreet']]);
+const ow = toOpportunity({ ...job, id: '363389-1', title: 'Oliver Wyman - Summer Internship 2027 - London', location: 'London, United Kingdom' }, registry.firms.find((f) => f.firm === 'Marsh McLennan'));
+eq('an Oliver Wyman posting on the group site is an Oliver Wyman row under its old id', [ow?.id, ow?.firm, ow?.vertical, ow?.region], ['workday-mmc-363389-1', 'Oliver Wyman', 'Consulting', 'UK']);
+eq('a place that names the United States is in the US, whatever its city', ['Cambridge, United States of America', 'Cambridge, United Kingdom', 'Remote, United States', 'London; Boston, United States'].map(inferRegion), ['US', 'UK', 'Remote', 'UK']);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
