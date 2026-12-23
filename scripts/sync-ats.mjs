@@ -839,11 +839,18 @@ export function inferVertical(title, ctx = {}) {
   // were both filed as private credit on the 27 November feed.
   // Leveraged finance at a bank ("Investment Banking - Leveraged Finance -
   // Analyst" at J.P. Morgan, six rows on the 27 November feed) is the bank's
-  // underwriting desk, an investment banking seat, not a lender's.
+  // underwriting desk, an investment banking seat, not a lender's. The same
+  // holds at an advisory boutique (Rothschild's programme, 23 December feed).
   const bankLevFin =
     /leveraged finance/.test(t) && !/private credit|direct lending|credit investment/.test(t) &&
-    (/investment bank/.test(t) || LARGE_BANK_TIERS.has(ctx.tier) || isBankLenderInsurer(ctx.firm));
+    (/investment bank/.test(t) || LARGE_BANK_TIERS.has(ctx.tier) || ctx.tier === 'Elite Boutique' || isBankLenderInsurer(ctx.firm));
+  if (bankLevFin && ctx.tier === 'Elite Boutique' && !/\brisk\b/.test(t)) return 'Investment Banking';
   if (!bankLevFin && /private credit|direct lending|leveraged finance|credit investment/.test(t) && !/\brisk\b|trading|\btrader\b|global markets/.test(t)) return 'Private Credit';
+  // Portfolio management at a private-markets firm is the ownership of its own
+  // buildings and companies: Blackstone's "Real Estate Portfolio Management"
+  // was published as a hedge fund seat.
+  if (PRIVATE_FUND_TIERS.has(ctx.tier) && !HEDGE_FUND_TOKEN.test(t) && !isHedgeFundFirm(ctx.firm) && isHedgeFundSeat(t, ctx.firm, ctx.tier))
+    return /\bcredit\b/.test(t) ? 'Private Credit' : 'Private Equity';
   if (isHedgeFundSeat(t, ctx.firm, ctx.tier)) return 'Hedge Fund';
   if ((ctx.tier === 'Asset Manager' || ctx.tier === RESEARCH_RATINGS_TIER) && /portfolio (?:management|manager|analyst)/.test(t)) return 'Asset Management';
   // The fund's own investing seat, read beside the employer (fundSeatVerdict).
@@ -854,7 +861,7 @@ export function inferVertical(title, ctx = {}) {
   // caught by a test the moment the generic rule was added. And Citi files
   // corporate lending as "Banking - Corporate Banking", which is not the same
   // job as advising on deals.
-  if (/wealth management|private bank|private wealth|\bpwm\b|private client/.test(t)) return 'Wealth Management';
+  if (/wealth management|private bank|private wealth|\bpwm\b|private client|premier banking/.test(t)) return 'Wealth Management';
 
   // The employer's division name is not a signal about the job. J.P. Morgan
   // files every early-career role under "Commercial & Investment Bank", so
@@ -880,6 +887,10 @@ export function inferVertical(title, ctx = {}) {
     return 'Corporate Banking';
   // Custody and fund services are an operations business, not a market seat.
   if (/securities services|\bcustody\b|fund services|fund administration/.test(core)) return 'Operations';
+  // HSBC names its lending and coverage bankers by the division: "Relationship
+  // Management - Corporate and Institutional Banking".
+  if (/relationship management/.test(core) && /corporate (?:and|&) institutional banking/.test(core)) return 'Corporate Banking';
+  if (/infrastructure finance/.test(core) && !/\brisk\b/.test(core)) return 'Investment Banking';
   if (/corporate ba?n?king|commercial banking|business banking|wholesale banking|transaction banking|\btrade finance\b|sector lending/.test(core))
     return 'Corporate Banking';
   // Real estate investing is principal investing, whatever the row says about

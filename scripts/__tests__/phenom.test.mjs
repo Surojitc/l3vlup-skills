@@ -71,7 +71,7 @@ eq('a string identifier, a list of addresses and a shouted city are read', [shou
 eq('no apply link, no id', workdayIdFromApply('<a href="/apply">Apply</a>'), null);
 const moved = registry.firms.filter((f) => f.idAts === 'workday');
 eq('each firm that moved keeps the tenant its ids were built from', Object.fromEntries(moved.map((f) => [f.firm, f.tenant])), {
-  Mastercard: 'mastercard', Barclays: 'barclays', 'BMO Capital Markets': 'bmo', 'Wells Fargo': 'wf', ING: 'ing', OMERS: 'omers', 'State Street': 'statestreet',
+  Mastercard: 'mastercard', Barclays: 'barclays', 'BMO Capital Markets': 'bmo', 'Wells Fargo': 'wf', ING: 'ing', Santander: 'santander', OMERS: 'omers', 'State Street': 'statestreet',
   'U.S. Bank': 'usbank', 'G-Research': 'gresearch', TIAA: 'tiaa', 'Fidelity Investments': 'fmr', Assurant: 'assurant', 'Marsh McLennan': 'mmc',
 });
 const ow = toOpportunity({ ...job, id: '363389-1', title: 'Oliver Wyman - Summer Internship 2027 - London', location: 'London, United Kingdom' }, registry.firms.find((f) => f.firm === 'Marsh McLennan'));

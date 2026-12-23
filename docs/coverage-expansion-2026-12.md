@@ -149,3 +149,32 @@ its internships: search for the campus board before concluding it has none.
 - Sculptor stays parked: its robots.txt still disallows the career site.
 - Firms with a programme on a page and no board are entered by hand in L3vlup's
   `data/opportunities.curated.json`.
+
+## What a published comparison found missing (23 December 2026)
+
+A tracker comparison dated 9 December checked fifteen US and UK finance
+internships against fifteen trackers. Ours listed three. Each miss, and what
+the cause was:
+
+| Role | Cause | Now |
+|---|---|---|
+| J.P. Morgan equity research off-cycle, London | Read the evening it opened; the check was hours earlier | On the board |
+| Rothschild leveraged finance, London | Not read until 21 December, then filed as private credit | On the board, as investment banking |
+| Citi 2028, New York | Citi's terms refuse automated reading | Added by hand |
+| Houlihan Lokey insight day, London | Workday refuses us | Added by hand |
+| HSBC investment banking, New York | We parked the wrong board (experienced hires). The early-careers site is open | Read daily |
+| Santander structured finance credit risk, New York | Workday refuses us | Its own site is read; this role is no longer on it |
+| State Street market risk, Boston | Workday refuses us | Its own site is read |
+| BlackRock quantitative masters, London | On BlackRock's own site, whose terms forbid copying | Not read; its applications site is |
+| RBC real estate, Dallas | RBC's terms refuse automated reading | Not read |
+| PJT restructuring associate, New York | Our row names the board `Careers`; its students page links a separate `Students` board | Open: see below |
+| MUFG investment banking, Los Angeles | The same: `MUFG-Careers` is read, `MUFG-EarlyCareers` is the campus board | Open: see below |
+| Vanguard investment management, London | Workday refuses us; its own site lists no postings | Open |
+
+PJT and MUFG are fixable in the registry in one line each, but both boards are
+Workday's, and no new Workday board is added while its terms are unanswered
+(`lib/restricted-hosts.mjs`). The owner decides.
+
+The same article showed Blackstone's real estate portfolio management seat
+under Hedge Fund. Portfolio management at a private-markets firm now reads as
+Private Equity.

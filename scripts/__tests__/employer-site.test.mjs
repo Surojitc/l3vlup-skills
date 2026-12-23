@@ -23,7 +23,7 @@ const rows = registry.filter((f) => f.ats === 'employersite' && !f.parked);
 const row = (firm) => rows.find((f) => f.firm === firm);
 
 // The registry: what every row must state.
-eq('every row keeps the Workday ids and names its tenant', rows.filter((f) => f.idAts !== 'workday' || !f.tenant).map((f) => f.firm), []);
+eq('every row keeps the Workday ids and names its tenant, unless its pages state their own number', rows.filter((f) => (f.markup === 'microdata' ? f.idAts !== 'successfactors' || !f.host : f.idAts !== 'workday' || !f.tenant)).map((f) => f.firm), []);
 eq('no row names a Workday host', rows.filter((f) => isWorkdayUrl(f.sitemap) || /myworkday/i.test(JSON.stringify(f))).map((f) => f.firm), []);
 eq('no firm is read through both routes', rows.filter((f) => registry.some((g) => g.firm === f.firm && g.ats === 'workday' && !g.parked)).map((f) => f.firm), []);
 eq('NVIDIA, whose careers site disallows general agents, is not read this way', Boolean(row('NVIDIA')), false);
@@ -41,12 +41,15 @@ const url = {
   TIAA: ['https://careers.tiaa.org/investment-accountant-i/job/01B825165C9AA2F7B775D6B8F6B88961', 'investment accountant i'],
   'G-Research': ['https://www.gresearch.com/vacancies/quant-research-internship/', 'quant research internship'],
   Assurant: ['https://jobs.assurant.com/en/jobs/job/summer-2027-intern-global-finance-intern-atlanta-r-115643/', 'summer 2027 intern global finance intern atlanta r 115643'],
+  Santander: ['https://www.santandercareers.com/job/new-york/2027-legal-summer-associate-new-york/1771/104602375856', '2027 legal summer associate new york'],
+  HSBC: ['https://apply.careers.hsbc.com/emergingtalent/job/New-York-Investment-Banking-Internship-NY-10001/1378904557/', 'New York Investment Banking Internship NY 10001'],
 };
 eq('every registry row has a posting URL tested here', rows.map((f) => f.firm).filter((f) => !url[f]), []);
 for (const f of rows) if (url[f.firm]) eq(`${f.firm}: a posting URL gives the title its slug spells`, employerJobRefs([url[f.firm][0]], f.jobPath).map((r) => r.slugTitle), [url[f.firm][1]]);
 eq('a page that is not a posting, a second locale and a repeat are left out', employerJobRefs([
   'https://www.wellsfargojobs.com/en/life-at-wells-fargo/', 'https://www.wellsfargojobs.com/fr-ca/jobs/r-584161/underwriting-associate-personal-loan/', url['Wells Fargo'][0], url['Wells Fargo'][0],
 ], row('Wells Fargo').jobPath).length, 1);
+eq('HSBC: only the early-careers site is read, not every vacancy', employerJobRefs(['https://apply.careers.hsbc.com/job/Dubai-Head-of-Internal-Audit-66/1380318857/'], row('HSBC').jobPath).length, 0);
 eq('an index is narrowed to the sitemaps that hold postings', employerSitemaps(['https://a.com/post-sitemap.xml', 'https://a.com/vacancy-sitemap.xml', 'https://a.wd3.myworkdayjobs.com/sitemap.xml'], 'vacanc'), ['https://a.com/vacancy-sitemap.xml']);
 
 const want = (t) => employerSlugWanted({ slugTitle: t });
@@ -79,6 +82,16 @@ eq('no markup at all: the heading, and the place the address names', [fid.id, fi
 eq('a page without its Workday number is not published', parseEmployerJob(page({ '@type': 'JobPosting', title: 'Analyst Intern' }, 'https://careers.example.com/apply'), 'https://careers.example.com/x', { tenant: 'x' }), null);
 const kept = toOpportunity(gr, row('G-Research'));
 eq('the row has the id the Workday reader gave it, and links to the employer', [kept.id, kept.applicationUrl], ['workday-gresearch-R3691', url['G-Research'][0]]);
+
+// HSBC: SuccessFactors microdata, no Workday posting behind it.
+const hsbcUrl = 'https://apply.careers.hsbc.com/emergingtalent/job/New-York-Investment-Banking-Internship-NY-10001/1378904557/';
+const micro = (metas, title = 'Investment Banking   - Internship') => `<span itemprop="title" class="x">${title}</span>${Object.entries(metas).map(([k, v]) => `<meta itemprop="${k}" content="${v}">`).join('')}`;
+const hs = parseEmployerJob(micro({ addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US', datePosted: 'Tue Dec 01 00:00:00 UTC 2026', validThrough: 'Fri Jan 01 23:00:00 UTC 2027' }), hsbcUrl, row('HSBC'));
+const hsRow = toOpportunity(hs, row('HSBC'));
+eq('HSBC: the posting states its own id, place and both dates', [hsRow.id, hsRow.role, hsRow.location, hsRow.region, hsRow.openingDate, hsRow.closingDate], ['successfactors-apply-careers-hsbc-com-1378904557', 'Investment Banking - Internship', 'New York, NY, United States', 'US', '2026-12-01', '2027-01-01']);
+eq('a region cut to four letters is dropped outside North America', parseEmployerJob(micro({ addressLocality: 'Dubai', addressRegion: 'Duba', addressCountry: 'AE' }), hsbcUrl, row('HSBC')).location, 'Dubai, United Arab Emirates');
+eq('a place stated as one line loses its postcode', parseEmployerJob(micro({ streetAddress: 'Singapore, SG, 018983' }), hsbcUrl, row('HSBC')).location, 'Singapore');
+eq('a page with no title is not published', parseEmployerJob('<h1>Job search</h1>', hsbcUrl, row('HSBC')), null);
 
 // The fetcher, on a fake network.
 const real = globalThis.fetch;

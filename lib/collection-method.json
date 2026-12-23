@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-23c",
+  "current": "2026-12-23d",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -172,9 +172,14 @@
       "note": "Merge of the employer-site reader (eleven firms) with the added boards, BMO and Marsh McLennan on their own sites, and the named campus programmes",
       "recorded": "2026-12-23"
     },
-    "fa7c347ab28f164c": {
+    "fbc42c6699c304d4": {
       "method": "2026-12-23c",
-      "note": "December audit fixes drawn from real rows: Jane Street's level read from availability (41 internships were Graduate), campus recruiting and programme staff refused, German and French internship words read as internships and admitted, a graduating class is not a summer internship, Cyprus, Zürich, Trento, Ramat Gan, GIFT City and Woking placed, a non-place location column placed by its title, assurance filed as Finance & Accounting, SuccessFactors reading the last country code, and a deadline written without a year read from the posting's date",
+      "note": "HSBC's early-careers site and Santander's own careers site are read; portfolio management at a private-markets firm, leveraged finance at a boutique and HSBC's coverage and wealth titles change vertical",
+      "recorded": "2026-12-23"
+    },
+    "0d343a0d983c029a": {
+      "method": "2026-12-23d",
+      "note": "December audit fixes drawn from real rows, on top of the HSBC and Santander readers: Jane Street's level read from availability (41 internships were Graduate), campus recruiting and programme staff refused, German and French internship words read as internships and admitted, a graduating class is not a summer internship, Cyprus, Zürich, Trento, Ramat Gan, GIFT City and Woking placed, a non-place location column placed by its title, assurance filed as Finance & Accounting, SuccessFactors reading the last country code, and a deadline written without a year read from the posting's date",
       "recorded": "2026-12-23"
     }
   }
