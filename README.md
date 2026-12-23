@@ -359,6 +359,11 @@ everything else here, which is an official primary source or nothing.
 
 ## Licence
 
-Code is [MIT](LICENSE). The data files redistribute public-domain source data as-is;
+The code and skills are free under [MIT](LICENSE). The licence does not cover L3VLUP's jobs collection: the
+tracker, deadline, archive, history and employer files listed in
+[data/LICENSE.md](data/LICENSE.md) are free to read for your own study or job search, and may
+not be bulk-copied or used to build a competing database.
+
+The other data files redistribute public-domain source data as-is;
 the statistical agencies that publish it set the binding terms. Attribution is
 appreciated, never required.
