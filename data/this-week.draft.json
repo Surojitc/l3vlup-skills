@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T13:39:10.248Z",
-  "weekEnding": "2026-12-18",
+  "generatedAt": "2026-12-24T14:14:58.370Z",
+  "weekEnding": "2026-12-25",
   "status": "draft",
   "modelStage": "failed",
   "failure": "call_failed: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the \"X-Api-Key\" or \"Authorization\" headers to be explicitly omitted",
@@ -8,24 +8,24 @@
     "promptVersion": "this-week-draft-v1",
     "model": "claude-sonnet-5",
     "budgetUsd": 0.5,
-    "estimatedUsd": 0.099304,
+    "estimatedUsd": 0.103676,
     "actualUsd": null,
-    "inputTokensApprox": 19652,
+    "inputTokensApprox": 21838,
     "hardStopUsd": 1
   },
   "feeds": {
-    "newsflow": "2026-12-17T12:00:03.701Z",
-    "deals": "2026-12-17T11:59:41.796Z"
+    "newsflow": "2026-12-24T12:54:12.765Z",
+    "deals": "2026-12-24T12:53:49.208Z"
   },
   "shortlist": {
     "headlines": [
       {
         "item": {
-          "title": "Como o Boticário virou um gigante global de beleza",
-          "link": "https://www.bloomberg.com/news/videos/2026-12-17/como-o-boticario-virou-um-gigante-global-de-beleza-video",
-          "source": "Bloomberg",
-          "vertical": "hf",
-          "date": "2026-12-17T11:47:36.000Z",
+          "title": "XPLR Infrastructure to be acquired by Ares for $11.00 per common unit in cash",
+          "link": "https://www.prnewswire.com/news-releases/xplr-infrastructure-to-be-acquired-by-ares-for-11-00-per-common-unit-in-cash-302974781.html",
+          "source": "PR Newswire",
+          "vertical": "ma",
+          "date": "2026-12-24T12:30:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -35,25 +35,25 @@
       },
       {
         "item": {
-          "title": "UBS Funds Arm Wins £70 Billion Mandate From Scottish Widows",
-          "link": "https://www.bloomberg.com/news/articles/2026-12-17/ubs-funds-arm-wins-70-billion-mandate-from-scottish-widows",
-          "source": "Bloomberg",
-          "vertical": "hf",
-          "date": "2026-12-17T07:36:06.000Z",
-          "dealValue": "£70B",
-          "valueUsdB": 70,
-          "value": 70,
+          "title": "GTCR nears deal for $10bn insurance software business Applied Systems",
+          "link": "https://privateequitywire.com/news/gtcr-nears-deal-for-10bn-insurance-software-business-applied-systems",
+          "source": "Private Equity Wire",
+          "vertical": "pe",
+          "date": "2026-12-23T11:30:00.000Z",
+          "dealValue": "$10B",
+          "valueUsdB": 10,
+          "value": 10,
           "alsoReportedBy": []
         },
-        "why": "largest disclosed value (£70B)"
+        "why": "largest disclosed value ($10B)"
       },
       {
         "item": {
-          "title": "Vintage Investment Partners Announces Three Partner Promotions, Strengthening Its Next Generation of Leadership",
-          "link": "https://www.prnewswire.com/news-releases/vintage-investment-partners-announces-three-partner-promotions-strengthening-its-next-generation-of-leadership-302970692.html",
-          "source": "PR Newswire",
-          "vertical": "vc",
-          "date": "2026-12-17T11:30:00.000Z",
+          "title": "Bloomberg News Now",
+          "link": "https://www.bloomberg.com/news/videos/2026-12-24/bloomberg-news-now-video-my1i04e6",
+          "source": "Bloomberg",
+          "vertical": "hf",
+          "date": "2026-12-24T11:48:33.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -65,40 +65,40 @@
     "deals": [
       {
         "item": {
-          "title": "Warburg Pincus and founding family launch $740m OrbusNeich take-private bid",
-          "link": "https://privateequitywire.com/news/warburg-pincus-and-founding-family-launch-740m-orbusneich-take-private-bid",
-          "source": "Private Equity Wire",
-          "vertical": "pe",
-          "date": "2026-12-17T10:20:00.000Z",
-          "dealValue": "$740M",
-          "valueUsdB": 0.74,
-          "value": 0.74,
+          "title": "Highway Holdings Projects Adding US$8.5 Million in Annual Revenue from German Acquisition",
+          "link": "https://www.prnewswire.com/news-releases/highway-holdings-projects-adding-us8-5-million-in-annual-revenue-from-german-acquisition-302974309.html",
+          "source": "PR Newswire",
+          "date": "2026-12-23T12:00:00.000Z",
+          "dealValue": "$9M",
+          "vertical": "tape",
+          "value": 0.009,
           "alsoReportedBy": []
         },
         "why": "most recent with a disclosed value"
       },
       {
         "item": {
-          "title": "HRTG to acquire $29bn energy private equity manager EIG",
-          "link": "https://privateequitywire.com/news/hrtg-to-acquire-29bn-energy-private-equity-manager-eig",
+          "title": "IHH abandons pursuit of TPG’s $7bn Malaysian hospital business",
+          "link": "https://privateequitywire.com/news/ihh-abandons-pursuit-of-tpgs-7bn-malaysian-hospital-business",
           "source": "Private Equity Wire",
           "vertical": "pe",
-          "date": "2026-12-15T09:51:00.000Z",
-          "dealValue": "$29B",
-          "valueUsdB": 29,
-          "value": 29,
+          "date": "2026-12-22T10:25:00.000Z",
+          "dealValue": "$7B",
+          "valueUsdB": 7,
+          "value": 7,
           "alsoReportedBy": []
         },
-        "why": "largest disclosed value ($29B)"
+        "why": "largest disclosed value ($7B)"
       },
       {
         "item": {
-          "title": "THOR INDUSTRIES SIGNS LETTER OF INTENT TO ACQUIRE EUROPEAN RV MANUFACTURER CARTHAGO REISEMOBILBAU GMBH, EXPANDING ITS PRODUCT PORTFOLIO AND MANUFACTURING FOOTPRINT IN EUROPE",
-          "link": "https://www.prnewswire.com/news-releases/thor-industries-signs-letter-of-intent-to-acquire-european-rv-manufacturer-carthago-reisemobilbau-gmbh-expanding-its-product-portfolio-and-manufacturing-footprint-in-europe-302969528.html",
-          "source": "PR Newswire",
-          "date": "2026-12-17T11:30:00.000Z",
+          "title": "Imperial Investor: Takeover Bid Too Low",
+          "link": "https://www.bloomberg.com/news/videos/2026-12-24/imperial-investor-takeover-bid-too-low-video",
+          "source": "Bloomberg",
+          "vertical": "ma",
+          "date": "2026-12-24T09:46:27.000Z",
           "dealValue": null,
-          "vertical": "tape",
+          "valueUsdB": null,
           "value": null,
           "alsoReportedBy": []
         },
@@ -108,25 +108,11 @@
     "moves": [
       {
         "item": {
-          "title": "Mali Frees 18 Hostages as Militant Threat Grows Near Mining Belt",
-          "link": "https://www.bloomberg.com/news/articles/2026-12-17/mali-frees-18-hostages-as-militant-threat-grows-near-mining-belt",
-          "source": "Bloomberg",
-          "vertical": "hf",
-          "date": "2026-12-17T11:30:10.000Z",
-          "dealValue": null,
-          "valueUsdB": null,
-          "value": null,
-          "alsoReportedBy": []
-        },
-        "why": "most recent in Hedge funds"
-      },
-      {
-        "item": {
-          "title": "Banner Capital Completes Seaway Group Acquisition",
-          "link": "https://www.prnewswire.com/news-releases/banner-capital-completes-seaway-group-acquisition-302970208.html",
+          "title": "Hyperscale Data Announces Intent to Launch a Cash Tender Offer to Acquire Up to $5,000,000 of Outstanding Shares at $0.19 Per Share",
+          "link": "https://www.prnewswire.com/news-releases/hyperscale-data-announces-intent-to-launch-a-cash-tender-offer-to-acquire-up-to-5-000-000-of-outstanding-shares-at-0-19-per-share-302974663.html",
           "source": "PR Newswire",
           "vertical": "ma",
-          "date": "2026-12-17T11:00:00.000Z",
+          "date": "2026-12-24T11:30:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -136,67 +122,67 @@
       },
       {
         "item": {
-          "title": "BlackRock’s Asian private credit fund fails to deploy capital during extension",
-          "link": "https://privateequitywire.com/news/blackrocks-asian-private-credit-fund-fails-to-deploy-capital-during-extension",
-          "source": "Private Equity Wire",
-          "vertical": "pe",
-          "date": "2026-12-17T10:34:00.000Z",
+          "title": "Bitcoin Climbs Above $48,000 as Oil Drops, Quantum Concerns Ease",
+          "link": "https://www.bloomberg.com/news/articles/2026-12-24/bitcoin-climbs-above-48-000-as-oil-drops-quantum-concerns-ease",
+          "source": "Bloomberg",
+          "vertical": "hf",
+          "date": "2026-12-24T11:13:44.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
           "alsoReportedBy": []
         },
-        "why": "most recent in Private equity"
+        "why": "most recent in Hedge funds"
       },
       {
         "item": {
-          "title": "Saudi Arabia's Mnzil raises $61.4 million as it transforms blue collar lives across the region",
-          "link": "https://www.prnewswire.com/news-releases/saudi-arabias-mnzil-raises-61-4-million-as-it-transforms-blue-collar-lives-across-the-region-302970406.html",
-          "source": "PR Newswire",
-          "vertical": "vc",
-          "date": "2026-12-17T06:58:00.000Z",
-          "dealValue": "$61M",
-          "valueUsdB": 0.061399999999999996,
-          "value": 0.061399999999999996,
-          "alsoReportedBy": []
-        },
-        "why": "most recent in vc"
-      },
-      {
-        "item": {
-          "title": "Pacific Steel Group Raises $425 Million in Bond Financing to Complete California's First New Steel Mill in Over 50 Years",
-          "link": "https://www.prnewswire.com/news-releases/pacific-steel-group-raises-425-million-in-bond-financing-to-complete-californias-first-new-steel-mill-in-over-50-years-302969939.html",
+          "title": "ZIEGLER CLOSES $152,520,000 FINANCING FOR FOREFRONT LIVING",
+          "link": "https://www.prnewswire.com/news-releases/ziegler-closes-152-520-000-financing-for-forefront-living-302973891.html",
           "source": "PR Newswire",
           "vertical": "capital-raises",
-          "date": "2026-12-16T23:04:00.000Z",
-          "dealValue": "$425M",
-          "valueUsdB": 0.425,
-          "value": 0.425,
+          "date": "2026-12-23T15:00:00.000Z",
+          "dealValue": null,
+          "valueUsdB": null,
+          "value": null,
           "alsoReportedBy": []
         },
         "why": "most recent in capital-raises"
       },
       {
         "item": {
-          "title": "Rising Living Costs Drive Lower-Income Americans to Tap Home Equity",
-          "link": "https://www.bloomberg.com/news/articles/2026-12-17/rising-living-costs-drive-lower-income-americans-to-tap-home-equity",
-          "source": "Bloomberg",
-          "vertical": "hf",
-          "date": "2026-12-17T11:30:00.000Z",
+          "title": "Brookfield sells stake in $3.4bn hydropower portfolio",
+          "link": "https://privateequitywire.com/news/brookfield-sells-stake-in-3-4bn-hydropower-portfolio",
+          "source": "Private Equity Wire",
+          "vertical": "pe",
+          "date": "2026-12-23T11:25:00.000Z",
+          "dealValue": "$3.4B",
+          "valueUsdB": 3.4,
+          "value": 3.4,
+          "alsoReportedBy": []
+        },
+        "why": "most recent in Private equity"
+      },
+      {
+        "item": {
+          "title": "/C O R R E C T I O N - CenterCheck/",
+          "link": "https://www.prnewswire.com/news-releases/centercheck-raises-2-million-after-signing-150-customers-without-outside-funding-302967958.html",
+          "source": "PR Newswire",
+          "vertical": "vc",
+          "date": "2026-12-23T05:49:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
           "alsoReportedBy": []
         },
-        "why": "next in Hedge funds"
+        "why": "most recent in vc"
       },
       {
         "item": {
-          "title": "Escalade Announces Acquisition of EGO Fishing, a Leading Brand in the Fishing Accessories Market",
-          "link": "https://www.prnewswire.com/news-releases/escalade-announces-acquisition-of-ego-fishing-a-leading-brand-in-the-fishing-accessories-market-302969815.html",
-          "source": "PR Newswire",
+          "title": "Bolt considers spinning out autonomous vehicle division",
+          "link": "https://www.ft.com/content/1cac8788-b88e-49f4-afcb-f7556a7bf1f6?syn-25a6b1a6=1",
+          "source": "FT",
           "vertical": "ma",
-          "date": "2026-12-17T11:00:00.000Z",
+          "date": "2026-12-24T05:00:17.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -206,136 +192,150 @@
       },
       {
         "item": {
-          "title": "Japan and Australia drive Asian private equity dealmaking recovery",
-          "link": "https://privateequitywire.com/news/japan-and-australia-drive-asian-private-equity-dealmaking-recovery",
-          "source": "Private Equity Wire",
-          "vertical": "pe",
-          "date": "2026-12-17T10:31:00.000Z",
-          "dealValue": null,
-          "valueUsdB": null,
-          "value": null,
+          "title": "Bitcoin’s $9 Billion Christmas Options Expiry Puts Traders on Edge",
+          "link": "https://www.bloomberg.com/news/newsletters/2026-12-24/bitcoin-s-9-billion-christmas-options-expiry-puts-traders-on-edge",
+          "source": "Bloomberg",
+          "vertical": "hf",
+          "date": "2026-12-24T11:04:03.000Z",
+          "dealValue": "$9B",
+          "valueUsdB": 9,
+          "value": 9,
           "alsoReportedBy": []
         },
-        "why": "next in Private equity"
+        "why": "next in Hedge funds"
+      },
+      {
+        "item": {
+          "title": "WhiteFiber Announces Funding of $200 Million Initial Term Loan from Stonepeak Credit for NC-1 Data Center",
+          "link": "https://www.prnewswire.com/news-releases/whitefiber-announces-funding-of-200-million-initial-term-loan-from-stonepeak-credit-for-nc-1-data-center-302973960.html",
+          "source": "PR Newswire",
+          "vertical": "capital-raises",
+          "date": "2026-12-22T21:30:00.000Z",
+          "dealValue": "$200M",
+          "valueUsdB": 0.2,
+          "value": 0.2,
+          "alsoReportedBy": []
+        },
+        "why": "next in capital-raises"
       }
     ],
     "counts": {
-      "newsInWindow": 132,
-      "dealsInWindow": 103,
+      "newsInWindow": 125,
+      "dealsInWindow": 85,
       "days": 7
     }
   },
   "sources": [
     {
       "index": 0,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-17/como-o-boticario-virou-um-gigante-global-de-beleza-video",
-      "name": "Bloomberg",
-      "date": "2026-12-17",
-      "title": "Como o Boticário virou um gigante global de beleza",
-      "area": "Hedge funds",
-      "dealValue": null,
-      "alsoReportedBy": [],
-      "fetched": false,
-      "error": "restricted source: headline only, read it at the publisher"
-    },
-    {
-      "index": 1,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-17/ubs-funds-arm-wins-70-billion-mandate-from-scottish-widows",
-      "name": "Bloomberg",
-      "date": "2026-12-17",
-      "title": "UBS Funds Arm Wins £70 Billion Mandate From Scottish Widows",
-      "area": "Hedge funds",
-      "dealValue": "£70B",
-      "alsoReportedBy": [],
-      "fetched": false,
-      "error": "restricted source: headline only, read it at the publisher"
-    },
-    {
-      "index": 2,
-      "url": "https://www.prnewswire.com/news-releases/vintage-investment-partners-announces-three-partner-promotions-strengthening-its-next-generation-of-leadership-302970692.html",
+      "url": "https://www.prnewswire.com/news-releases/xplr-infrastructure-to-be-acquired-by-ares-for-11-00-per-common-unit-in-cash-302974781.html",
       "name": "PR Newswire",
-      "date": "2026-12-17",
-      "title": "Vintage Investment Partners Announces Three Partner Promotions, Strengthening Its Next Generation of Leadership",
-      "area": "vc",
-      "dealValue": null,
-      "alsoReportedBy": [],
-      "fetched": true
-    },
-    {
-      "index": 3,
-      "url": "https://privateequitywire.com/news/warburg-pincus-and-founding-family-launch-740m-orbusneich-take-private-bid",
-      "name": "Private Equity Wire",
-      "date": "2026-12-17",
-      "title": "Private Equity Wire | Warburg Pincus and founding family launch $740m…",
-      "area": "Private equity",
-      "dealValue": "$740M",
-      "alsoReportedBy": [],
-      "fetched": true
-    },
-    {
-      "index": 4,
-      "url": "https://privateequitywire.com/news/hrtg-to-acquire-29bn-energy-private-equity-manager-eig",
-      "name": "Private Equity Wire",
-      "date": "2026-12-15",
-      "title": "Private Equity Wire | HRTG to acquire $29bn energy private equity…",
-      "area": "Private equity",
-      "dealValue": "$29B",
-      "alsoReportedBy": [],
-      "fetched": true
-    },
-    {
-      "index": 5,
-      "url": "https://www.prnewswire.com/news-releases/thor-industries-signs-letter-of-intent-to-acquire-european-rv-manufacturer-carthago-reisemobilbau-gmbh-expanding-its-product-portfolio-and-manufacturing-footprint-in-europe-302969528.html",
-      "name": "PR Newswire",
-      "date": "2026-12-17",
-      "title": "THOR INDUSTRIES SIGNS LETTER OF INTENT TO ACQUIRE EUROPEAN RV MANUFACTURER CARTHAGO REISEMOBILBAU GMBH, EXPANDING ITS PRODUCT PORTFOLIO AND MANUFACTURING FOOTPRINT IN EUROPE",
-      "area": "Deal tape",
-      "dealValue": null,
-      "alsoReportedBy": [],
-      "fetched": true
-    },
-    {
-      "index": 6,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-17/mali-frees-18-hostages-as-militant-threat-grows-near-mining-belt",
-      "name": "Bloomberg",
-      "date": "2026-12-17",
-      "title": "Mali Frees 18 Hostages as Militant Threat Grows Near Mining Belt",
-      "area": "Hedge funds",
-      "dealValue": null,
-      "alsoReportedBy": [],
-      "fetched": false,
-      "error": "restricted source: headline only, read it at the publisher"
-    },
-    {
-      "index": 7,
-      "url": "https://www.prnewswire.com/news-releases/banner-capital-completes-seaway-group-acquisition-302970208.html",
-      "name": "PR Newswire",
-      "date": "2026-12-17",
-      "title": "Banner Capital Completes Seaway Group Acquisition",
+      "date": "2026-12-24",
+      "title": "XPLR Infrastructure to be acquired by Ares for $11.00 per common unit in cash",
       "area": "M&A",
       "dealValue": null,
       "alsoReportedBy": [],
       "fetched": true
     },
     {
-      "index": 8,
-      "url": "https://privateequitywire.com/news/blackrocks-asian-private-credit-fund-fails-to-deploy-capital-during-extension",
+      "index": 1,
+      "url": "https://privateequitywire.com/news/gtcr-nears-deal-for-10bn-insurance-software-business-applied-systems",
       "name": "Private Equity Wire",
-      "date": "2026-12-17",
-      "title": "Private Equity Wire | BlackRock’s Asian private credit fund fails to…",
+      "date": "2026-12-23",
+      "title": "Private Equity Wire | GTCR nears deal for $10bn insurance software…",
       "area": "Private equity",
+      "dealValue": "$10B",
+      "alsoReportedBy": [],
+      "fetched": true
+    },
+    {
+      "index": 2,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-24/bloomberg-news-now-video-my1i04e6",
+      "name": "Bloomberg",
+      "date": "2026-12-24",
+      "title": "Bloomberg News Now",
+      "area": "Hedge funds",
+      "dealValue": null,
+      "alsoReportedBy": [],
+      "fetched": false,
+      "error": "restricted source: headline only, read it at the publisher"
+    },
+    {
+      "index": 3,
+      "url": "https://www.prnewswire.com/news-releases/highway-holdings-projects-adding-us8-5-million-in-annual-revenue-from-german-acquisition-302974309.html",
+      "name": "PR Newswire",
+      "date": "2026-12-23",
+      "title": "Highway Holdings Projects Adding US$8.5 Million in Annual Revenue from German Acquisition",
+      "area": "Deal tape",
+      "dealValue": "$9M",
+      "alsoReportedBy": [],
+      "fetched": true
+    },
+    {
+      "index": 4,
+      "url": "https://privateequitywire.com/news/ihh-abandons-pursuit-of-tpgs-7bn-malaysian-hospital-business",
+      "name": "Private Equity Wire",
+      "date": "2026-12-22",
+      "title": "Private Equity Wire | IHH abandons pursuit of TPG’s $7bn Malaysian…",
+      "area": "Private equity",
+      "dealValue": "$7B",
+      "alsoReportedBy": [],
+      "fetched": true
+    },
+    {
+      "index": 5,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-24/imperial-investor-takeover-bid-too-low-video",
+      "name": "Bloomberg",
+      "date": "2026-12-24",
+      "title": "Imperial Investor: Takeover Bid Too Low",
+      "area": "M&A",
+      "dealValue": null,
+      "alsoReportedBy": [],
+      "fetched": false,
+      "error": "restricted source: headline only, read it at the publisher"
+    },
+    {
+      "index": 6,
+      "url": "https://www.prnewswire.com/news-releases/hyperscale-data-announces-intent-to-launch-a-cash-tender-offer-to-acquire-up-to-5-000-000-of-outstanding-shares-at-0-19-per-share-302974663.html",
+      "name": "PR Newswire",
+      "date": "2026-12-24",
+      "title": "Hyperscale Data Announces Intent to Launch a Cash Tender Offer to Acquire Up to $5,000,000 of Outstanding Shares at $0.19 Per Share",
+      "area": "M&A",
+      "dealValue": null,
+      "alsoReportedBy": [],
+      "fetched": true
+    },
+    {
+      "index": 7,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-24/bitcoin-climbs-above-48-000-as-oil-drops-quantum-concerns-ease",
+      "name": "Bloomberg",
+      "date": "2026-12-24",
+      "title": "Bitcoin Climbs Above $48,000 as Oil Drops, Quantum Concerns Ease",
+      "area": "Hedge funds",
+      "dealValue": null,
+      "alsoReportedBy": [],
+      "fetched": false,
+      "error": "restricted source: headline only, read it at the publisher"
+    },
+    {
+      "index": 8,
+      "url": "https://www.prnewswire.com/news-releases/ziegler-closes-152-520-000-financing-for-forefront-living-302973891.html",
+      "name": "PR Newswire",
+      "date": "2026-12-23",
+      "title": "ZIEGLER CLOSES $152,520,000 FINANCING FOR FOREFRONT LIVING",
+      "area": "capital-raises",
       "dealValue": null,
       "alsoReportedBy": [],
       "fetched": true
     },
     {
       "index": 9,
-      "url": "https://www.prnewswire.com/news-releases/saudi-arabias-mnzil-raises-61-4-million-as-it-transforms-blue-collar-lives-across-the-region-302970406.html",
-      "name": "PR Newswire",
-      "date": "2026-12-17",
-      "title": "Saudi Arabia&#39;s Mnzil raises $61.4 million as it transforms blue collar lives across the region",
-      "area": "vc",
-      "dealValue": "$61M",
+      "url": "https://privateequitywire.com/news/brookfield-sells-stake-in-3-4bn-hydropower-portfolio",
+      "name": "Private Equity Wire",
+      "date": "2026-12-23",
+      "title": "Private Equity Wire | Brookfield sells stake in $3.4bn hydropower…",
+      "area": "Private equity",
+      "dealValue": "$3.4B",
       "alsoReportedBy": [],
       "fetched": true
     }
