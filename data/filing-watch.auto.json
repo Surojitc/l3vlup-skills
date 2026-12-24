@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T12:55:41.359Z",
+ "generatedAt": "2026-12-24T12:57:36.907Z",
  "source": "US Securities and Exchange Commission, EDGAR",
  "eventDays": 400,
  "tradeDays": 180,
@@ -10,7 +10,7 @@
    "cik": "0000796343",
    "name": "Adobe",
    "itemised": true,
-   "insiderForms": 28,
+   "insiderForms": 27,
    "events": [
     {
      "kind": "leadership",
@@ -165,18 +165,6 @@
      "filed": "2026-07-31",
      "accession": "0000796343-26-000137",
      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000137/xslF345X06/wk-form4_1785531148.xml"
-    },
-    {
-     "code": "P",
-     "date": "2026-06-25",
-     "shares": 10000,
-     "value": 1945130,
-     "role": "Director",
-     "owner": "0001538604",
-     "plan": false,
-     "filed": "2026-06-26",
-     "accession": "0000796343-26-000118",
-     "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000118/xslF345X06/wk-form4_1782505207.xml"
     }
    ],
    "formsRead": [
@@ -206,8 +194,7 @@
     "0000796343-26-000131",
     "0000796343-26-000130",
     "0000796343-26-000129",
-    "0002140626-26-000006",
-    "0000796343-26-000118"
+    "0002140626-26-000006"
    ],
    "formsOther": []
   },
@@ -389,7 +376,7 @@
    "cik": "0001559720",
    "name": "Airbnb",
    "itemised": true,
-   "insiderForms": 50,
+   "insiderForms": 49,
    "events": [
     {
      "kind": "leadership",
@@ -882,18 +869,6 @@
      "filed": "2026-06-30",
      "accession": "0001193125-26-290807",
      "url": "https://www.sec.gov/Archives/edgar/data/1559720/000119312526290807/xslF345X06/ownership.xml"
-    },
-    {
-     "code": "S",
-     "date": "2026-06-25",
-     "shares": 90479,
-     "value": 13190788,
-     "role": "Chief Strategy Officer",
-     "owner": "0001834147",
-     "plan": true,
-     "filed": "2026-06-26",
-     "accession": "0001193125-26-286142",
-     "url": "https://www.sec.gov/Archives/edgar/data/1559720/000119312526286142/xslF345X06/ownership.xml"
     }
    ],
    "formsRead": [
@@ -945,8 +920,7 @@
     "0001193125-26-297867",
     "0001193125-26-293152",
     "0001193125-26-292898",
-    "0001193125-26-290807",
-    "0001193125-26-286142"
+    "0001193125-26-290807"
    ],
    "formsOther": []
   },
@@ -2222,7 +2196,7 @@
    "cik": "0000320193",
    "name": "Apple",
    "itemised": true,
-   "insiderForms": 35,
+   "insiderForms": 36,
    "events": [
     {
      "kind": "leadership",
@@ -2307,6 +2281,18 @@
     }
    ],
    "trades": [
+    {
+     "code": "S",
+     "date": "2026-12-22",
+     "shares": 2480,
+     "value": 855699,
+     "role": "SVP, GC and Government Affairs",
+     "owner": "0001780525",
+     "plan": true,
+     "filed": "2026-12-23",
+     "accession": "0001140361-26-049485",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126049485/xslF345X06/form4.xml"
+    },
     {
      "code": "S",
      "date": "2026-12-16",
@@ -2633,6 +2619,7 @@
     }
    ],
    "formsRead": [
+    "0001140361-26-049485",
     "0001140361-26-048649",
     "0001140361-26-048647",
     "0001140361-26-047716",
@@ -3338,7 +3325,7 @@
    "cik": "0001730168",
    "name": "Broadcom",
    "itemised": true,
-   "insiderForms": 14,
+   "insiderForms": 17,
    "events": [
     {
      "kind": "leadership",
@@ -3412,6 +3399,54 @@
     }
    ],
    "trades": [
+    {
+     "code": "S",
+     "date": "2026-12-23",
+     "shares": 43836,
+     "value": 17212647,
+     "role": "President and CEO",
+     "owner": "0001211588",
+     "plan": false,
+     "filed": "2026-12-23",
+     "accession": "0001730168-26-000102",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000102/xslF345X06/wk-form4_1798068837.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-12-23",
+     "shares": 12657,
+     "value": 5047232,
+     "role": "Chief Legal & Corp Affairs Ofc",
+     "owner": "0001627720",
+     "plan": false,
+     "filed": "2026-12-23",
+     "accession": "0001730168-26-000100",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000100/xslF345X06/wk-form4_1798068148.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-12-21",
+     "shares": 787,
+     "value": 310228,
+     "role": "Chief Financial Officer",
+     "owner": "0001738007",
+     "plan": true,
+     "filed": "2026-12-23",
+     "accession": "0001730168-26-000104",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000104/xslF345X06/wk-form4_1798070586.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-12-21",
+     "shares": 9190,
+     "value": 3635667,
+     "role": "President, SSG",
+     "owner": "0001608425",
+     "plan": false,
+     "filed": "2026-12-23",
+     "accession": "0001608425-26-000004",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000160842526000004/xslF345X06/wk-form4_1798068457.xml"
+    },
     {
      "code": "S",
      "date": "2026-12-14",
@@ -3507,21 +3542,13 @@
      "filed": "2026-06-29",
      "accession": "0001730168-26-000064",
      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000064/xslF345X06/wk-form4_1782775021.xml"
-    },
-    {
-     "code": "S",
-     "date": "2026-06-24",
-     "shares": 654241,
-     "value": 250005852,
-     "role": "Director",
-     "owner": "0001201633",
-     "plan": true,
-     "filed": "2026-06-26",
-     "accession": "0001104659-26-078348",
-     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000110465926078348/xslF345X06/tm2619044-1_4seq1.xml"
     }
    ],
    "formsRead": [
+    "0001730168-26-000104",
+    "0001730168-26-000102",
+    "0001608425-26-000004",
+    "0001730168-26-000100",
     "0001730168-26-000098",
     "0001730168-26-000096",
     "0001104659-26-137886",
@@ -3534,8 +3561,7 @@
     "0001730168-26-000068",
     "0001730168-26-000066",
     "0001359561-26-000004",
-    "0001730168-26-000064",
-    "0001104659-26-078348"
+    "0001730168-26-000064"
    ],
    "formsOther": []
   },
@@ -4616,6 +4642,18 @@
     }
    ],
    "trades": [
+    {
+     "code": "S",
+     "date": "2026-12-22",
+     "shares": 57483,
+     "value": 3000024,
+     "role": "Chief Financial Officer",
+     "owner": "0002058038",
+     "plan": true,
+     "filed": "2026-12-23",
+     "accession": "0001769628-26-000504",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000504/xslF345X06/form4.xml"
+    },
     {
      "code": "S",
      "date": "2026-12-11",
@@ -5719,21 +5757,10 @@
      "filed": "2026-07-01",
      "accession": "0001769628-26-000301",
      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000301/xslF345X06/form4.xml"
-    },
-    {
-     "code": "S",
-     "date": "2026-06-24",
-     "shares": 76924,
-     "value": 7793608,
-     "role": "Chief Strategy Officer",
-     "owner": "0002058067",
-     "plan": true,
-     "filed": "2026-06-26",
-     "accession": "0001769628-26-000300",
-     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000300/xslF345X06/form4.xml"
     }
    ],
    "formsRead": [
+    "0001769628-26-000504",
     "0001104659-26-139258",
     "0001104659-26-139257",
     "0001104659-26-139255",
@@ -5850,8 +5877,7 @@
     "0001769628-26-000306",
     "0001769628-26-000305",
     "0001769628-26-000302",
-    "0001769628-26-000301",
-    "0001769628-26-000300"
+    "0001769628-26-000301"
    ],
    "formsOther": []
   },
@@ -5860,7 +5886,7 @@
    "cik": "0000909832",
    "name": "Costco",
    "itemised": true,
-   "insiderForms": 51,
+   "insiderForms": 52,
    "events": [
     {
      "kind": "leadership",
@@ -5934,6 +5960,18 @@
     }
    ],
    "trades": [
+    {
+     "code": "S",
+     "date": "2026-12-22",
+     "shares": 2473,
+     "value": 2579924,
+     "role": "Executive Vice President",
+     "owner": "0001886447",
+     "plan": false,
+     "filed": "2026-12-23",
+     "accession": "0000909832-26-000197",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000197/xslF345X06/form4.xml"
+    },
     {
      "code": "S",
      "date": "2026-12-15",
@@ -6044,6 +6082,7 @@
     }
    ],
    "formsRead": [
+    "0000909832-26-000197",
     "0000909832-26-000195",
     "0000909832-26-000193",
     "0000909832-26-000191",
@@ -7725,7 +7764,7 @@
    "cik": "0000896878",
    "name": "Intuit",
    "itemised": true,
-   "insiderForms": 57,
+   "insiderForms": 58,
    "events": [
     {
      "kind": "restructuring",
@@ -7819,6 +7858,18 @@
    "trades": [
     {
      "code": "S",
+     "date": "2026-12-22",
+     "shares": 1628,
+     "value": 449584,
+     "role": "SVP, Chief Accounting Officer",
+     "owner": "0001911779",
+     "plan": false,
+     "filed": "2026-12-23",
+     "accession": "0001628280-26-081118",
+     "url": "https://www.sec.gov/Archives/edgar/data/896878/000162828026081118/xslF345X06/wk-form4_1798059901.xml"
+    },
+    {
+     "code": "S",
      "date": "2026-12-16",
      "shares": 23870,
      "value": 6379476,
@@ -7867,6 +7918,7 @@
     }
    ],
    "formsRead": [
+    "0001628280-26-081118",
     "0001628280-26-080136",
     "0001628280-26-078942",
     "0001628280-26-078936",
@@ -8533,7 +8585,7 @@
    "cik": "0000019617",
    "name": "JPMorgan Chase",
    "itemised": true,
-   "insiderForms": 19,
+   "insiderForms": 15,
    "events": [
     {
      "kind": "leadership",
@@ -8659,11 +8711,7 @@
     "0001225208-26-006278",
     "0001225208-26-006277",
     "0001225208-26-006276",
-    "0001225208-26-006275",
-    "0001225208-26-006219",
-    "0001225208-26-006218",
-    "0001225208-26-006217",
-    "0001225208-26-006216"
+    "0001225208-26-006275"
    ],
    "formsOther": []
   },
@@ -8968,6 +9016,165 @@
     "0001225208-26-008583",
     "0001225208-26-006909",
     "0001225208-26-006908"
+   ],
+   "formsOther": []
+  },
+  {
+   "ticker": "LYV",
+   "cik": "0001335258",
+   "name": "Live Nation",
+   "itemised": true,
+   "insiderForms": 16,
+   "events": [
+    {
+     "kind": "leadership",
+     "item": "5.02",
+     "filed": "2026-10-02",
+     "accession": "0001335258-26-000041",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000133525826000041/lyv-20260930.htm",
+     "quote": "On September 30, 2026, Live Nation Entertainment, Inc. (the “Company”) and Michael Rapino entered into an amended and restated employment agreement (the “Employment Agreement”), pursuant to which Mr. Rapino will continue to serve as President and Chief Executive Officer and as a …",
+     "change": [
+      "pay"
+     ]
+    },
+    {
+     "kind": "leadership",
+     "item": "5.02",
+     "filed": "2026-09-25",
+     "accession": "0001335258-26-000038",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000133525826000038/lyv-20260925.htm",
+     "quote": "On September 25, 2026, Live Nation Entertainment, Inc. (the “Company”) and Michael G. Rowles, the Company’s Executive Vice President, General Counsel and Secretary, entered into a First Amendment to Employment Agreement (the “Amendment”), effective November 1, 2026.",
+     "change": [
+      "pay"
+     ]
+    }
+   ],
+   "reports": [
+    {
+     "form": "10-Q",
+     "period": "2026-09-30",
+     "filed": "2026-11-05",
+     "days": 36,
+     "daysYearBefore": 35,
+     "accession": "0001335258-26-000053",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000133525826000053/lyv-20260930.htm"
+    },
+    {
+     "form": "10-Q",
+     "period": "2026-06-30",
+     "filed": "2026-07-30",
+     "days": 30,
+     "daysYearBefore": 38,
+     "accession": "0001335258-26-000035",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000133525826000035/lyv-20260630.htm"
+    },
+    {
+     "form": "10-Q",
+     "period": "2026-03-31",
+     "filed": "2026-05-05",
+     "days": 35,
+     "daysYearBefore": 31,
+     "accession": "0001335258-26-000019",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000133525826000019/lyv-20260331.htm"
+    },
+    {
+     "form": "10-K",
+     "period": "2025-12-31",
+     "filed": "2026-02-19",
+     "days": 50,
+     "daysYearBefore": 52,
+     "accession": "0001335258-26-000009",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000133525826000009/lyv-20251231.htm"
+    },
+    {
+     "form": "10-Q",
+     "period": "2025-09-30",
+     "filed": "2025-11-04",
+     "days": 35,
+     "daysYearBefore": 43,
+     "accession": "0001335258-25-000151",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000133525825000151/lyv-20250930.htm"
+    }
+   ],
+   "trades": [
+    {
+     "code": "S",
+     "date": "2026-12-10",
+     "shares": 1000,
+     "value": 193480,
+     "role": "Director",
+     "owner": "0001248251",
+     "plan": false,
+     "filed": "2026-12-11",
+     "accession": "0001248251-26-000009",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000124825126000009/xslF345X06/wk-form4_1797031535.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-13",
+     "shares": 11133,
+     "value": 2009507,
+     "role": "EVP, M&A and Strategic Finance",
+     "owner": "0001870543",
+     "plan": false,
+     "filed": "2026-11-13",
+     "accession": "0001870543-26-000016",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000187054326000016/xslF345X06/wk-form4_1794620653.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-13",
+     "shares": 93537,
+     "value": 16728556,
+     "role": "President & CFO",
+     "owner": "0001552281",
+     "plan": false,
+     "filed": "2026-11-13",
+     "accession": "0001552281-26-000014",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000155228126000014/xslF345X06/wk-form4_1794620623.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-12",
+     "shares": 195578,
+     "value": 35405734,
+     "role": "President & CEO",
+     "owner": "0001337041",
+     "plan": false,
+     "filed": "2026-11-13",
+     "accession": "0001337041-26-000023",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000133704126000023/xslF345X06/wk-form4_1794598746.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-08-24",
+     "shares": 2900,
+     "value": 533600,
+     "role": "Chief Accounting Officer",
+     "owner": "0001439115",
+     "plan": false,
+     "filed": "2026-08-25",
+     "accession": "0001439115-26-000007",
+     "url": "https://www.sec.gov/Archives/edgar/data/1335258/000143911526000007/xslF345X06/wk-form4_1787691889.xml"
+    }
+   ],
+   "formsRead": [
+    "0001248251-26-000009",
+    "0001356771-26-000015",
+    "0001337041-26-000025",
+    "0001552281-26-000016",
+    "0001870543-26-000018",
+    "0001870543-26-000016",
+    "0001552281-26-000014",
+    "0001337041-26-000023",
+    "0002113657-26-000006",
+    "0001337041-26-000021",
+    "0001439115-26-000007",
+    "0001337041-26-000019",
+    "0001552281-26-000012",
+    "0001870543-26-000014",
+    "0001356771-26-000013",
+    "0001870543-26-000011"
    ],
    "formsOther": []
   },
@@ -9719,7 +9926,7 @@
    "cik": "0001326801",
    "name": "Meta Platforms",
    "itemised": true,
-   "insiderForms": 63,
+   "insiderForms": 64,
    "events": [
     {
      "kind": "leadership",
@@ -9813,6 +10020,18 @@
     }
    ],
    "trades": [
+    {
+     "code": "S",
+     "date": "2026-12-21",
+     "shares": 1466,
+     "value": 1062850,
+     "role": "Chief Operating Officer",
+     "owner": "0001564475",
+     "plan": true,
+     "filed": "2026-12-23",
+     "accession": "0000950103-26-019780",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326019780/xslF345X06/ownership.xml"
+    },
     {
      "code": "S",
      "date": "2026-12-14",
@@ -10283,6 +10502,7 @@
     }
    ],
    "formsRead": [
+    "0000950103-26-019780",
     "0000950103-26-019375",
     "0000950103-26-019066",
     "0000950103-26-018755",
@@ -11770,7 +11990,7 @@
    "cik": "0001341439",
    "name": "Oracle",
    "itemised": true,
-   "insiderForms": 30,
+   "insiderForms": 29,
    "events": [
     {
      "kind": "leadership",
@@ -11912,18 +12132,6 @@
      "filed": "2026-09-17",
      "accession": "0001341439-26-000083",
      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000134143926000083/xslF345X06/form4.xml"
-    },
-    {
-     "code": "S",
-     "date": "2026-06-24",
-     "shares": 400000,
-     "value": 63664040,
-     "role": "Vice Chairman",
-     "owner": "0001206100",
-     "plan": true,
-     "filed": "2026-06-26",
-     "accession": "0001341439-26-000064",
-     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000134143926000064/xslF345X06/form4.xml"
     }
    ],
    "formsRead": [
@@ -11955,8 +12163,7 @@
     "0001341439-26-000081",
     "0001341439-26-000080",
     "0001341439-26-000079",
-    "0001341439-26-000066",
-    "0001341439-26-000064"
+    "0001341439-26-000066"
    ],
    "formsOther": []
   },
@@ -13530,7 +13737,7 @@
    "cik": "0001108524",
    "name": "Salesforce",
    "itemised": true,
-   "insiderForms": 36,
+   "insiderForms": 40,
    "events": [
     {
      "kind": "leadership",
@@ -13638,6 +13845,18 @@
    "trades": [
     {
      "code": "S",
+     "date": "2026-12-23",
+     "shares": 454,
+     "value": 70279,
+     "role": "President and CLO",
+     "owner": "0001988207",
+     "plan": true,
+     "filed": "2026-12-23",
+     "accession": "0001108524-26-000268",
+     "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000268/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
      "date": "2026-12-14",
      "shares": 372,
      "value": 61852,
@@ -13686,6 +13905,10 @@
     }
    ],
    "formsRead": [
+    "0001108524-26-000274",
+    "0001108524-26-000272",
+    "0001108524-26-000270",
+    "0001108524-26-000268",
     "0001108524-26-000266",
     "0001108524-26-000264",
     "0001108524-26-000255",
@@ -13954,7 +14177,7 @@
    "cik": "0001640147",
    "name": "Snowflake",
    "itemised": true,
-   "insiderForms": 89,
+   "insiderForms": 95,
    "events": [
     {
      "kind": "leadership",
@@ -14039,6 +14262,30 @@
     }
    ],
    "trades": [
+    {
+     "code": "S",
+     "date": "2026-12-22",
+     "shares": 2621,
+     "value": 768923,
+     "role": "EVP, Product Management",
+     "owner": "0001979088",
+     "plan": true,
+     "filed": "2026-12-23",
+     "accession": "0001628280-26-081178",
+     "url": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026081178/xslF345X06/wk-form4_1798063362.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-12-21",
+     "shares": 6700,
+     "value": 2009504,
+     "role": "SVP, Engineering",
+     "owner": "0002038740",
+     "plan": false,
+     "filed": "2026-12-23",
+     "accession": "0001628280-26-081166",
+     "url": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026081166/xslF345X06/wk-form4_1798062885.xml"
+    },
     {
      "code": "S",
      "date": "2026-12-16",
@@ -14698,21 +14945,16 @@
      "filed": "2026-06-29",
      "accession": "0001402348-26-000014",
      "url": "https://www.sec.gov/Archives/edgar/data/1640147/000140234826000014/xslF345X06/wk-form4_1782770380.xml"
-    },
-    {
-     "code": "S",
-     "date": "2026-06-24",
-     "shares": 1860,
-     "value": 431976,
-     "role": "Chief Accounting Officer",
-     "owner": "0002012024",
-     "plan": false,
-     "filed": "2026-06-26",
-     "accession": "0002012024-26-000007",
-     "url": "https://www.sec.gov/Archives/edgar/data/1640147/000201202426000007/xslF345X06/wk-form4_1782507774.xml"
     }
    ],
    "formsRead": [
+    "0001628280-26-081178",
+    "0001628280-26-081175",
+    "0001628280-26-081172",
+    "0001628280-26-081169",
+    "0001628280-26-081166",
+    "0001628280-26-081163",
+    "0001628280-26-081161",
     "0002127025-26-000010",
     "0001640147-26-000055",
     "0002038740-26-000014",
@@ -14800,8 +15042,7 @@
     "0001629885-26-000005",
     "0001605809-26-000002",
     "0001402348-26-000015",
-    "0001402348-26-000014",
-    "0002012024-26-000007"
+    "0001402348-26-000014"
    ],
    "formsOther": []
   },
@@ -16397,6 +16638,391 @@
     "0001896468-26-000038",
     "0001968243-26-000038",
     "0001215315-26-000030"
+   ],
+   "formsOther": []
+  },
+  {
+   "ticker": "V",
+   "cik": "0001403161",
+   "name": "Visa",
+   "itemised": true,
+   "insiderForms": 37,
+   "events": [
+    {
+     "kind": "leadership",
+     "item": "5.02",
+     "filed": "2026-11-23",
+     "accession": "0001403161-26-000143",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000143/v-20261118.htm",
+     "quote": "On November 18, 2026, the Compensation Committee (the “Committee”) of the Board of Directors of Visa Inc. (the “Company”) approved a performance stock option grant to the Company’s Chief Executive Officer, Ryan McInerney, covering 378,940 shares of the Company’s Class A common …",
+     "change": [
+      "pay"
+     ]
+    }
+   ],
+   "reports": [
+    {
+     "form": "10-K",
+     "period": "2026-09-30",
+     "filed": "2026-11-05",
+     "days": 36,
+     "daysYearBefore": 37,
+     "accession": "0001403161-26-000134",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+    },
+    {
+     "form": "10-Q",
+     "period": "2026-06-30",
+     "filed": "2026-07-29",
+     "days": 29,
+     "daysYearBefore": 30,
+     "accession": "0001403161-26-000104",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000104/v-20260630.htm"
+    },
+    {
+     "form": "10-Q",
+     "period": "2026-03-31",
+     "filed": "2026-04-29",
+     "days": 29,
+     "daysYearBefore": 30,
+     "accession": "0001403161-26-000079",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000079/v-20260331.htm"
+    },
+    {
+     "form": "10-Q",
+     "period": "2025-12-31",
+     "filed": "2026-01-30",
+     "days": 30,
+     "daysYearBefore": 31,
+     "accession": "0001403161-26-000045",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000045/v-20251231.htm"
+    },
+    {
+     "form": "10-K",
+     "period": "2025-09-30",
+     "filed": "2025-11-06",
+     "days": 37,
+     "daysYearBefore": 44,
+     "accession": "0001403161-25-000089",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm"
+    }
+   ],
+   "trades": [
+    {
+     "code": "S",
+     "date": "2026-12-03",
+     "shares": 6902,
+     "value": 2926379,
+     "role": "Chief Risk & Client Svcs Ofc",
+     "owner": "0001646987",
+     "plan": true,
+     "filed": "2026-12-04",
+     "accession": "0001403161-26-000170",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000170/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-12-03",
+     "shares": 19239,
+     "value": 8179182,
+     "role": "President, Technology",
+     "owner": "0001532601",
+     "plan": true,
+     "filed": "2026-12-04",
+     "accession": "0001403161-26-000169",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000169/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-12-01",
+     "shares": 5875,
+     "value": 2517438,
+     "role": "Chief Executive Officer",
+     "owner": "0001578261",
+     "plan": true,
+     "filed": "2026-12-02",
+     "accession": "0001403161-26-000163",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000163/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-24",
+     "shares": 852,
+     "value": 348468,
+     "role": "Chief Risk & Client Svcs Ofc",
+     "owner": "0001646987",
+     "plan": true,
+     "filed": "2026-11-25",
+     "accession": "0001403161-26-000162",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000162/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-24",
+     "shares": 1712,
+     "value": 700208,
+     "role": "President, Technology",
+     "owner": "0001532601",
+     "plan": true,
+     "filed": "2026-11-25",
+     "accession": "0001403161-26-000160",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000160/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-23",
+     "shares": 1456,
+     "value": 589680,
+     "role": "Chief Risk & Client Svcs Ofc",
+     "owner": "0001646987",
+     "plan": true,
+     "filed": "2026-11-23",
+     "accession": "0001403161-26-000156",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000156/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-23",
+     "shares": 4005,
+     "value": 1622025,
+     "role": "President, Technology",
+     "owner": "0001532601",
+     "plan": true,
+     "filed": "2026-11-23",
+     "accession": "0001403161-26-000152",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000152/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-10",
+     "shares": 3401,
+     "value": 1438929,
+     "role": "Chief Risk & Client Svcs Ofc",
+     "owner": "0001646987",
+     "plan": true,
+     "filed": "2026-11-12",
+     "accession": "0001403161-26-000140",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000140/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-09",
+     "shares": 1867,
+     "value": 789741,
+     "role": "General Counsel",
+     "owner": "0001887192",
+     "plan": true,
+     "filed": "2026-11-10",
+     "accession": "0001403161-26-000138",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000138/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-04",
+     "shares": 34417,
+     "value": 14688999,
+     "role": "President, Technology",
+     "owner": "0001532601",
+     "plan": false,
+     "filed": "2026-11-05",
+     "accession": "0001403161-26-000136",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000136/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-02",
+     "shares": 34418,
+     "value": 14642402,
+     "role": "President, Technology",
+     "owner": "0001532601",
+     "plan": false,
+     "filed": "2026-11-03",
+     "accession": "0001403161-26-000130",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000130/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-11-02",
+     "shares": 5875,
+     "value": 2445293,
+     "role": "Chief Executive Officer",
+     "owner": "0001578261",
+     "plan": true,
+     "filed": "2026-11-03",
+     "accession": "0001403161-26-000129",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000129/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-10-30",
+     "shares": 605,
+     "value": 251244,
+     "role": "Director",
+     "owner": "0001204424",
+     "plan": false,
+     "filed": "2026-11-02",
+     "accession": "0001403161-26-000128",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000128/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-10-01",
+     "shares": 5875,
+     "value": 2108009,
+     "role": "Chief Executive Officer",
+     "owner": "0001578261",
+     "plan": true,
+     "filed": "2026-10-02",
+     "accession": "0001403161-26-000123",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000123/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-09-09",
+     "shares": 1867,
+     "value": 687691,
+     "role": "General Counsel",
+     "owner": "0001887192",
+     "plan": true,
+     "filed": "2026-09-10",
+     "accession": "0001403161-26-000118",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000118/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-09-01",
+     "shares": 5875,
+     "value": 2230444,
+     "role": "Chief Executive Officer",
+     "owner": "0001578261",
+     "plan": true,
+     "filed": "2026-09-02",
+     "accession": "0001403161-26-000117",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000117/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-08-31",
+     "shares": 2028,
+     "value": 773378,
+     "role": "General Counsel",
+     "owner": "0001887192",
+     "plan": true,
+     "filed": "2026-09-01",
+     "accession": "0001403161-26-000115",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000115/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-08-21",
+     "shares": 17927,
+     "value": 6650860,
+     "role": "President, Technology",
+     "owner": "0001532601",
+     "plan": false,
+     "filed": "2026-08-24",
+     "accession": "0001403161-26-000113",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000113/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-08-21",
+     "shares": 5875,
+     "value": 2161236,
+     "role": "Chief Executive Officer",
+     "owner": "0001578261",
+     "plan": true,
+     "filed": "2026-08-24",
+     "accession": "0001403161-26-000112",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000112/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-07-30",
+     "shares": 57272,
+     "value": 20902340,
+     "role": "Vice Chair, Chf Ppl & Corp Aff",
+     "owner": "0001621104",
+     "plan": false,
+     "filed": "2026-07-31",
+     "accession": "0001403161-26-000107",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000107/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-07-02",
+     "shares": 2027,
+     "value": 729720,
+     "role": "General Counsel",
+     "owner": "0001887192",
+     "plan": true,
+     "filed": "2026-07-06",
+     "accession": "0001403161-26-000090",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000090/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-07-01",
+     "shares": 10490,
+     "value": 3608434,
+     "role": "Chief Executive Officer",
+     "owner": "0001578261",
+     "plan": true,
+     "filed": "2026-07-02",
+     "accession": "0001403161-26-000089",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000089/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
+     "date": "2026-06-29",
+     "shares": 20970,
+     "value": 7134967,
+     "role": "Chief Executive Officer",
+     "owner": "0001578261",
+     "plan": true,
+     "filed": "2026-06-30",
+     "accession": "0001403161-26-000088",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000088/xslF345X06/form4.xml"
+    }
+   ],
+   "formsRead": [
+    "0001403161-26-000172",
+    "0001403161-26-000171",
+    "0001403161-26-000170",
+    "0001403161-26-000169",
+    "0001403161-26-000168",
+    "0001403161-26-000167",
+    "0001403161-26-000166",
+    "0001403161-26-000165",
+    "0001403161-26-000164",
+    "0001403161-26-000163",
+    "0001403161-26-000162",
+    "0001403161-26-000160",
+    "0001403161-26-000158",
+    "0001403161-26-000157",
+    "0001403161-26-000156",
+    "0001403161-26-000155",
+    "0001403161-26-000153",
+    "0001403161-26-000152",
+    "0001403161-26-000151",
+    "0001403161-26-000140",
+    "0001403161-26-000138",
+    "0001403161-26-000136",
+    "0001403161-26-000130",
+    "0001403161-26-000129",
+    "0001403161-26-000128",
+    "0001403161-26-000123",
+    "0001403161-26-000118",
+    "0001403161-26-000117",
+    "0001403161-26-000115",
+    "0001403161-26-000113",
+    "0001403161-26-000112",
+    "0001403161-26-000111",
+    "0001403161-26-000109",
+    "0001403161-26-000107",
+    "0001403161-26-000090",
+    "0001403161-26-000089",
+    "0001403161-26-000088"
    ],
    "formsOther": []
   },
