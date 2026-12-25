@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T14:18:03.335Z",
-  "count": 10506,
+  "generatedAt": "2026-12-25T14:15:22.225Z",
+  "count": 10515,
   "roles": {
     "ashby-abound-c1d66530-4d9f-433c-93a0-bec3a9768ae8": {
       "slug": "abound-graduate-talent-acquisition-partner-business-and-operations",
@@ -288,6 +288,10 @@
     "ashby-cohere-4ef5101e-b083-49cd-808a-54c754d159e5": {
       "slug": "cohere-senior-staff-data-engineer",
       "since": "2026-12-21"
+    },
+    "ashby-cohere-6986213a-a2c4-4fc4-9679-6c444d37dce3": {
+      "slug": "cohere-senior-software-engineer-north-foundation",
+      "since": "2026-12-25"
     },
     "ashby-cohere-6feace09-9785-4f66-92e7-a310dd513cb0": {
       "slug": "cohere-ai-engineer-cybersecurity",
@@ -5532,6 +5536,10 @@
       "slug": "axq-capital-quantitative-research-intern-phd-summer-2027",
       "since": "2026-12-24"
     },
+    "greenhouse-axq-6306717004": {
+      "slug": "axq-capital-senior-deep-learning-researcher",
+      "since": "2026-12-25"
+    },
     "greenhouse-b2c2-4997630101": {
       "slug": "b2c2-trading-trader-market-making-london",
       "since": "2026-12-23"
@@ -5808,6 +5816,10 @@
       "slug": "bybit-principal-backend-development-engineer",
       "since": "2026-12-24"
     },
+    "greenhouse-bybit-4941216101": {
+      "slug": "bybit-principal-crypto-capital-risk-engineer",
+      "since": "2026-12-25"
+    },
     "greenhouse-bybit-4942134101": {
       "slug": "bybit-principal-test-development-engineer",
       "since": "2026-12-24"
@@ -5951,6 +5963,10 @@
     "greenhouse-bybit-5085158101": {
       "slug": "bybit-principle-blockchain-engineer",
       "since": "2026-12-24"
+    },
+    "greenhouse-bybit-5088792101": {
+      "slug": "bybit-backend-engineering-intern-golang-java",
+      "since": "2026-12-25"
     },
     "greenhouse-canonical-3257589": {
       "slug": "canonical-software-engineer-python-cloud-graduate-level",
@@ -8167,6 +8183,10 @@
     "greenhouse-flowdesk-5036734101": {
       "slug": "flowdesk-speculative-applications-trading-sales-and-quant-research",
       "since": "2026-11-16"
+    },
+    "greenhouse-flowdesk-5088753101": {
+      "slug": "flowdesk-technology-low-latency-hft-engineer-rust",
+      "since": "2026-12-25"
     },
     "greenhouse-flowtraders-3234877": {
       "slug": "flow-traders-digital-assets-trader",
@@ -12520,6 +12540,10 @@
       "slug": "point72-trader",
       "since": "2026-10-12"
     },
+    "greenhouse-point72-8486835002": {
+      "slug": "point72-quantitative-researcher-intern-asia",
+      "since": "2026-12-25"
+    },
     "greenhouse-point72-8491055002": {
       "slug": "point72-2027-point72-academy-investment-analyst-summer-internship-program-hong-kong",
       "since": "2026-09-18"
@@ -12743,6 +12767,14 @@
     "greenhouse-point72-8989629002": {
       "slug": "point72-fx-market-microstructure-quant",
       "since": "2026-12-17"
+    },
+    "greenhouse-point72-8999284002": {
+      "slug": "point72-quantitative-researcher-intern-europe",
+      "since": "2026-12-25"
+    },
+    "greenhouse-point72-8999287002": {
+      "slug": "point72-quantitative-researcher-intern-2",
+      "since": "2026-12-25"
     },
     "greenhouse-pretiumpartnersllc-8858269002": {
       "slug": "pretium-new-origination-trader-analyst",
@@ -29710,6 +29742,10 @@
     "workday-barclays-JR-0000137802": {
       "slug": "barclays-banking-analyst-coverage-manda-summer-internship-program-2028-new-york-city",
       "since": "2026-11-23"
+    },
+    "workday-barclays-JR-0000137811": {
+      "slug": "barclays-equity-research-biopharmaceuticals-vp-us",
+      "since": "2026-12-25"
     },
     "workday-barclays-JR-0000137812": {
       "slug": "barclays-fundamental-credit-research-analyst-us",
