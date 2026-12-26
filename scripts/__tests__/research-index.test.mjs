@@ -11,6 +11,10 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import {
+  substackItems,
+  substackArchiveUrl,
+  beehiivAudience,
+  SUBSTACK_LIMIT,
   dateFromUrl,
   decodeText,
   feedDate,
@@ -240,6 +244,59 @@ if (existsSync(OUT)) {
     check(`${id} is registered and passes the rules`, !!s && registryProblems(s).length === 0);
   }
   check('the discovery state is a published bookkeeping file', CONTRACTS['open-data'].files.some((f) => f.path === 'data/research-discovery.auto.json' && f.shapeOnly));
+}
+
+{
+  // Free posts only: a Substack archive and a Beehiiv post page.
+  const now = new Date('2026-12-26T12:00:00Z');
+  const src = { id: 'net-interest', method: 'substack', home: 'https://www.netinterest.co/', hosts: ['netinterest.co'] };
+  eq('the archive URL is the publication\'s own endpoint at the most it serves', substackArchiveUrl(src.home), 'https://www.netinterest.co/api/v1/archive?sort=new&limit=25');
+  check('the endpoint refuses more than 25, so the limit is 25', SUBSTACK_LIMIT === 25);
+  const archive = { posts: [
+    { audience: 'everyone', type: 'newsletter', title: 'Bye Bye Buffett', canonical_url: 'https://www.netinterest.co/p/bye-bye-buffett?utm_source=x', post_date: '2026-12-02T11:34:54.868Z', body_html: '<p>never kept</p>', description: 'never kept' },
+    { audience: 'only_paid', type: 'newsletter', title: 'Paid post', canonical_url: 'https://www.netinterest.co/p/paid', post_date: '2026-12-12T17:16:04Z' },
+    { audience: 'only_subscribers', type: 'newsletter', title: 'Subscribers only', canonical_url: 'https://www.netinterest.co/p/subs', post_date: '2026-12-25T15:57:58Z' },
+    { audience: 'everyone', type: 'podcast', title: 'A podcast', canonical_url: 'https://www.netinterest.co/p/pod', post_date: '2026-12-20T10:00:00Z' },
+    { audience: 'everyone', type: 'newsletter', title: 'Off host', canonical_url: 'https://elsewhere.example/p/x', post_date: '2026-12-20T10:00:00Z' },
+    { audience: 'everyone', type: 'newsletter', title: 'Undated', canonical_url: 'https://www.netinterest.co/p/undated' },
+  ] };
+  const got = substackItems(src, archive, now);
+  eq('only a post open to everyone, on the publisher, dated, is kept', got.map((i) => i.title), ['Bye Bye Buffett']);
+  check('a Substack item carries only the fields a feed item does', got.every((i) => Object.keys(i).sort().join() === 'date,firstSeen,host,id,sourceId,title,url'));
+  check('a Substack item never carries the body or description', !JSON.stringify(got).includes('never kept'));
+  eq('tracking parameters are stripped from the link', got[0].url, 'https://www.netinterest.co/p/bye-bye-buffett');
+  eq('a bare array response reads the same', substackItems(src, archive.posts, now).length, 1);
+  eq('a malformed response is empty, not an error', substackItems(src, { nope: 1 }, now), []);
+
+  eq('a Beehiiv page marked free reads free', beehiivAudience('<script>{"post":{"audience":"free"}}</script>'), 'free');
+  eq('a Beehiiv page marked premium reads premium', beehiivAudience('{"audience":"premium"}'), 'premium');
+  eq('a page that says nothing reads null', beehiivAudience('<html></html>'), null);
+  const bee = { id: 'zest-equity', method: 'beehiiv', path: '^/p/', hosts: ['zestequity.beehiiv.com'] };
+  const head = '<meta property="og:title" content="Private equity 101"><meta property="article:published_time" content="2026-06-24T08:00:00Z">';
+  check('a free Beehiiv post is kept', itemFromPage(bee, 'https://zestequity.beehiiv.com/p/pe-101', `${head}<script>{"audience":"free"}</script>`, now)?.title === 'Private equity 101');
+  eq('a premium Beehiiv post is dropped', itemFromPage(bee, 'https://zestequity.beehiiv.com/p/pe-101', `${head}<script>{"audience":"premium"}</script>`, now), null);
+  eq('a Beehiiv post with no free mark is dropped', itemFromPage(bee, 'https://zestequity.beehiiv.com/p/pe-101', head, now), null);
+
+  // An authoritative read replaces the source's own published items.
+  const prev = [
+    { id: 'a', sourceId: 'net-interest', title: 'Was collected from the feed while paid', url: 'https://www.netinterest.co/p/a', date: '2026-12-12T00:00:00Z', firstSeen: '2026-12-12T00:00:00Z' },
+    { id: 'b', sourceId: 'net-interest', title: 'Still free', url: 'https://www.netinterest.co/p/b', date: '2026-12-02T00:00:00Z', firstSeen: '2026-12-03T00:00:00Z' },
+    { id: 'c', sourceId: 'damodaran', title: 'Another source', url: 'https://aswathdamodaran.blogspot.com/c', date: '2026-12-01T00:00:00Z', firstSeen: '2026-12-01T00:00:00Z' },
+  ];
+  const freshB = [{ ...prev[1], firstSeen: now.toISOString() }];
+  const ids = new Set(['net-interest', 'damodaran']);
+  const merged = mergeItems(prev, freshB, ids, now, new Set(['net-interest']));
+  eq('a paid item collected earlier drops out after a free-only read', merged.map((i) => i.id).sort(), ['b', 'c']);
+  eq('a kept item keeps its first sighting', merged.find((i) => i.id === 'b').firstSeen, '2026-12-03T00:00:00Z');
+  eq('without the authoritative flag nothing is dropped', mergeItems(prev, freshB, ids, now).length, 3);
+
+  const registry = JSON.parse(readFileSync(new URL('../../data/research-sources.json', import.meta.url), 'utf8')).sources;
+  const subs = registry.filter((s) => s.method === 'substack');
+  check('at least thirty Substack publications are read free-only', subs.length >= 30, `${subs.length}`);
+  for (const s of subs) check(`${s.id} reads its archive endpoint and passes the rules`, registryProblems(s).length === 0 && new URL(s.feed).pathname === '/api/v1/archive' && /limit=25$/.test(s.feed), registryProblems(s).join('; '));
+  for (const s of registry.filter((x) => x.method === 'beehiiv')) check(`${s.id} is a Beehiiv sitemap under /p/ and passes the rules`, registryProblems(s).length === 0 && s.path === '^/p/');
+  check('no Substack-hosted feed is read as plain RSS, which lists paid posts', !registry.some((s) => !s.method && /substack\.com\/feed$/.test(s.feed)));
+  check('a substack source must name the archive endpoint', registryProblems({ ...subs[0], feed: 'https://www.netinterest.co/feed' }).some((p) => p.includes('/api/v1/archive')));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

@@ -13,7 +13,10 @@
  * `listing`); a sitemap page not examined before is requested once, for its
  * title and publication date, at most six a source a run, and the ids of the
  * pages examined are kept in data/research-discovery.auto.json so none is
- * read twice. No PDF or image is ever requested. Only the title, link and date
+ * read twice. A Substack publication is read from its own archive endpoint
+ * (method `substack`), which says which posts are free, and a Beehiiv one from
+ * its sitemap with each post page checked for the free mark (method
+ * `beehiiv`): only free posts are listed. No PDF or image is ever requested. Only the title, link and date
  * of each item are kept (the rules and the reasons are in lib/research-index.mjs).
  *
  * A source is skipped, and the skip printed, when its registry entry breaks a
@@ -27,7 +30,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bootstrapSeen, itemFromPage, listingItems, sitemapCandidates, sitemapEntries, heldTickers, investorDayItems, investorDaySearchUrl, INVESTOR_DAY_QUERIES, itemsFromFeed, mergeItems, publicSource, registryProblems, robotsAllows, runVerdict } from '../lib/research-index.mjs';
+import { substackItems, bootstrapSeen, itemFromPage, listingItems, sitemapCandidates, sitemapEntries, heldTickers, investorDayItems, investorDaySearchUrl, INVESTOR_DAY_QUERIES, itemsFromFeed, mergeItems, publicSource, registryProblems, robotsAllows, runVerdict } from '../lib/research-index.mjs';
 import { verdictFor } from '../lib/restricted-hosts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,6 +78,8 @@ const now = new Date();
 const robotsCache = new Map();
 const fresh = [];
 const usable = [];
+// Sources whose read this run is the whole truth about them (a Substack archive).
+const readWhole = new Set();
 let attempted = 0;
 let answered = 0;
 
@@ -140,7 +145,24 @@ for (const source of registry) {
     }
     continue;
   }
-  if (source.method === 'sitemap') {
+  if (source.method === 'substack') {
+    // The archive says which posts are free, so a publication whose recent
+    // posts are all paid has answered: it simply has nothing to list today.
+    try {
+      const r = await get(source.feed);
+      if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
+      const items = substackItems(source, JSON.parse(r.text), now);
+      answered += 1;
+      readWhole.add(source.id);
+      fresh.push(...items);
+      console.log(`${items.length} free items`);
+    } catch (err) {
+      console.log(`FAILED: ${err.message}`);
+    }
+    await sleep(1000);
+    continue;
+  }
+  if (source.method === 'sitemap' || source.method === 'beehiiv') {
     try {
       const r = await get(source.feed);
       if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
@@ -190,7 +212,7 @@ for (const source of registry) {
 
 // A source not read this run (--only, a skip) keeps its published items.
 const sourceIds = new Set(registry.filter((s) => !registryProblems(s).length).map((s) => s.id));
-const items = mergeItems(previous.items, fresh, sourceIds, now);
+const items = mergeItems(previous.items, fresh, sourceIds, now, readWhole);
 const verdict = runVerdict({ attempted, answered, items });
 console.log(`\n${answered} of ${attempted} feeds answered; ${fresh.length} items read; ${items.length} after merging and the window.`);
 
