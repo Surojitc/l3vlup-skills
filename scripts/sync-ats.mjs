@@ -34,6 +34,10 @@ import { avatureSearchUrl, parseAvatureSearch, isAvatureEmptyShell, AVATURE_PAGE
 import { sitemapLocs, phenomJobRef, parsePhenomJob, phenomSlugWanted } from '../lib/phenom.mjs';
 import { classifyAdjacentSeat, isCorporateTier, readsAdjacent } from '../lib/adjacent-seats.mjs';
 import { employerJobRefs, employerSitemaps, employerSlugWanted, isWorkdayUrl, parseEmployerJob } from '../lib/employer-site.mjs';
+import { parseCareersPage } from '../lib/careers-page.mjs';
+import { personioToJobs, personioUrl, refusesSearch, teamtailorToJobs, teamtailorUrl } from '../lib/job-feeds.mjs';
+import { robotsAllows } from '../lib/research-index.mjs';
+import { verdictFor } from '../lib/restricted-hosts.mjs';
 import { successFactorsSearchUrl, parseSuccessFactorsSearch, isSuccessFactorsEmptyShell, SUCCESSFACTORS_PAGE } from '../lib/successfactors.mjs';
 import { eightfoldToJob, eightfoldUrl, paginateEightfold } from '../lib/eightfold.mjs';
 import { parseJaneStreetFeed } from '../lib/janestreet.mjs';
@@ -636,11 +640,11 @@ const isBankLenderInsurer = firmMatcher(BANK_LENDER_INSURER_FIRMS);
  * by name for rows that arrive without one.
  */
 const FUND_SEAT =
-  /sector (analyst|specialist)|fundamental (research|researcher|analyst|equit)|\bfundamental$|investment (analyst|associate|intern|internship|team|professional|program|programme)|investing|\binvestor\b|academy|public equit|long[\s-]?only|equity analyst|macro (analyst|research)|\beconomist\b|portfolio (analyst|manager)|deal team/;
+  /sector (analyst|specialist)|fundamental (research|researcher|analyst|equit)|\bfundamental$|investment (analyst|associate|intern|internship|team|advisory team|professional|program|programme)|investing|\binvestor\b|academy|public equit|long[\s-]?only|equity analyst|macro (analyst|research)|\beconomist\b|portfolio (analyst|manager)|deal team/;
 // Asset classes that name an investing seat only at a private fund. At a hedge
 // fund "infrastructure" is a technology team (Squarepoint's "Trading
 // Infrastructure Specialist") and "credit" is as likely a risk seat.
-const PRIVATE_FUND_SEAT = /secondar(y|ies)|strategic partners|private markets|infrastructure|\bcredit\b/;
+const PRIVATE_FUND_SEAT = /secondar(y|ies)|strategic partners|private markets|private real estate|infrastructure|\bcredit\b/;
 const NOT_FUND_SEAT =
   // Impact and ESG research ("Y Analytics, Responsible Investing, Summer
   // Research Assistant" at TPG) is not a deal seat; it stays in Other rather
@@ -702,6 +706,9 @@ export function fundSeatVerdict(title, ctx = {}) {
     return /\bcredit\b/.test(t) ? 'Private Credit' : 'Private Equity';
   }
   if (isBareFundClass(t, ctx)) return 'Private Equity';
+  // An asset manager's own investing seat ("Investment Intern" at P Capital
+  // Partners) names no strategy, so it is asset management and not Other.
+  if (tier === 'Asset Manager' && /\binvestment (?:analyst|associate|intern|internship|team)\b/.test(t)) return 'Asset Management';
   if (FUND_SEAT.test(t) && (HEDGE_FUND_TIERS.has(tier) || isHedgeFundFirm(ctx.firm))) return 'Hedge Fund';
   return null;
 }
@@ -995,7 +1002,7 @@ export function inferVertical(title, ctx = {}) {
 // Stage Investor" and "Early-Stage Analyst Programme" are untouched. Dutch,
 // Italian, Spanish and Portuguese joined on 23 December 2026: "Stagiair Private
 // Equity" at Egeria, a run of "Estágio" at BTG Pactual.
-const FOREIGN_INTERNSHIP = /\bwerkstudent\w*|\bpraktik(?:um|ant\w*)\b|\bstagiaires?\b|^stage\b|\bstage\s+(?:de|en|fin)\b|\b(?:stagiair|stagista|tirocinio|working\s+students?|alternan(?:ce|te?)|becari[oa]|estagi[aá]ri[oa]|est[aá]gio)(?![\p{L}])/iu;
+const FOREIGN_INTERNSHIP = /\bwerkstudent\w*|\bpraktik(?:um|ant\w*)\b|\bstagiaires?\b|^stage\b|\boffre\s+(?:de\s+)?stage\b|\b(?:private equity|m&a|corporate finance)\s+stage\b|\bstage\s+(?:de|en|fin)\b|\b(?:stagiair|stagista|tirocinio|working\s+students?|alternan(?:ce|te?)|becari[oa]|estagi[aá]ri[oa]|est[aá]gio)(?![\p{L}])/iu;
 const GRADUATING_CLASS = /\b(?:summer|spring|fall|autumn|winter)\s+20[2-3]\d\s+grad(?:uate)?s\b|\bgraduation\s+dates?\b/i;
 export function inferProgrammeAndLevel(title) {
   const t = title.toLowerCase();
@@ -1013,6 +1020,9 @@ export function inferProgrammeAndLevel(title) {
   // Word-bounded, as EARLY_CAREER is: a bare substring read "Internal Audit
   // Analyst Program" and "International Private Bank" as internships.
   if (/\bintern(?:s|ships?)?\b|co-op|coop|\bstudent\b/.test(t) || PLACEMENT_FIRST.test(t) || FOREIGN_INTERNSHIP.test(t)) return { programmeType: 'Summer Internship', level: 'Internship' };
+  // The season a full-time seat begins, not a summer job: GIC's "Associate,
+  // Private Equity (Summer 2027 Start)".
+  if (/\bsummer\s+20[2-3]\d\s+(?:full[- ]time\s+)?start\b/.test(t)) return { programmeType: 'Graduate Programme', level: 'Graduate' };
   // A graduating class or a graduation window names when people finish, not a
   // summer job: Datadog's "Sales Development Representative - Summer 2027
   // Graduates" and DoorDash's "Software Engineer I, Entry-Level (Graduation
@@ -1305,7 +1315,7 @@ export function firmKey(firm) {
  * one row and nothing else; insight days and spring weeks are programmes with
  * an application and stay.
  */
-const NOT_A_POSTING = /\b(club|webinar|workshop|masterclass|open day|info(?:rmation)? session|networking event|boost your|spontaneous application|interest form|talent community|invite only)\b/i;
+const NOT_A_POSTING = /\b(club|webinar|workshop|masterclass|open day|info(?:rmation)? session|networking event|boost your|(?:spontaneous|speculative|unsolicited|initiative|open) application|initiativbewerbung|candidature spontanée|interest form|talent community|invite only)\b/i;
 export function isNotAPosting(title) {
   return NOT_A_POSTING.test(String(title || ''));
 }
@@ -1431,7 +1441,7 @@ export const isExperiencedRow = (o) => EXPERIENCED_PROGRAMMES.has(o?.programmeTy
  * experienced roles on it. Adding experienced queries is phase 2.
  */
 // Recruitee, Pinpoint and Workable also serve the whole board on one request (November 2026).
-const FULL_READ_ATS = new Set(['greenhouse', 'ashby', 'lever', 'recruitee', 'pinpoint', 'workable']);
+const FULL_READ_ATS = new Set(['greenhouse', 'ashby', 'lever', 'recruitee', 'pinpoint', 'workable', 'careerspage', 'teamtailor', 'personio']);
 export function readsExperienced(firm) {
   if (!firm || firm.parked) return false;
   if (!FULL_READ_ATS.has(firm.ats) && firm.collect !== 'complete') return false;
@@ -2107,6 +2117,50 @@ async function fetchWorkable(f) {
   return workableToJobs(await getJson(workableUrl(f.token)));
 }
 
+/**
+ * A vacancy on a firm's own page whose address is a PDF, or sits on a hiring
+ * system we do not ask (lib/restricted-hosts.mjs): published as a link, never
+ * requested for its closing date.
+ */
+export function unaskablePosting(o) {
+  return o.id.startsWith('careerspage-') && (/\.pdf(?:$|\?)/i.test(o.applicationUrl) || verdictFor(o.applicationUrl) !== 'allowed');
+}
+
+/* ---------------- A firm's own careers page, and two job feeds ---------------- */
+// One request for robots.txt and one for the list, a day, per firm. The rules
+// are read again each time, so a site that changes its mind is obeyed the next
+// day; a robots.txt that cannot be read is not permission.
+async function fetchPublicList(url, stats) {
+  const get = async (u, accept) => {
+    stats.attempts++;
+    try {
+      const res = await fetch(u, { headers: { 'User-Agent': UA, Accept: accept }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (!res.ok && !(u.endsWith('/robots.txt') && (res.status === 404 || res.status === 410))) throw new Error(`${res.status}`);
+      return res.ok ? await res.text() : '';
+    } catch (e) {
+      stats.failures++;
+      throw e;
+    }
+  };
+  const { origin, pathname, search } = new URL(url);
+  const rules = await get(`${origin}/robots.txt`, 'text/plain');
+  if (!/<html/i.test(rules) && (!robotsAllows(rules, pathname + search) || refusesSearch(rules))) throw new Error('robots.txt no longer allows this page');
+  return get(url, 'text/html,application/xml;q=0.9,*/*;q=0.8');
+}
+
+async function fetchCareersPage(f, stats = newRequestStats()) {
+  return parseCareersPage(await fetchPublicList(f.listUrl, stats), f, (t) => {
+    const place = placeInTitle(t);
+    return place.length > 3 ? place : ''; // not "us", "in" or "U.S"
+  });
+}
+async function fetchTeamtailor(f, stats = newRequestStats()) {
+  return teamtailorToJobs(await fetchPublicList(teamtailorUrl(f.host), stats));
+}
+async function fetchPersonio(f, stats = newRequestStats()) {
+  return personioToJobs(await fetchPublicList(personioUrl(f.host), stats), f.host);
+}
+
 /* ------------------------------- Jane Street ------------------------------ */
 // No ATS at all: a public JSON file behind a client-rendered page. The level
 // lives in `availability` rather than the title, so the filtering happens in
@@ -2300,7 +2354,7 @@ async function fetchEmployerSite(f, stats = newRequestStats()) {
   return [...jobs.values()];
 }
 
-export const FETCHERS = { greenhouse: fetchGreenhouse, ashby: fetchAshby, lever: fetchLever, workday: fetchWorkday, oracle: fetchOracle, talnet: fetchTalnet, eightfold: fetchEightfold, janestreet: fetchJaneStreet, smartrecruiters: fetchSmartRecruiters, rolandberger: fetchRolandBerger, avature: fetchAvature, phenom: fetchPhenom, employersite: fetchEmployerSite, successfactors: fetchSuccessFactors, recruitee: fetchRecruitee, pinpoint: fetchPinpoint, workable: fetchWorkable };
+export const FETCHERS = { greenhouse: fetchGreenhouse, ashby: fetchAshby, lever: fetchLever, workday: fetchWorkday, oracle: fetchOracle, talnet: fetchTalnet, eightfold: fetchEightfold, janestreet: fetchJaneStreet, smartrecruiters: fetchSmartRecruiters, rolandberger: fetchRolandBerger, avature: fetchAvature, phenom: fetchPhenom, employersite: fetchEmployerSite, successfactors: fetchSuccessFactors, recruitee: fetchRecruitee, pinpoint: fetchPinpoint, workable: fetchWorkable, careerspage: fetchCareersPage, teamtailor: fetchTeamtailor, personio: fetchPersonio };
 
 /**
  * Write a file the way a consumer may read it at any moment.
@@ -2915,7 +2969,7 @@ async function main() {
   // closing date, and every page fetched for one is a page not fetched for a
   // campus programme that might.
   const candidates = all.filter(
-    (o) => !isExperiencedRow(o) && !o.closingDate && o.applicationUrl && needsCheck(ledger, o.id, today, 'jsonld')
+    (o) => !isExperiencedRow(o) && !o.closingDate && o.applicationUrl && needsCheck(ledger, o.id, today, 'jsonld') && !unaskablePosting(o)
   );
   const undated = orderForEnrichment(candidates).slice(0, LD_PASS_CAP);
   const skippedForBudget = candidates.length - undated.length;
