@@ -212,3 +212,106 @@ stop then unless the employer issues one.
 the PhD class-year titles were refused by the early-career rule and are now
 read. The effect on every published title was checked: no early-career row in
 the feed was lost except one "Talent Community" form.
+
+
+# Experienced seats beside the desk, and forty more boards (26 December 2026)
+
+The collector read 34,101 postings on the Greenhouse, Ashby and Lever boards on
+26 December and threw 30,154 away. Experienced hiring was read only at banks,
+funds, trading firms and AI labs, and only for investing, banking, trading and
+engineering seats, so the tracker held no experienced role in consulting,
+product or compliance, five in corporate development and eight in finance.
+
+`lib/adjacent-seats.mjs` now reads the seats beside the desk from the same
+responses. **No extra request is made for them.** Measured on that day's
+postings, through the collector's own functions and caps:
+
+| Area | Before | After |
+|---|---|---|
+| Consulting | 0 | 191 |
+| Product Management | 0 | 367 |
+| Finance & Accounting (FP&A, strategic finance, treasury, fund accounting) | 8 | 351 |
+| Operations (strategy and operations) | 2 | 98 |
+| Compliance & Legal | 0 | about 70 |
+| Corporate Development | 5 | 22 |
+| Research & Ratings | 0 | 25 |
+| Risk | 34 | 40 |
+| Private Credit | 8 | 10 |
+
+"Before" is the published feed, which also holds boards on other systems;
+"after" is the Greenhouse, Ashby and Lever boards alone. Experienced rows on
+those boards go from 2,003 before caps to about 2,800 after them.
+
+What holds the size down: ten adjacent rows a company at technology, fintech
+and AI firms, spread across areas, apart from the ceiling an AI lab's
+researchers already have. Software engineering at technology companies stays
+out. So do the largest banks, whose boards hold thousands of these postings.
+Treasury and finance seats at funds and trading firms, refused as desk seats
+since October, are read as Finance & Accounting; operational and enterprise
+risk stay out of Risk. Independent Advisory and Single-Manager firms are now read for deal and
+investing seats too. Experienced rows remain outside every early-career count,
+the Hiring Pulse and the board checks.
+
+## Boards added
+
+Tried by name against the Greenhouse and Ashby public job APIs; a board counted
+only where its own name or its postings matched the employer. Rejected for
+that reason among others: Antares (a nuclear company), Crescent (a
+manufacturer), LMR (a ranch), Sona, Hercules, Sycamore, Artisan on Ashby, and
+Wise on Greenhouse (field sales for another company).
+
+| Firm | System | Tier | Postings | Early career | Experienced |
+|---|---|---|---|---|---|
+| 9fin | Ashby | Research & Ratings | 35 | 0 | 1 |
+| Accordion | Greenhouse | Consulting | 44 | 0 | 3 |
+| Adams Street Partners | Greenhouse | Asset Manager | 10 | 0 | 2 |
+| Adyen | Greenhouse | Fintech | 193 | 0 | 10 |
+| Allica Bank | Ashby | Fintech | 21 | 0 | 1 |
+| Alloy | Greenhouse | Fintech | 28 | 0 | 2 |
+| Artisan Partners | Greenhouse | Asset Manager | 14 | 1 | 2 |
+| Baringa | Greenhouse | Consulting | 98 | 0 | 31 |
+| BitGo | Greenhouse | Fintech | 50 | 0 | 7 |
+| Capchase | Ashby | Fintech | 8 | 0 | 1 |
+| ClearBank | Ashby | Fintech | 9 | 0 | 4 |
+| Coalition | Greenhouse | Fintech | 33 | 0 | 2 |
+| Figure Lending | Greenhouse | Fintech | 26 | 0 | 1 |
+| Forvis Mazars | Greenhouse | Consulting | 81 | 4 | 11 |
+| GoCardless | Greenhouse | Fintech | 27 | 0 | 2 |
+| Griffin | Ashby | Fintech | 7 | 0 | 1 |
+| Juniper Square | Ashby | Fintech | 41 | 0 | 5 |
+| Lemonade | Ashby | Fintech | 57 | 0 | 7 |
+| Lithic | Greenhouse | Fintech | 12 | 0 | 4 |
+| Magnetar | Greenhouse | Single-Manager | 4 | 0 | 2 |
+| Marshmallow | Ashby | Fintech | 9 | 0 | 1 |
+| Mercer Advisors | Greenhouse | Asset Manager | 99 | 0 | 10 |
+| Mercury | Greenhouse | Fintech | 54 | 0 | 4 |
+| Modern Treasury | Ashby | Fintech | 4 | 0 | 1 |
+| N26 | Greenhouse | Fintech | 17 | 0 | 2 |
+| Octus | Greenhouse | Research & Ratings | 24 | 0 | 1 |
+| Paxos | Ashby | Fintech | 23 | 0 | 5 |
+| Plaid | Ashby | Fintech | 126 | 0 | 10 |
+| Rho | Ashby | Fintech | 44 | 0 | 5 |
+| Ripple | Greenhouse | Fintech | 97 | 0 | 10 |
+| Riveron | Ashby | Consulting | 61 | 0 | 7 |
+| Rogo | Ashby | Fintech | 99 | 0 | 7 |
+| Socure | Ashby | Fintech | 68 | 0 | 4 |
+| tastytrade | Greenhouse | Fintech | 17 | 0 | 3 |
+| Tide | Greenhouse | Fintech | 81 | 0 | 8 |
+| Upgrade | Ashby | Fintech | 26 | 0 | 4 |
+| Vise | Ashby | Fintech | 14 | 0 | 1 |
+| Volition Capital | Ashby | Growth Equity | 3 | 1 | 0 |
+| Wayflyer | Ashby | Fintech | 17 | 0 | 1 |
+| Zego | Ashby | Fintech | 9 | 0 | 2 |
+
+## Three faults found on the way
+
+- **No posting page had been asked for its closing date since 21 December.**
+  The twelve minutes allowed for it were counted from the start of the run, and
+  reading the boards had grown past twelve. The clock now starts once the
+  boards are read, and never runs past 25 minutes in all, inside the
+  workflow's 30.
+- **Boards were read in batches of eight**, each waiting for its slowest
+  member. They are now read eight at a time throughout, slowest first.
+- **The Saturday evening run of 26 December was refused** because the deadline
+  ledger was unchanged from that morning's, which the publication gate read as
+  missing. An unchanged ledger is main's good copy; its age is still checked.

@@ -186,6 +186,11 @@
       "method": "2026-12-23e",
       "note": "218 employers added; internship titles in Dutch, Italian, Spanish and Portuguese, trainee programmes and PhD class years admitted; talent-community and spontaneous-application forms refused; merged with the December audit",
       "recorded": "2026-12-23"
+    },
+    "eff54b5807efff02": {
+      "method": "2026-12-23e",
+      "note": "Experienced seats beside the desk are read from the same responses (lib/adjacent-seats.mjs), boards are read in a pool rather than batches, and the deadline step's clock starts after them. Early-career rules are untouched, and no count changes on a board read before.",
+      "recorded": "2026-12-26"
     }
   }
 }

@@ -32,6 +32,7 @@ import { parseRolandBergerJobs, ROLAND_BERGER_JOBS_URL } from '../lib/rolandberg
 import { descriptionFiles, permissionFor } from '../lib/description-permissions.mjs';
 import { avatureSearchUrl, parseAvatureSearch, isAvatureEmptyShell, AVATURE_PAGE } from '../lib/avature.mjs';
 import { sitemapLocs, phenomJobRef, parsePhenomJob, phenomSlugWanted } from '../lib/phenom.mjs';
+import { classifyAdjacentSeat, isCorporateTier, readsAdjacent } from '../lib/adjacent-seats.mjs';
 import { employerJobRefs, employerSitemaps, employerSlugWanted, isWorkdayUrl, parseEmployerJob } from '../lib/employer-site.mjs';
 import { successFactorsSearchUrl, parseSuccessFactorsSearch, isSuccessFactorsEmptyShell, SUCCESSFACTORS_PAGE } from '../lib/successfactors.mjs';
 import { eightfoldToJob, eightfoldUrl, paginateEightfold } from '../lib/eightfold.mjs';
@@ -1434,7 +1435,7 @@ const FULL_READ_ATS = new Set(['greenhouse', 'ashby', 'lever', 'recruitee', 'pin
 export function readsExperienced(firm) {
   if (!firm || firm.parked) return false;
   if (!FULL_READ_ATS.has(firm.ats) && firm.collect !== 'complete') return false;
-  return firmTypeForTier(firm.tier) !== null;
+  return firmTypeForTier(firm.tier) !== null || readsAdjacent(firm.tier);
 }
 
 /**
@@ -1451,17 +1452,23 @@ export function toExperiencedOpportunity(job, board) {
   if (!job?.title || job.earlyCareerConfirmed || isEarlyCareer(job.title)) return null;
   if (!readsExperienced(board)) return null;
   const firm = { ...board, ...brandForTitle(job.title, board) };
-  const seat = classifySeniority(job.title, {
+  const desk = classifySeniority(job.title, {
     department: job.department,
     firmType: firmTypeForTier(firm.tier),
   });
+  // A seat beside the desk, asked only where the desk rules find none. It
+  // names its own area: the function was matched on the title.
+  const adjacent = desk ? null : classifyAdjacentSeat(job.title, { tier: firm.tier, department: job.department });
+  const seat = desk ?? adjacent;
   if (!seat) return null;
-  const vertical = experiencedVertical(
-    inferVertical(job.title, { firm: firm.firm, tier: firm.tier, department: job.department, location: job.location }),
-    seat,
-    firm.tier,
-    job.title
-  );
+  const vertical = adjacent
+    ? adjacent.vertical
+    : experiencedVertical(
+        inferVertical(job.title, { firm: firm.firm, tier: firm.tier, department: job.department, location: job.location }),
+        seat,
+        firm.tier,
+        job.title
+      );
   if (!vertical) return null;
   const row = toOpportunity({ ...job, earlyCareerConfirmed: true }, board);
   if (!row) return null;
@@ -1469,8 +1476,9 @@ export function toExperiencedOpportunity(job, board) {
   row.programmeType = experiencedProgrammeType(seat);
   row.level = 'Experienced';
   row.recommendedPrepSlug = prepSlugFor(vertical);
-  // Internal, stripped in the fetch loop once the cap has read it.
+  // Internal, stripped in the fetch loop once the cap has read them.
   row._seniority = seat.seniority;
+  if (adjacent) row._adjacent = true;
   return row;
 }
 
@@ -1492,8 +1500,26 @@ export function capExperienced(rows, ceiling = EXPERIENCED_PER_FIRM_CEILING, { s
   const ordered = [...kept].sort((a, b) => rank(a) - rank(b) || String(a.id).localeCompare(String(b.id)));
   const chosen = stratified ? roundRobinBySeat(ordered, ceiling) : ordered.slice(0, ceiling);
   // Copies without the internal field, so the caller's rows are left as given.
-  const kept_ = chosen.map(({ _seniority, ...o }) => o);
+  const kept_ = chosen.map(({ _seniority, _adjacent, ...o }) => o);
   return { rows: kept_, repeats: dropped.length, overCeiling: Math.max(0, ordered.length - ceiling) };
+}
+
+/**
+ * One firm's experienced rows, with a company's adjacent seats capped apart.
+ *
+ * Ten a firm at a technology or fintech company, spread across areas: a
+ * large one lists dozens of product managers, and a flat cap would let them
+ * crowd out its one corporate development seat. Kept apart from the ceiling an
+ * AI lab's researchers and engineers already have, so neither displaces the
+ * other. An adviser's consultants are its desk, and share the firm's own cap.
+ */
+export const ADJACENT_PER_COMPANY_CEILING = 10;
+export function capFirmExperienced(rows, firm) {
+  const allowance = experiencedAllowance(firm);
+  if (!isCorporateTier(firm?.tier)) return { ...capExperienced(rows, allowance.ceiling, allowance), allowance };
+  const desk = capExperienced(rows.filter((o) => !o._adjacent), allowance.ceiling, allowance);
+  const beside = capExperienced(rows.filter((o) => o._adjacent), ADJACENT_PER_COMPANY_CEILING, { stratified: true });
+  return { rows: [...desk.rows, ...beside.rows], repeats: desk.repeats + beside.repeats, overCeiling: desk.overCeiling + beside.overCeiling, allowance };
 }
 
 /**
@@ -2397,6 +2423,31 @@ export function updateArchive(previous, records, slugs, day) {
   return { roles: ordered, pruned, screened };
 }
 
+/** Readers that ask one page at a time with a pause between, so one board takes minutes. */
+const SLOW_READERS = new Set(['employersite', 'phenom', 'avature', 'successfactors', 'talnet', 'oracle', 'eightfold']);
+
+/**
+ * Promise.allSettled over `items`, at most `size` at once. `rankOf` decides
+ * which start first; results come back in the order the items were given.
+ */
+export async function settlePool(items, size, fn, rankOf = () => 0) {
+  const queue = items.map((item, i) => ({ item, i })).sort((a, b) => rankOf(a.item) - rankOf(b.item) || a.i - b.i);
+  const results = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < queue.length) {
+      const { item, i } = queue[next++];
+      try {
+        results[i] = { status: 'fulfilled', value: await fn(item, i) };
+      } catch (reason) {
+        results[i] = { status: 'rejected', reason };
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(size, items.length) }, worker));
+  return results;
+}
+
 async function main() {
   const registry = JSON.parse(await readFile(REGISTRY, 'utf8'));
   // A parked firm resolved to a real board that provably holds no early-career
@@ -2446,7 +2497,13 @@ async function main() {
   const WD_DETAIL_CAP = 800;
   const ENRICH_POOL = 12;
   const ENRICH_BUDGET_MS = 12 * 60 * 1000;
-  const enrichStartedAt = Date.now();
+  // Set once the boards are read. It was set here until 26 December 2026, so
+  // the boards spent the enrichment's twelve minutes: from 21 December, when
+  // reading them first took longer than that, no posting page was asked for
+  // its deadline at all.
+  let enrichStartedAt = Date.now();
+  const runStartedAt = Date.now();
+  const RUN_BUDGET_MS = 25 * 60 * 1000;
   const outOfTime = () => Date.now() - enrichStartedAt > ENRICH_BUDGET_MS;
   // ---------------------------------------------------------------------
   // Which Workday boards this run asks at all (lib/workday-plan.mjs): a
@@ -2473,89 +2530,93 @@ async function main() {
     checks[f.firm] = { firm: f, status: 'failed', roles: [], reason, deferred: d.deferred };
   }
   const readNow = firms.filter((f) => !workdayPlan.deferred.has(f.firm));
-  for (let i = 0; i < readNow.length; i += POOL) {
-    const batch = readNow.slice(i, i + POOL);
-    const batchStats = batch.map(() => newRequestStats());
-    const results = await Promise.allSettled(
-      batch.map(async (f, k) => {
-        const raw = await FETCHERS[f.ats](f, batchStats[k]);
-        const pairs = raw.map((j) => [j, toOpportunity(j, f)]);
-        const opps = pairs.map(([, o]) => o).filter(Boolean);
-        // The employer's own description, kept only where the employer has
-        // given written permission to republish it (lib/sources/description-
-        // permissions.json). The readers already fetch the text; nothing extra
-        // is requested, and nothing is kept for anyone else.
-        if (permissionFor(DESCRIPTION_PERMISSIONS, f.firm, f.ats)) {
-          for (const [j, o] of pairs) if (o && j.description) capturedDescriptions.push({ id: o.id, employer: o.firm, system: f.ats, sourceUrl: j.url || o.applicationUrl, html: j.description });
-        }
-        // Experienced rows, only from postings the line above refused, and
-        // kept apart from `opps` all the way through: the ceiling, the board
-        // check and the empty-board report below read early-career rows only.
-        const allowance = experiencedAllowance(f);
-        const xp = readsExperienced(f)
-          ? capExperienced(raw.map((j) => toExperiencedOpportunity(j, f)).filter(Boolean), allowance.ceiling, allowance)
-          : { rows: [], repeats: 0, overCeiling: 0 };
-        if (xp.overCeiling) {
-          console.log(
-            `  ${f.firm}: ${xp.overCeiling} experienced role(s) above the ${allowance.ceiling} cap left out, ${allowance.stratified ? 'spread across seats and areas' : 'engineers first'}`,
-          );
-        }
-        // Ceiling, not cap: see PER_FIRM_CEILING. Reaching it means a board is
-        // answering with something we did not expect, which is worth saying out
-        // loud rather than trimming away.
-        if (opps.length > PER_FIRM_CEILING) {
-          console.warn(`  !! ${f.firm}: ${opps.length} early-career roles, above the ${PER_FIRM_CEILING} ceiling — truncating; check the board and the filters`);
-          return { firm: f.firm, opps: opps.slice(0, PER_FIRM_CEILING), xp: xp.rows, truncated: true };
-        }
-        return { firm: f.firm, opps, xp: xp.rows };
-      })
-    );
-    for (const [k, r] of results.entries()) {
-      const firm = batch[k];
-      // A truncated board's count is a floor, like a partly answered one.
-      const { status, why } = checkVerdict({
-        settled: r.status,
-        stats: batchStats[k],
-        ceiling: r.status === 'fulfilled' && Boolean(r.value.truncated),
-      });
-      const roles = r.status === 'fulfilled' ? r.value.opps : [];
-      const reason = r.status === 'rejected' ? String(r.reason?.message ?? r.reason) : undefined;
-      const walk = batchStats[k].walk;
-      // A complete read that was not called ok says how its last pass ended,
-      // and why, so a production log shows a timeout from a refusal.
-      if (walk && status !== 'ok') {
-        const last = walk.passes[walk.passes.length - 1];
-        console.log(
-          `  ${firm.firm}: complete read ${walk.verdict}; pass ${walk.passes.length} ended ${last.terminal} after ` +
-            `${last.pages} page(s) of ${last.pageSize}, ${last.raw} postings${last.error ? `: ${last.error}` : ''}`
-        );
+  // A pool, not batches: eight boards at a time throughout, where a batch
+  // waited for its slowest member before the next eight began. The boards that
+  // take minutes start first. Results are handled in registry order whatever
+  // order they answered in, so a run's output does not depend on timing.
+  const stats = readNow.map(() => newRequestStats());
+  const readStartedAt = Date.now();
+  const results = await settlePool(
+    readNow,
+    POOL,
+    async (f, k) => {
+      const raw = await FETCHERS[f.ats](f, stats[k]);
+      const pairs = raw.map((j) => [j, toOpportunity(j, f)]);
+      const opps = pairs.map(([, o]) => o).filter(Boolean);
+      // The employer's own description, kept only where the employer has
+      // given written permission to republish it (lib/sources/description-
+      // permissions.json). The readers already fetch the text; nothing extra
+      // is requested, and nothing is kept for anyone else.
+      if (permissionFor(DESCRIPTION_PERMISSIONS, f.firm, f.ats)) {
+        for (const [j, o] of pairs) if (o && j.description) capturedDescriptions.push({ id: o.id, employer: o.firm, system: f.ats, sourceUrl: j.url || o.applicationUrl, html: j.description });
       }
-      const prev = checks[firm.firm];
-      checks[firm.firm] = prev
-        ? { firm, status: worstStatus(prev.status, status), why: prev.why ?? why, roles: prev.roles.concat(roles), reason: prev.reason ?? reason, walk: prev.walk ?? walk }
-        : { firm, status, why, roles, reason, walk };
-      if (r.status === 'fulfilled') {
-        ok++;
-        all.push(...r.value.opps, ...r.value.xp);
-        experiencedCollected += r.value.xp.length;
-        const xpNote = r.value.xp.length ? ` (+${r.value.xp.length} experienced)` : '';
-        if (r.value.opps.length) console.log(`  ${r.value.firm}: ${r.value.opps.length}${xpNote}`);
-        else if (xpNote) console.log(`  ${r.value.firm}: 0${xpNote}`);
-        // A firm that answers healthily and yields nothing was invisible here,
-        // and that is the shape of the worst bug this collector has: a board
-        // that is real, responds, and holds the wrong population. Bank of
-        // America resolved to its 'lateral-us' Workday site — 2,086 live
-        // postings, no campus roles — and would have sat in the registry
-        // contributing zero, indistinguishable from a bank that has not opened
-        // applications yet. Named rather than skipped.
-        else emptyFirms.push(r.value.firm);
-      } else {
-        failed++;
-        // Named, not just counted. A board that starts failing every run looks
-        // identical to a firm with nothing open unless something says which one
-        // it was — the same reason emptyFirms is reported below.
-        failedFirms.push({ firm: firm?.firm ?? 'unknown', reason: String(r.reason?.message ?? r.reason).slice(0, 80) });
+      // Experienced rows, only from postings the line above refused, and
+      // kept apart from `opps` all the way through: the ceiling, the board
+      // check and the empty-board report below read early-career rows only.
+      const xp = readsExperienced(f)
+        ? capFirmExperienced(raw.map((j) => toExperiencedOpportunity(j, f)).filter(Boolean), f)
+        : { rows: [], repeats: 0, overCeiling: 0 };
+      if (xp.overCeiling) console.log(`  ${f.firm}: ${xp.overCeiling} experienced role(s) above the firm's cap left out`);
+      // Ceiling, not cap: see PER_FIRM_CEILING. Reaching it means a board is
+      // answering with something we did not expect, which is worth saying out
+      // loud rather than trimming away.
+      if (opps.length > PER_FIRM_CEILING) {
+        console.warn(`  !! ${f.firm}: ${opps.length} early-career roles, above the ${PER_FIRM_CEILING} ceiling — truncating; check the board and the filters`);
+        return { firm: f.firm, opps: opps.slice(0, PER_FIRM_CEILING), xp: xp.rows, truncated: true };
       }
+      return { firm: f.firm, opps, xp: xp.rows };
+    },
+    (f) => (SLOW_READERS.has(f.ats) || f.collect === 'complete' ? 0 : 1),
+  );
+  console.log(`read ${readNow.length} boards in ${Math.round((Date.now() - readStartedAt) / 1000)}s`);
+  // Never past the workflow's 30-minute limit on this step: a slow morning
+  // shortens the enrichment rather than losing the whole collection.
+  enrichStartedAt = Math.min(Date.now(), runStartedAt + RUN_BUDGET_MS - ENRICH_BUDGET_MS);
+  for (const [k, r] of results.entries()) {
+    const firm = readNow[k];
+    // A truncated board's count is a floor, like a partly answered one.
+    const { status, why } = checkVerdict({
+      settled: r.status,
+      stats: stats[k],
+      ceiling: r.status === 'fulfilled' && Boolean(r.value.truncated),
+    });
+    const roles = r.status === 'fulfilled' ? r.value.opps : [];
+    const reason = r.status === 'rejected' ? String(r.reason?.message ?? r.reason) : undefined;
+    const walk = stats[k].walk;
+    // A complete read that was not called ok says how its last pass ended,
+    // and why, so a production log shows a timeout from a refusal.
+    if (walk && status !== 'ok') {
+      const last = walk.passes[walk.passes.length - 1];
+      console.log(
+        `  ${firm.firm}: complete read ${walk.verdict}; pass ${walk.passes.length} ended ${last.terminal} after ` +
+          `${last.pages} page(s) of ${last.pageSize}, ${last.raw} postings${last.error ? `: ${last.error}` : ''}`
+      );
+    }
+    const prev = checks[firm.firm];
+    checks[firm.firm] = prev
+      ? { firm, status: worstStatus(prev.status, status), why: prev.why ?? why, roles: prev.roles.concat(roles), reason: prev.reason ?? reason, walk: prev.walk ?? walk }
+      : { firm, status, why, roles, reason, walk };
+    if (r.status === 'fulfilled') {
+      ok++;
+      all.push(...r.value.opps, ...r.value.xp);
+      experiencedCollected += r.value.xp.length;
+      const xpNote = r.value.xp.length ? ` (+${r.value.xp.length} experienced)` : '';
+      if (r.value.opps.length) console.log(`  ${r.value.firm}: ${r.value.opps.length}${xpNote}`);
+      else if (xpNote) console.log(`  ${r.value.firm}: 0${xpNote}`);
+      // A firm that answers healthily and yields nothing was invisible here,
+      // and that is the shape of the worst bug this collector has: a board
+      // that is real, responds, and holds the wrong population. Bank of
+      // America resolved to its 'lateral-us' Workday site — 2,086 live
+      // postings, no campus roles — and would have sat in the registry
+      // contributing zero, indistinguishable from a bank that has not opened
+      // applications yet. Named rather than skipped.
+      else emptyFirms.push(r.value.firm);
+    } else {
+      failed++;
+      // Named, not just counted. A board that starts failing every run looks
+      // identical to a firm with nothing open unless something says which one
+      // it was — the same reason emptyFirms is reported below.
+      failedFirms.push({ firm: firm?.firm ?? 'unknown', reason: String(r.reason?.message ?? r.reason).slice(0, 80) });
     }
   }
   // Read once and keep the rows: the collapse guard needs the count, and the

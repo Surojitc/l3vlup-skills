@@ -97,7 +97,11 @@ export const CONTRACTS = {
       // observation, so the Hiring Pulse never gets to keep the most
       // favourable of several reads of one day (see immutableProblems).
       { pattern: /^data\/board-checks\/\d{4}-\d{2}-\d{2}\.json$/, label: 'the day\'s board checks', immutable: true },
-      { path: 'data/deadlines.learned.json', freshness: { cadence: 'daily', from: 'updatedAt' }, label: 'the deadline ledger', shapeOnly: true },
+      // Optional for the gate: a second run on one day that learns no new date
+      // writes the same bytes, which git does not call a change, and the gate
+      // read that as "missing" and refused the Saturday evening collection
+      // (run 52005452324, 26 December 2026). Still required for freshness.
+      { path: 'data/deadlines.learned.json', freshness: { cadence: 'daily', required: true, from: 'updatedAt' }, label: 'the deadline ledger', shapeOnly: true, optional: true },
       // Which Workday shards refused, and when each Workday board was last
       // read in full: the next run's cool-off and rotation (lib/workday-plan.mjs).
       // Bookkeeping, rendered nowhere.
