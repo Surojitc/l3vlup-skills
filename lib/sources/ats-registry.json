@@ -5218,6 +5218,366 @@
       "discoveredVia": "https://api.lever.co/v0/postings/zoox?mode=json",
       "discoveredAt": "2026-12-23",
       "postingsAtDiscovery": 282
+    },
+    {
+      "firm": "9fin",
+      "ats": "ashby",
+      "token": "9fin",
+      "tier": "Research & Ratings",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/9fin",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 35
+    },
+    {
+      "firm": "Accordion",
+      "ats": "greenhouse",
+      "token": "accordion",
+      "tier": "Consulting",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/accordion/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 44
+    },
+    {
+      "firm": "Adams Street Partners",
+      "ats": "greenhouse",
+      "token": "adamsstreetpartners",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/adamsstreetpartners/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 10
+    },
+    {
+      "firm": "Adyen",
+      "ats": "greenhouse",
+      "token": "adyen",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/adyen/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 193
+    },
+    {
+      "firm": "Allica Bank",
+      "ats": "ashby",
+      "token": "allica-bank",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/allica-bank",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 21
+    },
+    {
+      "firm": "Alloy",
+      "ats": "greenhouse",
+      "token": "alloy",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/alloy/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 28
+    },
+    {
+      "firm": "Artisan Partners",
+      "ats": "greenhouse",
+      "token": "artisanpartners",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/artisanpartners/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 14
+    },
+    {
+      "firm": "Baringa",
+      "ats": "greenhouse",
+      "token": "baringa",
+      "tier": "Consulting",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/baringa/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 98
+    },
+    {
+      "firm": "BitGo",
+      "ats": "greenhouse",
+      "token": "bitgo",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/bitgo/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 50
+    },
+    {
+      "firm": "Capchase",
+      "ats": "ashby",
+      "token": "capchase",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/capchase",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 8
+    },
+    {
+      "firm": "ClearBank",
+      "ats": "ashby",
+      "token": "clearbank",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/clearbank",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 9
+    },
+    {
+      "firm": "Coalition",
+      "ats": "greenhouse",
+      "token": "coalition",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/coalition/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 33
+    },
+    {
+      "firm": "Figure Lending",
+      "ats": "greenhouse",
+      "token": "figure",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/figure/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 26
+    },
+    {
+      "firm": "Forvis Mazars",
+      "ats": "greenhouse",
+      "token": "forvismazars",
+      "tier": "Consulting",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/forvismazars/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 81
+    },
+    {
+      "firm": "GoCardless",
+      "ats": "greenhouse",
+      "token": "gocardless",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/gocardless/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 27
+    },
+    {
+      "firm": "Griffin",
+      "ats": "ashby",
+      "token": "griffin",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/griffin",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 7
+    },
+    {
+      "firm": "Juniper Square",
+      "ats": "ashby",
+      "token": "junipersquare",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/junipersquare",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 41
+    },
+    {
+      "firm": "Lemonade",
+      "ats": "ashby",
+      "token": "lemonade",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/lemonade",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 57
+    },
+    {
+      "firm": "Lithic",
+      "ats": "greenhouse",
+      "token": "lithic",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/lithic/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 12
+    },
+    {
+      "firm": "Magnetar",
+      "ats": "greenhouse",
+      "token": "magnetar",
+      "tier": "Single-Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/magnetar/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 4
+    },
+    {
+      "firm": "Marshmallow",
+      "ats": "ashby",
+      "token": "marshmallow",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/marshmallow",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 9
+    },
+    {
+      "firm": "Mercer Advisors",
+      "ats": "greenhouse",
+      "token": "merceradvisors",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/merceradvisors/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 99
+    },
+    {
+      "firm": "Mercury",
+      "ats": "greenhouse",
+      "token": "mercury",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/mercury/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 54
+    },
+    {
+      "firm": "Modern Treasury",
+      "ats": "ashby",
+      "token": "moderntreasury",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/moderntreasury",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 4
+    },
+    {
+      "firm": "N26",
+      "ats": "greenhouse",
+      "token": "n26",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/n26/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 17
+    },
+    {
+      "firm": "Octus",
+      "ats": "greenhouse",
+      "token": "octus",
+      "tier": "Research & Ratings",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/octus/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 24
+    },
+    {
+      "firm": "Paxos",
+      "ats": "ashby",
+      "token": "paxos",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/paxos",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 23
+    },
+    {
+      "firm": "Plaid",
+      "ats": "ashby",
+      "token": "plaid",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/plaid",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 126
+    },
+    {
+      "firm": "Rho",
+      "ats": "ashby",
+      "token": "rho",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/rho",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 44
+    },
+    {
+      "firm": "Ripple",
+      "ats": "greenhouse",
+      "token": "ripple",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/ripple/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 97
+    },
+    {
+      "firm": "Riveron",
+      "ats": "ashby",
+      "token": "riveron",
+      "tier": "Consulting",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/riveron",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 61
+    },
+    {
+      "firm": "Rogo",
+      "ats": "ashby",
+      "token": "rogo",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/rogo",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 99
+    },
+    {
+      "firm": "Socure",
+      "ats": "ashby",
+      "token": "socure",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/socure",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 68
+    },
+    {
+      "firm": "tastytrade",
+      "ats": "greenhouse",
+      "token": "tastytrade",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/tastytrade/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 17
+    },
+    {
+      "firm": "Tide",
+      "ats": "greenhouse",
+      "token": "tide",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/tide/jobs",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 81
+    },
+    {
+      "firm": "Upgrade",
+      "ats": "ashby",
+      "token": "upgrade",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/upgrade",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 26
+    },
+    {
+      "firm": "Vise",
+      "ats": "ashby",
+      "token": "vise",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/vise",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 14
+    },
+    {
+      "firm": "Volition Capital",
+      "ats": "ashby",
+      "token": "volition-capital",
+      "tier": "Growth Equity",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/volition-capital",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 3
+    },
+    {
+      "firm": "Wayflyer",
+      "ats": "ashby",
+      "token": "wayflyer",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/wayflyer",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 17
+    },
+    {
+      "firm": "Zego",
+      "ats": "ashby",
+      "token": "zego",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/zego",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 9
     }
   ]
 }

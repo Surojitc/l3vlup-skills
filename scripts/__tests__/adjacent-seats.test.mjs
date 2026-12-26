@@ -1,0 +1,128 @@
+/**
+ * Experienced seats beside the desk (lib/adjacent-seats.mjs), and what the
+ * collector does with them. Every title below is a real one, read from the
+ * live boards on 26 December 2026.
+ */
+import { classifyAdjacentSeat, readsAdjacent } from '../../lib/adjacent-seats.mjs';
+import { ADJACENT_PER_COMPANY_CEILING, capFirmExperienced, isExperiencedRow, settlePool, toExperiencedOpportunity, toOpportunity } from '../sync-ats.mjs';
+
+let passed = 0;
+let failed = 0;
+function eq(name, got, want) {
+  if (JSON.stringify(got) === JSON.stringify(want)) {
+    passed += 1;
+    return;
+  }
+  failed += 1;
+  console.log(`FAIL  ${name}\n        got  ${JSON.stringify(got)}\n        want ${JSON.stringify(want)}`);
+}
+const area = (title, tier) => classifyAdjacentSeat(title, { tier })?.vertical ?? null;
+
+for (const [tier, title, want] of [
+  ['Enterprise Tech', 'Senior Associate, Corporate Development', 'Corporate Development'],
+  ['Fintech', 'Corporate Development Lead', 'Corporate Development'],
+  ['AI Lab', 'Strategic Finance, Research', 'Finance & Accounting'],
+  ['Fintech', 'Financial Planning and Analysis (FP&A) Analyst', 'Finance & Accounting'],
+  ['Fintech', 'Treasury Manager', 'Finance & Accounting'],
+  ['Fintech', 'Manager, Capital Markets', 'Finance & Accounting'],
+  ['Big Tech', 'Senior Product Manager, Ads Ranking', 'Product Management'],
+  ['Enterprise Tech', 'Strategy & Operations Manager, EMEA Growth & Engagement', 'Operations'],
+  ['Fintech', 'Senior Credit Risk Analyst', 'Risk'],
+  ['Fintech', 'KYC Officer', 'Compliance & Legal'],
+  ['Consulting', 'Management Consulting, Manager', 'Consulting'],
+  ['Independent Advisory', 'Automotive & Industrials - Senior Vice President', 'Consulting'],
+  ['Independent Advisory', 'Management Berater:in - Healthcare & Life Sciences', 'Consulting'],
+  ['Consulting', 'Associate, MBA - Corporate Finance', 'Consulting'],
+  ['Consulting', 'Associate - Financial Due Diligence', 'Consulting'],
+  ['Research & Ratings', 'Funds Ratings - Associate / Associate Director (Dublin)', 'Research & Ratings'],
+  ['Growth Equity', 'Senior Associate, Growth Investing', 'Venture Capital'],
+  ['Mid-Market', 'Associate, Private Debt', 'Private Credit'],
+  ['Mid-Market', 'Investment Associate', 'Private Equity'],
+  ['Asset Manager', 'Infrastructure Credit Associate', 'Private Credit'],
+  ['Asset Manager', 'Associate, PE Secondaries Investment', 'Asset Management'],
+  ['Asset Manager', 'Senior Analyst, Operational Due Diligence', 'Finance & Accounting'],
+  ['Multi-Manager', 'Compliance Associate, Trading Compliance', 'Compliance & Legal'],
+]) eq(`${tier}: ${title}`, area(title, tier), want);
+
+for (const [tier, title] of [
+  // Sales, delivery and support work that carries a seat's words.
+  ['Fintech', 'Account Executive, Product - Issuing & Treasury (Grower)'],
+  ['Enterprise Tech', 'Solution Consultant'],
+  ['Enterprise Tech', 'Warehouse Associate II (Forklift Operator)'],
+  ['AI Lab', 'IT Systems Engineer, M&A'],
+  ['Enterprise Tech', 'Senior Accountant, M&A Accounting, Payroll'],
+  ['Big Tech', 'Product Marketing Manager'],
+  ['Enterprise Tech', 'Senior Software Engineer'],
+  ['Consulting', 'Senior Consultant - Murex/Capital Markets'],
+  ['Consulting', 'Temenos Configuration Specialist - Credit / Lending'],
+  ['Independent Advisory', 'eDiscovery | Consultant, Project Manager'],
+  ['Research & Ratings', 'Senior Data Analyst – Revenue Intelligence'],
+  ['Fintech', 'AI Product Operator, Compliance (Night Shift )'],
+  ['Middle Market', 'Engenheiro de Software Sênior - Credit Risk'],
+  // A bench scientist, not an investor.
+  ['Growth Equity', 'Senior Research Associate, In Vivo Pharmacology'],
+  // A portfolio company's job on a venture firm's board.
+  ['Growth Equity', 'Product Manager (Portfolio Company Role)'],
+  // Too senior.
+  ['Enterprise Tech', 'Corporate Development Director'],
+  ['Enterprise Tech', 'Head of M&A'],
+  ['Consulting', 'Managing Principal (Director) - Financial Crime Transform'],
+  // Early career, which the other path reads.
+  ['Fintech', 'Strategic Finance Intern'],
+  ['Consulting', 'Associate, Client Service, Korean/English Speaker, 2027'],
+  ['Enterprise Tech', 'Junior Product Manager'],
+  // Tiers this file does not read.
+  ['Bulge Bracket', 'Compliance Officer'],
+  ['Other', 'Finance Manager'],
+]) eq(`refused, ${tier}: ${title}`, area(title, tier), null);
+
+eq('operational risk is the second line, not the Risk area', area('Operational Risk Manager', 'Trading Tech'), null);
+eq('an empty title', classifyAdjacentSeat('', { tier: 'Fintech' }), null);
+eq('no tier', classifyAdjacentSeat('Finance Manager'), null);
+eq('the largest banks are not read here', readsAdjacent('Bulge Bracket'), false);
+
+/* ------------------------------ the collector ------------------------------ */
+
+const firm = { firm: 'Example Pay', ats: 'greenhouse', token: 'examplepay', tier: 'Fintech' };
+const LAB = { firm: 'Example Lab', ats: 'greenhouse', token: 'examplelab', tier: 'AI Lab' };
+const job = (id, title, city = 'New York, NY') => ({ id: String(id), title, location: city, url: `https://boards.greenhouse.io/x/jobs/${id}` });
+
+const corp = toExperiencedOpportunity(job(1, 'Corporate Development Manager'), firm);
+eq('a row is lateral, experienced and in its own area', [corp.programmeType, corp.level, corp.vertical], ['Lateral / Experienced', 'Experienced', 'Corporate Development']);
+eq('and stays out of every early-career count', isExperiencedRow(corp), true);
+eq('the early-career path does not take it too', toOpportunity(job(1, 'Corporate Development Manager'), firm), null);
+
+const many = [corp];
+for (let i = 0; i < 40; i += 1) many.push(toExperiencedOpportunity(job(100 + i, 'Senior Product Manager', `City ${i}`), firm));
+const kept = capFirmExperienced(many, firm);
+eq('one company is capped', kept.rows.length, ADJACENT_PER_COMPANY_CEILING);
+eq('its one corporate development seat survives forty product managers', kept.rows.some((o) => o.vertical === 'Corporate Development'), true);
+eq('no internal field reaches the feed', kept.rows.some((o) => '_adjacent' in o || '_seniority' in o), false);
+
+const lab = [];
+for (let i = 0; i < 20; i += 1) lab.push(toExperiencedOpportunity(job(200 + i, 'Research Engineer, Pretraining', `City ${i}`), LAB));
+const before = capFirmExperienced(lab, LAB).rows.length;
+lab.push(toExperiencedOpportunity(job(300, 'Strategic Finance Manager'), LAB));
+eq('a lab keeps its researchers and gains the seat', capFirmExperienced(lab, LAB).rows.length, before + 1);
+
+/* --------------------------------- the pool -------------------------------- */
+
+let running = 0;
+let peak = 0;
+const started = [];
+const results = await settlePool([1, 2, 3, 4, 5, 6], 2, async (n) => {
+  started.push(n);
+  running += 1;
+  peak = Math.max(peak, running);
+  await new Promise((r) => setTimeout(r, n === 6 ? 20 : 2));
+  running -= 1;
+  if (n === 3) throw new Error('no answer');
+  return n * 10;
+}, (n) => (n === 6 ? 0 : 1));
+eq('results come back in the order given', results.map((r) => r.value ?? r.reason.message), [10, 20, 'no answer', 40, 50, 60]);
+eq('a failure settles rather than ending the run', results[2].status, 'rejected');
+eq('never more than the pool at once', peak, 2);
+eq('the slow one starts first', started[0], 6);
+
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

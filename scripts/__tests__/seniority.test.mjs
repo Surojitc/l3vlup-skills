@@ -207,7 +207,8 @@ eq('empty title', classifySeniority('', { firmType: 'finance' }), null);
 
 eq('trading tiers', ['Trading Tech', 'Multi-Manager', 'Systematic', 'Prop Trading'].map(firmTypeForTier), ['trading', 'trading', 'trading', 'trading']);
 eq('finance tiers', ['Bulge Bracket', 'Elite Boutique', 'Middle Market', 'Megafund', 'Asset Manager'].map(firmTypeForTier), ['finance', 'finance', 'finance', 'finance', 'finance']);
-eq('technology, fintech and consulting are neither', ['Fintech', 'Big Tech', 'Enterprise Tech', 'Consulting', 'Independent Advisory', undefined].map(firmTypeForTier), [null, null, null, null, null, null]);
+eq('a macro fund and an independent adviser are finance', ['Single-Manager', 'Independent Advisory'].map(firmTypeForTier), ['finance', 'finance']);
+eq('technology, fintech and consulting are neither', ['Fintech', 'Big Tech', 'Enterprise Tech', 'Consulting', undefined].map(firmTypeForTier), [null, null, null, null, null]);
 eq('an AI lab is read for research and engineering', firmTypeForTier('AI Lab'), 'ai');
 eq('AI lab research engineer', classifySeniority('Research Engineer, Pretraining', { firmType: 'ai' }), { seniority: 'technologist', function: 'technology' });
 eq('AI lab software engineer', classifySeniority('Software Engineer, Inference', { firmType: 'ai' }), { seniority: 'technologist', function: 'technology' });
@@ -242,7 +243,7 @@ const job = (id, title, extra = {}) => ({ id: String(id), title, location: 'Chic
 eq('greenhouse finance boards are read', readsExperienced(WB), true);
 eq('complete-read boards are read', readsExperienced(JPM), true);
 eq('keyword-searched Workday boards are not (phase 2)', readsExperienced(CITI), false);
-eq('fintech boards are not', readsExperienced(STRIPE), false);
+eq('fintech boards are, for the seats beside the desk (lib/adjacent-seats.mjs)', readsExperienced(STRIPE), true);
 eq('parked boards are not', readsExperienced({ ...WB, parked: true }), false);
 
 const ib = toExperiencedOpportunity(job(4100, 'Investment Banking Associate - Technology'), WB);
@@ -255,7 +256,7 @@ const mba = toExperiencedOpportunity(job(4101, '2027 Investment Banking Full-Tim
 eq('an MBA associate is an MBA hire', mba && [mba.programmeType, mba.level], ['MBA Hire', 'Experienced']);
 eq('a posting the early-career path takes is never an experienced row', toExperiencedOpportunity(job(4102, 'Investment Banking Summer Analyst'), WB), null);
 eq('nor one whose source confirmed it early career', toExperiencedOpportunity(job(4103, 'Investment Banking Associate', { earlyCareerConfirmed: true }), WB), null);
-eq('nothing from a fintech board', toExperiencedOpportunity(job(4104, 'Senior Software Engineer'), STRIPE), null);
+eq('no engineer from a fintech board', toExperiencedOpportunity(job(4104, 'Senior Software Engineer'), STRIPE), null);
 eq('nothing that would be Other', toExperiencedOpportunity(job(4105, 'Business Strategist'), IMC), null);
 eq('an engineer at a trading firm', toExperiencedOpportunity(job(4106, 'C++ Software Engineer'), IMC)?.vertical, 'Software Engineering');
 

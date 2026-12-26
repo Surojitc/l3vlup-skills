@@ -163,9 +163,14 @@ for (const [title, firm] of [
   eq(`kept despite an excluded word: ${title} at ${firm.firm}`, xp(title, firm) !== null, true);
 }
 // …while the functions those words were meant to catch stay out.
-for (const title of ['Financial Controls Analyst', 'Internal Controls Associate', 'Controls Testing Vice President', 'Systems Engineer', 'Linux Systems Engineer', 'Treasury Analyst']) {
+for (const title of ['Financial Controls Analyst', 'Internal Controls Associate', 'Controls Testing Vice President', 'Systems Engineer', 'Linux Systems Engineer']) {
   eq(`still refused: ${title}`, [xp(title, JPM), xp(title, IMC)], [null, null]);
 }
+
+// Since 26 December 2026 a treasury or finance seat at a firm below the largest
+// banks is read as what it is, Finance & Accounting (lib/adjacent-seats.mjs),
+// and never as a desk seat. The largest banks' stay out.
+eq('a treasury analyst: out at a large bank, finance at a trading firm', [xp('Treasury Analyst', JPM), xp('Treasury Analyst', IMC)], [null, 'Finance & Accounting/experienced-analyst']);
 
 /* --------------------------- 4. The A0 decisions --------------------------- */
 

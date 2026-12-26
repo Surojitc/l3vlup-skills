@@ -326,6 +326,10 @@ refuses(
   eq('...nor for an unchanged collection-method registry', trackerRun.filter((p) => /collection-method/.test(p)), []);
   const econ = CONTRACTS.tracker.files.find((f) => f.path === 'data/econ.auto.json');
   eq('...and its freshness is still required, so the run still goes red when it ages', econ.freshness.required, true);
+  // 26 December 2026, the Saturday evening run: a second collection in one day
+  // learned no new closing date, so the ledger was byte for byte main's copy.
+  eq('...nor for a deadline ledger the day has already published', trackerRun.filter((p) => /deadline ledger/.test(p)), []);
+  eq('...whose freshness is still required', CONTRACTS.tracker.files.find((f) => f.path === 'data/deadlines.learned.json').freshness.required, true);
   eq('the tracker may publish the collection-method registry', unexpectedPaths('tracker', ['data/collection-methods.json']), []);
 }
 refuses('an unknown producer publishes nothing', contractProblems('invented', world({}), now), 'no publication contract');

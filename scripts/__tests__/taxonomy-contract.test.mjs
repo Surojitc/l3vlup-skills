@@ -56,12 +56,9 @@ ok('no row counts are published', !JSON.stringify(t).match(/"count"|"rows"|"tota
 
 // Every vertical the classifier can actually return must be declared.
 ok('Other is declared, because the classifier falls back to it', t.verticals.includes('Other'));
-// Consulting is added to `pending` by the classifier pull request, in the same
-// commit as the rule that can emit it, and promoted into `verticals` once the
-// site understands it. Declaring a capability the producer does not have would
-// be as wrong as the reverse.
-ok('Consulting is not declared before the classifier can emit it',
-  !t.verticals.includes('Consulting') || t.pending.includes('Consulting'));
+// Consulting was held in `pending` until the site launched it on 26 November
+// 2026. Declared now, and the classifier can emit it.
+ok('Consulting is declared, and is not also pending', t.verticals.includes('Consulting') && !t.pending.includes('Consulting'));
 
 const SAMPLES = [
   ['Investment Banking Summer Analyst', 'Investment Banking'],
