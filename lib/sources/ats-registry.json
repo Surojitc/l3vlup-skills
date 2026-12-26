@@ -2435,7 +2435,8 @@
       "tier": "Systematic",
       "discoveredVia": "https://careers.twosigma.com/careers/OpenRoles",
       "discoveredAt": "2026-12-20",
-      "postingsAtDiscovery": 73
+      "postingsAtDiscovery": 73,
+      "collect": "complete"
     },
     {
       "firm": "Bloomberg",
@@ -2474,14 +2475,14 @@
       "host": "careers.fitch.group",
       "site": "",
       "queries": [
-        "intern",
-        "graduate",
-        "analyst"
+        ""
       ],
       "tier": "Research & Ratings",
       "discoveredVia": "https://careers.fitch.group/",
       "discoveredAt": "2026-11-27",
-      "postingsAtDiscovery": 144
+      "postingsAtDiscovery": 144,
+      "collect": "complete",
+      "maxPages": 25
     },
     {
       "firm": "Five Rings",
@@ -5578,6 +5579,210 @@
       "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/zego",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 9
+    },
+    {
+      "firm": "WisdomTree",
+      "ats": "lever",
+      "token": "wisdomtree",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://api.lever.co/v0/postings/wisdomtree",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 5
+    },
+    {
+      "firm": "Moonfare",
+      "ats": "greenhouse",
+      "token": "moonfare",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/moonfare",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 8
+    },
+    {
+      "firm": "CAIS",
+      "ats": "greenhouse",
+      "token": "cais",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/cais",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 17
+    },
+    {
+      "firm": "Capstone Investment Advisors",
+      "ats": "greenhouse",
+      "token": "capstoneinvestmentadvisors",
+      "tier": "Multi-Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/capstoneinvestmentadvisors",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 7
+    },
+    {
+      "firm": "Alcazar Energy",
+      "ats": "ashby",
+      "token": "alcazar-energy",
+      "tier": "Mid-Market",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/alcazar-energy",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 17
+    },
+    {
+      "firm": "Curi Capital",
+      "ats": "greenhouse",
+      "token": "curicapital",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/curicapital",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 7
+    },
+    {
+      "firm": "Engine Ventures",
+      "ats": "lever",
+      "token": "engine-ventures",
+      "tier": "Growth Equity",
+      "discoveredVia": "https://api.lever.co/v0/postings/engine-ventures",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 1
+    },
+    {
+      "firm": "M33 Growth",
+      "ats": "lever",
+      "token": "m33growth",
+      "tier": "Growth Equity",
+      "discoveredVia": "https://api.lever.co/v0/postings/m33growth",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 0
+    },
+    {
+      "firm": "Onex",
+      "ats": "greenhouse",
+      "token": "onexgeneral",
+      "tier": "Megafund",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/onexgeneral",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 2
+    },
+    {
+      "firm": "Alpine Investors",
+      "ats": "ashby",
+      "token": "alpine-investors",
+      "tier": "Mid-Market",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/alpine-investors",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 0
+    },
+    {
+      "firm": "Davidson Kempner",
+      "ats": "greenhouse",
+      "token": "1456754456yhgbhfg",
+      "tier": "Multi-Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/1456754456yhgbhfg",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 1
+    },
+    {
+      "firm": "One William Street Capital",
+      "ats": "greenhouse",
+      "token": "owscapitalmanagement",
+      "tier": "Single-Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/owscapitalmanagement",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 0
+    },
+    {
+      "firm": "Farallon Capital Management",
+      "ats": "greenhouse",
+      "token": "faralloncapitalmanagementllc",
+      "tier": "Multi-Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/faralloncapitalmanagementllc",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 0
+    },
+    {
+      "firm": "DivCore Capital",
+      "ats": "greenhouse",
+      "token": "divcore",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/divcore",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 0
+    },
+    {
+      "firm": "Long Ridge Equity Partners",
+      "ats": "greenhouse",
+      "token": "longridge",
+      "tier": "Mid-Market",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/longridge",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 0
+    },
+    {
+      "firm": "Energize Capital",
+      "ats": "greenhouse",
+      "token": "energizecapital",
+      "tier": "Growth Equity",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/energizecapital",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 0
+    },
+    {
+      "firm": "Alumni Ventures",
+      "ats": "greenhouse",
+      "token": "alumniventures",
+      "tier": "Growth Equity",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/alumniventures",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 6
+    },
+    {
+      "firm": "Crabel Capital Management",
+      "ats": "greenhouse",
+      "token": "crabel",
+      "tier": "Systematic",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/crabel",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 1
+    },
+    {
+      "firm": "AlphaSense",
+      "ats": "greenhouse",
+      "token": "alphasense",
+      "tier": "Research & Ratings",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/alphasense",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 157
+    },
+    {
+      "firm": "YipitData",
+      "ats": "greenhouse",
+      "token": "yipitdata",
+      "tier": "Research & Ratings",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/yipitdata",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 35
+    },
+    {
+      "firm": "CB Insights",
+      "ats": "greenhouse",
+      "token": "cbinsights",
+      "tier": "Research & Ratings",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/cbinsights",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 3
+    },
+    {
+      "firm": "Partners Group",
+      "collect": "complete",
+      "ats": "successfactors",
+      "host": "jobs.partnersgroup.com",
+      "site": "",
+      "queries": [
+        ""
+      ],
+      "maxPages": 20,
+      "tier": "Megafund",
+      "discoveredVia": "https://jobs.partnersgroup.com/",
+      "discoveredAt": "2026-12-26",
+      "postingsAtDiscovery": 21
     }
   ]
 }
