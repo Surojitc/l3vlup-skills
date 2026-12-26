@@ -69,6 +69,14 @@ def load(data: bytes, sheet: str):
     return list(wb[sheet].iter_rows(values_only=True))
 
 
+def check_unrated_header(r) -> bool:
+    """The second table's header, or a refusal: a guess here is a wrong premium on the site."""
+    h = [c.strip().lower() if isinstance(c, str) else "" for c in list(r)[:5]]
+    if len(h) == 5 and "score" in h[1] and h[2] == "erp" and h[3] == "crp" and "default" in h[4]:
+        return True
+    raise ValueError(f"unexpected header on the second country table: {list(r)[:6]}")
+
+
 def parse_countries(rows) -> tuple[list[dict], list[dict], str | None, float | None, float | None]:
     """
     The country table starts at whichever row has 'Country' in the first cell.
@@ -102,21 +110,31 @@ def parse_countries(rows) -> tuple[list[dict], list[dict], str | None, float | N
 
     countries: list[dict] = []
     ladder: list[dict] = []
+    # The sheet holds TWO country tables. The second, for countries with no
+    # sovereign rating, has its own header and its own column order (country,
+    # PRS score, ERP, CRP, default spread). Read with the first table's
+    # columns it put the CRP in defaultSpread and the default spread in
+    # totalErp for 21 countries, so each table is read by its own header.
+    unrated = False
     for r in rows[header_i + 1:]:
         if not r:
             continue
         name = r[0]
-        if isinstance(name, str) and name.strip():
-            total = pct(r[4]) if len(r) > 4 else None
-            if total is not None:
-                countries.append({
-                    "country": name.strip(),
-                    "region": (r[1] or "").strip() if isinstance(r[1], str) else "",
-                    "rating": (r[2] or "").strip() if isinstance(r[2], str) else "",
-                    "defaultSpread": pct(r[3]) if len(r) > 3 else None,
-                    "totalErp": total,
-                    "crp": pct(r[5]) if len(r) > 5 else None,
-                })
+        if isinstance(name, str) and name.strip().lower() == "country":
+            unrated = check_unrated_header(r)
+        elif isinstance(name, str) and name.strip():
+            cell = lambda i: r[i] if len(r) > i else None
+            text = lambda i: cell(i).strip() if isinstance(cell(i), str) else ""
+            row = {
+                "country": name.strip(),
+                "region": "" if unrated else text(1),
+                "rating": "" if unrated else text(2),
+                "defaultSpread": pct(cell(4 if unrated else 3)),
+                "totalErp": pct(cell(2 if unrated else 4)),
+                "crp": pct(cell(3 if unrated else 5)),
+            }
+            if row["totalErp"] is not None:
+                countries.append(row)
         # the sovereign rating ladder sits in the right-hand columns
         if len(r) > 10 and isinstance(r[9], str) and isinstance(r[10], (int, float)):
             rating = r[9].strip()
@@ -124,6 +142,14 @@ def parse_countries(rows) -> tuple[list[dict], list[dict], str | None, float | N
                 ladder.append({"rating": rating, "spreadBp": round(float(r[10]), 1)})
 
     return countries, ladder, updated, sp500, us_erp
+
+
+def misaligned(countries: list[dict], base: float | None) -> list[str]:
+    """Countries whose total is not the mature-market base plus their own CRP."""
+    if base is None:
+        return []
+    return [c["country"] for c in countries
+            if c["crp"] is None or abs(c["totalErp"] - base - c["crp"]) > 0.01]
 
 
 def parse_implied(rows) -> list[dict]:
@@ -171,6 +197,11 @@ def main() -> None:
 
     if not countries or not history:
         raise SystemExit("refusing to write a partial file")
+    # In both tables the total is the base plus the CRP. A column read from the
+    # wrong place breaks that before it reaches the site.
+    off = misaligned(countries, sp500)
+    if off:
+        raise SystemExit(f"total ERP is not base + CRP for: {', '.join(off[:8])}")
 
     payload = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
