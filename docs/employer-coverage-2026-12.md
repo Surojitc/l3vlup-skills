@@ -139,3 +139,39 @@ On the evening of 26 December, over 607 boards: 523 answered, 81 Workday boards
 were not asked because their servers had refused that morning, and 3 failed.
 Asset management (7 employers with a role listed), wealth management (5),
 venture (8) and private credit (10) are the thinnest areas.
+
+## Batch 5: wealth, private equity and family office boards (27 December 2026)
+
+456 investment firms not in the registry were tried by name on the six
+permitted board systems, with the weight on the Gulf, Singapore, Hong Kong,
+India and the UK. About 60 names answered with postings. About fifteen were the firm
+meant: the rest belong to other companies of the same name ("LMR" is a
+Californian ranch, "Pantheon" a web host), which is why every hit is read by
+hand before it is added. Greenhouse rate-limited 64 of the requests, so those names are
+not settled.
+
+Added, with what the collector's own rules keep today:
+
+| Employer | System | Early | Experienced |
+|---|---|---|---|
+| IEQ Capital | Greenhouse | 0 | 11 |
+| Range | Ashby | 1 | 8 |
+| HQ Trust | own page | 6 | 0 |
+| Moneybox | Ashby | 0 | 4 |
+| Altruist | Greenhouse | 0 | 4 |
+| Client Associates | own page | 1 | 3 |
+| BBR Partners | Greenhouse | 0 | 2 |
+| Kedaara Capital | Lever | 0 | 2 |
+| Verdane | Personio | 2 | 0 |
+| CJH Family Office | own page | 1 | 0 |
+| Nordic Capital | Teamtailor | 1 | 0 |
+| Glenmede | Lever | 0 | 1 |
+
+Read and left out on their terms: NewEdge Wealth (bars robots and scraping),
+Groupe Bruxelles Lambert (written permission to reuse data or build a
+database), Marcard, Stein & Co (written consent to reproduce data) and
+Swisseon (no commercial use). Digital Currency Group, Allocate, Arta Finance,
+Paradigm, Emergence and Lakestar have boards with nothing the tracker covers.
+
+`lib/adjacent-seats.mjs` now also reads "Investment Research" as choosing
+investments, at the firms the rule already applied to.
