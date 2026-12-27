@@ -3,7 +3,7 @@
  * collector does with them. Every title below is a real one, read from the
  * live boards on 26 December 2026.
  */
-import { classifyAdjacentSeat, readsAdjacent } from '../../lib/adjacent-seats.mjs';
+import { classifyAdjacentSeat, isFinanceOrDealSeat, readsAdjacent } from '../../lib/adjacent-seats.mjs';
 import { ADJACENT_PER_COMPANY_CEILING, capFirmExperienced, isExperiencedRow, settlePool, toExperiencedOpportunity, toOpportunity } from '../sync-ats.mjs';
 
 let passed = 0;
@@ -15,6 +15,21 @@ function eq(name, got, want) {
   }
   failed += 1;
   console.log(`FAIL  ${name}\n        got  ${JSON.stringify(got)}\n        want ${JSON.stringify(want)}`);
+}
+// A company read for its finance and deal seats alone (27 December 2026).
+{
+  const AXLE = { firm: 'Axle', ats: 'greenhouse', token: 'axle', tier: 'Enterprise Tech', experiencedSeats: 'finance' };
+  const row = (title, firm = AXLE) => toExperiencedOpportunity({ id: '1', title, location: 'London', url: 'https://example.com/1' }, firm)?.vertical ?? null;
+  for (const [t, v] of [
+    ['Corporate Development Senior Analyst', 'Corporate Development'],
+    ['Manager, Corporate FP&A', 'Finance & Accounting'],
+    ['Treasury Analyst', 'Finance & Accounting'],
+    ['Capital Markets Associate', 'Finance & Accounting'],
+  ]) eq(`finance only, kept: ${t}`, row(t), v);
+  for (const t of ['Senior Accountant', 'Tax Manager', 'Internal Audit Manager', 'Senior Product Manager', 'Strategy & Operations Manager'])
+    eq(`finance only, left out: ${t}`, row(t), null);
+  eq('without the setting the product manager is read', row('Senior Product Manager', { ...AXLE, experiencedSeats: undefined }), 'Product Management');
+  eq('no seat is no finance seat', isFinanceOrDealSeat('Treasury Analyst', null), false);
 }
 const area = (title, tier) => classifyAdjacentSeat(title, { tier })?.vertical ?? null;
 
@@ -35,6 +50,9 @@ for (const [tier, title, want] of [
   ['Consulting', 'Associate, MBA - Corporate Finance', 'Consulting'],
   ['Consulting', 'Associate - Financial Due Diligence', 'Consulting'],
   ['Research & Ratings', 'Funds Ratings - Associate / Associate Director (Dublin)', 'Research & Ratings'],
+  ['Research & Ratings', 'Refining Analyst', 'Research & Ratings'],
+  ['Research & Ratings', 'Economist - Macro Forecasting', 'Research & Ratings'],
+  ['Research & Ratings', 'Equity Research Analyst', 'Equity Research'],
   ['Growth Equity', 'Senior Associate, Growth Investing', 'Venture Capital'],
   ['Mid-Market', 'Associate, Private Debt', 'Private Credit'],
   ['Mid-Market', 'Investment Associate', 'Private Equity'],
@@ -57,6 +75,8 @@ for (const [tier, title] of [
   ['Consulting', 'Temenos Configuration Specialist - Credit / Lending'],
   ['Independent Advisory', 'eDiscovery | Consultant, Project Manager'],
   ['Research & Ratings', 'Senior Data Analyst – Revenue Intelligence'],
+  ['Research & Ratings', 'Associate Director, Investor Coverage - Funds'],
+  ['Research & Ratings', 'Market Research Associate'],
   ['Fintech', 'AI Product Operator, Compliance (Night Shift )'],
   ['Middle Market', 'Engenheiro de Software Sênior - Credit Risk'],
   // A bench scientist, not an investor.
