@@ -18,6 +18,7 @@
  * Run locally: npm run sync:ats
  */
 
+import { applyHolds, holdsOn, readHolds } from '../lib/listing-holds.mjs';
 import { readFile, writeFile, mkdir, rename, readdir, rm } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import {
@@ -32,7 +33,7 @@ import { parseRolandBergerJobs, ROLAND_BERGER_JOBS_URL } from '../lib/rolandberg
 import { descriptionFiles, permissionFor } from '../lib/description-permissions.mjs';
 import { avatureSearchUrl, parseAvatureSearch, isAvatureEmptyShell, AVATURE_PAGE } from '../lib/avature.mjs';
 import { sitemapLocs, phenomJobRef, parsePhenomJob, phenomSlugWanted } from '../lib/phenom.mjs';
-import { classifyAdjacentSeat, isCorporateTier, readsAdjacent } from '../lib/adjacent-seats.mjs';
+import { classifyAdjacentSeat, isFinanceOrDealSeat, isCorporateTier, readsAdjacent } from '../lib/adjacent-seats.mjs';
 import { employerJobRefs, employerSitemaps, employerSlugWanted, isWorkdayUrl, parseEmployerJob } from '../lib/employer-site.mjs';
 import { parseCareersPage } from '../lib/careers-page.mjs';
 import { personioToJobs, personioUrl, refusesSearch, teamtailorToJobs, teamtailorUrl } from '../lib/job-feeds.mjs';
@@ -41,7 +42,7 @@ import { verdictFor } from '../lib/restricted-hosts.mjs';
 import { successFactorsSearchUrl, parseSuccessFactorsSearch, isSuccessFactorsEmptyShell, SUCCESSFACTORS_PAGE } from '../lib/successfactors.mjs';
 import { eightfoldToJob, eightfoldUrl, paginateEightfold } from '../lib/eightfold.mjs';
 import { parseJaneStreetFeed } from '../lib/janestreet.mjs';
-import { RETENTION_DAYS, markVerified, retainRoles, verificationSummary } from '../lib/role-retention.mjs';
+import { RETENTION_DAYS, emptyIsDoubtful, markVerified, retainRoles, verificationSummary } from '../lib/role-retention.mjs';
 import { normaliseRoleText } from '../lib/text-normalise.mjs';
 import { serialiseRegistry, updateRegistry } from '../lib/slug-registry.mjs';
 import { isNonRoleTitle, screenRoles } from '../lib/role-screen.mjs';
@@ -104,6 +105,7 @@ const BROWSER_UA =
 const LEDGER = join(ROOT, 'data/deadlines.learned.json');
 const SLUGS = join(ROOT, 'data/tracker-slugs.json');
 const ARCHIVE = join(ROOT, 'data/tracker-archive.json');
+const HOLDS = join(ROOT, 'lib/sources/listing-holds.json');
 const EMPLOYER_LISTINGS = join(ROOT, 'data/opportunities.employer.json');
 const WORKDAY_STATE = join(ROOT, WORKDAY_STATE_PATH);
 const TAXONOMY = join(ROOT, 'data/taxonomy.json');
@@ -728,14 +730,14 @@ export function fundSeatVerdict(title, ctx = {}) {
  * equity research keeps Equity Research. Everything here was a judgement on the
  * 27 November feed and its fixtures are in classify-vertical.test.mjs.
  *
- * The vertical is pending in data/taxonomy.json: the site withholds every row
- * carrying it until its launch gates are met (L3vlup docs/research-ratings-2026-11.md).
+ * Pending from November 2026; Suro launched it on 27 December 2026
+ * (L3vlup docs/research-ratings-2026-11.md).
  */
 const RESEARCH_RATINGS_TIER = 'Research & Ratings';
 const RESEARCH_RATINGS_SEAT =
-  /\bratings?\b|credit (?:analyst|research|analysis)|\banalyst\b|\bresearch\b|\bindex(?:es)?\b|\besg\b|sustainab|fund (?:research|analyst)|data (?:research|content|quality|collection)|\bmethodolog|surveillance|\bvaluations?\b|evaluated pricing|fixed income pricing|data analyst/;
+  /\beconomi(?:st|cs)\b|^(?:20\d\d )?(?:uk |us )?(?:graduate|placement) programme\b|\bratings?\b|credit (?:analyst|research|analysis)|\banalyst\b|\bresearch\b|\bindex(?:es)?\b|\besg\b|sustainab|fund (?:research|analyst)|data (?:research|content|quality|collection)|\bmethodolog|surveillance|\bvaluations?\b|evaluated pricing|fixed income pricing|data analyst/;
 const NOT_RESEARCH_RATINGS_SEAT =
-  /\bsales\b|business development|account (?:manager|executive|management)|client (?:service|success|support|solutions)|customer|consult(?:ant|ing)|recruit|talent|\bhr\b|human resources|marketing|communications|\blegal\b|paralegal|compliance|finance (?:analyst|associate)|\bfp&a\b|accounting|payroll|procurement|facilities|executive assistant|\boperations analyst\b|portfolio (?:management|manager)|equity research|product (?:manager|management|owner)|engineer|developer|software|scien|machine learning|\bai\b|\bml\b|operations|\bcx\b|commercial/;
+  /investor coverage|market research|\bsales\b|business development|account (?:manager|executive|management)|client (?:service|success|support|solutions)|customer|consult(?:ant|ing)|recruit|talent|\bhr\b|human resources|marketing|communications|\blegal\b|paralegal|compliance|finance (?:analyst|associate)|\bfp&a\b|accounting|payroll|procurement|facilities|executive assistant|\boperations analyst\b|portfolio (?:management|manager)|equity research|product (?:manager|management|owner)|engineer|developer|software|scien|machine learning|\bai\b|\bml\b|operations|\bcx\b|commercial/;
 
 export function researchRatingsVerdict(title, ctx = {}) {
   if (ctx.tier !== RESEARCH_RATINGS_TIER) return null;
@@ -845,7 +847,7 @@ export function inferVertical(title, ctx = {}) {
     if (/capital advisory|investment banking|\bm&a\b/.test(t)) return 'Investment Banking';
     if (ctx.tier === 'Prop Trading' || ctx.tier === 'Trading Tech') return 'Quant';
     // A commodity or market data firm's research desk (Kpler) is not sell-side
-    // equity research. The Research & Ratings rule, pending, places it; until
+    // equity research. The Research & Ratings rule places it; until
     // then it is Other, visible in the sweep report.
     if (ctx.tier === 'Research & Ratings' && !/equity research/.test(t)) return 'Other';
     return 'Equity Research';
@@ -1066,7 +1068,7 @@ const REGION_PATTERNS = [
   ['Remote', /\bremote\b|work from home|virtual/],
   [
     'Europe',
-    /\beurope\b|\bemea\b|dublin|ireland|amsterdam|netherlands|nederland|deutschland|österreich|schweiz|suisse|españa|italia|belgique|reykjavik|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|z[uü]rich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjav[ií]k|iceland|cyprus|nicosia|limassol|trento|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
+    /\beurope\b|\bemea\b|headquarters emag|metzingen|\borly\b|tirana|albania|dublin|ireland|amsterdam|netherlands|nederland|deutschland|österreich|schweiz|suisse|españa|italia|belgique|reykjavik|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|z[uü]rich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjav[ií]k|iceland|cyprus|nicosia|limassol|trento|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
   ],
   [
     'Asia',
@@ -1339,6 +1341,23 @@ export function namesOnlyPastCycle(title, now = new Date()) {
   return years.every((y) => y < cycle - 1);
 }
 
+/**
+ * True for an early-career title a finance or technology reader would want at
+ * a company outside finance: money, strategy, deals, data and software.
+ *
+ * Set per firm by `earlySeats: "business"` in the registry. The first trial
+ * read of 158 such boards (27 December 2026) returned 448 early-career rows,
+ * most of them mechanical engineering co-ops, recruiting interns and event
+ * staff at SpaceX, Lucid and SharkNinja, which would have buried the rest.
+ */
+const BUSINESS_AREAS = new Set(['Finance & Accounting', 'Investment Banking', 'Corporate Development', 'Private Equity', 'Venture Capital', 'Asset Management', 'Hedge Fund', 'Quant', 'Sales & Trading', 'Risk', 'Consulting', 'Product Management', 'Data & ML', 'AI Engineering', 'AI Research']);
+const BUSINESS_TITLE = /\b(financ\w*|finanz\w*|treasury|fp&a|controlling|accounting|investments?|investor|corporate development|m&a|strateg\w*|business (analyst|operations)|data (analyst|scien\w*)|software|quantitative)\b/i;
+const NOT_BUSINESS = /\b(talent|recruit\w*|people|\bhr\b|marketing|content|social|creative|design|events?|sales|supply chain|manufacturing|mechanical|electrical|hardware|workplace|legal)\b/i;
+export function isBusinessSeat(title, vertical) {
+  if (NOT_BUSINESS.test(title)) return false;
+  return BUSINESS_AREAS.has(vertical) || BUSINESS_TITLE.test(title);
+}
+
 export function toOpportunity(job, board) {
   // `earlyCareerConfirmed` is set by fetchers whose source states the level in a
   // dedicated field rather than in the title. Jane Street is the case that
@@ -1372,6 +1391,10 @@ export function toOpportunity(job, board) {
   // seat this tracker covers, so "Entry-Level Specialist" in collections or a
   // manufacturing technician is not published (A0 decisions, 13 October).
   if (admission === 'stated-level' && (vertical === 'Other' || namesNonTargetFunction(job.title))) return null;
+  // A company outside finance is read for its business seats. Its other
+  // internships (mechanical design, recruiting, events) are not published:
+  // see isBusinessSeat.
+  if (board.earlySeats === 'business' && !isBusinessSeat(job.title, vertical)) return null;
   // A source that states the level in a field of its own (Jane Street's
   // `availability`) is believed over the title, which there says nothing.
   const { programmeType, level } = job.programme ?? inferProgrammeAndLevel(job.title);
@@ -1472,6 +1495,8 @@ export function toExperiencedOpportunity(job, board) {
   const adjacent = desk ? null : classifyAdjacentSeat(job.title, { tier: firm.tier, department: job.department });
   const seat = desk ?? adjacent;
   if (!seat) return null;
+  // Some companies outside finance are read for their finance and deal seats alone.
+  if (firm.experiencedSeats === 'finance' && !isFinanceOrDealSeat(job.title, seat)) return null;
   const vertical = adjacent
     ? adjacent.vertical
     : experiencedVertical(
@@ -1634,7 +1659,7 @@ async function fetchAshby(f) {
 }
 
 async function fetchLever(f) {
-  const d = await getJson(`https://api.lever.co/v0/postings/${f.token}?mode=json`);
+  const d = await getJson(`https://api.${f.region === 'eu' ? 'eu.' : ''}lever.co/v0/postings/${f.token}?mode=json`);
   return (Array.isArray(d) ? d : []).map((j) => ({
     id: String(j.id),
     title: j.text || '',
@@ -2516,6 +2541,9 @@ async function main() {
     console.log(`parked (not polled): ${parked.map((f) => f.firm).join(', ')}`);
   }
   const stamp = new Date().toISOString();
+  const runDay = stamp.slice(0, 10);
+  // Read before the first board, so a malformed hold stops the run at once.
+  const holds = holdsOn(readHolds(HOLDS), runDay);
   const all = [];
   let ok = 0;
   let failed = 0;
@@ -2596,6 +2624,7 @@ async function main() {
     POOL,
     async (f, k) => {
       const raw = await FETCHERS[f.ats](f, stats[k]);
+      if (emptyIsDoubtful(f, raw.length)) throw new Error(`answered with no postings at all; it listed ${f.postingsAtDiscovery} when added`);
       const pairs = raw.map((j) => [j, toOpportunity(j, f)]);
       const opps = pairs.map(([, o]) => o).filter(Boolean);
       // The employer's own description, kept only where the employer has
@@ -2724,7 +2753,6 @@ async function main() {
   // and `lastVerifiedAt` are what the site and the Weekly read to tell a row
   // confirmed this run from one carried (lib/role-retention.mjs);
   // `lastConfirmedAt` is the same day, kept for readers that predate them.
-  const runDay = stamp.slice(0, 10);
   for (const o of all) markVerified(o, stamp);
 
   // ---------------------------------------------------------------------
@@ -3308,6 +3336,12 @@ async function main() {
     }
   }
   stampFirstSeen(all, archived);
+
+  // Listings we were asked to take down (lib/listing-holds.mjs). After the
+  // registry, so a held role keeps its address reserved; before anything is
+  // written, so it is in neither the feed nor the archive.
+  const taken = applyHolds(all, archived, holds);
+  if (holds.count) console.log(`listing holds: ${holds.count} in force, ${taken.roles} role(s) and ${taken.archived} archived page(s) withheld`);
 
   await writeAtomic(
     SLUGS,

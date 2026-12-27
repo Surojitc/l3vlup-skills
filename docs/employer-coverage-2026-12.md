@@ -210,3 +210,72 @@ The yield is small because the large employers there are closed to us:
 associate and principal outside the United States, and titles in the plural
 ("Investment Associates"). Tested on 36,439 postings from 537 boards: a handful
 gained, none lost.
+
+## Batch 7: every public Greenhouse, Ashby and Lever board (27 December 2026)
+
+The earlier batches started from finance firms and looked for their boards. This
+one started from the boards: 10,143 names not already read, taken from Common
+Crawl's public index, each asked once through its documented public API. 7,893
+answered, 2,250 no longer exist.
+
+**Funds and banks on these systems are close to exhausted.** Of 7,893 boards, 28
+belong to a firm whose own work is investing, trading or advising on deals and
+which we did not already read. The ones worth having are now added.
+
+**The rest is finance work at companies.** 1,261 boards hold at least one
+corporate development, finance or strategy seat, 2,724 seats in all, but 983 of
+those are general accounting and most boards have one seat. Each added company
+was read by hand, and has two such seats or one in corporate development.
+
+Kept by the collector's own rules in a trial read: 154 employers, 119
+early-career and 649 experienced roles, 768 in all. By area: Finance &
+Accounting 304, Product Management 152, Operations 76, Corporate Development 50,
+Software Engineering 47.
+
+Left out by hand: boards that repeat one advert by the hundred under several
+company names, recruiters advertising for unnamed clients, law firms, internal
+or closed duplicates of a public board, and One Acre Fund, whose roles are in
+countries the tracker has no region for.
+
+**A new setting, `earlySeats: "business"`.** Outside finance, most internships
+are mechanical engineering, recruiting and events. These firms' early-career
+rows are published only for finance, strategy, deals, data and software. Without
+it the same boards gave 448 early-career rows, mostly irrelevant.
+
+Nubank moved from Greenhouse, where its board is now empty, to Ashby.
+
+## Batch 8: employers with one or two openings, and research houses (27 December 2026)
+
+Batch 7 left out every company with a single relevant seat. An employer with one
+opening is still worth listing, so those boards were read again: 510 had at
+least one corporate finance, deal, treasury, FP&A or credit seat, and 408 were
+added after reading each name. Left out: law firms' business development,
+staffing agencies, boards that repeat one advert under many company names,
+employers in countries with no region, and general invitations to apply.
+
+**A new setting, `experiencedSeats: "finance"`.** These companies are read for
+finance and deal seats only. Their accountants, tax, audit, product and
+operations roles are not published.
+
+**Research houses.** Added: Energy Aspects, Aurora Energy Research, Oxford
+Economics and CFRA (Pinpoint), Guidepoint, Trepp, CoStar, Beauhurst, Consumer
+Edge and Similarweb (Greenhouse), Quartr, RavenPack and Kepler Cheuvreux
+(Teamtailor), Kaiko (Lever, European host). Several had nothing relevant open.
+
+**Pinpoint is now a permitted source.** Its documentation offers the feed "to help
+display your jobs on another website" and describes how a job board tags it. The
+rule against guessed names stays: 65 of 3,976 guessed finance names answered, and
+most were unused accounts showing sample jobs.
+
+Kept by the collector's rules in a trial read: 593 roles, 83
+early-career and 510 experienced. By area: Finance & Accounting 429, Research &
+Ratings 36, Consulting 21, Software Engineering 20, Corporate Development 16,
+Quant 16. With this batch the largest Research & Ratings employer (Fitch) falls
+from about 66% of that category to under half.
+
+**Still closed**, of 90 ratings and research firms checked: Morningstar DBRS, ISS and
+Ankura (Workday), Control Risks, Dialectica, Vortexa and With Intelligence
+(Workable), Fastmarkets (SmartRecruiters), Glass Lewis and K2 Integrity (HiBob),
+Forensic Risk Alliance and Wolfe Research (ApplyToJob), Eurasia Group (Rippling),
+Scope Group (a page our reader cannot parse). AM Best, Egan-Jones, CARE, ICRA,
+CRISIL, RAM, MARC and PEFINDO publish on their own pages or by email only.

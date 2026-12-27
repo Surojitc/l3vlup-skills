@@ -483,7 +483,7 @@ eq('RB HR development is not Consulting',
 eq('RB consulting intern still is',
   inferVertical('Consulting Intern AI & Data (all genders)', { firm: 'Roland Berger', tier: 'Consulting', department: 'Consulting' }), 'Consulting');
 
-// Research & Ratings (pending): the analytical seats at a ratings, data or index
+// Research & Ratings (public since 27 December 2026): the analytical seats at a ratings, data or index
 // firm, read beside the tier only. Titles from the 27 November feed.
 const RR = 'Research & Ratings';
 at('Ratings Analytical Intern - Americas', 'S&P Global', RR, RR);
@@ -493,6 +493,8 @@ at('Summer Intern, Fixed Income Pricing', 'S&P Global', RR, RR);
 at('Manager Research Intern', 'Morningstar', RR, RR);
 at('Multilingual Data Analyst Intern', 'Morningstar', RR, RR);
 at('Index Analyst Graduate', 'FactSet', RR, RR);
+at('2027 UK Graduate Programme (London & Belfast)', 'Oxford Economics', RR, RR);
+at('Economist - Macro Forecasting', 'Oxford Economics', RR, RR);
 // The boundaries: support, sales, client service, technology, quant, equity
 // research and portfolio management keep their own readings.
 at('Ratings Operations Specialist Intern', 'S&P Global', RR, 'Operations');
