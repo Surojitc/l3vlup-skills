@@ -6082,6 +6082,123 @@
       "discoveredVia": "https://finvia.jobs.personio.de/xml",
       "discoveredAt": "2026-12-27",
       "postingsAtDiscovery": 3
+    },
+    {
+      "firm": "BBR Partners",
+      "ats": "greenhouse",
+      "token": "bbrpartners",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/bbrpartners",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 9
+    },
+    {
+      "firm": "IEQ Capital",
+      "ats": "greenhouse",
+      "token": "ieqcapital",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/ieqcapital",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 35
+    },
+    {
+      "firm": "Glenmede",
+      "ats": "lever",
+      "token": "glenmede",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://api.lever.co/v0/postings/glenmede",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 13
+    },
+    {
+      "firm": "Kedaara Capital",
+      "ats": "lever",
+      "token": "kedaara",
+      "tier": "Mid-Market",
+      "discoveredVia": "https://api.lever.co/v0/postings/kedaara",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 6
+    },
+    {
+      "firm": "Moneybox",
+      "ats": "ashby",
+      "token": "moneybox",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/moneybox",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 10
+    },
+    {
+      "firm": "Altruist",
+      "ats": "greenhouse",
+      "token": "altruist",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/altruist",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 49
+    },
+    {
+      "firm": "Range",
+      "ats": "ashby",
+      "token": "range",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/range",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 52
+    },
+    {
+      "firm": "Nordic Capital",
+      "ats": "teamtailor",
+      "host": "nordiccapital.teamtailor.com",
+      "tier": "Megafund",
+      "discoveredVia": "https://nordiccapital.teamtailor.com/jobs.rss",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 1
+    },
+    {
+      "firm": "Verdane",
+      "ats": "personio",
+      "host": "verdane.jobs.personio.de",
+      "tier": "Growth Equity",
+      "discoveredVia": "https://verdane.jobs.personio.de/xml",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 2
+    },
+    {
+      "firm": "HQ Trust",
+      "ats": "careerspage",
+      "tier": "Asset Manager",
+      "listUrl": "https://hqtrust.de/karriere/",
+      "jobPath": "hqtrust\\.de/[a-z0-9-]*(?:-m-w-d|berater|consultant|praktikant|werkstudent)[a-z0-9-]*/?$",
+      "defaultLocation": "Bad Homburg, Germany",
+      "pageMark": "Unsere aktuellen Stellenangebote",
+      "discoveredVia": "https://hqtrust.de/karriere/",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 9
+    },
+    {
+      "firm": "CJH Family Office",
+      "ats": "careerspage",
+      "tier": "Asset Manager",
+      "listUrl": "https://cjhfo.de/karriere",
+      "jobPath": "cjhfo\\.de/karriere/.+",
+      "defaultLocation": "Düsseldorf, Germany",
+      "pageMark": "Karriere im Investment Management",
+      "discoveredVia": "https://cjhfo.de/karriere",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 3
+    },
+    {
+      "firm": "Client Associates",
+      "ats": "careerspage",
+      "tier": "Asset Manager",
+      "listUrl": "https://www.clientassociates.com/careers",
+      "jobPath": "clientassociates\\.com/careers/[0-9a-f-]{30,}",
+      "defaultLocation": "Gurugram, India",
+      "pageMark": "Careers - Client Associates",
+      "discoveredVia": "https://www.clientassociates.com/careers",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 4
     }
   ]
 }
