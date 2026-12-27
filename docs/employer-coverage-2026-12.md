@@ -210,3 +210,17 @@ The yield is small because the large employers there are closed to us:
 associate and principal outside the United States, and titles in the plural
 ("Investment Associates"). Tested on 36,439 postings from 537 boards: a handful
 gained, none lost.
+
+## Second site survey (27 December 2026)
+
+1,460 more firms' own websites were read once, to size what is left. Outcomes are
+in `data/employer-discovery.json` (`secondPass` and `siteSurvey`).
+
+- **Boards on systems we may read: close to exhausted.** 18 boards gave one role in
+  scope.
+- **Firms' own pages: about 150 to 200 roles at about 105 firms**, mostly boutiques
+  (Green Court, Marathon, NCF, Waystone). An estimate from a hand-read sample of 50
+  of the 241 pages with text like a job title. Each needs its terms read and its
+  own row.
+- **Workday** is where the larger ones are (PIMCO, HOOPP, Sixth Street, Future
+  Fund). No new Workday board is added without permission.
