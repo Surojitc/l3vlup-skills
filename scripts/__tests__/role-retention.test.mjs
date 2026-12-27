@@ -5,7 +5,7 @@
  * residential address and refuses datacentre ranges, so Morgan Stanley, Nomura
  * and BlackRock collate perfectly by hand and have never survived a CI run.
  */
-import { RETENTION_DAYS, lastConfirmed, markVerified, retainRoles, verificationSummary } from '../../lib/role-retention.mjs';
+import { RETENTION_DAYS, emptyIsDoubtful, lastConfirmed, markVerified, retainRoles, verificationSummary } from '../../lib/role-retention.mjs';
 
 let pass = 0, fail = 0;
 const eq = (name, got, want) => {
@@ -148,6 +148,15 @@ eq('a null row is skipped', retainRoles([null, role()], ['Nomura'], TODAY).lengt
   const v = verificationSummary([seen, carried, again, role({ verification: 'unconfirmed', lastConfirmedAt: '2026-08-20' })], TODAY);
   eq('the run\'s count: verified, unconfirmed and their ages',
      [v.verified, v.unconfirmed, v.ages], [1, 3, { '0-2d': 2, '3-6d': 0, '7-13d': 1, '14d+': 0 }]);
+}
+
+{
+  // A board that says "nothing open" when it normally lists a great deal.
+  const busy = { firm: 'Axle', postingsAtDiscovery: 120 };
+  eq('a busy board answering with nothing at all is not believed that day', emptyIsDoubtful(busy, 0), true);
+  eq('one posting of any kind is an answer, and closes the rest', emptyIsDoubtful(busy, 1), false);
+  eq('a board of two seats may truly be empty', emptyIsDoubtful({ ...busy, postingsAtDiscovery: 2 }, 0), false);
+  eq('a board with no recorded size is believed, as before', emptyIsDoubtful({ firm: 'Axle' }, 0), false);
 }
 
 console.log(`\n${pass}/${pass + fail} passed`);
