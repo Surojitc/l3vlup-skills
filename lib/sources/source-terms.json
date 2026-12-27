@@ -99,9 +99,11 @@
     },
     "pinpoint": {
       "endpoint": "{token}.pinpointhq.com/postings.json",
-      "permitted": "unclear",
-      "basis": "The JSON behind the employer's careers site; no official documentation for it found.",
-      "attribution": "Link each role to the employer's own posting."
+      "permitted": true,
+      "basis": "Documented as a public feed 'to help display your jobs on another website', with source tags for a job board that shows it. Read 27 December 2026.",
+      "terms": "https://developers.pinpointhq.com/docs/job-feeds-overview",
+      "attribution": "Link each role to the employer's own posting.",
+      "limitations": "One request a board. An unused account answers with sample postings, so a board is added only from a link on the employer's own site."
     },
     "avature": {
       "endpoint": "{host}/{locale}/careers/SearchJobs/?search={term}&jobOffset={n}",
