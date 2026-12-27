@@ -210,3 +210,36 @@ The yield is small because the large employers there are closed to us:
 associate and principal outside the United States, and titles in the plural
 ("Investment Associates"). Tested on 36,439 postings from 537 boards: a handful
 gained, none lost.
+
+## Batch 7: every public Greenhouse, Ashby and Lever board (27 December 2026)
+
+The earlier batches started from finance firms and looked for their boards. This
+one started from the boards: 10,143 names not already read, taken from Common
+Crawl's public index, each asked once through its documented public API. 7,893
+answered, 2,250 no longer exist.
+
+**Funds and banks on these systems are close to exhausted.** Of 7,893 boards, 28
+belong to a firm whose own work is investing, trading or advising on deals and
+which we did not already read. The ones worth having are now added.
+
+**The rest is finance work at companies.** 1,261 boards hold at least one
+corporate development, finance or strategy seat, 2,724 seats in all, but 983 of
+those are general accounting and most boards have one seat. Each added company
+was read by hand, and has two such seats or one in corporate development.
+
+Kept by the collector's own rules in a trial read: 154 employers, 119
+early-career and 649 experienced roles, 768 in all. By area: Finance &
+Accounting 304, Product Management 152, Operations 76, Corporate Development 50,
+Software Engineering 47.
+
+Left out by hand: boards that repeat one advert by the hundred under several
+company names, recruiters advertising for unnamed clients, law firms, internal
+or closed duplicates of a public board, and One Acre Fund, whose roles are in
+countries the tracker has no region for.
+
+**A new setting, `earlySeats: "business"`.** Outside finance, most internships
+are mechanical engineering, recruiting and events. These firms' early-career
+rows are published only for finance, strategy, deals, data and software. Without
+it the same boards gave 448 early-career rows, mostly irrelevant.
+
+Nubank moved from Greenhouse, where its board is now empty, to Ashby.
