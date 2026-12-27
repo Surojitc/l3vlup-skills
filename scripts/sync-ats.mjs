@@ -32,7 +32,7 @@ import { parseRolandBergerJobs, ROLAND_BERGER_JOBS_URL } from '../lib/rolandberg
 import { descriptionFiles, permissionFor } from '../lib/description-permissions.mjs';
 import { avatureSearchUrl, parseAvatureSearch, isAvatureEmptyShell, AVATURE_PAGE } from '../lib/avature.mjs';
 import { sitemapLocs, phenomJobRef, parsePhenomJob, phenomSlugWanted } from '../lib/phenom.mjs';
-import { classifyAdjacentSeat, isCorporateTier, readsAdjacent } from '../lib/adjacent-seats.mjs';
+import { classifyAdjacentSeat, isFinanceOrDealSeat, isCorporateTier, readsAdjacent } from '../lib/adjacent-seats.mjs';
 import { employerJobRefs, employerSitemaps, employerSlugWanted, isWorkdayUrl, parseEmployerJob } from '../lib/employer-site.mjs';
 import { parseCareersPage } from '../lib/careers-page.mjs';
 import { personioToJobs, personioUrl, refusesSearch, teamtailorToJobs, teamtailorUrl } from '../lib/job-feeds.mjs';
@@ -728,14 +728,14 @@ export function fundSeatVerdict(title, ctx = {}) {
  * equity research keeps Equity Research. Everything here was a judgement on the
  * 27 November feed and its fixtures are in classify-vertical.test.mjs.
  *
- * The vertical is pending in data/taxonomy.json: the site withholds every row
- * carrying it until its launch gates are met (L3vlup docs/research-ratings-2026-11.md).
+ * Pending from November 2026; Suro launched it on 27 December 2026
+ * (L3vlup docs/research-ratings-2026-11.md).
  */
 const RESEARCH_RATINGS_TIER = 'Research & Ratings';
 const RESEARCH_RATINGS_SEAT =
-  /\bratings?\b|credit (?:analyst|research|analysis)|\banalyst\b|\bresearch\b|\bindex(?:es)?\b|\besg\b|sustainab|fund (?:research|analyst)|data (?:research|content|quality|collection)|\bmethodolog|surveillance|\bvaluations?\b|evaluated pricing|fixed income pricing|data analyst/;
+  /\beconomi(?:st|cs)\b|^(?:20\d\d )?(?:uk |us )?(?:graduate|placement) programme\b|\bratings?\b|credit (?:analyst|research|analysis)|\banalyst\b|\bresearch\b|\bindex(?:es)?\b|\besg\b|sustainab|fund (?:research|analyst)|data (?:research|content|quality|collection)|\bmethodolog|surveillance|\bvaluations?\b|evaluated pricing|fixed income pricing|data analyst/;
 const NOT_RESEARCH_RATINGS_SEAT =
-  /\bsales\b|business development|account (?:manager|executive|management)|client (?:service|success|support|solutions)|customer|consult(?:ant|ing)|recruit|talent|\bhr\b|human resources|marketing|communications|\blegal\b|paralegal|compliance|finance (?:analyst|associate)|\bfp&a\b|accounting|payroll|procurement|facilities|executive assistant|\boperations analyst\b|portfolio (?:management|manager)|equity research|product (?:manager|management|owner)|engineer|developer|software|scien|machine learning|\bai\b|\bml\b|operations|\bcx\b|commercial/;
+  /investor coverage|market research|\bsales\b|business development|account (?:manager|executive|management)|client (?:service|success|support|solutions)|customer|consult(?:ant|ing)|recruit|talent|\bhr\b|human resources|marketing|communications|\blegal\b|paralegal|compliance|finance (?:analyst|associate)|\bfp&a\b|accounting|payroll|procurement|facilities|executive assistant|\boperations analyst\b|portfolio (?:management|manager)|equity research|product (?:manager|management|owner)|engineer|developer|software|scien|machine learning|\bai\b|\bml\b|operations|\bcx\b|commercial/;
 
 export function researchRatingsVerdict(title, ctx = {}) {
   if (ctx.tier !== RESEARCH_RATINGS_TIER) return null;
@@ -845,7 +845,7 @@ export function inferVertical(title, ctx = {}) {
     if (/capital advisory|investment banking|\bm&a\b/.test(t)) return 'Investment Banking';
     if (ctx.tier === 'Prop Trading' || ctx.tier === 'Trading Tech') return 'Quant';
     // A commodity or market data firm's research desk (Kpler) is not sell-side
-    // equity research. The Research & Ratings rule, pending, places it; until
+    // equity research. The Research & Ratings rule places it; until
     // then it is Other, visible in the sweep report.
     if (ctx.tier === 'Research & Ratings' && !/equity research/.test(t)) return 'Other';
     return 'Equity Research';
@@ -1493,6 +1493,8 @@ export function toExperiencedOpportunity(job, board) {
   const adjacent = desk ? null : classifyAdjacentSeat(job.title, { tier: firm.tier, department: job.department });
   const seat = desk ?? adjacent;
   if (!seat) return null;
+  // Some companies outside finance are read for their finance and deal seats alone.
+  if (firm.experiencedSeats === 'finance' && !isFinanceOrDealSeat(job.title, seat)) return null;
   const vertical = adjacent
     ? adjacent.vertical
     : experiencedVertical(
@@ -1655,7 +1657,7 @@ async function fetchAshby(f) {
 }
 
 async function fetchLever(f) {
-  const d = await getJson(`https://api.lever.co/v0/postings/${f.token}?mode=json`);
+  const d = await getJson(`https://api.${f.region === 'eu' ? 'eu.' : ''}lever.co/v0/postings/${f.token}?mode=json`);
   return (Array.isArray(d) ? d : []).map((j) => ({
     id: String(j.id),
     title: j.text || '',

@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-27",
+  "current": "2026-12-27a",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -215,6 +215,11 @@
     "992f8b1ee655f1ab": {
       "method": "2026-12-27",
       "note": "A per-firm setting limits early-career rows at companies outside finance to business seats, and three towns are placed in Europe. Only boards added the same day use the setting, so existing boards' counts do not move.",
+      "recorded": "2026-12-27"
+    },
+    "15f7cf137cb76607": {
+      "method": "2026-12-27a",
+      "note": "Finance and deal seats only at 390+ single-opening companies; research houses added; economists and energy analysts read as Research & Ratings; Lever's European host",
       "recorded": "2026-12-27"
     }
   }
