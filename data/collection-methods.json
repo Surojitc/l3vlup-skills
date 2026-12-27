@@ -231,6 +231,11 @@
       "method": "2026-12-27b",
       "note": "A busy board that answers with no postings at all is read as failed: its roles are carried unconfirmed, not closed",
       "recorded": "2026-12-27"
+    },
+    "7aa0c66ed051c004": {
+      "method": "2026-12-27b",
+      "note": "Roles from a board we paused leave the open list as unverified, not closed; the seven Oracle-hosted boards are parked. No rule for any board still read changed.",
+      "recorded": "2026-12-27"
     }
   }
 }
