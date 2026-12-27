@@ -47,10 +47,10 @@ within three days and what is wrong, and `--sign <key> --by <name>` or
 
 ### What is in it today
 
-27 roles, each checked on 27 December against its original page and the site's
+27 roles found, each checked on 27 December against its original page and the site's
 terms:
 
-- **8 signed**, by a Claude session at Suro's request. The role was on the firm's
+- **8 signed** (and a ninth added since, from the same page as Ascend Interplay's), by a Claude session at Suro's request. The role was on the firm's
   own page that day and no term restricts this use: CJH Family Office (2),
   Elgethun (2), TwinFocus, Ascend Interplay, New City, Crescent Grove.
 - **10 closed**, because the terms do not allow it: Groupe Bruxelles Lambert (2),
@@ -61,6 +61,19 @@ terms:
 
 A Claude session may sign only an employer's own page whose terms were read and
 restrict nothing. Everything else is a person's decision.
+
+### Roles that check themselves
+
+A signed role on an employer's own page can carry a `recheck`: the page to read,
+the words that must still be on it, and the day the site's terms were read. The
+daily collection then reads that page, after its robots.txt, and keeps the role,
+or drops it when the words have gone. A site that refuses or does not answer
+changes nothing, and the 14 days run on. The terms are good for 90 days, then a
+person reads them again.
+
+It never signs or adds a role. A recruiter's advert, and any site whose terms are
+unclear, still needs a person. It adds no scheduled job and about a dozen small
+requests a day. `lib/listing-recheck.mjs` holds the rules.
 
 ## Finding more
 

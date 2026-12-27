@@ -68,6 +68,7 @@ export const SUITES = [
   'recruitee-pinpoint',
   'workable',
   'employer-listings',
+  'listing-recheck',
   'role-retention',
   'role-screen',
   'role-duplicates',
