@@ -7,7 +7,9 @@ ICONIQ (`iconiq`), Pathstone (`pathstone`), Soros Fund Management
 all on Greenhouse's public board API, a method `lib/sources/source-terms.json`
 already permits. They carried 14, 34, 10 and 5 postings on 27 December. That is
 every posting, not the number the tracker keeps: the usual screens apply, and
-some seats are office support or technology. Jordan Park was already read.
+some seats are office support or technology. Read through the collector's own rules
+that day they gave 6 roles: it does not yet recognise a client advisory seat.
+Jordan Park was already read.
 
 ## The queue
 
@@ -16,8 +18,8 @@ give it to a recruiter. `data/opportunities.employer.json` already carried roles
 an employer sent us; it now also carries roles found by research, with a
 `basis`. The rules are in `lib/employer-listings.mjs`:
 
-- **Nothing is published until a person signs it.** An entry with no
-  `reviewedBy` and `verifiedAt` waits. The 27 entries added today all wait.
+- **Nothing is published until it is signed.** An entry with no `reviewedBy` and
+  `verifiedAt` waits.
 - A signed role lasts 14 days, or until its closing date if that is sooner.
   Opening the page again and moving `verifiedAt` keeps it up.
 - A board the collector reads wins over a hand entry with the same link.
@@ -45,9 +47,20 @@ within three days and what is wrong, and `--sign <key> --by <name>` or
 
 ### What is in it today
 
-27 roles: 22 seen on the firm's own page on 27 December, and five recruiter
-adverts found by search and not opened by us. The recruiters' terms on linking
-have not been read; do that before signing one.
+27 roles, each checked on 27 December against its original page and the site's
+terms:
+
+- **8 signed**, by a Claude session at Suro's request. The role was on the firm's
+  own page that day and no term restricts this use: CJH Family Office (2),
+  Elgethun (2), TwinFocus, Ascend Interplay, New City, Crescent Grove.
+- **10 closed**, because the terms do not allow it: Groupe Bruxelles Lambert (2),
+  Prime Quadrant (4, bars links), Colter Lewis, Angeles (2), Michael Page.
+- **9 wait for a person**: Sofina, Marcuard, NewEdge (2) and Agreus bar or refuse
+  automated reading, so open them in a browser; HAL names no open seat; King
+  Deux (3) hosts its adverts on a site where we found no terms.
+
+A Claude session may sign only an employer's own page whose terms were read and
+restrict nothing. Everything else is a person's decision.
 
 ## Finding more
 
