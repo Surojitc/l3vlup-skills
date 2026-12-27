@@ -6064,6 +6064,24 @@
       "discoveredVia": "https://ieg.jobs.personio.de/xml",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 0
+    },
+    {
+      "firm": "Armira",
+      "ats": "personio",
+      "host": "armira-beteiligungen-gmbh-co-kg.jobs.personio.de",
+      "tier": "Mid-Market",
+      "discoveredVia": "https://armira-beteiligungen-gmbh-co-kg.jobs.personio.de/xml",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 6
+    },
+    {
+      "firm": "FINVIA",
+      "ats": "personio",
+      "host": "finvia.jobs.personio.de",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://finvia.jobs.personio.de/xml",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 3
     }
   ]
 }
