@@ -66,6 +66,7 @@ export const SUITES = [
   'eightfold-janestreet',
   'smartrecruiters',
   'recruitee-pinpoint',
+  'jobtech',
   'workable',
   'employer-listings',
   'listing-recheck',

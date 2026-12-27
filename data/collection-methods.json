@@ -231,6 +231,11 @@
       "method": "2026-12-27b",
       "note": "A busy board that answers with no postings at all is read as failed: its roles are carried unconfirmed, not closed",
       "recorded": "2026-12-27"
+    },
+    "79754b55051b3a76": {
+      "method": "2026-12-27b",
+      "note": "A new source, the Swedish employment agency's open job adverts, for seven employers read by company number. No rule for any existing board changed.",
+      "recorded": "2026-12-27"
     }
   }
 }

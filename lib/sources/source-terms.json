@@ -165,6 +165,14 @@
       "basis": "Personio's XML feed of open positions, published for use on other sites. robots.txt allows every path (read 26 December 2026).",
       "attribution": "Link each role to the employer's own posting.",
       "limitations": "One request a board."
+    },
+    "jobtech": {
+      "endpoint": "jobsearch.api.jobtechdev.se/search?employer={company number}",
+      "permitted": true,
+      "basis": "Arbetsförmedlingen (the Swedish public employment agency) publishes JobSearch and the Platsannonser dataset it reads under Creative Commons CC0, access public, no key or registration, and describes its open data as free for anyone to use and share for any purpose. Read 27 December 2026. An older agreement for its APIs that search results quote, with CC BY-SA wording, could not be opened; the licence stated on the current service and dataset pages is relied on.",
+      "terms": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "attribution": "CC0 asks for none. Rows carry the tag Platsbanken, and link to the employer's own page where the advert gives one.",
+      "limitations": "One employer a row, by company number. No contact name, phone, email or advert text is kept. An advert withdrawn from Platsbanken leaves the next answer."
     }
   },
   "notRead": {

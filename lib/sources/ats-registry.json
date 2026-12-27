@@ -12307,6 +12307,75 @@
       "discoveredVia": "https://api.eu.lever.co/v0/postings/kaiko",
       "discoveredAt": "2026-12-27",
       "postingsAtDiscovery": 2
+    },
+    {
+      "firm": "Nordea",
+      "ats": "jobtech",
+      "token": "5164111683",
+      "tier": "Middle Market",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 13
+    },
+    {
+      "firm": "SEB",
+      "ats": "jobtech",
+      "token": "5020329081",
+      "tier": "Middle Market",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 4
+    },
+    {
+      "firm": "Swedbank",
+      "ats": "jobtech",
+      "token": "5020177753",
+      "tier": "Middle Market",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 39
+    },
+    {
+      "firm": "Northmill Bank",
+      "ats": "jobtech",
+      "token": "5567094866",
+      "tier": "Fintech",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 2
+    },
+    {
+      "firm": "Ericsson",
+      "ats": "jobtech",
+      "token": "5560566258",
+      "tier": "Enterprise Tech",
+      "earlySeats": "business",
+      "experiencedSeats": "finance",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 24
+    },
+    {
+      "firm": "Electrolux Professional",
+      "ats": "jobtech",
+      "token": "5560030354",
+      "tier": "Enterprise Tech",
+      "earlySeats": "business",
+      "experiencedSeats": "finance",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 5
+    },
+    {
+      "firm": "Volvo Group",
+      "ats": "jobtech",
+      "token": "5560295197",
+      "tier": "Enterprise Tech",
+      "earlySeats": "business",
+      "experiencedSeats": "finance",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 26
     }
   ]
 }
