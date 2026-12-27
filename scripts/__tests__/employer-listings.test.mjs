@@ -11,7 +11,7 @@
  */
 
 import { readFileSync } from 'node:fs';
-import { LISTED_TAG, MAX_DAYS, employerListings, listingProblems } from '../../lib/employer-listings.mjs';
+import { LISTED_TAG, MAX_DAYS, RECRUITER_TAG, RESEARCH_DAYS, RESEARCH_TAG, awaitingReview, dueForCheck, employerListings, householdRole, listingProblems } from '../../lib/employer-listings.mjs';
 
 let pass = 0;
 let fail = 0;
@@ -63,6 +63,35 @@ eq('a key is required, to pin the URL', listingProblems(entry({ key: 'Has Spaces
   eq('a bad entry and a reused key are left out; the good one stands', [rows.length, skipped.map((s) => s.reason)], [1, ['firm missing', 'key "acme-advisory-off-cycle-analyst-2026" used twice']]);
 }
 eq('a missing or malformed list is no listings, not an error', [employerListings(undefined, taxonomy, '2026-11-25').rows.length, employerListings({}, taxonomy, '2026-11-25').rows.length], [0, 0]);
+
+// Roles found by research: a queue until a person signs, then two weeks at a time.
+const found = (over = {}) => {
+  const { approvedAt, expiresAt, ...facts } = entry();
+  return { ...facts, key: 'confidential-family-office-investment-analyst', firm: 'Confidential family office', role: 'Investment Analyst',
+    programmeType: 'Lateral / Experienced', level: 'Experienced', vertical: 'Asset Management', basis: 'recruiter-page', recruiter: 'Example Search',
+    applicationUrl: 'https://example-search.example/jobs/investment-analyst', foundAt: '2026-12-27', ...over };
+};
+const signed = (over = {}) => found({ verifiedAt: '2026-12-28', reviewedBy: 'editor', ...over });
+const reason = (e, day = '2026-12-29', board = []) => employerListings([e], taxonomy, day, board).skipped[0]?.reason;
+
+eq('a found role is never published before a person signs it', [employerListings([found()], taxonomy, '2026-12-29').rows.length, reason(found())], [0, 'awaiting review']);
+eq('a date without a name is not a signature', awaitingReview(found({ verifiedAt: '2026-12-28' })), true);
+{
+  const row = employerListings([signed()], taxonomy, '2026-12-29').rows[0];
+  eq('once signed it is published, and says how it was found', row.tags, [RESEARCH_TAG, RECRUITER_TAG]);
+  eq('it names the recruiter, the day it was checked and the day it lapses', [row.recruiter, row.checkedAt, row.listedUntil], ['Example Search', '2026-12-28', '2027-01-11']);
+  eq('a role on the employer\'s own page carries no recruiter label', employerListings([signed({ basis: 'employer-page', recruiter: undefined })], taxonomy, '2026-12-29').rows[0].tags, [RESEARCH_TAG]);
+}
+eq(`one check lasts ${RESEARCH_DAYS} days`, [employerListings([signed()], taxonomy, '2027-01-11').rows.length, reason(signed(), '2027-01-12')], [1, 'last checked 2026-12-28: open the page again']);
+eq('its own closing date ends it sooner', employerListings([signed({ closingDate: '2026-12-30' })], taxonomy, '2026-12-31').rows.length, 0);
+eq('a reviewer can take it down', reason(signed({ status: 'closed' })), 'closed by a reviewer');
+eq('the employer\'s board still wins', reason(signed(), '2026-12-29', [{ applicationUrl: signed().applicationUrl }]), 'now on the employer\'s board, which wins');
+eq('a job board is not a basis', listingProblems(found({ basis: 'job-board' }), taxonomy), ['basis "job-board" is not employer-page or recruiter-page']);
+eq('a recruiter\'s role names the recruiter', listingProblems(found({ recruiter: '' }), taxonomy), ['recruiter missing']);
+eq('a site we do not use is refused', listingProblems(found({ applicationUrl: 'https://www.efinancialcareers.com/jobs/x' }), taxonomy), ['the link is on a site we do not use']);
+eq('household staff are not finance roles', ['Private Chef', 'House Manager', 'Executive Assistant to the Principal', 'Estate Manager'].map(householdRole), [true, true, true, true]);
+eq('investment and finance roles are', ['Investment Analyst', 'Real Estate Asset Manager', 'Family Office Accountant', 'Chief Investment Officer', 'Portfolio Manager'].map(householdRole), [false, false, false, false, false]);
+eq('a signed role is due again three days before it lapses', ['2027-01-07', '2027-01-08'].map((d) => dueForCheck([signed(), found()], d).length), [0, 1]);
 
 {
   const file = JSON.parse(readFileSync(new URL('../../data/opportunities.employer.json', import.meta.url), 'utf8'));

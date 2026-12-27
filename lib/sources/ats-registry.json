@@ -4213,6 +4213,42 @@
       "postingsAtDiscovery": 73
     },
     {
+      "firm": "ICONIQ",
+      "ats": "greenhouse",
+      "token": "iconiq",
+      "tier": "Growth Equity",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/iconiq",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 14
+    },
+    {
+      "firm": "Pathstone",
+      "ats": "greenhouse",
+      "token": "pathstone",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/pathstone",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 34
+    },
+    {
+      "firm": "Soros Fund Management",
+      "ats": "greenhouse",
+      "token": "familyoffice",
+      "tier": "Single-Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/familyoffice",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 10
+    },
+    {
+      "firm": "Tolleson Wealth Management",
+      "ats": "greenhouse",
+      "token": "tollesonwealthmanagement",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/tollesonwealthmanagement",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 5
+    },
+    {
       "firm": "Jordan Park",
       "ats": "greenhouse",
       "token": "jordanparkgroup",
