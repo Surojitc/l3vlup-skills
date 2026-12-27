@@ -175,3 +175,38 @@ Paradigm, Emergence and Lakestar have boards with nothing the tracker covers.
 
 `lib/adjacent-seats.mjs` now also reads "Investment Research" as choosing
 investments, at the firms the rule already applied to.
+
+## Batch 6: the Gulf, Luxembourg, Malaysia and the development banks (27 December 2026)
+
+The 17-city survey had not looked at Saudi Arabia, Qatar, Kuwait, Bahrain,
+Malaysia, Luxembourg or the development finance institutions. 127 more
+employers' own sites were read once; `data/employer-discovery.json` says what
+each answered. Two could be added:
+
+| Employer | System | Early | Experienced |
+|---|---|---|---|
+| Tamara (Riyadh, Dubai) | Greenhouse | 4 | 7 (with the region fix, in its own pull request) |
+| Norfund (Oslo) | own page | 0 | 1 |
+
+Norfund's page also links to jobs in its African offices, without saying where
+they are in a way the reader can use. They are left out rather than shown as Oslo.
+
+The yield is small because the large employers there are closed to us:
+
+- **Refuse automated requests**: Public Investment Fund, Qatar Investment
+  Authority, QNB, Investment Corporation of Dubai, Khazanah, Kamco, Markaz,
+  Waha, Wafra, ADNOC, British International Investment, CIMB, RHB.
+- **Terms need permission first**: Asian Development Bank, Islamic Development
+  Bank, IQ-EQ, Quintet, SBI Capital Markets, Fullerton, Banque de Luxembourg.
+  Each lists real vacancies on a readable page, so these are worth asking.
+- **On a system we do not read**: Oracle (ADIB, Kuwait Finance House), Workable
+  (Abu Dhabi Investment Council), SmartRecruiters (Mumtalakat), Workday (Apex,
+  Aztec), Zoho and Darwinbox (most Indian firms).
+- **Outside the tracker**: Dubai Holding, whose board is mostly theme parks and
+  property. Ocorian is readable but spreads its list over eight pages, which the
+  own-page reader does not follow.
+
+`lib/adjacent-seats.mjs` now reads "Investment Manager", the usual grade between
+associate and principal outside the United States, and titles in the plural
+("Investment Associates"). Tested on 36,439 postings from 537 boards: a handful
+gained, none lost.

@@ -6199,6 +6199,19 @@
       "discoveredVia": "https://www.clientassociates.com/careers",
       "discoveredAt": "2026-12-27",
       "postingsAtDiscovery": 4
+    },
+    {
+      "firm": "Norfund",
+      "ats": "careerspage",
+      "tier": "Asset Manager",
+      "listUrl": "https://www.norfund.no/career-and-culture/",
+      "jobPath": "(ansettr\\.no/ledige-stillinger/|recman\\.page/job/)",
+      "titleCut": "\\s*Application deadline:.*$",
+      "defaultLocation": "Oslo, Norway",
+      "pageMark": "norfund",
+      "discoveredVia": "https://www.norfund.no/career-and-culture/",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 5
     }
   ]
 }
