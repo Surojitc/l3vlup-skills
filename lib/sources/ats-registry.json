@@ -66,9 +66,13 @@
     },
     {
       "firm": "Nubank",
-      "ats": "greenhouse",
+      "ats": "ashby",
       "token": "nubank",
-      "tier": "Fintech"
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/nubank",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 90,
+      "earlySeats": "business"
     },
     {
       "firm": "Ramp",
@@ -6221,6 +6225,1511 @@
       "discoveredVia": "https://tamara.co/en-sa/careers",
       "discoveredAt": "2026-12-27",
       "postingsAtDiscovery": 46
+    },
+    {
+      "firm": "Agentis Capital Advisors",
+      "ats": "ashby",
+      "token": "agentis-capital-advisors",
+      "tier": "Independent Advisory",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/agentis-capital-advisors",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 30
+    },
+    {
+      "firm": "GLC Advisors",
+      "ats": "greenhouse",
+      "token": "glcadvisors",
+      "tier": "Independent Advisory",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/glcadvisors",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 6
+    },
+    {
+      "firm": "Nielen Schuman",
+      "ats": "greenhouse",
+      "token": "nielenschuman",
+      "tier": "Independent Advisory",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/nielenschuman",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 3
+    },
+    {
+      "firm": "GSR",
+      "ats": "greenhouse",
+      "token": "gsrmarkets",
+      "tier": "Prop Trading",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/gsrmarkets",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 8
+    },
+    {
+      "firm": "AlphaGrep Securities",
+      "ats": "greenhouse",
+      "token": "alphagrepsecurities",
+      "tier": "Prop Trading",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/alphagrepsecurities",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 14
+    },
+    {
+      "firm": "Caladan",
+      "ats": "greenhouse",
+      "token": "caladan",
+      "tier": "Prop Trading",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/caladan",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 7
+    },
+    {
+      "firm": "Grasshopper",
+      "ats": "greenhouse",
+      "token": "grasshopperasia",
+      "tier": "Prop Trading",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/grasshopperasia",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 4
+    },
+    {
+      "firm": "Simplex Trading",
+      "ats": "greenhouse",
+      "token": "simplextrading",
+      "tier": "Prop Trading",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/simplextrading",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 5
+    },
+    {
+      "firm": "Atto Trading",
+      "ats": "greenhouse",
+      "token": "attotrading",
+      "tier": "Prop Trading",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/attotrading",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 5
+    },
+    {
+      "firm": "Teza Technologies",
+      "ats": "ashby",
+      "token": "teza-technologies",
+      "tier": "Systematic",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/teza-technologies",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 8
+    },
+    {
+      "firm": "Eqvilent",
+      "ats": "greenhouse",
+      "token": "eqvilentjobs",
+      "tier": "Systematic",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/eqvilentjobs",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 24
+    },
+    {
+      "firm": "Voloridge Investment Management",
+      "ats": "greenhouse",
+      "token": "voloridgeinvestmentmanagement",
+      "tier": "Systematic",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/voloridgeinvestmentmanagement",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 10
+    },
+    {
+      "firm": "Massar Capital Management",
+      "ats": "greenhouse",
+      "token": "massarcapital",
+      "tier": "Single-Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/massarcapital",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 4
+    },
+    {
+      "firm": "GW&K Investment Management",
+      "ats": "greenhouse",
+      "token": "gwkinvestmentmanagementllc",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/gwkinvestmentmanagementllc",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 6
+    },
+    {
+      "firm": "ProShares",
+      "ats": "greenhouse",
+      "token": "proshares",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/proshares",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 18
+    },
+    {
+      "firm": "Modera Wealth Management",
+      "ats": "greenhouse",
+      "token": "moderawealthmanagement",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/moderawealthmanagement",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 5
+    },
+    {
+      "firm": "First Western",
+      "ats": "greenhouse",
+      "token": "firstwestern",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/firstwestern",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 23
+    },
+    {
+      "firm": "Netwealth",
+      "ats": "ashby",
+      "token": "netwealth",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/netwealth",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 15
+    },
+    {
+      "firm": "Arca",
+      "ats": "ashby",
+      "token": "arca",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/arca",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 11
+    },
+    {
+      "firm": "Enforce",
+      "ats": "greenhouse",
+      "token": "enforce",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/enforce",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 13
+    },
+    {
+      "firm": "LLR Partners",
+      "ats": "greenhouse",
+      "token": "llrpartnersjobs",
+      "tier": "Mid-Market",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/llrpartnersjobs",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 7
+    },
+    {
+      "firm": "Petra Funds Group",
+      "ats": "greenhouse",
+      "token": "petrafundsgroup",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/petrafundsgroup",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 26,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Northmarq",
+      "ats": "greenhouse",
+      "token": "northmarq",
+      "tier": "Other",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/northmarq",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 14,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Climate First Bank",
+      "ats": "greenhouse",
+      "token": "climatefirstbank",
+      "tier": "Other",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/climatefirstbank",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 33,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Acumen",
+      "ats": "greenhouse",
+      "token": "acumen",
+      "tier": "Asset Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/acumen",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 15
+    },
+    {
+      "firm": "Numerix",
+      "ats": "greenhouse",
+      "token": "numerix",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/numerix",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 12,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Chronograph",
+      "ats": "greenhouse",
+      "token": "chronograph",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/chronograph",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 12,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Solaris",
+      "ats": "greenhouse",
+      "token": "solarisbank",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/solarisbank",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 15,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Sydecar",
+      "ats": "ashby",
+      "token": "sydecar",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/sydecar",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 12,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Thndr",
+      "ats": "ashby",
+      "token": "thndr",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/thndr",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 16,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "lemon.markets",
+      "ats": "ashby",
+      "token": "lemon-markets",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/lemon-markets",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 13,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Checkout.com",
+      "ats": "ashby",
+      "token": "checkout.com",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/checkout.com",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 133,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Trustly",
+      "ats": "ashby",
+      "token": "trustly",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/trustly",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 38,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Wealthsimple",
+      "ats": "ashby",
+      "token": "wealthsimple",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/wealthsimple",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 26,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Float",
+      "ats": "ashby",
+      "token": "float",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/float",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 20,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "ARQ",
+      "ats": "ashby",
+      "token": "arq",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/arq",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 41,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Parker",
+      "ats": "ashby",
+      "token": "parker",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/parker",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 13,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "iwoca",
+      "ats": "ashby",
+      "token": "iwoca.co.uk",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/iwoca.co.uk",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 45,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Frec",
+      "ats": "ashby",
+      "token": "frec",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/frec",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 10,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Paytm",
+      "ats": "lever",
+      "token": "paytm",
+      "tier": "Fintech",
+      "discoveredVia": "https://api.lever.co/v0/postings/paytm",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 187,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "OKX",
+      "ats": "greenhouse",
+      "token": "okx",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/okx",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 423,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Binance",
+      "ats": "greenhouse",
+      "token": "binance",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/binance",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 236,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "BILL",
+      "ats": "greenhouse",
+      "token": "billcom",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/billcom",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 41,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Bottomline",
+      "ats": "greenhouse",
+      "token": "bottomlinetechnologies",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/bottomlinetechnologies",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 32,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "EBANX",
+      "ats": "greenhouse",
+      "token": "ebanx",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/ebanx",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 49,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Payoneer",
+      "ats": "greenhouse",
+      "token": "payoneer",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/payoneer",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 107,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Questrade",
+      "ats": "greenhouse",
+      "token": "questrade",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/questrade",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 76,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Convera",
+      "ats": "greenhouse",
+      "token": "convera",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/convera",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 54,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "OpenFX",
+      "ats": "greenhouse",
+      "token": "openfx",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/openfx",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 33,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "EarnIn",
+      "ats": "greenhouse",
+      "token": "earnin",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/earnin",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 31,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "ComparaJá",
+      "ats": "greenhouse",
+      "token": "comparaja",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/comparaja",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 125,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Samlino Group",
+      "ats": "greenhouse",
+      "token": "ceg",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/ceg",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 49,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Twenty One Capital",
+      "ats": "greenhouse",
+      "token": "twentyonecapital",
+      "tier": "Fintech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/twentyonecapital",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 5,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "CoreWeave",
+      "ats": "greenhouse",
+      "token": "coreweave",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/coreweave",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 332,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Fluidstack",
+      "ats": "ashby",
+      "token": "fluidstack",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/fluidstack",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 214,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Nscale",
+      "ats": "greenhouse",
+      "token": "nscaleoperationsukltd",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/nscaleoperationsukltd",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 174,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Lyceum",
+      "ats": "ashby",
+      "token": "lyceum",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/lyceum",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 22,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "AirTrunk",
+      "ats": "greenhouse",
+      "token": "airtrunk",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/airtrunk",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 68,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "SpaceX",
+      "ats": "greenhouse",
+      "token": "spacex",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/spacex",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 3635,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Toast",
+      "ats": "greenhouse",
+      "token": "toast",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/toast",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 307,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Klaviyo",
+      "ats": "greenhouse",
+      "token": "klaviyo",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/klaviyo",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 113,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "HubSpot",
+      "ats": "greenhouse",
+      "token": "hubspotjobs",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/hubspotjobs",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 33,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Okta",
+      "ats": "greenhouse",
+      "token": "okta",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/okta",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 313,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Netskope",
+      "ats": "greenhouse",
+      "token": "netskope",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/netskope",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 131,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "JFrog",
+      "ats": "greenhouse",
+      "token": "jfrog",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/jfrog",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 85,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "NICE",
+      "ats": "greenhouse",
+      "token": "nice",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/nice",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 160,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "ABBYY",
+      "ats": "greenhouse",
+      "token": "abbyy",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/abbyy",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 29,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Tenstorrent",
+      "ats": "greenhouse",
+      "token": "tenstorrent",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/tenstorrent",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 140,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Navan",
+      "ats": "greenhouse",
+      "token": "tripactions",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/tripactions",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 232,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Life360",
+      "ats": "greenhouse",
+      "token": "life360",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/life360",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 37,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Zeta Global",
+      "ats": "greenhouse",
+      "token": "zetaglobal",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/zetaglobal",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 92,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Zocdoc",
+      "ats": "greenhouse",
+      "token": "zocdoc",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/zocdoc",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 63,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Coupang",
+      "ats": "greenhouse",
+      "token": "coupang",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/coupang",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 667,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Xometry",
+      "ats": "greenhouse",
+      "token": "xometry",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/xometry",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 275,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Fictiv",
+      "ats": "greenhouse",
+      "token": "fictiv",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/fictiv",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 102,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Fever",
+      "ats": "greenhouse",
+      "token": "feverup",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/feverup",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 572,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Scopely",
+      "ats": "greenhouse",
+      "token": "scopely",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/scopely",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 159,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Take-Two Interactive",
+      "ats": "greenhouse",
+      "token": "taketwo",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/taketwo",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 41,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Crunchyroll",
+      "ats": "greenhouse",
+      "token": "crunchyroll",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/crunchyroll",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 85,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Sony Music",
+      "ats": "greenhouse",
+      "token": "sonymusicentertainment",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/sonymusicentertainment",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 94,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Financial Times",
+      "ats": "greenhouse",
+      "token": "financialtimes33",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/financialtimes33",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 41,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "WPP",
+      "ats": "greenhouse",
+      "token": "wpp",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/wpp",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 192,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Ocado Group",
+      "ats": "greenhouse",
+      "token": "ocadogroup",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/ocadogroup",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 54,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "eMAG",
+      "ats": "greenhouse",
+      "token": "emag",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/emag",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 28,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "QuintoAndar",
+      "ats": "greenhouse",
+      "token": "quintoandar",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/quintoandar",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 77,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "aCommerce",
+      "ats": "greenhouse",
+      "token": "acommerce",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/acommerce",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 85,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Appodeal",
+      "ats": "greenhouse",
+      "token": "appodeal",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/appodeal",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 10,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Cohere Health",
+      "ats": "greenhouse",
+      "token": "coherehealth",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/coherehealth",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 58,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Maven Clinic",
+      "ats": "greenhouse",
+      "token": "mavenclinic",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/mavenclinic",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 33,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Faraday Future",
+      "ats": "greenhouse",
+      "token": "faradayfuture",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/faradayfuture",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 70,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Lucid Motors",
+      "ats": "greenhouse",
+      "token": "lucidmotors",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/lucidmotors",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 613,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Planet",
+      "ats": "greenhouse",
+      "token": "planetlabs",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/planetlabs",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 122,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "True Anomaly",
+      "ats": "greenhouse",
+      "token": "trueanomalyinc",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/trueanomalyinc",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 194,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Mach Industries",
+      "ats": "greenhouse",
+      "token": "machindustries",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/machindustries",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 202,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "CHAOS Industries",
+      "ats": "greenhouse",
+      "token": "chaosindustries",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/chaosindustries",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 180,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Karman Space & Defense",
+      "ats": "greenhouse",
+      "token": "karmanspacedefense",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/karmanspacedefense",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 279,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "ARX Robotics",
+      "ats": "greenhouse",
+      "token": "arxroboticsgmbh",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/arxroboticsgmbh",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 44,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Neros Technologies",
+      "ats": "greenhouse",
+      "token": "nerostechnologies",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/nerostechnologies",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 104,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Saildrone",
+      "ats": "greenhouse",
+      "token": "saildroneinc",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/saildroneinc",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 43,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "SK hynix America",
+      "ats": "greenhouse",
+      "token": "skhynixamerica",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/skhynixamerica",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 64,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "LG Electronics",
+      "ats": "greenhouse",
+      "token": "lgelectronics",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/lgelectronics",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 102,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Fervo Energy",
+      "ats": "greenhouse",
+      "token": "fervoenergy",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/fervoenergy",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 61,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Palmetto",
+      "ats": "greenhouse",
+      "token": "palmettocleantech",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/palmettocleantech",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 25,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Madison Energy Infrastructure",
+      "ats": "greenhouse",
+      "token": "madisonenergyinfrastructure",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/madisonenergyinfrastructure",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 12,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "TerraPower",
+      "ats": "greenhouse",
+      "token": "terrapowerllc",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/terrapowerllc",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 94,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Oklo",
+      "ats": "greenhouse",
+      "token": "oklo",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/oklo",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 63,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Banyan Software",
+      "ats": "greenhouse",
+      "token": "banyansoftware",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/banyansoftware",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 39,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Dwelly",
+      "ats": "greenhouse",
+      "token": "dwelly",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/dwelly",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 22,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Authentic Brands Group",
+      "ats": "greenhouse",
+      "token": "authenticbrandsgroup",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/authenticbrandsgroup",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 43,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Fanatics Commerce",
+      "ats": "greenhouse",
+      "token": "fanaticscommerce",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/fanaticscommerce",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 206,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "SharkNinja",
+      "ats": "greenhouse",
+      "token": "sharkninjaoperatingllc",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/sharkninjaoperatingllc",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 202,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Hasbro",
+      "ats": "greenhouse",
+      "token": "hasbro",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/hasbro",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 86,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Soho House & Co.",
+      "ats": "greenhouse",
+      "token": "sohohouseco",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/sohohouseco",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 217,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "unybrands",
+      "ats": "greenhouse",
+      "token": "unybrands",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/unybrands",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 34,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "The Farmer's Dog",
+      "ats": "greenhouse",
+      "token": "thefarmersdog",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/thefarmersdog",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 21,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Syllo",
+      "ats": "greenhouse",
+      "token": "syllo",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/syllo",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 22,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "RapidSOS",
+      "ats": "greenhouse",
+      "token": "rapidsos",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/rapidsos",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 12,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Hadrian",
+      "ats": "ashby",
+      "token": "hadrian-automation",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/hadrian-automation",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 193,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Saronic Technologies",
+      "ats": "ashby",
+      "token": "saronic",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/saronic",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 347,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Harmattan AI",
+      "ats": "ashby",
+      "token": "harmattan-ai",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/harmattan-ai",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 196,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "ICEYE",
+      "ats": "ashby",
+      "token": "iceye",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/iceye",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 195,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Onebrief",
+      "ats": "ashby",
+      "token": "onebrief",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/onebrief",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 52,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Base Power",
+      "ats": "ashby",
+      "token": "base-power",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/base-power",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 215,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "TransGrid Energy",
+      "ats": "ashby",
+      "token": "transgrid-energy",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/transgrid-energy",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 26,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Mariana Minerals",
+      "ats": "ashby",
+      "token": "marianaminerals",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/marianaminerals",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 95,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Enpal",
+      "ats": "ashby",
+      "token": "enpal",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/enpal",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 187,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Trainline",
+      "ats": "ashby",
+      "token": "trainline",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/trainline",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 29,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Hims & Hers",
+      "ats": "ashby",
+      "token": "hims-and-hers",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/hims-and-hers",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 142,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Headway",
+      "ats": "ashby",
+      "token": "headway",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/headway",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 76,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Thumbtack",
+      "ats": "ashby",
+      "token": "thumbtack",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/thumbtack",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 32,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Superhuman",
+      "ats": "ashby",
+      "token": "superhuman%20platform%20inc",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/superhuman%20platform%20inc",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 69,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Decagon",
+      "ats": "ashby",
+      "token": "decagon",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/decagon",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 87,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Profound",
+      "ats": "ashby",
+      "token": "profound",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/profound",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 122,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "ElevenLabs",
+      "ats": "ashby",
+      "token": "elevenlabs",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/elevenlabs",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 66,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "EliseAI",
+      "ats": "ashby",
+      "token": "eliseai",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/eliseai",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 120,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Radiant",
+      "ats": "ashby",
+      "token": "radiant",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/radiant",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 47,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Volta",
+      "ats": "ashby",
+      "token": "volta",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/volta",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 60,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "VESSL AI",
+      "ats": "ashby",
+      "token": "vessl-ai",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/vessl-ai",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 29,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "DDN",
+      "ats": "ashby",
+      "token": "ddn",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/ddn",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 52,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Manychat",
+      "ats": "ashby",
+      "token": "manychat",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/manychat",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 30,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Hostinger",
+      "ats": "ashby",
+      "token": "hostinger",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/hostinger",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 29,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Air Apps",
+      "ats": "ashby",
+      "token": "airapps",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/airapps",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 96,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Arrive",
+      "ats": "ashby",
+      "token": "arrive",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/arrive",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 67,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Cantina",
+      "ats": "ashby",
+      "token": "cantina",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/cantina",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 22,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "FloSports",
+      "ats": "ashby",
+      "token": "flosports",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/flosports",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 13,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "NEURA Robotics",
+      "ats": "ashby",
+      "token": "neura-robotics-gmbh",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/neura-robotics-gmbh",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 452,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Voodoo",
+      "ats": "ashby",
+      "token": "voodoo",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/voodoo",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 98,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Buena",
+      "ats": "ashby",
+      "token": "buena",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/buena",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 25,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Tonal",
+      "ats": "ashby",
+      "token": "tonal",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.ashbyhq.com/posting-api/job-board/tonal",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 25,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "PointClickCare",
+      "ats": "lever",
+      "token": "pointclickcare",
+      "tier": "Enterprise Tech",
+      "discoveredVia": "https://api.lever.co/v0/postings/pointclickcare",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 73,
+      "earlySeats": "business"
+    },
+    {
+      "firm": "Bridgewater Associates",
+      "ats": "greenhouse",
+      "token": "bridgewatercampusrecruiting",
+      "tier": "Systematic",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/bridgewatercampusrecruiting",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 3
+    },
+    {
+      "firm": "Walleye Capital",
+      "ats": "greenhouse",
+      "token": "walleyecapital-external-fulltime",
+      "tier": "Multi-Manager",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/walleyecapital-external-fulltime",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 13
+    },
+    {
+      "firm": "Radix Trading",
+      "ats": "greenhouse",
+      "token": "radixexperienced",
+      "tier": "Prop Trading",
+      "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/radixexperienced",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 7
     }
   ]
 }

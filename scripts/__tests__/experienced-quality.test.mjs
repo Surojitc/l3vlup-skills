@@ -17,6 +17,7 @@ import {
   capExperienced,
   earlyCareerAdmission,
   experiencedAllowance,
+  isBusinessSeat,
   isEarlyCareer,
   toExperiencedOpportunity,
   toOpportunity,
@@ -236,6 +237,19 @@ eq('as does a middle-market adviser', experiencedAllowance(WB), { ceiling: 60, s
   eq('in the same order whatever order the board answered in', capExperienced(bank.slice().reverse(), a.ceiling, a).rows.map((o) => o.id), out.rows.map((o) => o.id));
   const small = bank.slice(180, 202);
   eq('a Barclays-sized board under 150 is kept whole', capExperienced(small, a.ceiling, a).rows.length, small.length);
+}
+
+console.log('\n-- business seats at a company outside finance --');
+{
+  // Real titles, from the first trial read of these boards on 27 December 2026.
+  const SPACEX = { firm: 'SpaceX', ats: 'greenhouse', token: 'spacex', tier: 'Enterprise Tech', earlySeats: 'business' };
+  const row = (title, firm = SPACEX) => toOpportunity({ id: '1', title, location: 'Austin, TX', url: 'https://example.com/1' }, firm);
+  for (const t of ['Intern, Finance & Accounting', 'Corporate Development Intern', 'Intern, Financial Planning & Analysis', 'Summer 2027 Software Engineering Internship/Co-op', 'Praktikum Finanzen (m/f/d)', 'Praktikant M&A Due Diligence (m/f/d)'])
+    eq(`kept: ${t}`, Boolean(row(t)), true);
+  for (const t of ['New Graduate Engineer, Mechanical', 'HR & Internal Communications Intern', 'Talent Acquisition Intern - IT Recruitment', 'Design Intern', 'Intern, Supply Chain - Summer 2027', 'Summer 2027: Industrial Design Intern (May through August)'])
+    eq(`left out: ${t}`, row(t), null);
+  eq('a firm without the setting is read as before', Boolean(row('New Graduate Engineer, Mechanical', { ...SPACEX, earlySeats: undefined })), true);
+  eq('people work is refused whatever area it was given', isBusinessSeat('People Attraction and People Team Intern', 'Finance & Accounting'), false);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

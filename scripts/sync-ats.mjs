@@ -1066,7 +1066,7 @@ const REGION_PATTERNS = [
   ['Remote', /\bremote\b|work from home|virtual/],
   [
     'Europe',
-    /\beurope\b|\bemea\b|dublin|ireland|amsterdam|netherlands|nederland|deutschland|österreich|schweiz|suisse|españa|italia|belgique|reykjavik|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|z[uü]rich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjav[ií]k|iceland|cyprus|nicosia|limassol|trento|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
+    /\beurope\b|\bemea\b|headquarters emag|metzingen|\borly\b|tirana|albania|dublin|ireland|amsterdam|netherlands|nederland|deutschland|österreich|schweiz|suisse|españa|italia|belgique|reykjavik|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|z[uü]rich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjav[ií]k|iceland|cyprus|nicosia|limassol|trento|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
   ],
   [
     'Asia',
@@ -1339,6 +1339,23 @@ export function namesOnlyPastCycle(title, now = new Date()) {
   return years.every((y) => y < cycle - 1);
 }
 
+/**
+ * True for an early-career title a finance or technology reader would want at
+ * a company outside finance: money, strategy, deals, data and software.
+ *
+ * Set per firm by `earlySeats: "business"` in the registry. The first trial
+ * read of 158 such boards (27 December 2026) returned 448 early-career rows,
+ * most of them mechanical engineering co-ops, recruiting interns and event
+ * staff at SpaceX, Lucid and SharkNinja, which would have buried the rest.
+ */
+const BUSINESS_AREAS = new Set(['Finance & Accounting', 'Investment Banking', 'Corporate Development', 'Private Equity', 'Venture Capital', 'Asset Management', 'Hedge Fund', 'Quant', 'Sales & Trading', 'Risk', 'Consulting', 'Product Management', 'Data & ML', 'AI Engineering', 'AI Research']);
+const BUSINESS_TITLE = /\b(financ\w*|finanz\w*|treasury|fp&a|controlling|accounting|investments?|investor|corporate development|m&a|strateg\w*|business (analyst|operations)|data (analyst|scien\w*)|software|quantitative)\b/i;
+const NOT_BUSINESS = /\b(talent|recruit\w*|people|\bhr\b|marketing|content|social|creative|design|events?|sales|supply chain|manufacturing|mechanical|electrical|hardware|workplace|legal)\b/i;
+export function isBusinessSeat(title, vertical) {
+  if (NOT_BUSINESS.test(title)) return false;
+  return BUSINESS_AREAS.has(vertical) || BUSINESS_TITLE.test(title);
+}
+
 export function toOpportunity(job, board) {
   // `earlyCareerConfirmed` is set by fetchers whose source states the level in a
   // dedicated field rather than in the title. Jane Street is the case that
@@ -1372,6 +1389,10 @@ export function toOpportunity(job, board) {
   // seat this tracker covers, so "Entry-Level Specialist" in collections or a
   // manufacturing technician is not published (A0 decisions, 13 October).
   if (admission === 'stated-level' && (vertical === 'Other' || namesNonTargetFunction(job.title))) return null;
+  // A company outside finance is read for its business seats. Its other
+  // internships (mechanical design, recruiting, events) are not published:
+  // see isBusinessSeat.
+  if (board.earlySeats === 'business' && !isBusinessSeat(job.title, vertical)) return null;
   // A source that states the level in a field of its own (Jane Street's
   // `availability`) is believed over the title, which there says nothing.
   const { programmeType, level } = job.programme ?? inferProgrammeAndLevel(job.title);
