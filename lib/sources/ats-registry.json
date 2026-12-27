@@ -2022,7 +2022,7 @@
       "postingsAtDiscovery": 40,
       "discoveredAt": "2026-11-20",
       "parked": true,
-      "parkedReason": "Suspended 27 November 2026: api.smartrecruiters.com/robots.txt disallows every crawler except LinkedInBot. Authorised route to build: the employer's own site, careers.legalandgeneral.com, whose robots.txt allows / but disallows /jobs?* (query URLs), so a reader must use its unparameterised listing pages only."
+      "parkedReason": "Suspended 27 November 2026: api.smartrecruiters.com/robots.txt disallows every crawler except LinkedInBot. The employer's own site, careers.legalandgeneral.com, publishes a vacancy sitemap its robots.txt allows, but the group's terms (group.legalandgeneral.com/legal, read 27 December 2026) bar extracting or distributing its information for any purpose but buying a product: written permission first."
     },
     {
       "firm": "WorldQuant",
@@ -5971,6 +5971,18 @@
       "discoveredVia": "https://www.heitman.com/careers/",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 10
+    },
+    {
+      "firm": "C Cubed Capital Partners",
+      "ats": "careerspage",
+      "tier": "Asset Manager",
+      "listUrl": "https://www.ccubedcapitalpartners.com/careers",
+      "jobPath": "ccubedcapitalpartners\\.com/jobs/",
+      "defaultLocation": "Boca Raton, FL",
+      "pageMark": "open-roles",
+      "discoveredVia": "https://www.ccubedcapitalpartners.com/careers",
+      "discoveredAt": "2026-12-27",
+      "postingsAtDiscovery": 3
     },
     {
       "firm": "RCP Advisors",
