@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T10:54:47.432Z",
-  "count": 12175,
+  "generatedAt": "2026-12-27T12:48:06.420Z",
+  "count": 12261,
   "roles": {
     "ashby-9fin-3b19452b-9a08-4d26-b0a5-aa92a14d9b9e": {
       "slug": "9fin-senior-credit-analyst",
@@ -1988,6 +1988,22 @@
       "slug": "mollie-regulatory-compliance-officer",
       "since": "2026-12-26"
     },
+    "ashby-moneybox-248b29f4-2b81-4655-9914-4364bc914234": {
+      "slug": "moneybox-product-manager",
+      "since": "2026-12-27"
+    },
+    "ashby-moneybox-69575ed7-ab45-4d97-83fb-94ad3296d15d": {
+      "slug": "moneybox-treasury-associate",
+      "since": "2026-12-27"
+    },
+    "ashby-moneybox-8d501b1c-d745-49e9-bab1-6e2d54175b54": {
+      "slug": "moneybox-treasury-manager-governance-and-controls-ftc",
+      "since": "2026-12-27"
+    },
+    "ashby-moneybox-98062072-592b-4c44-ac25-cf7e7902ae99": {
+      "slug": "moneybox-treasury-manager",
+      "since": "2026-12-27"
+    },
     "ashby-moss-3b7889f0-3dba-4abd-a339-c4b8496da899": {
       "slug": "moss-working-student-finance-f-m-d",
       "since": "2026-11-27"
@@ -3179,6 +3195,42 @@
     "ashby-ramp-fcf118cc-521a-4a62-9d13-945e5b6e3cb8": {
       "slug": "ramp-software-engineering-intern-android",
       "since": "2026-09-24"
+    },
+    "ashby-range-29659cc1-e943-4be1-9658-71df894f88d4": {
+      "slug": "range-regulatory-compliance-manager-operational-improvement",
+      "since": "2026-12-27"
+    },
+    "ashby-range-52aa4f04-1853-4c46-a236-d04014adabdc": {
+      "slug": "range-fpanda",
+      "since": "2026-12-27"
+    },
+    "ashby-range-5fe3697d-b5b3-4772-9de4-1551cb726718": {
+      "slug": "range-software-engineering-intern",
+      "since": "2026-12-27"
+    },
+    "ashby-range-6aef6b26-28ad-4804-893e-6d88818b80e6": {
+      "slug": "range-product-manager",
+      "since": "2026-12-27"
+    },
+    "ashby-range-798f2f7b-d7a4-456f-9aee-2571bfe97d8c": {
+      "slug": "range-senior-financial-planning-associate",
+      "since": "2026-12-27"
+    },
+    "ashby-range-7cf21d1b-ac60-4139-9fa8-009a33991446": {
+      "slug": "range-senior-product-manager",
+      "since": "2026-12-27"
+    },
+    "ashby-range-ab0e0131-72ff-4c75-a71b-ef7112398568": {
+      "slug": "range-senior-tax-associate",
+      "since": "2026-12-27"
+    },
+    "ashby-range-b09aacc7-fec9-4445-b5e7-c50eb7c8f9b9": {
+      "slug": "range-senior-accountant",
+      "since": "2026-12-27"
+    },
+    "ashby-range-ecaca94b-54b5-4d15-9109-4a4b91b85531": {
+      "slug": "range-business-operations-manager",
+      "since": "2026-12-27"
     },
     "ashby-red-gate-2449a05b-81da-40de-b64d-3436c8ddb1df": {
       "slug": "redgate-software-engineer-intern",
@@ -5108,6 +5160,26 @@
       "slug": "arrowpoint-cybersecurity-and-grc-intern-security-analyst-singapore",
       "since": "2026-12-27"
     },
+    "careerspage-cjh-family-office-praktikum-investment-management": {
+      "slug": "cjh-family-office-praktikant-in-investment-management-europe",
+      "since": "2026-12-27"
+    },
+    "careerspage-client-associates-0963c346-4850-460e-8d0f-170b161df9d5": {
+      "slug": "client-associates-avp-vp-investment-research-and-advisory",
+      "since": "2026-12-27"
+    },
+    "careerspage-client-associates-208cd7cb-5a17-4309-a27e-6bcb3e00f523": {
+      "slug": "client-associates-vice-president-associate-director-wealth-management",
+      "since": "2026-12-27"
+    },
+    "careerspage-client-associates-4a04647d-e6e8-4722-92ba-d340a2bd78b6": {
+      "slug": "client-associates-analyst-associate-investment-research-and-advisory",
+      "since": "2026-12-27"
+    },
+    "careerspage-client-associates-4c182b90-d1b5-47c8-8409-eb27937a55c7": {
+      "slug": "client-associates-intern-marketing",
+      "since": "2026-12-27"
+    },
     "careerspage-colchester-global-investors-summer-intern-programme": {
       "slug": "colchester-global-investors-summer-intern-programme",
       "since": "2026-12-27"
@@ -5130,6 +5202,30 @@
     },
     "careerspage-heitman-opc7afws": {
       "slug": "heitman-portfolio-analyst-public-real-estate-securities",
+      "since": "2026-12-27"
+    },
+    "careerspage-hq-trust-praktikant-im-investment-consulting-fuer-institutionelle-kunden-m-w-d": {
+      "slug": "hq-trust-praktikant-im-investment-consulting-f-r-institutionelle-kunden-m-w-d",
+      "since": "2026-12-27"
+    },
+    "careerspage-hq-trust-praktikant-kapitalmarktanalyse-taktische-asset-allokation-m-w-d": {
+      "slug": "hq-trust-praktikant-kapitalmarktanalyse-taktische-asset-allokation-m-w-d",
+      "since": "2026-12-27"
+    },
+    "careerspage-hq-trust-praktikant-m-w-d-fonds-managerselektion": {
+      "slug": "hq-trust-praktikant-m-w-d-fonds-and-managerselektion",
+      "since": "2026-12-27"
+    },
+    "careerspage-hq-trust-praktikant-visiting-analyst-im-bereich-private-equity-m-w-d": {
+      "slug": "hq-trust-praktikant-visiting-analyst-im-bereich-private-equity-m-w-d",
+      "since": "2026-12-27"
+    },
+    "careerspage-hq-trust-werkstudent-im-bereich-compliance-m-w-d": {
+      "slug": "hq-trust-werkstudent-im-bereich-compliance-m-w-d",
+      "since": "2026-12-27"
+    },
+    "careerspage-hq-trust-werkstudent-im-investment-consulting-fuer-institutionelle-kunden-m-w-d": {
+      "slug": "hq-trust-werkstudent-im-investment-consulting-f-r-institutionelle-kunden-m-w-d",
       "since": "2026-12-27"
     },
     "careerspage-machina-capital-junior-researcher": {
@@ -5592,6 +5688,10 @@
       "slug": "elgethun-capital-management-private-capital-analyst",
       "since": "2026-12-27"
     },
+    "employer-interplay-ascend-director-client-relations": {
+      "slug": "ascend-interplay-director-of-client-relations-ascend-interplay",
+      "since": "2026-12-27"
+    },
     "employer-interplay-ascend-investor": {
       "slug": "ascend-interplay-investor-ascend-interplay",
       "since": "2026-12-27"
@@ -5627,6 +5727,10 @@
     "greenhouse-accordion-8458353": {
       "slug": "accordion-transactions-vice-president",
       "since": "2026-12-26"
+    },
+    "greenhouse-adamsstreetpartners-5033298007": {
+      "slug": "adams-street-partners-vice-president-primary-investments",
+      "since": "2026-12-27"
     },
     "greenhouse-adamsstreetpartners-5221120007": {
       "slug": "adams-street-partners-analyst-primary",
@@ -6723,6 +6827,22 @@
     "greenhouse-alphasights-8379982": {
       "slug": "alphasights-talent-operations-intern-2027",
       "since": "2026-12-21"
+    },
+    "greenhouse-altruist-6216408004": {
+      "slug": "altruist-senior-product-manager-enterprise",
+      "since": "2026-12-27"
+    },
+    "greenhouse-altruist-6216409004": {
+      "slug": "altruist-senior-product-manager-enterprise-us",
+      "since": "2026-12-27"
+    },
+    "greenhouse-altruist-6217331004": {
+      "slug": "altruist-senior-product-manager-portfolio-reporting",
+      "since": "2026-12-27"
+    },
+    "greenhouse-altruist-6217332004": {
+      "slug": "altruist-senior-product-manager-portfolio-reporting-us",
+      "since": "2026-12-27"
     },
     "greenhouse-andurilindustries-4951316007": {
       "slug": "anduril-business-operations-associate",
@@ -8035,6 +8155,14 @@
     "greenhouse-batteryventures-5505717008": {
       "slug": "battery-ventures-2027-private-equity-internship-london",
       "since": "2026-12-23"
+    },
+    "greenhouse-bbrpartners-3666971": {
+      "slug": "bbr-partners-associate-portfolio-and-wealth-advisory",
+      "since": "2026-12-27"
+    },
+    "greenhouse-bbrpartners-8035621": {
+      "slug": "bbr-partners-associate-investment-and-markets-research",
+      "since": "2026-12-27"
     },
     "greenhouse-bessemerventurepartners-4716326005": {
       "slug": "bessemer-venture-partners-senior-associate-growth-investing",
@@ -12056,6 +12184,10 @@
       "slug": "focus-financial-partners-senior-tax-accountant-asia",
       "since": "2026-12-26"
     },
+    "greenhouse-focusfinancialpartners-6278387004": {
+      "slug": "focus-financial-partners-associate-wealth-advisor",
+      "since": "2026-12-27"
+    },
     "greenhouse-forvismazars-4548409101": {
       "slug": "forvis-mazars-praktikum-international-accounting-and-capital-market-advisory-ab-mai-2027-all-genders",
       "since": "2026-12-26"
@@ -13291,6 +13423,74 @@
     "greenhouse-icapitalnetwork-8974579002": {
       "slug": "icapital-business-solutions-summer-2027-intern",
       "since": "2026-12-24"
+    },
+    "greenhouse-iconiq-7378551": {
+      "slug": "iconiq-analyst-family-office-advisory-new-york-and-san-francisco",
+      "since": "2026-12-27"
+    },
+    "greenhouse-iconiq-7378573": {
+      "slug": "iconiq-analyst-financial-advisory-new-york-and-san-francisco",
+      "since": "2026-12-27"
+    },
+    "greenhouse-iconiq-7378591": {
+      "slug": "iconiq-senior-analyst-associate-family-office-advisory-new-york-and-san-francisco",
+      "since": "2026-12-27"
+    },
+    "greenhouse-iconiq-7378618": {
+      "slug": "iconiq-senior-associate-family-office-advisory-new-york-and-san-francisco",
+      "since": "2026-12-27"
+    },
+    "greenhouse-iconiq-7380973": {
+      "slug": "iconiq-senior-analyst-associate-financial-advisory-new-york-and-san-francisco",
+      "since": "2026-12-27"
+    },
+    "greenhouse-iconiq-7380988": {
+      "slug": "iconiq-senior-associate-financial-advisory-new-york-and-san-francisco",
+      "since": "2026-12-27"
+    },
+    "greenhouse-ieqcapital-7487133003": {
+      "slug": "ieq-capital-associate-director-wealth-management",
+      "since": "2026-12-27"
+    },
+    "greenhouse-ieqcapital-7506836003": {
+      "slug": "ieq-capital-associate-wealth-management",
+      "since": "2026-12-27"
+    },
+    "greenhouse-ieqcapital-7506841003": {
+      "slug": "ieq-capital-senior-associate-wealth-management",
+      "since": "2026-12-27"
+    },
+    "greenhouse-ieqcapital-7542333003": {
+      "slug": "ieq-capital-senior-associate-wealth-management-us",
+      "since": "2026-12-27"
+    },
+    "greenhouse-ieqcapital-7578317003": {
+      "slug": "ieq-capital-associate-wealth-management-us",
+      "since": "2026-12-27"
+    },
+    "greenhouse-ieqcapital-7659130003": {
+      "slug": "ieq-capital-associate-director-wealth-management-us",
+      "since": "2026-12-27"
+    },
+    "greenhouse-ieqcapital-7659148003": {
+      "slug": "ieq-capital-associate-director-wealth-management-2",
+      "since": "2026-12-27"
+    },
+    "greenhouse-ieqcapital-7660901003": {
+      "slug": "ieq-capital-senior-associate-wealth-management-2",
+      "since": "2026-12-27"
+    },
+    "greenhouse-ieqcapital-7730799003": {
+      "slug": "ieq-capital-associate-wealth-management-2",
+      "since": "2026-12-27"
+    },
+    "greenhouse-ieqcapital-8207662003": {
+      "slug": "ieq-capital-senior-associate-family-office",
+      "since": "2026-12-27"
+    },
+    "greenhouse-ieqcapital-8224031003": {
+      "slug": "ieq-capital-senior-associate-family-office-us",
+      "since": "2026-12-27"
     },
     "greenhouse-iex-8233756": {
       "slug": "iex-software-engineer-java",
@@ -15652,6 +15852,10 @@
       "slug": "maven-securities-c-risk-developer-core-technology",
       "since": "2026-12-23"
     },
+    "greenhouse-merceradvisors-5247996008": {
+      "slug": "mercer-advisors-associate-wealth-advisor-uhnw",
+      "since": "2026-12-27"
+    },
     "greenhouse-merceradvisors-5471756008": {
       "slug": "mercer-advisors-tax-manager-pacific-northwest",
       "since": "2026-12-26"
@@ -15688,9 +15892,17 @@
       "slug": "mercer-advisors-tax-manager-east-coast",
       "since": "2026-12-26"
     },
+    "greenhouse-merceradvisors-5497782008": {
+      "slug": "mercer-advisors-associate-wealth-advisor-radnor-pa",
+      "since": "2026-12-27"
+    },
     "greenhouse-merceradvisors-5501649008": {
       "slug": "mercer-advisors-senior-trader",
       "since": "2026-12-26"
+    },
+    "greenhouse-merceradvisors-5515460008": {
+      "slug": "mercer-advisors-associate-wealth-advisor-san-francisco-bay-area",
+      "since": "2026-12-27"
     },
     "greenhouse-mercury-6098827004": {
       "slug": "mercury-senior-product-manager-business-lending",
@@ -16640,8 +16852,80 @@
       "slug": "paretohealth-senior-financial-analyst-commercial",
       "since": "2026-12-26"
     },
+    "greenhouse-pathstone-4684043006": {
+      "slug": "pathstone-senior-associate-client-advisory",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4684046006": {
+      "slug": "pathstone-senior-associate-client-advisory-us",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4702870006": {
+      "slug": "pathstone-senior-associate-client-advisory-2",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4703880006": {
+      "slug": "pathstone-associate-director-client-advisory",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4703882006": {
+      "slug": "pathstone-associate-director-client-advisory-us",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4703885006": {
+      "slug": "pathstone-associate-director-client-advisory-2",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4703886006": {
+      "slug": "pathstone-associate-director-client-advisory-3",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4703888006": {
+      "slug": "pathstone-associate-director-client-advisory-4",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4709106006": {
+      "slug": "pathstone-associate-client-advisory",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4715734006": {
+      "slug": "pathstone-vice-president-client-advisory",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4720848006": {
+      "slug": "pathstone-associate-client-advisory-us",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4727353006": {
+      "slug": "pathstone-associate-client-advisory-2",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4727383006": {
+      "slug": "pathstone-associate-client-advisory-3",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4727397006": {
+      "slug": "pathstone-associate-client-advisory-4",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4727414006": {
+      "slug": "pathstone-associate-client-advisory-5",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4727420006": {
+      "slug": "pathstone-associate-client-advisory-6",
+      "since": "2026-12-27"
+    },
     "greenhouse-pathstone-4734019006": {
       "slug": "pathstone-senior-associate-trading",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4736406006": {
+      "slug": "pathstone-associate-director-client-advisory-5",
+      "since": "2026-12-27"
+    },
+    "greenhouse-pathstone-4737282006": {
+      "slug": "pathstone-senior-associate-client-advisory-3",
       "since": "2026-12-27"
     },
     "greenhouse-pdtpartners-1473516": {
@@ -21469,6 +21753,10 @@
       "slug": "tide-kyc-analyst-with-german",
       "since": "2026-12-26"
     },
+    "greenhouse-tollesonwealthmanagement-8856562002": {
+      "slug": "tolleson-wealth-management-client-advisory-team-analyst",
+      "since": "2026-12-27"
+    },
     "greenhouse-tollesonwealthmanagement-8970448002": {
       "slug": "tolleson-wealth-management-credit-analyst",
       "since": "2026-12-27"
@@ -23976,6 +24264,10 @@
       "slug": "cim-group-staff-accountant",
       "since": "2026-12-26"
     },
+    "lever-cimgroup-a7ef2953-a794-4962-b921-6859376c75ec": {
+      "slug": "cim-group-associate-investments-infrastructure-focus",
+      "since": "2026-12-27"
+    },
     "lever-dadavidson-161e7e50-31ad-48b5-bb2e-404f0e99ad18": {
       "slug": "d-a-davidson-investment-banking-analyst-capital-markets",
       "since": "2026-12-24"
@@ -24038,6 +24330,10 @@
     },
     "lever-engine-ventures-9044e8e4-c271-4fe5-a152-e101ce84d689": {
       "slug": "engine-ventures-associate",
+      "since": "2026-12-27"
+    },
+    "lever-glenmede-a47ff029-7078-4e49-8922-910137b56d59": {
+      "slug": "glenmede-financial-analyst",
       "since": "2026-12-27"
     },
     "lever-harrisonst-270f8c23-2116-4be7-87d2-1c5d16be42e7": {
@@ -24239,6 +24535,14 @@
     "lever-ion-f93f9d1a-9006-405e-ba38-9e79b98f4301": {
       "slug": "ion-group-ai-engineer-graduate-development-program",
       "since": "2026-11-22"
+    },
+    "lever-kedaara-18f4e319-24a0-4fb4-818f-813810e1fce5": {
+      "slug": "kedaara-capital-associate",
+      "since": "2026-12-27"
+    },
+    "lever-kedaara-57738764-883a-42d2-ac9b-146704bd2667": {
+      "slug": "kedaara-capital-vp-investment",
+      "since": "2026-12-27"
     },
     "lever-kpler-06747d49-ea1e-458c-93e6-1489a1a9c612": {
       "slug": "kpler-backend-engineer-commodities",
@@ -30097,6 +30401,26 @@
       "slug": "jpmorgan-chase-syndicated-finance-client-manager-equipment-finance-capital-advisory-solutions-executive-director",
       "since": "2026-12-23"
     },
+    "personio-armira-beteiligungen-gmbh-co-kg-jobs-personio-de-1901516": {
+      "slug": "armira-mittelstand-investment-associate-m-w-d",
+      "since": "2026-12-27"
+    },
+    "personio-armira-beteiligungen-gmbh-co-kg-jobs-personio-de-2453898": {
+      "slug": "armira-mittelstand-investment-intern-m-w-d-february-1-2027",
+      "since": "2026-12-27"
+    },
+    "personio-armira-beteiligungen-gmbh-co-kg-jobs-personio-de-2532210": {
+      "slug": "armira-mittelstand-investment-analyst-m-w-d",
+      "since": "2026-12-27"
+    },
+    "personio-armira-beteiligungen-gmbh-co-kg-jobs-personio-de-2639842": {
+      "slug": "armira-opportunities-investment-intern-m-w-d-starting-january-3-6-months-english-speaking",
+      "since": "2026-12-27"
+    },
+    "personio-armira-beteiligungen-gmbh-co-kg-jobs-personio-de-2843001": {
+      "slug": "armira-origination-and-ai-intern-m-w-d-starting-from-january-2027",
+      "since": "2026-12-27"
+    },
     "personio-clearwater-jobs-personio-de-2132744": {
       "slug": "clearwater-international-analyst-manda-m-w-d",
       "since": "2026-12-27"
@@ -30121,8 +30445,24 @@
       "slug": "clearwater-international-director-debt-advisory-ab-sofort-m-w-d",
       "since": "2026-12-27"
     },
+    "personio-finvia-jobs-personio-de-2716215": {
+      "slug": "finvia-werkstudent-alternative-investment-m-w-d",
+      "since": "2026-12-27"
+    },
+    "personio-finvia-jobs-personio-de-2867740": {
+      "slug": "finvia-praktikant-investment-strategy-and-research-m-w-d",
+      "since": "2026-12-27"
+    },
     "personio-ufenau-capital-partners-jobs-personio-com-2799873": {
       "slug": "ufenau-capital-partners-private-equity-stage-benelux-m-f-d-start-in-mei-2027",
+      "since": "2026-12-27"
+    },
+    "personio-verdane-jobs-personio-de-2834441": {
+      "slug": "verdane-investor-relations-intern",
+      "since": "2026-12-27"
+    },
+    "personio-verdane-jobs-personio-de-2918371": {
+      "slug": "verdane-accounting-intern",
       "since": "2026-12-27"
     },
     "phenom-boston-consulting-group-26200": {
@@ -33383,6 +33723,10 @@
     "talnet-rothschildandco-tal-net-991": {
       "slug": "rothschild-and-co-uk-pioneer-work-experience-programme-summer-2027",
       "since": "2026-12-21"
+    },
+    "teamtailor-nordiccapital-teamtailor-com-8625381": {
+      "slug": "nordic-capital-internship-frankfurt-h1-2027",
+      "since": "2026-12-27"
     },
     "workable-capula-investment-management-ltd-1D78B4440A": {
       "slug": "capula-investment-management-credit-quantitative-analyst",
