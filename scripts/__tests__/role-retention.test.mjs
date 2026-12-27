@@ -5,7 +5,7 @@
  * residential address and refuses datacentre ranges, so Morgan Stanley, Nomura
  * and BlackRock collate perfectly by hand and have never survived a CI run.
  */
-import { RETENTION_DAYS, emptyIsDoubtful, lastConfirmed, markVerified, retainRoles, verificationSummary } from '../../lib/role-retention.mjs';
+import { RETENTION_DAYS, emptyIsDoubtful, lastConfirmed, markVerified, pausedRoles, retainRoles, verificationSummary } from '../../lib/role-retention.mjs';
 
 let pass = 0, fail = 0;
 const eq = (name, got, want) => {
@@ -157,6 +157,17 @@ eq('a null row is skipped', retainRoles([null, role()], ['Nomura'], TODAY).lengt
   eq('one posting of any kind is an answer, and closes the rest', emptyIsDoubtful(busy, 1), false);
   eq('a board of two seats may truly be empty', emptyIsDoubtful({ ...busy, postingsAtDiscovery: 2 }, 0), false);
   eq('a board with no recorded size is believed, as before', emptyIsDoubtful({ firm: 'Axle' }, 0), false);
+}
+
+// --- a board we paused ------------------------------------------------------
+{
+  const rows = [{ firm: 'Nomura', parked: true, paused: '2026-09-01' }, { firm: 'Moelis', parked: true }, { firm: 'Citi', parked: true, paused: '2026-09-01' }, { firm: 'Citi' }];
+  const out = pausedRoles([role(), role({ id: 'm', firm: 'Moelis' }), role({ id: 'c', firm: 'Citi' }), role({ id: 'l', firm: 'Lazard' })], rows);
+  eq('a paused board\'s roles leave unverified; a parked one, a firm still read elsewhere and any other firm do not', out.map((r) => r.firm), ['Nomura']);
+  eq('with the day the employer last confirmed them', out[0].lastVerifiedAt, '2026-08-31T00:00:00.000Z');
+  eq('and the exact time where we have it', pausedRoles([role({ lastVerifiedAt: '2026-08-31T14:00:00.000Z' })], rows)[0].lastVerifiedAt, '2026-08-31T14:00:00.000Z');
+  eq('a paused board is not carried as open', retainRoles([role()], [], TODAY).length, 0);
+  eq('nothing previous, nothing paused', pausedRoles(undefined, rows), []);
 }
 
 console.log(`\n${pass}/${pass + fail} passed`);
