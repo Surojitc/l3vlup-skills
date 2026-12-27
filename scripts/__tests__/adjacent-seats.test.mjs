@@ -105,6 +105,18 @@ const before = capFirmExperienced(lab, LAB).rows.length;
 lab.push(toExperiencedOpportunity(job(300, 'Strategic Finance Manager'), LAB));
 eq('a lab keeps its researchers and gains the seat', capFirmExperienced(lab, LAB).rows.length, before + 1);
 
+/* ------------------------- advising the family (27 December) ------------------------ */
+
+for (const t of ['Associate, Client Advisory', 'Vice President, Client Advisory', 'Client Advisory Team Analyst', 'Associate Wealth Advisor, UHNW']) eq(`a wealth manager's own seat: ${t}`, area(t, 'Asset Manager'), 'Wealth Management');
+eq('a family office inside a growth fund', area('Senior Associate, Family Office Advisory (New York and San Francisco)', 'Growth Equity'), 'Wealth Management');
+for (const t of ['Senior Wealth Advisor (Orange County)', 'Financial Planner (Austin, TX)', 'Partner, Senior Wealth Advisor', 'Wealth Channel Marketing, Associate', 'Business Development Senior Analyst - Wealth Client Services', 'Associate, Wealth Management Operations']) eq(`not one: ${t}`, area(t, 'Asset Manager'), null);
+for (const t of ['Vice President, Investments', 'Direct Investments Associate', 'Investment Strategist', 'Associate, Manager Research']) eq(`choosing investments: ${t}`, area(t, 'Asset Manager'), 'Asset Management');
+for (const t of ['Family Office Associate', 'Senior Associate, Multi-Family Office']) eq(`the family office itself: ${t}`, area(t, 'Asset Manager'), 'Wealth Management');
+for (const t of ['Associate, Investments Operations', 'Family Office Accounting Associate', 'Alternative Investments Product Associate']) eq(`beside it: ${t}`, area(t, 'Asset Manager'), null);
+for (const t of ['Associate Financial Advisor, Retail Banking', 'Wealth Management Associate, Insurance Sales', 'Associate Financial Planner - Annuities', 'Wealth Management Relationship Manager, Vice President', 'Wealth Management Associate, Mortgage Lending', 'Associate Financial Advisor, Branch', 'Wealth Management Sales Associate']) eq(`selling to the public: ${t}`, area(t, 'Asset Manager'), null);
+eq('a bank is read by its own rules', area('Associate, Client Advisory', 'Bulge Bracket'), null);
+eq('and a technology company has none', area('Associate, Client Advisory', 'Enterprise Tech'), null);
+
 /* --------------------------------- the pool -------------------------------- */
 
 let running = 0;
