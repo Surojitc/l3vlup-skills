@@ -1013,7 +1013,7 @@
     {
       "id": "research-index-feeds",
       "owner": "The publishers listed in data/research-sources.json (central banks, research bodies, asset managers and independent writers), each for its own feed",
-      "source": "Each publisher's own RSS or Atom feed, as listed in data/research-sources.json (the feed URL is on each entry); for a publisher with no feed, the sitemap it serves for search engines (EQT, Hamilton Lane, Bessemer Venture Partners, Ares Management, First Round Review) or its dated listing page (Oaktree Capital's memos), from which a page not seen before is requested once for its title and publication date; and SEC EDGAR full-text search (https://efts.sec.gov/LATEST/search-index) for 8-K cover documents naming an investor day presentation, kept as the company, the filing date and a link to the filing index on sec.gov",
+      "source": "Each publisher's own RSS or Atom feed, as listed in data/research-sources.json (the feed URL is on each entry); for a publisher with no feed, the sitemap it serves for search engines (EQT, Hamilton Lane, Bessemer Venture Partners, Ares Management, First Round Review) or its dated listing page (Oaktree Capital's memos); for a Substack publication, its own archive endpoint (/api/v1/archive, the one its archive page reads), keeping only posts whose audience is everyone; for a Beehiiv publication, its sitemap and each new post page's own free mark; from which a page not seen before is requested once for its title and publication date; and SEC EDGAR full-text search (https://efts.sec.gov/LATEST/search-index) for 8-K cover documents naming an investor day presentation, kept as the company, the filing date and a link to the filing index on sec.gov",
       "collectors": [
         "scripts/sync-research-index.mjs"
       ],
@@ -1024,7 +1024,7 @@
       "termsUrl": "unverified: one feed per publisher; each publisher's site terms were not read one by one in this review",
       "termsReadUrls": [],
       "businessUse": "unverified",
-      "businessUseBasis": "Every feed is published by its owner for syndication, and a sitemap for search engines to find the pages it lists. The collector checks lib/restricted-hosts.mjs and each host's robots.txt (the feed, the sitemap and every page path) before reading.",
+      "businessUseBasis": "Every feed is published by its owner for syndication, and a sitemap for search engines to find the pages it lists. A Substack archive endpoint is the publisher's own public listing of its posts, and robots.txt on each Substack host allows it; only posts the writer has made free to everyone are kept, so the index never sends a reader to a paywall or lists a paid post's title. The collector checks lib/restricted-hosts.mjs and each host's robots.txt (the feed, the sitemap and every page path) before reading.",
       "displayRights": "conditional",
       "displayRightsBasis": "Only each item's title, link and date are kept and shown, as a link to the publisher's own page with the publisher named. No description, body text, image or PDF is kept or stored. This is the footprint of a feed reader or a search result.",
       "derivedUseRights": "no",

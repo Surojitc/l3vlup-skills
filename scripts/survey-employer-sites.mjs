@@ -11,7 +11,9 @@
  *
  *   node scripts/survey-employer-sites.mjs --in=firms.json --out=survey.jsonl
  *
- * `--in` is [{ name, site, centres? }]. The output is one JSON line a firm;
+ * `--in` is [{ name, site, centres?, fund? }]. A firm is taken to be a fund, whose
+ * jobs. or careers. address is named under `confirm` and not followed, unless
+ * `fund` is false. The output is one JSON line a firm;
  * a firm already in it is skipped, so an interrupted run carries on.
  */
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
@@ -51,7 +53,7 @@ async function survey(firm) {
   const home = await get(start.href);
   if (home.status !== 200) return { ...out, status: [401, 403, 429, 503].includes(home.status) ? 'refused' : home.status === 'restricted' ? 'restricted' : 'unreachable', code: home.note ?? home.status };
   const pages = [home];
-  const next = pagesToRead(home.html, home.url);
+  const next = pagesToRead(home.html, home.url, { fund: firm.fund !== false });
   // A page on another host of the same site (careers.firm.com) has robots.txt of its own.
   const hosts = new Map([[start.host, rules]]);
   for (const u of [...next.careers, ...next.contact]) {
@@ -67,7 +69,7 @@ async function survey(firm) {
     else if ([401, 403, 429].includes(page.status)) break;
   }
   return {
-    ...out, status: 'ok', finalUrl: home.url, careers: next.careers[0] ?? null, contact: next.contact[0] ?? null,
+    ...out, status: 'ok', finalUrl: home.url, careers: next.careers[0] ?? null, contact: next.contact[0] ?? null, ...(next.confirm ? { confirm: next.confirm } : {}),
     ...hiringSystems(firm.name, pages), cities: citiesNamed(pages, cities), textLength: pages.reduce((n, p) => n + p.html.length, 0),
   };
 }

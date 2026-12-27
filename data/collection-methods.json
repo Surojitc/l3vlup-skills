@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-23e",
+  "current": "2026-12-26",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -190,6 +190,11 @@
     "eff54b5807efff02": {
       "method": "2026-12-23e",
       "note": "Experienced seats beside the desk are read from the same responses (lib/adjacent-seats.mjs), boards are read in a pool rather than batches, and the deadline step's clock starts after them. Early-career rules are untouched, and no count changes on a board read before.",
+      "recorded": "2026-12-26"
+    },
+    "7ca4dfde81e6aa9e": {
+      "method": "2026-12-26",
+      "note": "Reads firms' own careers pages, Teamtailor and Personio feeds. A summer start date is no longer an internship, invitations to send a CV are no longer roles, and an investing seat at an asset manager is asset management.",
       "recorded": "2026-12-26"
     }
   }
