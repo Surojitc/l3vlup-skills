@@ -42,8 +42,8 @@ not the fund's own.
 | System | Decision (26 December 2026) |
 |---|---|
 | SuccessFactors career sites | Read by the existing reader where the site's robots.txt allows the search path |
-| Teamtailor | Each site publishes a job feed, and a `Content-Signal` saying whether it may be indexed for search. To be read only where it does not say `search=no` (Pareto Securities says no) |
-| Personio | Publishes an XML feed of open positions. To be read |
+| Teamtailor | Each site publishes a job feed, and a `Content-Signal` saying whether it may be indexed for search. Read (batch 2) only where it does not say `search=no`: Antin and Pareto Securities say no |
+| Personio | Publishes an XML feed of open positions. Read (batch 2) |
 | BambooHR | Terms prohibit robots. Blocked |
 | Breezy | Terms allow only "publicly supported interfaces". Held until confirmed |
 | HiBob, UKG, ADP, Paylocity, Paycom, Dayforce, iCIMS, Rippling, JazzHR, Oracle | Not read: drawn in the browser or terms not established |
@@ -63,17 +63,79 @@ On the day the 22 held 3 early-career and 16 experienced roles. Fifteen held
 none that the tracker covers. They are kept because each costs one request a
 day and the firm is one the tracker should notice when it hires.
 
-GIC's site can be read the same way and held 35 roles. It waits for a rule fix:
-"Associate, Private Equity (Summer 2027 Start)" is a full-time seat and reads as
-an internship.
+## Batch 2: firms' own pages
+
+21 employers, three new readers, and no new running cost: two requests a firm a
+day, robots.txt and the list.
+
+- **`careerspage`** (`lib/careers-page.mjs`), 16 firms whose vacancies are links
+  on their own page: Trexquant, Waterland, Y-Intercept, Heitman, Arrowpoint,
+  Arma, IFBC and others. A registry row says where the page is, what a vacancy's
+  address looks like, where a vacancy is when the page does not say, and some
+  text that is always there. If that text goes, the board is reported as failed,
+  so a redesign can never read as "nothing open".
+- **`teamtailor`**, 1: Areim.
+- **`personio`**, 4: Clearwater, Ufenau, Prime Capital, IEG.
+
+On 27 December all 21 answered, and held 25 early-career and 30 or more
+experienced roles. Y-Intercept served another page on a second read minutes later; one
+read a day is what the collector makes.
+
+### Terms
+
+49 firms were ready to read. Each site's robots.txt was read first, then every
+sentence about permitted use on its terms, legal and imprint pages, twice on 27
+December. It is not a lawyer's reading. The line drawn:
+
+- **Left out**: terms that bar automated access or scraping, bar links, allow
+  only personal, private, internal or non-commercial use, bar republishing the
+  site's information, or bar aggregation. Also any site whose terms we could not
+  open.
+- **Kept**: sites with no such term, including those that only restate copyright
+  law. We keep a title, a place and a link to the firm's own page, never its
+  text.
+
+28 firms were taken out under that rule. Eleven in the first reading: GIC, Nordic
+Capital, Bayforest, Basis Investment Group, ParaFi, Partners Capital, AEW,
+Stephens, PATRIZIA, Fulcrum and Savills Investment Management. Seventeen in the
+second, which read whole passages and the main site behind each hosted board:
+Lynx (its terms bar robots and scraping); Maycomb, Silvercrest, Spark, Polaris
+Growth, Cavendish, BU Bregal, Deutsche Beteiligungs (restricted use); All
+Options, Boussard & Gavaudan, Driehaus, Swedbank, ABG Sundal Collier (no
+republishing without consent); Investor AB, Anatole, Dolat and Everbright (terms
+could not be opened). Each is marked in `data/employer-discovery.json` with the
+reason, and each could be asked. GIC alone held 35 roles. Of the 21 kept,
+Westminster & Partners expressly allows links; most of the rest have no terms
+page at all, which is not the same as permission.
+
+Five more bar robots or scraping:
+Livingstone Partners, Silver Point, Marex, ACORE Capital and Reinova. Helaba,
+SBI Capital Markets and IQ-EQ were left out because their pages do not give a
+usable title. Legal & General's own site shows ten vacancies a page and its
+robots.txt disallows the later pages, so it stays parked.
+
+Three title rules changed with it: a season a full-time seat starts ("Summer
+2027 Start") is not an internship; an invitation to send a CV is not a vacancy;
+and "Investment Intern" at an asset manager is asset management, not Other.
+
+**To add a firm**: look it up in `data/employer-discovery.json`, read its terms,
+add a row like the others, and check what it gives with the collector's own
+functions before opening a pull request.
 
 ## Measures
 
-| Measure | Before 26 December | After #479 | After batch 1 |
-|---|---|---|---|
-| Employers read | 564 | 604 | 626 |
-| Active sources | 567 | 607 | 629 |
-| Firms surveyed on their own site | 0 of 5,019 | 0 | 5,019 |
+| Measure | Before 26 December | After #479 | Batch 1 | Batch 2 |
+|---|---|---|---|---|
+| Employers read | 564 | 604 | 626 | 647 |
+| Active sources | 567 | 607 | 629 | 650 |
+| Roles published | 4,800 | 6,253 | after the next collection | after the next collection |
+| of which experienced | 1,816 | 3,262 | | |
 
-Vacancies, sectors, places and reliability come from the published feed and
-board checks once a collection has run on these rows.
+`node scripts/coverage-report.mjs` prints the rest from the committed files:
+roles and employers by sector, region and city, and the last week's board
+reliability.
+
+On the evening of 26 December, over 607 boards: 523 answered, 81 Workday boards
+were not asked because their servers had refused that morning, and 3 failed.
+Asset management (7 employers with a role listed), wealth management (5),
+venture (8) and private credit (10) are the thinnest areas.

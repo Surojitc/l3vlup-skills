@@ -142,6 +142,27 @@
       "basis": "The employer's own careers site, for firms whose applications run on Workday: the sitemap it publishes and the posting pages in it. robots.txt was read on 23 December 2026 at each of the eleven sites in the registry and none disallows the sitemap or the posting paths. No Workday host is requested: the Workday number is read from the Apply link as text, and a redirect to Workday ends the read.",
       "attribution": "Link each role to the employer's own posting page.",
       "limitations": "Only postings whose slug could be a seat the tracker covers are fetched (lib/employer-site.mjs); a firm is held to its maxPages (default 200) a run, half a second apart. A page that does not state its Workday number is not published. NVIDIA's careers site disallows every path to general agents and must not be added. Terms found on 23 December 2026 at three of the eleven restrict automated reading although robots.txt allows the pages: Fidelity (automated means), Mastercard (robots and spiders) and U.S. Bank (automated tools only through methods it provides). They are read on the owner's merge of #463 and are the first to take off if the employer objects."
+    },
+    "careerspage": {
+      "endpoint": "the firm's own careers page (listUrl on its registry row)",
+      "permitted": true,
+      "basis": "The employer's own page, public and server-rendered. Each site's robots.txt was read on 26 December 2026, and on 27 December 2026 every sentence about permitted use on its terms, legal and imprint pages; a site that bars automated access or links, allows only personal or non-commercial use, bars republishing its information, or whose terms cannot be opened is not registered (docs/employer-coverage-2026-12.md names the 28 left out on that ground). robots.txt is read again before every request, and one that disallows the page, or says Content-Signal search=no, ends the read.",
+      "attribution": "Link each role to the employer's own posting.",
+      "limitations": "The title, the place and the link are kept, never the page's text. One page a firm a day. A page drawn in the browser cannot be read."
+    },
+    "teamtailor": {
+      "endpoint": "https://{host}/jobs.rss",
+      "permitted": true,
+      "basis": "The feed every Teamtailor career site publishes. Each site's robots.txt states a Content-Signal: read only where it does not say search=no (Antin and Pareto Securities say no). Checked 26 December 2026 and again before every request, and only where the firm's main site terms allow it (Lynx, Swedbank, ABG Sundal Collier and Investor AB are held, 27 December 2026).",
+      "attribution": "Link each role to the employer's own posting.",
+      "limitations": "One request a board."
+    },
+    "personio": {
+      "endpoint": "https://{host}/xml",
+      "permitted": true,
+      "basis": "Personio's XML feed of open positions, published for use on other sites. robots.txt allows every path (read 26 December 2026).",
+      "attribution": "Link each role to the employer's own posting.",
+      "limitations": "One request a board."
     }
   },
   "notRead": {

@@ -21,6 +21,9 @@ const home = `<a href="/careers">Join us</a> <a href="/contact-us">Contact</a> <
 eq('careers and contact pages on the same site only', pagesToRead(home, 'https://www.firm.co.uk/'), {
   careers: ['https://careers.firm.co.uk/', 'https://www.firm.co.uk/careers'], contact: ['https://www.firm.co.uk/contact-us'],
 });
+eq('a fund\'s jobs. address is named for a person, never followed', pagesToRead('<a href="https://jobs.fund.com/jobs">Careers</a> <a href="/careers">Join</a>', 'https://www.fund.com/', { fund: true }), {
+  careers: ['https://www.fund.com/careers'], contact: [], confirm: ['https://jobs.fund.com'],
+});
 eq('a bare home link is not a page to read', pagesToRead('<a href="/">Careers</a>', 'https://firm.com/'), { careers: [], contact: [] });
 
 const sys = hiringSystems('Acme Capital', [{ url: 'https://acmecapital.com/careers', html: '<a href="https://boards.greenhouse.io/acmecapital">Roles</a> <a href="https://jobs.lever.co/portfolioco">Portfolio</a>' }]);
