@@ -5785,19 +5785,6 @@
       "postingsAtDiscovery": 21
     },
     {
-      "firm": "PATRIZIA",
-      "ats": "careerspage",
-      "tier": "Asset Manager",
-      "listUrl": "https://www.patrizia.ag/en/careers/jobs",
-      "jobPath": "patrizia.ag/en/careers/jobs/detail",
-      "defaultLocation": "Germany",
-      "pageMark": "workday__resultbox",
-      "titleCut": "\\s+R\\d+\\s*\\|.*$",
-      "discoveredVia": "https://www.patrizia.ag/en/careers/jobs",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 20
-    },
-    {
       "firm": "New Industrial Partners",
       "ats": "careerspage",
       "tier": "Mid-Market",
@@ -5860,31 +5847,6 @@
       "postingsAtDiscovery": 6
     },
     {
-      "firm": "Partners Capital",
-      "ats": "careerspage",
-      "tier": "Asset Manager",
-      "listUrl": "https://partners-cap.com/about-us/careers/",
-      "jobPath": "partners-cap\\.com/careers/.+",
-      "defaultLocation": "Boston",
-      "pageMark": "career-location",
-      "placeNear": "after",
-      "discoveredVia": "https://partners-cap.com/about-us/careers/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 2
-    },
-    {
-      "firm": "Basis Investment Group",
-      "ats": "careerspage",
-      "tier": "Mid-Market",
-      "listUrl": "https://www.basisinvgroup.com/careers",
-      "jobPath": "basisinvgroup\\.com/careers/.+",
-      "defaultLocation": "New York",
-      "pageMark": "news-lp-item-date",
-      "discoveredVia": "https://www.basisinvgroup.com/careers",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 3
-    },
-    {
       "firm": "Polaris Growth Fund",
       "ats": "careerspage",
       "tier": "Growth Equity",
@@ -5905,19 +5867,6 @@
       "defaultLocation": "London",
       "pageMark": "Vacancies",
       "discoveredVia": "https://careers.colchesterglobal.com/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 2
-    },
-    {
-      "firm": "ParaFi Capital",
-      "ats": "careerspage",
-      "tier": "Single-Manager",
-      "listUrl": "https://parafi.com/careers",
-      "jobPath": "parafi\\.com/careers/[a-z0-9-]{5,}",
-      "defaultLocation": "New York",
-      "pageMark": "open-roles",
-      "placeNear": "after",
-      "discoveredVia": "https://parafi.com/careers",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 2
     },
@@ -5944,18 +5893,6 @@
       "discoveredVia": "https://www.bu-partners.com/careers/",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 2
-    },
-    {
-      "firm": "Fulcrum Asset Management",
-      "ats": "careerspage",
-      "tier": "Asset Manager",
-      "listUrl": "https://fulcrumasset.com/about-us/careers/",
-      "jobPath": "fulcrumasset\\.com/careers/.+",
-      "defaultLocation": "London",
-      "pageMark": "job-position-panel",
-      "discoveredVia": "https://fulcrumasset.com/about-us/careers/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 1
     },
     {
       "firm": "P Capital Partners",
@@ -5998,18 +5935,6 @@
       "postingsAtDiscovery": 2
     },
     {
-      "firm": "Stephens",
-      "ats": "careerspage",
-      "tier": "Middle Market",
-      "listUrl": "https://www.stephens.com/careers/students-and-graduates",
-      "jobPath": "stephens\\.com/careers/students-and-graduates/.+",
-      "defaultLocation": "United States",
-      "pageMark": "three-col-img-grid-cell",
-      "discoveredVia": "https://www.stephens.com/careers/students-and-graduates",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 8
-    },
-    {
       "firm": "IFBC",
       "ats": "careerspage",
       "tier": "Independent Advisory",
@@ -6020,18 +5945,6 @@
       "discoveredVia": "https://www.ifbc.ch/open-positions",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 2
-    },
-    {
-      "firm": "AEW Capital Management",
-      "ats": "careerspage",
-      "tier": "Asset Manager",
-      "listUrl": "https://www.aew.com/about/careers",
-      "jobPath": "aew\\.com/about/careers/.+",
-      "defaultLocation": "Boston",
-      "pageMark": "entry-list",
-      "discoveredVia": "https://www.aew.com/about/careers",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 1
     },
     {
       "firm": "Arrowpoint",
@@ -6093,18 +6006,6 @@
       "discoveredVia": "https://www.heitman.com/careers/",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 10
-    },
-    {
-      "firm": "Bayforest",
-      "ats": "careerspage",
-      "tier": "Systematic",
-      "listUrl": "https://bayforest.ai/careers/",
-      "jobPath": "bayforest\\.ai/careers/[a-z0-9-]{5,}",
-      "defaultLocation": "London",
-      "pageMark": "career-listing",
-      "discoveredVia": "https://bayforest.ai/careers/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 3
     },
     {
       "firm": "Maycomb Capital",
@@ -6241,29 +6142,11 @@
       "postingsAtDiscovery": 4
     },
     {
-      "firm": "Nordic Capital",
-      "ats": "teamtailor",
-      "host": "career.nordiccapital.com",
-      "tier": "Megafund",
-      "discoveredVia": "https://career.nordiccapital.com/jobs.rss",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 1
-    },
-    {
       "firm": "Investor AB",
       "ats": "teamtailor",
       "host": "career.investorab.com",
       "tier": "Asset Manager",
       "discoveredVia": "https://career.investorab.com/jobs.rss",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 1
-    },
-    {
-      "firm": "Savills Investment Management",
-      "ats": "teamtailor",
-      "host": "careers.savillsim.com",
-      "tier": "Asset Manager",
-      "discoveredVia": "https://careers.savillsim.com/jobs.rss",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 1
     },
@@ -6338,21 +6221,6 @@
       "discoveredVia": "https://ieg.jobs.personio.de/xml",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 0
-    },
-    {
-      "firm": "GIC",
-      "collect": "complete",
-      "ats": "successfactors",
-      "host": "careers.gic.com.sg",
-      "site": "",
-      "queries": [
-        ""
-      ],
-      "maxPages": 15,
-      "tier": "Asset Manager",
-      "discoveredVia": "https://careers.gic.com.sg/search/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 124
     }
   ]
 }

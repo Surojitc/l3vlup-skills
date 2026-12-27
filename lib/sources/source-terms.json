@@ -146,7 +146,7 @@
     "careerspage": {
       "endpoint": "the firm's own careers page (listUrl on its registry row)",
       "permitted": true,
-      "basis": "The employer's own page, public and server-rendered. Each site's robots.txt was read on 26 December 2026, and up to three terms or legal pages its careers page links to were searched for a bar on robots, scraping or automated access; a site with one is not registered (Livingstone Partners, Silver Point, Marex, ACORE Capital, Reinova). robots.txt is read again before every request, and one that disallows the page, or says Content-Signal search=no, ends the read.",
+      "basis": "The employer's own page, public and server-rendered. Each site's robots.txt was read on 26 December 2026, and on 27 December 2026 every sentence about permitted use on its terms, legal and imprint pages; a site that bars automated access, links, commercial use or aggregation is not registered (Livingstone Partners, Silver Point, Marex, ACORE Capital, Reinova). robots.txt is read again before every request, and one that disallows the page, or says Content-Signal search=no, ends the read.",
       "attribution": "Link each role to the employer's own posting.",
       "limitations": "The title, the place and the link are kept, never the page's text. One page a firm a day. A page drawn in the browser cannot be read."
     },

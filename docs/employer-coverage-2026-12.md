@@ -65,27 +65,40 @@ day and the firm is one the tracker should notice when it hires.
 
 ## Batch 2: firms' own pages
 
-49 employers, three new readers, and no new running cost: two requests a firm a
+38 employers, three new readers, and no new running cost: two requests a firm a
 day, robots.txt and the list.
 
-- **`careerspage`** (`lib/careers-page.mjs`), 37 firms whose vacancies are links
-  on their own page: Trexquant, All Options, Waterland, Y-Intercept, Stephens,
-  Heitman, PATRIZIA, Deutsche Beteiligungs, Arma, Cavendish and others. A
+- **`careerspage`** (`lib/careers-page.mjs`), 29 firms whose vacancies are links
+  on their own page: Trexquant, All Options, Waterland, Y-Intercept,
+  Heitman, Deutsche Beteiligungs, Arma, Cavendish and others. A
   registry row says where the page is, what a vacancy's address looks like,
   where a vacancy is when the page does not say, and some text that is always
   there. If that text goes, the board is reported as failed, so a redesign can
   never read as "nothing open".
-- **`teamtailor`**, 7: Nordic Capital, Investor AB, ABG Sundal Collier, Lynx,
-  Savills Investment Management, Swedbank, Areim.
+- **`teamtailor`**, 5: Investor AB, ABG Sundal Collier, Lynx, Swedbank, Areim.
 - **`personio`**, 4: Clearwater, Ufenau, Prime Capital, IEG.
-- **GIC**, on the SuccessFactors reader, whole: 35 roles.
 
-On 26 December they held 48 early-career and 90 experienced roles.
+On 26 December they held 39 early-career and 52 experienced roles; eight held none.
 
-Every site's robots.txt was read first, and up to three terms or legal pages
-its careers page links to were searched for a bar on robots, scraping or
-automated access. That is a word search, not a lawyer's reading, and these link
-to no such page: New Industrial Partners, Trexquant, Silvercrest Asset Management, Arrowpoint, RCP Advisors, Y-Intercept, Venture Guides. Five were left out because their terms bar robots or scraping:
+### Terms
+
+Every site's robots.txt was read first. On 27 December every sentence about
+permitted use on the terms, legal and imprint pages of each site was then read.
+It is not a lawyer's reading. The line drawn:
+
+- **Left out**: terms that bar automated access or scraping, bar links, allow
+  personal or non-commercial use only, or bar aggregation.
+- **Kept**: terms that only reserve the copying of the site's content. We keep
+  a title, a place and a link to the firm's own page, never its text.
+
+Eleven firms that had been ready were taken out under that rule: GIC (its
+careers site points to terms that bar links without consent), Nordic Capital,
+Bayforest, Basis Investment Group, ParaFi, Partners Capital, AEW, Stephens,
+PATRIZIA, Fulcrum and Savills Investment Management. They are marked
+`permission` in `data/employer-discovery.json`, and each could be asked. GIC
+alone held 35 roles. No terms page was found on about half of the sites kept.
+
+Five more bar robots or scraping:
 Livingstone Partners, Silver Point, Marex, ACORE Capital and Reinova. Helaba,
 SBI Capital Markets and IQ-EQ were left out because their pages do not give a
 usable title. Legal & General's own site shows ten vacancies a page and its
@@ -103,8 +116,8 @@ functions before opening a pull request.
 
 | Measure | Before 26 December | After #479 | Batch 1 | Batch 2 |
 |---|---|---|---|---|
-| Employers read | 564 | 604 | 626 | 675 |
-| Active sources | 567 | 607 | 629 | 678 |
+| Employers read | 564 | 604 | 626 | 664 |
+| Active sources | 567 | 607 | 629 | 667 |
 | Roles published | 4,800 | 6,253 | after the next collection | after the next collection |
 | of which experienced | 1,816 | 3,262 | | |
 
