@@ -608,7 +608,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.netinterest.co/",
-      "feed": "https://www.netinterest.co/feed",
+      "feed": "https://www.netinterest.co/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "netinterest.co"
       ],
@@ -634,8 +634,9 @@
         "banking",
         "markets"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "apricitas",
@@ -643,7 +644,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.apricitas.io/",
-      "feed": "https://www.apricitas.io/feed",
+      "feed": "https://www.apricitas.io/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "apricitas.io"
       ],
@@ -664,8 +665,9 @@
       "atlas": [
         "macro"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "doomberg",
@@ -673,7 +675,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://newsletter.doomberg.com/",
-      "feed": "https://newsletter.doomberg.com/feed",
+      "feed": "https://newsletter.doomberg.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "newsletter.doomberg.com",
         "doomberg.com"
@@ -695,8 +697,9 @@
         "markets",
         "macro"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "kyla-scanlon",
@@ -704,7 +707,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://kyla.substack.com/",
-      "feed": "https://kyla.substack.com/feed",
+      "feed": "https://kyla.substack.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "kyla.substack.com"
       ],
@@ -727,8 +730,9 @@
         "macro",
         "markets"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "not-boring",
@@ -736,7 +740,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.notboring.co/",
-      "feed": "https://www.notboring.co/feed",
+      "feed": "https://www.notboring.co/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "notboring.co"
       ],
@@ -760,8 +764,9 @@
         "founders",
         "growth"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "petition",
@@ -769,7 +774,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.petition11.com/",
-      "feed": "https://www.petition11.com/feed",
+      "feed": "https://www.petition11.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "petition11.com"
       ],
@@ -793,8 +798,9 @@
         "credit",
         "deals"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "mostly-borrowed-ideas",
@@ -837,7 +843,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.yetanothervalueblog.com/",
-      "feed": "https://www.yetanothervalueblog.com/feed",
+      "feed": "https://www.yetanothervalueblog.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "yetanothervalueblog.com"
       ],
@@ -860,8 +866,9 @@
         "investing",
         "capital-allocation"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "the-generalist",
@@ -869,7 +876,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.generalist.com/",
-      "feed": "https://www.generalist.com/feed",
+      "feed": "https://www.generalist.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "generalist.com"
       ],
@@ -893,8 +900,9 @@
         "founders",
         "growth"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "clouded-judgement",
@@ -902,7 +910,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://cloudedjudgement.substack.com/",
-      "feed": "https://cloudedjudgement.substack.com/feed",
+      "feed": "https://cloudedjudgement.substack.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "cloudedjudgement.substack.com"
       ],
@@ -931,8 +939,9 @@
       "primer": [
         "comparable-valuation"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "tomasz-tunguz",
@@ -974,7 +983,7 @@
       "kind": "independent",
       "type": "industry-report",
       "home": "https://newsletter.semianalysis.com/",
-      "feed": "https://newsletter.semianalysis.com/feed",
+      "feed": "https://newsletter.semianalysis.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "newsletter.semianalysis.com",
         "semianalysis.com"
@@ -1001,8 +1010,9 @@
       "primer": [
         "ai-systems"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "a-wealth-of-common-sense",
@@ -1039,7 +1049,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.conks.plumbing/",
-      "feed": "https://www.conks.plumbing/feed",
+      "feed": "https://www.conks.plumbing/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "conks.plumbing"
       ],
@@ -1065,8 +1075,9 @@
         "markets",
         "macro"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "construction-physics",
@@ -1074,7 +1085,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.construction-physics.com/",
-      "feed": "https://www.construction-physics.com/feed",
+      "feed": "https://www.construction-physics.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "construction-physics.com"
       ],
@@ -1096,8 +1107,9 @@
         "technology",
         "growth"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "stratechery",
@@ -1141,7 +1153,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://capitalwars.substack.com/",
-      "feed": "https://capitalwars.substack.com/feed",
+      "feed": "https://capitalwars.substack.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "capitalwars.substack.com"
       ],
@@ -1162,8 +1174,9 @@
         "macro",
         "markets"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "commodity-context",
@@ -1171,7 +1184,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.commoditycontext.com/",
-      "feed": "https://www.commoditycontext.com/feed",
+      "feed": "https://www.commoditycontext.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "commoditycontext.com"
       ],
@@ -1192,8 +1205,9 @@
         "markets",
         "macro"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "fabricated-knowledge",
@@ -1201,7 +1215,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.fabricatedknowledge.com/",
-      "feed": "https://www.fabricatedknowledge.com/feed",
+      "feed": "https://www.fabricatedknowledge.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "fabricatedknowledge.com"
       ],
@@ -1224,8 +1238,9 @@
         "technology",
         "ai"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "the-chip-letter",
@@ -1233,7 +1248,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://thechipletter.substack.com/",
-      "feed": "https://thechipletter.substack.com/feed",
+      "feed": "https://thechipletter.substack.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "thechipletter.substack.com"
       ],
@@ -1253,8 +1268,9 @@
       "atlas": [
         "technology"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "asian-century-stocks",
@@ -1262,7 +1278,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.asiancenturystocks.com/",
-      "feed": "https://www.asiancenturystocks.com/feed",
+      "feed": "https://www.asiancenturystocks.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "asiancenturystocks.com"
       ],
@@ -1284,8 +1300,9 @@
       "atlas": [
         "investing"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "alpha-architect",
@@ -1360,7 +1377,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.exponentialview.co/",
-      "feed": "https://www.exponentialview.co/feed",
+      "feed": "https://www.exponentialview.co/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "exponentialview.co"
       ],
@@ -1383,8 +1400,9 @@
         "ai",
         "technology"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-20"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "sec-investor-days",
@@ -1466,7 +1484,7 @@
       "kind": "firm",
       "type": "essay",
       "home": "https://www.a16z.news/",
-      "feed": "https://www.a16z.news/feed",
+      "feed": "https://www.a16z.news/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "a16z.news"
       ],
@@ -1493,8 +1511,9 @@
         "founders",
         "growth"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-21"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "sequoia-stories",
@@ -2027,7 +2046,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.whatshot.vc/",
-      "feed": "https://www.whatshot.vc/feed",
+      "feed": "https://www.whatshot.vc/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "whatshot.vc"
       ],
@@ -2053,8 +2072,9 @@
         "technology",
         "founders"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-21"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "andrew-chen",
@@ -2062,7 +2082,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://andrewchen.substack.com/",
-      "feed": "https://andrewchen.substack.com/feed",
+      "feed": "https://andrewchen.substack.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "andrewchen.substack.com"
       ],
@@ -2087,8 +2107,9 @@
         "founders",
         "product"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-21"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "investing-101",
@@ -2096,7 +2117,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://investing101.substack.com/",
-      "feed": "https://investing101.substack.com/feed",
+      "feed": "https://investing101.substack.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "investing101.substack.com"
       ],
@@ -2121,8 +2142,9 @@
         "founders",
         "technology"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-21"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "venture-unlocked",
@@ -2130,7 +2152,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://ventureunlocked.substack.com/",
-      "feed": "https://ventureunlocked.substack.com/feed",
+      "feed": "https://ventureunlocked.substack.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "ventureunlocked.substack.com"
       ],
@@ -2153,8 +2175,9 @@
         "investing",
         "capital-allocation"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-21"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "mostly-metrics",
@@ -2162,7 +2185,7 @@
       "kind": "independent",
       "type": "essay",
       "home": "https://www.mostlymetrics.com/",
-      "feed": "https://cjgustafson.substack.com/feed",
+      "feed": "https://cjgustafson.substack.com/api/v1/archive?sort=new&limit=25",
       "hosts": [
         "cjgustafson.substack.com",
         "mostlymetrics.com"
@@ -2187,8 +2210,9 @@
         "software",
         "growth"
       ],
-      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
-      "checkedOn": "2026-12-21"
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26",
+      "method": "substack"
     },
     {
       "id": "saastr",
@@ -2447,6 +2471,525 @@
       ],
       "basis": "The publisher's own public memo listing, one page with every memo and its date; robots.txt allows it for every agent. Only the title, link and date of each memo are kept, and the item links to the publisher's page.",
       "checkedOn": "2026-12-21"
+    },
+    {
+      "id": "compounding-quality",
+      "name": "Compounding Quality",
+      "kind": "independent",
+      "type": "essay",
+      "method": "substack",
+      "home": "https://www.compoundingquality.net/",
+      "feed": "https://www.compoundingquality.net/api/v1/archive?sort=new&limit=25",
+      "hosts": [
+        "compoundingquality.net"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "equity-research",
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "valuation"
+      ],
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "noahpinion",
+      "name": "Noahpinion (Noah Smith)",
+      "kind": "independent",
+      "type": "essay",
+      "method": "substack",
+      "home": "https://www.noahpinion.blog/",
+      "feed": "https://www.noahpinion.blog/api/v1/archive?sort=new&limit=25",
+      "hosts": [
+        "noahpinion.blog"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "rates",
+        "multi-asset"
+      ],
+      "sectors": [],
+      "regions": [
+        "global",
+        "us"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro"
+      ],
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "quant-seeker",
+      "name": "Quant Seeker",
+      "kind": "independent",
+      "type": "essay",
+      "method": "substack",
+      "home": "https://www.quantseeker.com/",
+      "feed": "https://www.quantseeker.com/api/v1/archive?sort=new&limit=25",
+      "hosts": [
+        "quantseeker.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities",
+        "multi-asset"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "quant",
+        "hedge-funds"
+      ],
+      "atlas": [
+        "investing",
+        "markets"
+      ],
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "klement-on-investing",
+      "name": "Klement on Investing (Joachim Klement)",
+      "kind": "independent",
+      "type": "essay",
+      "method": "substack",
+      "home": "https://klementoninvesting.substack.com/",
+      "feed": "https://klementoninvesting.substack.com/api/v1/archive?sort=new&limit=25",
+      "hosts": [
+        "klementoninvesting.substack.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities",
+        "multi-asset"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "asset-management",
+        "equity-research"
+      ],
+      "atlas": [
+        "psychology",
+        "investing"
+      ],
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "big-matt-stoller",
+      "name": "BIG (Matt Stoller)",
+      "kind": "independent",
+      "type": "essay",
+      "method": "substack",
+      "home": "https://www.thebignewsletter.com/",
+      "feed": "https://mattstoller.substack.com/api/v1/archive?sort=new&limit=25",
+      "hosts": [
+        "thebignewsletter.com",
+        "mattstoller.substack.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities"
+      ],
+      "sectors": [
+        "technology",
+        "financials"
+      ],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "investment-banking",
+        "corporate-strategy"
+      ],
+      "atlas": [
+        "deals",
+        "incentives"
+      ],
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "interconnects",
+      "name": "Interconnects (Nathan Lambert)",
+      "kind": "independent",
+      "type": "essay",
+      "method": "substack",
+      "home": "https://www.interconnects.ai/",
+      "feed": "https://www.interconnects.ai/api/v1/archive?sort=new&limit=25",
+      "hosts": [
+        "interconnects.ai"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "equities",
+        "venture"
+      ],
+      "sectors": [
+        "semis-ai",
+        "technology"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "venture-capital",
+        "equity-research"
+      ],
+      "atlas": [
+        "ai",
+        "technology"
+      ],
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "one-useful-thing",
+      "name": "One Useful Thing (Ethan Mollick)",
+      "kind": "independent",
+      "type": "essay",
+      "method": "substack",
+      "home": "https://www.oneusefulthing.org/",
+      "feed": "https://www.oneusefulthing.org/api/v1/archive?sort=new&limit=25",
+      "hosts": [
+        "oneusefulthing.org"
+      ],
+      "audiences": [
+        "careers"
+      ],
+      "assetClasses": [],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "consulting",
+        "corporate-strategy"
+      ],
+      "atlas": [
+        "ai",
+        "careers"
+      ],
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "import-ai",
+      "name": "Import AI (Jack Clark)",
+      "kind": "independent",
+      "type": "essay",
+      "method": "substack",
+      "home": "https://importai.substack.com/",
+      "feed": "https://importai.substack.com/api/v1/archive?sort=new&limit=25",
+      "hosts": [
+        "importai.substack.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "semis-ai"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "ai"
+      ],
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "lennys-newsletter",
+      "name": "Lenny's Newsletter (Lenny Rachitsky)",
+      "kind": "independent",
+      "type": "essay",
+      "method": "substack",
+      "home": "https://www.lennysnewsletter.com/",
+      "feed": "https://www.lennysnewsletter.com/api/v1/archive?sort=new&limit=25",
+      "hosts": [
+        "lennysnewsletter.com"
+      ],
+      "audiences": [
+        "careers"
+      ],
+      "assetClasses": [],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "corporate-strategy",
+        "consulting"
+      ],
+      "atlas": [
+        "product",
+        "growth"
+      ],
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "the-vc-corner",
+      "name": "The VC Corner",
+      "kind": "independent",
+      "type": "essay",
+      "method": "substack",
+      "home": "https://www.thevccorner.com/",
+      "feed": "https://www.thevccorner.com/api/v1/archive?sort=new&limit=25",
+      "hosts": [
+        "thevccorner.com"
+      ],
+      "audiences": [
+        "investing",
+        "careers"
+      ],
+      "assetClasses": [
+        "venture"
+      ],
+      "sectors": [
+        "technology"
+      ],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "venture-capital"
+      ],
+      "atlas": [
+        "founders",
+        "growth"
+      ],
+      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "abnormal-returns",
+      "name": "Abnormal Returns (Tadas Viskanta)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://abnormalreturns.com/",
+      "feed": "https://abnormalreturns.com/feed/",
+      "hosts": [
+        "abnormalreturns.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "equities",
+        "multi-asset"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "markets"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "farnam-street",
+      "name": "Farnam Street",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://fs.blog/",
+      "feed": "https://fs.blog/feed/",
+      "hosts": [
+        "fs.blog"
+      ],
+      "audiences": [
+        "careers"
+      ],
+      "assetClasses": [],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "asset-management",
+        "corporate-strategy",
+        "consulting"
+      ],
+      "atlas": [
+        "decision-making",
+        "psychology"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "of-dollars-and-data",
+      "name": "Of Dollars And Data (Nick Maggiulli)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://ofdollarsanddata.com/",
+      "feed": "https://ofdollarsanddata.com/feed/",
+      "hosts": [
+        "ofdollarsanddata.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "equities",
+        "multi-asset"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "asset-management"
+      ],
+      "atlas": [
+        "investing",
+        "psychology"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "the-big-picture",
+      "name": "The Big Picture (Barry Ritholtz)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://ritholtz.com/",
+      "feed": "https://ritholtz.com/feed/",
+      "hosts": [
+        "ritholtz.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "equities",
+        "multi-asset"
+      ],
+      "sectors": [],
+      "regions": [
+        "us"
+      ],
+      "seats": [
+        "asset-management"
+      ],
+      "atlas": [
+        "markets",
+        "investing"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "marginal-revolution",
+      "name": "Marginal Revolution (Tyler Cowen and Alex Tabarrok)",
+      "kind": "independent",
+      "type": "essay",
+      "home": "https://marginalrevolution.com/",
+      "feed": "https://marginalrevolution.com/feed",
+      "hosts": [
+        "marginalrevolution.com"
+      ],
+      "audiences": [
+        "investing"
+      ],
+      "assetClasses": [
+        "rates"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [],
+      "atlas": [
+        "macro",
+        "incentives"
+      ],
+      "basis": "The publisher's own public feed, offered for syndication. Only the title, link and date of each item are kept; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "id": "zest-equity",
+      "name": "Zest Equity",
+      "kind": "independent",
+      "type": "essay",
+      "method": "beehiiv",
+      "home": "https://zestequity.beehiiv.com/",
+      "feed": "https://zestequity.beehiiv.com/sitemap.xml",
+      "path": "^/p/",
+      "hosts": [
+        "zestequity.beehiiv.com"
+      ],
+      "audiences": [
+        "careers",
+        "investing"
+      ],
+      "assetClasses": [
+        "private-equity"
+      ],
+      "sectors": [],
+      "regions": [
+        "global"
+      ],
+      "seats": [
+        "private-equity"
+      ],
+      "atlas": [
+        "deals",
+        "careers"
+      ],
+      "basis": "The publication's own sitemap, offered for discovery, and the post page's own free mark. Only free posts are kept, and of those only the title, link and date; the item links to the publisher's page.",
+      "checkedOn": "2026-12-26"
     }
   ]
 }

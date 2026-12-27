@@ -76,3 +76,33 @@ EQT, Hamilton Lane, Bessemer, Ares and First Round's Review publish steadily and
 - **`listing`** (`oaktree-memos`). One page with every memo, each link paired with the `<time datetime>` above it. No memo page is requested.
 
 Not automated, and curated by hand on the site instead (`data/research-index.curated.json` there): Blackstone and Carlyle refuse automated requests (403), and KKR's sitemap is stale (its 2027 outlook and December papers are missing from it). First Round's main site (www.firstround.com) disallows AI agents by name and is linked only, never read; the Review is a separate host whose robots.txt allows it.
+
+## Free posts only: Substack and Beehiiv (26 December 2026)
+
+A writer's plain RSS feed lists paid posts beside free ones, so a reader
+following a title often met a paywall (SemiAnalysis had no free post among its
+last 25; Net Interest one). Two methods read only what the writer has made free:
+
+- **`substack`** (34 publications). The publication's own archive endpoint,
+  `/api/v1/archive?sort=new&limit=25` (the endpoint refuses more than 25),
+  which its archive page reads and which robots.txt on every Substack host
+  allows. Each post carries an `audience`; only `everyone` is kept, and only
+  newsletter and thread posts. A publication whose recent posts are all paid
+  has answered with nothing to list, not failed. The read is authoritative for
+  its source: a paid post collected by the old feed-based run drops out on the
+  next run (`mergeItems`' `authoritative` set). Where the canonical domain is
+  not the Substack host (BIG is thebignewsletter.com, Mostly Metrics is
+  mostlymetrics.com), the archive is read on the substack.com host and both
+  are listed in `hosts`.
+- **`beehiiv`** (`zest-equity`). The publication's sitemap, read as `sitemap`
+  is, under `^/p/`; each new post page is kept only when it carries
+  `"audience":"free"`. A premium post, or a page that says nothing, is dropped.
+  A Beehiiv `/feed` sits behind a bot challenge and is not used.
+
+The item kept is the same title, link and date as every other method; no body,
+description or image. Sixteen sources were added with this change (ten
+Substack publications, five blogs read from their RSS, one Beehiiv), among
+them Farnam Street, Abnormal Returns, Klement on Investing, Quant Seeker,
+BIG, Interconnects, One Useful Thing, Import AI and The VC Corner. The Diff
+and Commoncog were left out: their feeds mix paid posts with free ones and
+expose no audience field.
