@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-27a",
+  "current": "2026-12-27b",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -225,6 +225,11 @@
     "e378dbdc673c0a36": {
       "method": "2026-12-27a",
       "note": "Listing holds: an empty list moves no role",
+      "recorded": "2026-12-27"
+    },
+    "9eb16462d556379b": {
+      "method": "2026-12-27b",
+      "note": "A busy board that answers with no postings at all is read as failed: its roles are carried unconfirmed, not closed",
       "recorded": "2026-12-27"
     }
   }

@@ -42,7 +42,7 @@ import { verdictFor } from '../lib/restricted-hosts.mjs';
 import { successFactorsSearchUrl, parseSuccessFactorsSearch, isSuccessFactorsEmptyShell, SUCCESSFACTORS_PAGE } from '../lib/successfactors.mjs';
 import { eightfoldToJob, eightfoldUrl, paginateEightfold } from '../lib/eightfold.mjs';
 import { parseJaneStreetFeed } from '../lib/janestreet.mjs';
-import { RETENTION_DAYS, markVerified, retainRoles, verificationSummary } from '../lib/role-retention.mjs';
+import { RETENTION_DAYS, emptyIsDoubtful, markVerified, retainRoles, verificationSummary } from '../lib/role-retention.mjs';
 import { normaliseRoleText } from '../lib/text-normalise.mjs';
 import { serialiseRegistry, updateRegistry } from '../lib/slug-registry.mjs';
 import { isNonRoleTitle, screenRoles } from '../lib/role-screen.mjs';
@@ -2624,6 +2624,7 @@ async function main() {
     POOL,
     async (f, k) => {
       const raw = await FETCHERS[f.ats](f, stats[k]);
+      if (emptyIsDoubtful(f, raw.length)) throw new Error(`answered with no postings at all; it listed ${f.postingsAtDiscovery} when added`);
       const pairs = raw.map((j) => [j, toOpportunity(j, f)]);
       const opps = pairs.map(([, o]) => o).filter(Boolean);
       // The employer's own description, kept only where the employer has
