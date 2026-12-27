@@ -60,7 +60,9 @@ available and above one cent.
 
 `brokenOn` is the session of the last possible split, or 0. `unconfirmed` is 1
 when the price is that session's. `markets` holds five index funds (SPY, VGK,
-EWU, EWJ, ACWI) on every day given, for betas.
+EWU, EWJ, ACWI) on every day given, for betas. The SEC's ticker file lists only
+SPY, so the other four are named in the code. A run without all five stops, and
+held files without all five are read again from the start.
 
 `data/official-closes/<letter>.auto.json`: up to 105 weeks, one close a week.
 Each entry is a position in the file's own `calendar`, then the price.
