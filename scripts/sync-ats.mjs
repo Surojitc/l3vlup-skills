@@ -18,6 +18,7 @@
  * Run locally: npm run sync:ats
  */
 
+import { applyHolds, holdsOn, readHolds } from '../lib/listing-holds.mjs';
 import { readFile, writeFile, mkdir, rename, readdir, rm } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import {
@@ -104,6 +105,7 @@ const BROWSER_UA =
 const LEDGER = join(ROOT, 'data/deadlines.learned.json');
 const SLUGS = join(ROOT, 'data/tracker-slugs.json');
 const ARCHIVE = join(ROOT, 'data/tracker-archive.json');
+const HOLDS = join(ROOT, 'lib/sources/listing-holds.json');
 const EMPLOYER_LISTINGS = join(ROOT, 'data/opportunities.employer.json');
 const WORKDAY_STATE = join(ROOT, WORKDAY_STATE_PATH);
 const TAXONOMY = join(ROOT, 'data/taxonomy.json');
@@ -2539,6 +2541,9 @@ async function main() {
     console.log(`parked (not polled): ${parked.map((f) => f.firm).join(', ')}`);
   }
   const stamp = new Date().toISOString();
+  const runDay = stamp.slice(0, 10);
+  // Read before the first board, so a malformed hold stops the run at once.
+  const holds = holdsOn(readHolds(HOLDS), runDay);
   const all = [];
   let ok = 0;
   let failed = 0;
@@ -2747,7 +2752,6 @@ async function main() {
   // and `lastVerifiedAt` are what the site and the Weekly read to tell a row
   // confirmed this run from one carried (lib/role-retention.mjs);
   // `lastConfirmedAt` is the same day, kept for readers that predate them.
-  const runDay = stamp.slice(0, 10);
   for (const o of all) markVerified(o, stamp);
 
   // ---------------------------------------------------------------------
@@ -3331,6 +3335,12 @@ async function main() {
     }
   }
   stampFirstSeen(all, archived);
+
+  // Listings we were asked to take down (lib/listing-holds.mjs). After the
+  // registry, so a held role keeps its address reserved; before anything is
+  // written, so it is in neither the feed nor the archive.
+  const taken = applyHolds(all, archived, holds);
+  if (holds.count) console.log(`listing holds: ${holds.count} in force, ${taken.roles} role(s) and ${taken.archived} archived page(s) withheld`);
 
   await writeAtomic(
     SLUGS,
