@@ -196,6 +196,16 @@
       "method": "2026-12-26",
       "note": "Reads firms' own careers pages, Teamtailor and Personio feeds. A summer start date is no longer an internship, invitations to send a CV are no longer roles, and an investing seat at an asset manager is asset management.",
       "recorded": "2026-12-26"
+    },
+    "a6c55791da3a964e": {
+      "method": "2026-12-26",
+      "note": "Researched roles in data/opportunities.employer.json are re-read before they are published; no board query, filter or classifier changes, so no board yields a different role",
+      "recorded": "2026-12-27"
+    },
+    "32cb1be0c6a3488d": {
+      "method": "2026-12-26",
+      "note": "Researched roles are re-read before they are published, and a role is closed only on two readings of its own page; no board query, filter or classifier changes",
+      "recorded": "2026-12-27"
     }
   }
 }

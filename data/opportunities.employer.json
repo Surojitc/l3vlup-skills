@@ -21,7 +21,12 @@
       "foundAt": "2026-12-27",
       "note": "Terms read: ordinary copyright only.",
       "reviewedBy": "Claude session, for Suro",
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-27",
+      "recheck": {
+        "page": "https://cjhfo.de/karriere/praktikum-investment-management",
+        "mark": "Praktikant/in Investment-Management",
+        "termsReadAt": "2026-12-27"
+      }
     },
     {
       "key": "cjh-family-office-junior-analyst-ma",
@@ -37,7 +42,12 @@
       "foundAt": "2026-12-27",
       "note": "Terms read: ordinary copyright only. A junior seat, not a programme.",
       "reviewedBy": "Claude session, for Suro",
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-27",
+      "recheck": {
+        "page": "https://cjhfo.de/karriere/junior-analyst-ma",
+        "mark": "Junior-Analyst",
+        "termsReadAt": "2026-12-27"
+      }
     },
     {
       "key": "gbl-internship-investment-team",
@@ -171,7 +181,12 @@
       "foundAt": "2026-12-27",
       "note": "Linked from the careers page today. The advert is dated 30 October 2026. No terms page.",
       "reviewedBy": "Claude session, for Suro",
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-27",
+      "recheck": {
+        "page": "https://www.elgethun.com/careers",
+        "mark": "Private Capital Analyst",
+        "termsReadAt": "2026-12-27"
+      }
     },
     {
       "key": "elgethun-controller",
@@ -187,7 +202,12 @@
       "foundAt": "2026-12-27",
       "reviewedBy": "Claude session, for Suro",
       "verifiedAt": "2026-12-27",
-      "note": "Linked from the careers page today. No terms page."
+      "note": "Linked from the careers page today. No terms page.",
+      "recheck": {
+        "page": "https://www.elgethun.com/careers",
+        "mark": "Controller",
+        "termsReadAt": "2026-12-27"
+      }
     },
     {
       "key": "twinfocus-director-family-office-management",
@@ -203,7 +223,12 @@
       "foundAt": "2026-12-27",
       "note": "The file is from May 2026 and is still linked from the careers page today. Disclosures do not restrict use.",
       "reviewedBy": "Claude session, for Suro",
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-27",
+      "recheck": {
+        "page": "https://twinfocus.com/careers/",
+        "mark": "Director, Family Office Management Team",
+        "termsReadAt": "2026-12-27"
+      }
     },
     {
       "key": "marcuard-senior-tax-legal-counsel",
@@ -229,11 +254,37 @@
       "region": "US",
       "level": "Experienced",
       "location": "New York, NY",
-      "applicationUrl": "https://www.interplay.vc/jobs",
+      "applicationUrl": "https://www.interplay.vc/jobs/investor-ascend",
       "foundAt": "2026-12-27",
       "note": "Listed on the jobs page today. No terms page.",
       "reviewedBy": "Claude session, for Suro",
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-27",
+      "recheck": {
+        "page": "https://www.interplay.vc/jobs",
+        "mark": "Investor, Ascend Interplay",
+        "termsReadAt": "2026-12-27"
+      }
+    },
+    {
+      "key": "interplay-ascend-director-client-relations",
+      "basis": "employer-page",
+      "firm": "Ascend Interplay",
+      "role": "Director of Client Relations, Ascend Interplay",
+      "vertical": "Wealth Management",
+      "programmeType": "Lateral / Experienced",
+      "region": "US",
+      "level": "Experienced",
+      "location": "New York, NY",
+      "applicationUrl": "https://www.interplay.vc/jobs/director-of-client-relations-family-office",
+      "foundAt": "2026-12-27",
+      "note": "Listed on the jobs page today. New York, hybrid. No terms page.",
+      "reviewedBy": "Claude session, for Suro",
+      "verifiedAt": "2026-12-27",
+      "recheck": {
+        "page": "https://www.interplay.vc/jobs",
+        "mark": "Director of Client Relations, Ascend Interplay",
+        "termsReadAt": "2026-12-27"
+      }
     },
     {
       "key": "colter-lewis-client-coverage-analyst",
@@ -294,7 +345,12 @@
       "foundAt": "2026-12-27",
       "note": "Listed on the careers page today. No terms page.",
       "reviewedBy": "Claude session, for Suro",
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-27",
+      "recheck": {
+        "page": "https://newcityfamilyoffice.com/careers/",
+        "mark": "Client Service Associate",
+        "termsReadAt": "2026-12-27"
+      }
     },
     {
       "key": "newedge-wealth-summer-internship-2027",
@@ -339,7 +395,12 @@
       "foundAt": "2026-12-27",
       "note": "On the careers page today, also for Milwaukee and Atlanta. Disclosures do not restrict use.",
       "reviewedBy": "Claude session, for Suro",
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2026-12-27",
+      "recheck": {
+        "page": "https://crescentgroveadvisors.com/careers",
+        "mark": "Tax Analyst",
+        "termsReadAt": "2026-12-27"
+      }
     },
     {
       "key": "agreus-investment-research-analyst-london",

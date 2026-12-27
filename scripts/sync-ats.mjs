@@ -85,6 +85,7 @@ import { recruiteeToJobs, recruiteeUrl } from '../lib/recruitee.mjs';
 import { pinpointToJobs, pinpointUrl } from '../lib/pinpoint.mjs';
 import { workableToJobs, workableUrl } from '../lib/workable.mjs';
 import { employerListings } from '../lib/employer-listings.mjs';
+import { recheckListings } from '../lib/listing-recheck.mjs';
 import { STATE_PATH as WORKDAY_STATE_PATH, emptyState, normaliseState, planLines, planWorkday, shardOf, updateState, workdayHost } from '../lib/workday-plan.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -2779,6 +2780,14 @@ async function main() {
   try {
     const file = JSON.parse(await readFile(EMPLOYER_LISTINGS, 'utf8'));
     const taxonomy = JSON.parse(await readFile(TAXONOMY, 'utf8'));
+    // Roles found by research whose page we may read are looked at again here
+    // (lib/listing-recheck.mjs), so they stay or go without a person.
+    const again = await recheckListings(file.listings, runDay, async (url) => {
+      const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; L3vlupBot/1.0; +https://www.l3vlup.com)' }, signal: AbortSignal.timeout(15000) });
+      return { status: res.status, text: await res.text(), url: res.url };
+    });
+    file.listings = again.entries;
+    if (again.log.length) console.log(`\nresearched roles checked again: ${again.log.map((l) => `${l.key} ${l.verdict}`).join(', ')}`);
     const { rows, skipped } = employerListings(file.listings, taxonomy, runDay, all);
     // The employer's own approved listing confirms it each run.
     for (const r of rows) markVerified(r, stamp);
