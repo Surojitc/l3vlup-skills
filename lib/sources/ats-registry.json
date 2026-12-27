@@ -5797,18 +5797,6 @@
       "postingsAtDiscovery": 5
     },
     {
-      "firm": "Boussard & Gavaudan",
-      "ats": "careerspage",
-      "tier": "Single-Manager",
-      "listUrl": "https://www.boussard-gavaudan.com/en/jobs",
-      "jobPath": "/en/jobs/\\d+",
-      "defaultLocation": "Paris",
-      "pageMark": "news-container",
-      "discoveredVia": "https://www.boussard-gavaudan.com/en/jobs",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 2
-    },
-    {
       "firm": "Waterland Private Equity",
       "ats": "careerspage",
       "tier": "Mid-Market",
@@ -5835,30 +5823,6 @@
       "postingsAtDiscovery": 40
     },
     {
-      "firm": "Silvercrest Asset Management",
-      "ats": "careerspage",
-      "tier": "Asset Manager",
-      "listUrl": "https://www.silvercrestgroup.com/careers/",
-      "jobPath": "silvercrestgroup\\.com/careers/[a-z0-9-]{8,}",
-      "defaultLocation": "New York",
-      "pageMark": "career-openings-wrapper",
-      "discoveredVia": "https://www.silvercrestgroup.com/careers/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 6
-    },
-    {
-      "firm": "Polaris Growth Fund",
-      "ats": "careerspage",
-      "tier": "Growth Equity",
-      "listUrl": "https://www.polarisgrowthfund.com/careers/",
-      "jobPath": "polarisgrowthfund\\.com/career/[a-z]",
-      "defaultLocation": "Boston",
-      "pageMark": "career-entries",
-      "discoveredVia": "https://www.polarisgrowthfund.com/careers/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 2
-    },
-    {
       "firm": "Colchester Global Investors",
       "ats": "careerspage",
       "tier": "Asset Manager",
@@ -5883,18 +5847,6 @@
       "postingsAtDiscovery": 1
     },
     {
-      "firm": "BU Bregal Unternehmerkapital",
-      "ats": "careerspage",
-      "tier": "Mid-Market",
-      "listUrl": "https://www.bu-partners.com/careers/",
-      "jobPath": "bu-partners\\.com/careers/[a-z0-9-]{5,}",
-      "defaultLocation": "Munich",
-      "pageMark": "jobad__metas",
-      "discoveredVia": "https://www.bu-partners.com/careers/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 2
-    },
-    {
       "firm": "P Capital Partners",
       "ats": "careerspage",
       "tier": "Asset Manager",
@@ -5903,18 +5855,6 @@
       "defaultLocation": "Stockholm",
       "pageMark": "/career/",
       "discoveredVia": "https://www.pcapital.se/career",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 2
-    },
-    {
-      "firm": "Cavendish",
-      "ats": "careerspage",
-      "tier": "Middle Market",
-      "listUrl": "https://www.cavendish.com/current-vacancies/",
-      "jobPath": "cavendish\\.com/[a-z-]*(associate|analyst|director|executive|intern|manager)[a-z-]*/?$",
-      "defaultLocation": "London",
-      "pageMark": "current-vacancies",
-      "discoveredVia": "https://www.cavendish.com/current-vacancies/",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 2
     },
@@ -5959,42 +5899,6 @@
       "postingsAtDiscovery": 6
     },
     {
-      "firm": "Anatole Investment Management",
-      "ats": "careerspage",
-      "tier": "Single-Manager",
-      "listUrl": "https://www.anatole-inv.com/careers/",
-      "jobPath": "anatole-inv\\.com/uploads/.+pdf",
-      "defaultLocation": "Hong Kong",
-      "pageMark": "bg-img-careers",
-      "discoveredVia": "https://www.anatole-inv.com/careers/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 2
-    },
-    {
-      "firm": "Driehaus Capital Management",
-      "ats": "careerspage",
-      "tier": "Asset Manager",
-      "listUrl": "https://www.driehaus.com/about/culture/careers",
-      "jobPath": "driehaus\\.com/about/culture/careers/.+",
-      "defaultLocation": "Chicago",
-      "pageMark": "careers-table",
-      "discoveredVia": "https://www.driehaus.com/about/culture/careers",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 1
-    },
-    {
-      "firm": "Everbright Securities International",
-      "ats": "careerspage",
-      "tier": "Middle Market",
-      "listUrl": "https://www.ebshk.com/career-tabs.php",
-      "jobPath": "ebshk\\.com/materials/stbusiness/.+pdf",
-      "defaultLocation": "Hong Kong",
-      "pageMark": "gredit",
-      "discoveredVia": "https://www.ebshk.com/career-tabs.php",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 12
-    },
-    {
       "firm": "Heitman",
       "ats": "careerspage",
       "tier": "Asset Manager",
@@ -6006,18 +5910,6 @@
       "discoveredVia": "https://www.heitman.com/careers/",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 10
-    },
-    {
-      "firm": "Maycomb Capital",
-      "ats": "careerspage",
-      "tier": "Asset Manager",
-      "listUrl": "https://www.maycombcapital.com/careers/",
-      "jobPath": "maycombcapital\\.com/careers/.+",
-      "defaultLocation": "New York",
-      "pageMark": "following positions are currently",
-      "discoveredVia": "https://www.maycombcapital.com/careers/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 1
     },
     {
       "firm": "RCP Advisors",
@@ -6080,43 +5972,6 @@
       "postingsAtDiscovery": 1
     },
     {
-      "firm": "Spark Investment Management",
-      "ats": "careerspage",
-      "tier": "Systematic",
-      "listUrl": "https://www.sparkim.com/careers/",
-      "jobPath": "sparkim\\.com/role/",
-      "defaultLocation": "New York",
-      "pageMark": "Open Positions",
-      "discoveredVia": "https://www.sparkim.com/careers/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 5
-    },
-    {
-      "firm": "All Options",
-      "ats": "careerspage",
-      "tier": "Prop Trading",
-      "listUrl": "https://www.alloptions-international.com/careers/",
-      "jobPath": "alloptions-international\\.com/vacancies/.+",
-      "defaultLocation": "Amsterdam",
-      "pageMark": "vacanc",
-      "discoveredVia": "https://www.alloptions-international.com/careers/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 10
-    },
-    {
-      "firm": "Dolat Capital",
-      "ats": "careerspage",
-      "tier": "Middle Market",
-      "listUrl": "https://www.dolatcapital.com/careers/",
-      "jobPath": "dolatcapital\\.com/wp-content/uploads/.+\\.pdf",
-      "defaultLocation": "Mumbai",
-      "pageMark": "elementor-accordion-item",
-      "titleCut": "^JD\\s*[–-]\\s*",
-      "discoveredVia": "https://www.dolatcapital.com/careers/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 4
-    },
-    {
       "firm": "Westminster & Partners",
       "ats": "careerspage",
       "tier": "Growth Equity",
@@ -6126,54 +5981,6 @@
       "pageMark": "Current opportunities",
       "placeNear": "after",
       "discoveredVia": "https://westminster.partners/career/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 3
-    },
-    {
-      "firm": "Deutsche Beteiligungs AG",
-      "ats": "careerspage",
-      "tier": "Mid-Market",
-      "listUrl": "https://www.dbag.de/karriere/karriere/",
-      "jobPath": "dbag.careers.hibob\\.com/jobs/",
-      "defaultLocation": "Frankfurt",
-      "pageMark": "Aktuelle Stellenangebote",
-      "discoveredVia": "https://www.dbag.de/karriere/karriere/",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 4
-    },
-    {
-      "firm": "Investor AB",
-      "ats": "teamtailor",
-      "host": "career.investorab.com",
-      "tier": "Asset Manager",
-      "discoveredVia": "https://career.investorab.com/jobs.rss",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 1
-    },
-    {
-      "firm": "Lynx Asset Management",
-      "ats": "teamtailor",
-      "host": "careers.lynxhedge.se",
-      "tier": "Systematic",
-      "discoveredVia": "https://careers.lynxhedge.se/jobs.rss",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 0
-    },
-    {
-      "firm": "Swedbank",
-      "ats": "teamtailor",
-      "host": "jobs.swedbank.com",
-      "tier": "Other",
-      "discoveredVia": "https://jobs.swedbank.com/jobs.rss",
-      "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 76
-    },
-    {
-      "firm": "ABG Sundal Collier",
-      "ats": "teamtailor",
-      "host": "abgsc.teamtailor.com",
-      "tier": "Middle Market",
-      "discoveredVia": "https://abgsc.teamtailor.com/jobs.rss",
       "discoveredAt": "2026-12-26",
       "postingsAtDiscovery": 3
     },

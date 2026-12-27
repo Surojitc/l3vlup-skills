@@ -65,38 +65,48 @@ day and the firm is one the tracker should notice when it hires.
 
 ## Batch 2: firms' own pages
 
-38 employers, three new readers, and no new running cost: two requests a firm a
+21 employers, three new readers, and no new running cost: two requests a firm a
 day, robots.txt and the list.
 
-- **`careerspage`** (`lib/careers-page.mjs`), 29 firms whose vacancies are links
-  on their own page: Trexquant, All Options, Waterland, Y-Intercept,
-  Heitman, Deutsche Beteiligungs, Arma, Cavendish and others. A
-  registry row says where the page is, what a vacancy's address looks like,
-  where a vacancy is when the page does not say, and some text that is always
-  there. If that text goes, the board is reported as failed, so a redesign can
-  never read as "nothing open".
-- **`teamtailor`**, 5: Investor AB, ABG Sundal Collier, Lynx, Swedbank, Areim.
+- **`careerspage`** (`lib/careers-page.mjs`), 16 firms whose vacancies are links
+  on their own page: Trexquant, Waterland, Y-Intercept, Heitman, Arrowpoint,
+  Arma, IFBC and others. A registry row says where the page is, what a vacancy's
+  address looks like, where a vacancy is when the page does not say, and some
+  text that is always there. If that text goes, the board is reported as failed,
+  so a redesign can never read as "nothing open".
+- **`teamtailor`**, 1: Areim.
 - **`personio`**, 4: Clearwater, Ufenau, Prime Capital, IEG.
 
-On 26 December they held 39 early-career and 52 experienced roles; eight held none.
+On 27 December all 21 answered, and held 25 early-career and 30 or more
+experienced roles. Y-Intercept served another page on a second read minutes later; one
+read a day is what the collector makes.
 
 ### Terms
 
-Every site's robots.txt was read first. On 27 December every sentence about
-permitted use on the terms, legal and imprint pages of each site was then read.
-It is not a lawyer's reading. The line drawn:
+49 firms were ready to read. Each site's robots.txt was read first, then every
+sentence about permitted use on its terms, legal and imprint pages, twice on 27
+December. It is not a lawyer's reading. The line drawn:
 
 - **Left out**: terms that bar automated access or scraping, bar links, allow
-  personal or non-commercial use only, or bar aggregation.
-- **Kept**: terms that only reserve the copying of the site's content. We keep
-  a title, a place and a link to the firm's own page, never its text.
+  only personal, private, internal or non-commercial use, bar republishing the
+  site's information, or bar aggregation. Also any site whose terms we could not
+  open.
+- **Kept**: sites with no such term, including those that only restate copyright
+  law. We keep a title, a place and a link to the firm's own page, never its
+  text.
 
-Eleven firms that had been ready were taken out under that rule: GIC (its
-careers site points to terms that bar links without consent), Nordic Capital,
-Bayforest, Basis Investment Group, ParaFi, Partners Capital, AEW, Stephens,
-PATRIZIA, Fulcrum and Savills Investment Management. They are marked
-`permission` in `data/employer-discovery.json`, and each could be asked. GIC
-alone held 35 roles. No terms page was found on about half of the sites kept.
+28 firms were taken out under that rule. Eleven in the first reading: GIC, Nordic
+Capital, Bayforest, Basis Investment Group, ParaFi, Partners Capital, AEW,
+Stephens, PATRIZIA, Fulcrum and Savills Investment Management. Seventeen in the
+second, which read whole passages and the main site behind each hosted board:
+Lynx (its terms bar robots and scraping); Maycomb, Silvercrest, Spark, Polaris
+Growth, Cavendish, BU Bregal, Deutsche Beteiligungs (restricted use); All
+Options, Boussard & Gavaudan, Driehaus, Swedbank, ABG Sundal Collier (no
+republishing without consent); Investor AB, Anatole, Dolat and Everbright (terms
+could not be opened). Each is marked in `data/employer-discovery.json` with the
+reason, and each could be asked. GIC alone held 35 roles. Of the 21 kept,
+Westminster & Partners expressly allows links; most of the rest have no terms
+page at all, which is not the same as permission.
 
 Five more bar robots or scraping:
 Livingstone Partners, Silver Point, Marex, ACORE Capital and Reinova. Helaba,
@@ -116,8 +126,8 @@ functions before opening a pull request.
 
 | Measure | Before 26 December | After #479 | Batch 1 | Batch 2 |
 |---|---|---|---|---|
-| Employers read | 564 | 604 | 626 | 664 |
-| Active sources | 567 | 607 | 629 | 667 |
+| Employers read | 564 | 604 | 626 | 647 |
+| Active sources | 567 | 607 | 629 | 650 |
 | Roles published | 4,800 | 6,253 | after the next collection | after the next collection |
 | of which experienced | 1,816 | 3,262 | | |
 

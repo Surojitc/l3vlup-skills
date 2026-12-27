@@ -146,14 +146,14 @@
     "careerspage": {
       "endpoint": "the firm's own careers page (listUrl on its registry row)",
       "permitted": true,
-      "basis": "The employer's own page, public and server-rendered. Each site's robots.txt was read on 26 December 2026, and on 27 December 2026 every sentence about permitted use on its terms, legal and imprint pages; a site that bars automated access, links, commercial use or aggregation is not registered (Livingstone Partners, Silver Point, Marex, ACORE Capital, Reinova). robots.txt is read again before every request, and one that disallows the page, or says Content-Signal search=no, ends the read.",
+      "basis": "The employer's own page, public and server-rendered. Each site's robots.txt was read on 26 December 2026, and on 27 December 2026 every sentence about permitted use on its terms, legal and imprint pages; a site that bars automated access or links, allows only personal or non-commercial use, bars republishing its information, or whose terms cannot be opened is not registered (docs/employer-coverage-2026-12.md names the 28 left out on that ground). robots.txt is read again before every request, and one that disallows the page, or says Content-Signal search=no, ends the read.",
       "attribution": "Link each role to the employer's own posting.",
       "limitations": "The title, the place and the link are kept, never the page's text. One page a firm a day. A page drawn in the browser cannot be read."
     },
     "teamtailor": {
       "endpoint": "https://{host}/jobs.rss",
       "permitted": true,
-      "basis": "The feed every Teamtailor career site publishes. Each site's robots.txt states a Content-Signal: read only where it does not say search=no (Antin and Pareto Securities say no). Checked 26 December 2026 and again before every request.",
+      "basis": "The feed every Teamtailor career site publishes. Each site's robots.txt states a Content-Signal: read only where it does not say search=no (Antin and Pareto Securities say no). Checked 26 December 2026 and again before every request, and only where the firm's main site terms allow it (Lynx, Swedbank, ABG Sundal Collier and Investor AB are held, 27 December 2026).",
       "attribution": "Link each role to the employer's own posting.",
       "limitations": "One request a board."
     },
