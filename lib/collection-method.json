@@ -201,6 +201,11 @@
       "method": "2026-12-26",
       "note": "Researched roles in data/opportunities.employer.json are re-read before they are published; no board query, filter or classifier changes, so no board yields a different role",
       "recorded": "2026-12-27"
+    },
+    "32cb1be0c6a3488d": {
+      "method": "2026-12-26",
+      "note": "Researched roles are re-read before they are published, and a role is closed only on two readings of its own page; no board query, filter or classifier changes",
+      "recorded": "2026-12-27"
     }
   }
 }

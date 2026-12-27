@@ -2784,7 +2784,7 @@ async function main() {
     // (lib/listing-recheck.mjs), so they stay or go without a person.
     const again = await recheckListings(file.listings, runDay, async (url) => {
       const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; L3vlupBot/1.0; +https://www.l3vlup.com)' }, signal: AbortSignal.timeout(15000) });
-      return { status: res.status, text: await res.text() };
+      return { status: res.status, text: await res.text(), url: res.url };
     });
     file.listings = again.entries;
     if (again.log.length) console.log(`\nresearched roles checked again: ${again.log.map((l) => `${l.key} ${l.verdict}`).join(', ')}`);
