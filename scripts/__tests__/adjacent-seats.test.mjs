@@ -136,5 +136,10 @@ eq('a failure settles rather than ending the run', results[2].status, 'rejected'
 eq('never more than the pool at once', peak, 2);
 eq('the slow one starts first', started[0], 6);
 
+// The grade between associate and principal outside the United States, and one posting for several seats.
+for (const t of ['Investment Manager', 'Associate / Investment Manager', 'Investment Associates/Senior Associates', 'Senior Associate - Investment Execution']) eq(`an investing seat: ${t}`, area(t, 'Asset Manager'), 'Asset Management');
+eq('at a mid-market firm it is private equity', area('Investment Manager', 'Mid-Market'), 'Private Equity');
+for (const t of ['Investment Manager Relations', 'Investment Manager Research Operations', 'Trainee Investment Manager', 'Head of Investment Managers']) eq(`not one: ${t}`, area(t, 'Asset Manager'), area('Office Manager', 'Asset Manager'));
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

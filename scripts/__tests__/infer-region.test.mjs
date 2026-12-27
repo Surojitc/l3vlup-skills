@@ -119,5 +119,9 @@ eq('Knutsford (Barclays, Radbroke Hall) is UK', inferRegion('Knutsford, Radbroke
 eq('Northampton (Barclays campus) is UK', inferRegion('Northampton, Barclays Campus, Pavilion Drive'), 'UK');
 eq('Pisa is Europe', inferRegion('Pisa'), 'Europe');
 eq('Putrajaya is Asia', inferRegion('PERSIARAN IRC 2, IOI RESORT CITY IOI CITY TOWER ONE:PUTRAJAYA'), 'Asia');
+// The Gulf, Turkey, Egypt and Central Asia (27 December 2026): 12 live rows filed as US.
+for (const loc of ['Sharjah, United Arab Emirates', 'Istanbul, Türkiye', 'Istanbul, Turkey', 'Cairo, Egypt', 'Jeddah', 'Muscat']) eq(`${loc} is Middle East`, inferRegion(loc), 'Middle East');
+for (const loc of ['Almaty, Kazakhstan', 'Tashkent, Uzbekistan']) eq(`${loc} is Asia`, inferRegion(loc), 'Asia');
+for (const loc of ['Cairo, GA', 'Lebanon, NH', 'Muscatine, IA']) eq(`${loc} stays US`, inferRegion(loc), 'US');
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
