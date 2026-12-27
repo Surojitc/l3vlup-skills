@@ -30,7 +30,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { substackItems, bootstrapSeen, itemFromPage, listingItems, sitemapCandidates, sitemapEntries, heldTickers, investorDayItems, investorDaySearchUrl, INVESTOR_DAY_QUERIES, itemsFromFeed, mergeItems, publicSource, registryProblems, robotsAllows, runVerdict } from '../lib/research-index.mjs';
+import { substackItems, substackShapeOk, bootstrapSeen, itemFromPage, listingItems, sitemapCandidates, sitemapEntries, heldTickers, investorDayItems, investorDaySearchUrl, INVESTOR_DAY_QUERIES, itemsFromFeed, mergeItems, publicSource, registryProblems, robotsAllows, runVerdict } from '../lib/research-index.mjs';
 import { verdictFor } from '../lib/restricted-hosts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -151,7 +151,9 @@ for (const source of registry) {
     try {
       const r = await get(source.feed);
       if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
-      const items = substackItems(source, JSON.parse(r.text), now);
+      const json = JSON.parse(r.text);
+      if (!substackShapeOk(json)) throw new Error('archive response not understood (no audience on its posts)');
+      const items = substackItems(source, json, now);
       answered += 1;
       readWhole.add(source.id);
       fresh.push(...items);

@@ -12,6 +12,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import {
   substackItems,
+  substackShapeOk,
   substackArchiveUrl,
   beehiivAudience,
   SUBSTACK_LIMIT,
@@ -267,6 +268,9 @@ if (existsSync(OUT)) {
   eq('tracking parameters are stripped from the link', got[0].url, 'https://www.netinterest.co/p/bye-bye-buffett');
   eq('a bare array response reads the same', substackItems(src, archive.posts, now).length, 1);
   eq('a malformed response is empty, not an error', substackItems(src, { nope: 1 }, now), []);
+  check('an archive whose posts say their audience is understood', substackShapeOk(archive) && substackShapeOk({ posts: [] }));
+  check('a response with no posts list is not understood, so it is a failed read', !substackShapeOk({ nope: 1 }));
+  check('posts that no longer say their audience are not understood', !substackShapeOk({ posts: [{ title: 'x', post_date: '2026-12-20T00:00:00Z' }] }));
 
   eq('a Beehiiv page marked free reads free', beehiivAudience('<script>{"post":{"audience":"free"}}</script>'), 'free');
   eq('a Beehiiv page marked premium reads premium', beehiivAudience('{"audience":"premium"}'), 'premium');
