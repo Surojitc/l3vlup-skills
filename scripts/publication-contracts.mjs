@@ -288,6 +288,28 @@ export const CONTRACTS = {
         optional: true,
       },
       {
+        // Closing prices from the SEC (scripts/sync-official-closes.mjs). A
+        // half month is posted two to four weeks after it ends, on no
+        // promised day, so the file stands still for weeks at a time.
+        path: 'data/official-closes.auto.json', freshness: { cadence: 'monthly', from: 'generatedAt' },
+        label: 'the SEC closing prices',
+        keyed: 'symbols',
+        min: 5000,
+        minRatio: 0.9,
+        maxRatio: 1.2,
+        stamp: 'generatedAt',
+        optional: true,
+      },
+      {
+        // One shard per first letter of the symbol, one close a week.
+        pattern: /^data\/official-closes\/[A-Z]\.auto\.json$/,
+        label: 'a letter of the weekly SEC closing prices',
+        keyed: 'symbols',
+        min: 1,
+        stamp: 'generatedAt',
+        optional: true,
+      },
+      {
         path: 'data/cusip-tickers.auto.json', freshness: { cadence: 'monthly', from: 'generatedAt' },
         label: 'the CUSIP to ticker map',
         // Monthly, and a stale map is still a correct one, so freshness is

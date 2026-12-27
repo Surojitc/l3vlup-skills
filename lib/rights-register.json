@@ -38,7 +38,8 @@
         "skills/company-profile/build.py",
         "skills/comps-set-builder/build.py",
         "scripts/sync-market-reference.mjs",
-        "scripts/sync-filing-watch.mjs"
+        "scripts/sync-filing-watch.mjs",
+        "scripts/sync-official-closes.mjs"
       ],
       "outputs": [
         "data/funds.auto.json",
@@ -58,7 +59,9 @@
         "data/letters.review-queue.json",
         "data/market-reference.auto.json",
         "data/filing-watch.auto.json",
-        "samples/"
+        "samples/",
+        "data/official-closes.auto.json",
+        "data/official-closes/"
       ],
       "termsUrl": "https://www.sec.gov/privacy.htm",
       "termsReadUrls": [

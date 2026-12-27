@@ -134,6 +134,8 @@ const feed = (over = {}) => ({
   'data/macro.auto.json': { generatedAt: hoursAgo(20) },
   'data/decks.auto.json': { generatedAt: hoursAgo(20) },
   'data/cusip-tickers.auto.json': { generatedAt: hoursAgo(300) },
+  // Posted by the SEC twice a month, so weeks old is healthy.
+  'data/official-closes.auto.json': { generatedAt: hoursAgo(300) },
   'data/precedent-transactions.auto.json': { generatedAt: hoursAgo(300) },
   'data/funds.auto.json': { generatedAt: hoursAgo(300) },
   'data/funds.universe.json': { managers: [] },
