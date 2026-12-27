@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T12:04:43.644Z",
+ "generatedAt": "2026-12-27T12:19:42.200Z",
  "source": "US Securities and Exchange Commission, EDGAR",
  "eventDays": 400,
  "tradeDays": 180,
@@ -377,19 +377,7 @@
    "name": "Airbnb",
    "itemised": true,
    "insiderForms": 49,
-   "events": [
-    {
-     "kind": "leadership",
-     "item": "5.02",
-     "filed": "2025-11-21",
-     "accession": "0001193125-25-291024",
-     "url": "https://www.sec.gov/Archives/edgar/data/1559720/000119312525291024/d41935d8k.htm",
-     "quote": "On November 18, 2025, Aristotle Balogh notified Airbnb, Inc. (the “Company”) that he will depart from his role as Chief Technology Officer of the Company in December 2025 and has agreed to remain at the Company through at least February 2026 to provide transition and other …",
-     "change": [
-      "leaves"
-     ]
-    }
-   ],
+   "events": [],
    "reports": [
     {
      "form": "10-Q",
@@ -929,7 +917,7 @@
    "cik": "0001652044",
    "name": "Alphabet",
    "itemised": true,
-   "insiderForms": 86,
+   "insiderForms": 80,
    "events": [
     {
      "kind": "leadership",
@@ -1142,18 +1130,6 @@
      "filed": "2026-07-01",
      "accession": "0001193125-26-292904",
      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526292904/xslF345X06/ownership.xml"
-    },
-    {
-     "code": "S",
-     "date": "2026-06-26",
-     "shares": 449,
-     "value": 153432,
-     "role": "VP, Chief Accounting Officer",
-     "owner": "0002138895",
-     "plan": true,
-     "filed": "2026-06-29",
-     "accession": "0001193125-26-289028",
-     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526289028/xslF345X06/ownership.xml"
     }
    ],
    "formsRead": [
@@ -1236,13 +1212,7 @@
     "0001193125-26-296291",
     "0001193125-26-296243",
     "0001193125-26-292904",
-    "0001193125-26-290710",
-    "0001193125-26-289028",
-    "0001193125-26-289019",
-    "0001193125-26-289015",
-    "0001193125-26-289012",
-    "0001193125-26-289009",
-    "0001193125-26-289007"
+    "0001193125-26-290710"
    ],
    "formsOther": [
     "0001168404-26-000041",
@@ -3325,7 +3295,7 @@
    "cik": "0001730168",
    "name": "Broadcom",
    "itemised": true,
-   "insiderForms": 17,
+   "insiderForms": 16,
    "events": [
     {
      "kind": "leadership",
@@ -3530,18 +3500,6 @@
      "filed": "2026-07-01",
      "accession": "0001359561-26-000004",
      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000135956126000004/xslF345X06/wk-form4_1782940899.xml"
-    },
-    {
-     "code": "S",
-     "date": "2026-06-25",
-     "shares": 25000,
-     "value": 9675000,
-     "role": "Chief Legal & Corp Affairs Ofc",
-     "owner": "0001627720",
-     "plan": false,
-     "filed": "2026-06-29",
-     "accession": "0001730168-26-000064",
-     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000064/xslF345X06/wk-form4_1782775021.xml"
     }
    ],
    "formsRead": [
@@ -3560,8 +3518,7 @@
     "0001730168-26-000070",
     "0001730168-26-000068",
     "0001730168-26-000066",
-    "0001359561-26-000004",
-    "0001730168-26-000064"
+    "0001359561-26-000004"
    ],
    "formsOther": []
   },
@@ -3570,7 +3527,7 @@
    "cik": "0000018230",
    "name": "Caterpillar",
    "itemised": true,
-   "insiderForms": 24,
+   "insiderForms": 21,
    "events": [
     {
      "kind": "leadership",
@@ -3713,10 +3670,7 @@
     "0001104659-26-087156",
     "0001104659-26-087024",
     "0001104659-26-087023",
-    "0001104659-26-079826",
-    "0001104659-26-078801",
-    "0001104659-26-078800",
-    "0001104659-26-078798"
+    "0001104659-26-079826"
    ],
    "formsOther": []
   },
@@ -3987,7 +3941,7 @@
    "cik": "0001156375",
    "name": "CME Group",
    "itemised": true,
-   "insiderForms": 43,
+   "insiderForms": 25,
    "events": [
     {
      "kind": "leadership",
@@ -4227,18 +4181,6 @@
      "filed": "2026-09-11",
      "accession": "0001212809-26-000006",
      "url": "https://www.sec.gov/Archives/edgar/data/1156375/000121280926000006/xslF345X06/wk-form4_1789161450.xml"
-    },
-    {
-     "code": "P",
-     "date": "2026-06-25",
-     "shares": 339,
-     "value": 78186,
-     "role": "Director",
-     "owner": "0001212852",
-     "plan": false,
-     "filed": "2026-06-29",
-     "accession": "0001212852-26-000003",
-     "url": "https://www.sec.gov/Archives/edgar/data/1156375/000121285226000003/xslF345X06/wk-form4_1782764934.xml"
     }
    ],
    "formsRead": [
@@ -4266,25 +4208,7 @@
     "0001811883-26-000003",
     "0001619400-26-000003",
     "0001156375-26-000054",
-    "0001212809-26-000006",
-    "0001776581-26-000003",
-    "0001212813-26-000003",
-    "0001212852-26-000003",
-    "0001812194-26-000003",
-    "0001361519-26-000003",
-    "0001212853-26-000003",
-    "0001812174-26-000003",
-    "0001812087-26-000003",
-    "0001329150-26-000003",
-    "0001776684-26-000003",
-    "0001556974-26-000005",
-    "0001643402-26-000003",
-    "0001156375-26-000037",
-    "0001341363-26-000003",
-    "0001643475-26-000003",
-    "0001341358-26-000003",
-    "0001434852-26-000003",
-    "0001976318-26-000003"
+    "0001212809-26-000006"
    ],
    "formsOther": []
   },
@@ -7179,19 +7103,7 @@
    "name": "Eli Lilly",
    "itemised": true,
    "insiderForms": 48,
-   "events": [
-    {
-     "kind": "leadership",
-     "item": "5.02",
-     "filed": "2025-11-21",
-     "accession": "0000059478-25-000271",
-     "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000271/lly-20251118.htm",
-     "quote": "On November 18, 2025, the Board of Directors (the “Board”) of Eli Lilly and Company (the “Company”) elected Carolyn R. Bertozzi, Ph.D as a new member of the Board, effective December 8, 2025.",
-     "change": [
-      "joins"
-     ]
-    }
-   ],
+   "events": [],
    "reports": [
     {
      "form": "10-Q",
@@ -11659,7 +11571,7 @@
    "cik": "0001045810",
    "name": "NVIDIA",
    "itemised": true,
-   "insiderForms": 41,
+   "insiderForms": 32,
    "events": [
     {
      "kind": "leadership",
@@ -11961,16 +11873,7 @@
     "0001347842-26-000015",
     "0001310264-26-000008",
     "0001197647-26-000007",
-    "0001197647-26-000005",
-    "0001199039-26-000009",
-    "0001725292-26-000004",
-    "0001197652-26-000007",
-    "0001768670-26-000004",
-    "0001284116-26-000004",
-    "0001197650-26-000002",
-    "0001219888-26-000002",
-    "0001818224-26-000006",
-    "0001197647-26-000003"
+    "0001197647-26-000005"
    ],
    "formsOther": []
   },
@@ -12012,17 +11915,6 @@
      "quote": "On January 5, 2026, George H. Conrades, age 86, notified the Board of Directors (the “Board”) of Oracle Corporation (“Oracle”) that after 18 years of service to Oracle, he is retiring as a director effective immediately.",
      "change": [
       "leaves"
-     ]
-    },
-    {
-     "kind": "leadership",
-     "item": "5.02",
-     "filed": "2025-11-21",
-     "accession": "0001193125-25-291441",
-     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312525291441/d43173d8k.htm",
-     "quote": "On November 18, 2025, the Board of Directors of Oracle Corporation (“Oracle”) unanimously elected Stephen Rusckowski to serve as a director, effective immediately.",
-     "change": [
-      "joins"
      ]
     }
    ],
@@ -14166,7 +14058,7 @@
    "cik": "0001640147",
    "name": "Snowflake",
    "itemised": true,
-   "insiderForms": 95,
+   "insiderForms": 94,
    "events": [
     {
      "kind": "leadership",
@@ -14922,18 +14814,6 @@
      "filed": "2026-07-01",
      "accession": "0001402348-26-000015",
      "url": "https://www.sec.gov/Archives/edgar/data/1640147/000140234826000015/xslF345X06/wk-form4_1782948778.xml"
-    },
-    {
-     "code": "S",
-     "date": "2026-06-26",
-     "shares": 100,
-     "value": 25000,
-     "role": "Director",
-     "owner": "0001402348",
-     "plan": true,
-     "filed": "2026-06-29",
-     "accession": "0001402348-26-000014",
-     "url": "https://www.sec.gov/Archives/edgar/data/1640147/000140234826000014/xslF345X06/wk-form4_1782770380.xml"
     }
    ],
    "formsRead": [
@@ -15030,8 +14910,7 @@
     "0001309507-26-000007",
     "0001629885-26-000005",
     "0001605809-26-000002",
-    "0001402348-26-000015",
-    "0001402348-26-000014"
+    "0001402348-26-000015"
    ],
    "formsOther": []
   },
@@ -15923,17 +15802,6 @@
      "quote": "On February 23, 2026, the Compensation and Human Resources Committee of the Board of Directors of UnitedHealth Group Incorporated (the “Company”) amended the stock option granted to Stephen Hemsley on May 14, 2025 (previously disclosed in the Company’s Form 8-K filed on May 14 …",
      "change": [
       "pay"
-     ]
-    },
-    {
-     "kind": "leadership",
-     "item": "5.02",
-     "filed": "2025-11-21",
-     "accession": "0000731766-25-000314",
-     "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176625000314/unh-20251118.htm",
-     "quote": "Appointment of Scott Gottlieb, M.D. as independent director On November 18, 2025, UnitedHealth Group Incorporated (the “Company”) announced the appointment of Scott Gottlieb, M.D. to serve as an independent director of the Company, effective immediately.",
-     "change": [
-      "joins"
      ]
     }
    ],
