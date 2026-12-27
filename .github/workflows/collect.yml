@@ -350,6 +350,19 @@ jobs:
         timeout-minutes: 20
         run: node scripts/sync-cusip-tickers.mjs
 
+      # Dated closing prices for US-listed stocks and ADRs, from the same
+      # fails-to-deliver files the map above reads: each row carries the
+      # security's previous close (docs/official-closes.md). The SEC posts a
+      # half month at a time, so most mornings this lists one page, finds
+      # nothing new and writes nothing. The first run reads two years, about
+      # sixty megabytes. sec.gov only, no secret.
+      - name: Closing prices from the SEC
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          SEC_USER_AGENT: 'L3VLUP Research (contact: suro@l3vlup.com)'
+        run: node scripts/sync-official-closes.mjs
+
       # Weekly on Mondays, and on the first of the month. A 13F is quarterly,
       # due forty-five days after the quarter end, so the dates that matter are
       # the middles of February, May, August and November, and most managers

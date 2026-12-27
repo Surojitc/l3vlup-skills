@@ -101,6 +101,7 @@ export const SUITES = [
   'incidents',
   'cusip-tickers',
   'market-reference',
+  'official-closes',
   'fx-rates',
   'calendar-sources',
   'rights-register',

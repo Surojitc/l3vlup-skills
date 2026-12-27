@@ -709,5 +709,20 @@ check(
   check('and carries no review notice', !/Review only/.test(body));
 }
 
+/* the SEC's closing prices (docs/official-closes.md): one latest file, one shard a letter */
+{
+  const files = CONTRACTS['open-data'].files;
+  const spec = files.find((f) => f.path === 'data/official-closes.auto.json');
+  const shard = files.find((f) => f.pattern?.test('data/official-closes/A.auto.json'));
+  const now = new Date('2026-12-27T12:00:00Z');
+  const closes = (n) => ({ generatedAt: '2026-12-27T06:00:00Z', symbols: Object.fromEntries(Array.from({ length: n }, (_, i) => [`S${i}`, [1, '2026-11-27', 0, 0]])) });
+  eq('open-data may publish the closing prices and their letters', unexpectedPaths('open-data', ['data/official-closes.auto.json', 'data/official-closes/A.auto.json']), []);
+  check('and nothing else in that folder', unexpectedPaths('open-data', ['data/official-closes/AA.auto.json', 'data/official-closes/notes.txt']).length === 2);
+  eq('a whole file passes', fileProblems(spec, closes(7900), closes(7850), now).problems, []);
+  check('a thin first file is refused', fileProblems(spec, closes(400), null, now).problems.length > 0);
+  check('so is one that lost a fifth of its symbols', fileProblems(spec, closes(6300), closes(7900), now).problems.length > 0);
+  check('and a letter with nothing in it', fileProblems(shard, { generatedAt: '2026-12-27T06:00:00Z', calendar: [], symbols: {} }, null, now).problems.length > 0);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
