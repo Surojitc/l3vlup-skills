@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-26",
+  "current": "2026-12-27",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -205,6 +205,11 @@
     "32cb1be0c6a3488d": {
       "method": "2026-12-26",
       "note": "Researched roles are re-read before they are published, and a role is closed only on two readings of its own page; no board query, filter or classifier changes",
+      "recorded": "2026-12-27"
+    },
+    "72351be9cb1f9b3c": {
+      "method": "2026-12-27",
+      "note": "Istanbul, Cairo, Jeddah, Muscat, the other emirates, Kazakhstan and Uzbekistan are placed in their regions; until now they defaulted to the US. No role is added or removed, but counts by region move.",
       "recorded": "2026-12-27"
     }
   }
