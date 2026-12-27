@@ -29,10 +29,10 @@
     "workable": {
       "endpoint": "apply.workable.com/api/v1/widget/accounts/{token}",
       "permitted": "unclear",
-      "basis": "Workable documents www.workable.com/api/accounts/{x} as its public endpoint; the widget path used is undocumented. apply.workable.com robots.txt allows all, with ai-train=no.",
+      "basis": "Read through the widget path, which is undocumented. An earlier version of this entry treated www.workable.com/api/accounts/{x} as documented for anyone; Workable's help page describes it for the account holder's own site and says nothing of third parties. apply.workable.com robots.txt allows all, with ai-train=no. Read 27 December 2026.",
       "terms": "https://help.workable.com/hc/en-us/articles/115012771647",
       "attribution": "Link each role to the employer's own posting.",
-      "limitations": "Move to the documented endpoint."
+      "limitations": "Existing boards only, no new ones, while the terms are unclear."
     },
     "workday": {
       "endpoint": "{tenant}.{shard}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs (POST)",
@@ -52,9 +52,10 @@
     "oracle": {
       "endpoint": "{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions",
       "permitted": "unclear",
-      "basis": "The public REST collection behind Oracle Recruiting Cloud's candidate site; no published terms for third-party reading found.",
+      "basis": "The public REST collection behind Oracle Recruiting Cloud's candidate site. Oracle's site terms bar robots on \"any Oracle accounts, computer systems or networks\" and do not say whether an employer's hosted career site is included. Read 27 December 2026.",
       "attribution": "Link each role to the employer's own posting.",
-      "limitations": "Requires the expand parameter or returns no requisitions."
+      "limitations": "PAUSED 28 December 2026: all seven boards are parked until the employer permits it. Add no new one.",
+      "terms": "https://www.oracle.com/legal/terms.html"
     },
     "eightfold": {
       "endpoint": "{host}/api/apply/v2/jobs",

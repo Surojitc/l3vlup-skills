@@ -42,7 +42,7 @@ import { verdictFor } from '../lib/restricted-hosts.mjs';
 import { successFactorsSearchUrl, parseSuccessFactorsSearch, isSuccessFactorsEmptyShell, SUCCESSFACTORS_PAGE } from '../lib/successfactors.mjs';
 import { eightfoldToJob, eightfoldUrl, paginateEightfold } from '../lib/eightfold.mjs';
 import { parseJaneStreetFeed } from '../lib/janestreet.mjs';
-import { RETENTION_DAYS, emptyIsDoubtful, markVerified, retainRoles, verificationSummary } from '../lib/role-retention.mjs';
+import { RETENTION_DAYS, emptyIsDoubtful, markVerified, pausedRoles, retainRoles, verificationSummary } from '../lib/role-retention.mjs';
 import { normaliseRoleText } from '../lib/text-normalise.mjs';
 import { serialiseRegistry, updateRegistry } from '../lib/slug-registry.mjs';
 import { isNonRoleTitle, screenRoles } from '../lib/role-screen.mjs';
@@ -2795,6 +2795,10 @@ async function main() {
     collected: new Set(all.map((o) => String(o.id))),
     expired: expiredUnverified,
   });
+  // Boards we have paused: their roles are neither open nor closed.
+  const pausedOut = pausedRoles(previousRoles, registry.firms, previousStamp);
+  expiredUnverified.push(...pausedOut);
+  if (pausedOut.length) console.log(`\npaused: ${pausedOut.length} role(s) left the open list unverified, from boards we no longer read`);
   if (retained.length) {
     all.push(...retained);
     const byFirm = {};
