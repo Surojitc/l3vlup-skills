@@ -1,7 +1,7 @@
 // The SEC's closing prices: which session a row belongs to, what is refused,
 // and that reading file by file gives what one pass gives.
 //   node scripts/__tests__/official-closes.test.mjs
-import { BREAK_RATIO, exchangeHolidays, fold, isSession, latestFile, listedSymbols, marketCloses, parseFails, previousSession, restore, shards, trim } from '../../lib/official-closes.mjs';
+import { BREAK_RATIO, exchangeHolidays, fold, isSession, latestFile, listedSymbols, marketCloses, onExchange, parseFails, previousSession, restore, shards, tickerRows, trim } from '../../lib/official-closes.mjs';
 
 let failed = 0;
 const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) failed += 1; console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : `\n  got  ${JSON.stringify(got)}\n  want ${JSON.stringify(want)}`}`); };
@@ -49,5 +49,14 @@ const sh = shards(cut(fold({}, obs)), meta).X;
 eq('a shard carries its own calendar', sh.symbols.X.map(([i, p]) => [sh.calendar[i], p]), one.w);
 eq('no published row carries a CUSIP', /cusip/i.test(JSON.stringify([latestFile(cut(fold({}, obs)), meta), sh])), false);
 eq('index funds are kept daily, new over held, inside the window', marketCloses({ SPY: [['2024-01-02', 1], ['2026-10-05', 700]] }, [['SPY', '2026-10-06', 705], ['X', '2026-10-06', 1], ['SPY', '2026-10-05', 701], ['VGK', '2026-10-06', 90]], '2026-10-27'), { SPY: [['2026-10-05', 701], ['2026-10-06', 705]], VGK: [['2026-10-06', 90]], EWU: [], EWJ: [], ACWI: [] });
+
+const tickers = tickerRows({ fields: ['cik', 'name', 'ticker', 'exchange'], data: [[1, 'X', 'X', 'NYSE'], [2, 'Q', 'Q', 'Nasdaq'], [3, 'O', 'OTCX', 'OTC'], [4, 'N', 'NONE', null]] });
+eq('only named exchanges count as one', [...onExchange(tickers)], ['X', 'Q']);
+let moved = ''; try { tickerRows({ fields: ['cik'], data: [] }); } catch (e) { moved = e.message; }
+eq('a ticker file with other columns is refused', moved, 'the SEC ticker file has changed its columns');
+const kinds = latestFile(fold({}, [['X', '2026-10-05', 10], ['OTCX', '2026-10-05', 2], ['NONE', '2026-10-05', 3]]), meta, {}, onExchange(tickers));
+eq('an over-the-counter price is marked, and so is an unknown venue', [kinds.symbols.X[4], kinds.symbols.OTCX[4], kinds.symbols.NONE[4]], [0, 1, 1]);
+eq('the file says each kind is not a current quote', Object.values(kinds.priceKinds).every((t) => /Not a current quote/.test(t)), true);
+eq('and that the session is worked out', /before the settlement date/.test(kinds.dateBasis), true);
 
 if (failed) { console.error(`${failed} failed`); process.exit(1); }

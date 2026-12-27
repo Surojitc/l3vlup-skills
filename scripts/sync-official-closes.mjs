@@ -14,7 +14,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MARKETS, fold, latestFile, listedSymbols, marketCloses, parseFails, restore, shards, trim } from '../lib/official-closes.mjs';
+import { MARKETS, fold, latestFile, listedSymbols, marketCloses, onExchange, parseFails, restore, shards, tickerRows, trim } from '../lib/official-closes.mjs';
 import { unzipFirst } from '../lib/unzip-first.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -54,8 +54,11 @@ async function main() {
   if (!files.length) { console.log(`nothing newer than ${newest}; nothing written`); return; }
 
   const list = listAfter('--symbols')[0];
-  const names = listedSymbols(list ? JSON.parse(readFileSync(list, 'utf8')) : await (await get('https://www.sec.gov/files/company_tickers.json')).json());
+  const tickers = tickerRows(list ? JSON.parse(readFileSync(list, 'utf8')) : await (await get('https://www.sec.gov/files/company_tickers_exchange.json')).json());
+  const names = listedSymbols(tickers);
+  const exchange = onExchange(tickers);
   if (names.size < 3000) throw new Error(`only ${names.size} listed symbols: the SEC ticker file looks wrong`);
+  if (exchange.size < 3000) throw new Error(`only ${exchange.size} symbols on an exchange: the SEC ticker file looks wrong`);
 
   let store = held ? restore(held, existsSync(dir) ? readdirSync(dir).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))) : []) : {};
   const market = [];
@@ -78,7 +81,7 @@ async function main() {
     source: { name: 'SEC fails-to-deliver data', url: INDEX, note: 'Closing prices as published beside each record. The SEC does not guarantee their accuracy. Not adjusted for splits or dividends.' },
   };
   mkdirSync(dir, { recursive: true });
-  writeFileSync(latestPath, JSON.stringify(latestFile(store, { ...meta, periods: [...periods].sort().slice(-FILES) }, marketCloses(held?.markets, market, asOf))));
+  writeFileSync(latestPath, JSON.stringify(latestFile(store, { ...meta, periods: [...periods].sort().slice(-FILES) }, marketCloses(held?.markets, market, asOf), exchange)));
   for (const [letter, sh] of Object.entries(shards(store, meta))) writeFileSync(join(dir, `${letter}.auto.json`), JSON.stringify(sh));
   console.log(`${Object.keys(store).length.toLocaleString()} symbols, latest close ${asOf}`);
 }

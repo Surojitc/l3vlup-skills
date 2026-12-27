@@ -17,6 +17,21 @@ further distributed ... without the SEC's permission"
 ([privacy and dissemination policy](https://www.sec.gov/privacy)). It asks to be
 cited. It does not guarantee these prices.
 
+## What kind of price
+
+Three things get called a price, and only the first is in these files.
+
+| Kind | What it is | Here |
+|---|---|---|
+| Reported close | The close the SEC published for a past session | Yes. `otc` 0 for an exchange listing, 1 for a security traded over the counter, whose price can rest on few trades |
+| Transaction price | A price from a trade itself, such as the IEX reference prices in `data/market-reference.auto.json` | No |
+| Implied price | Worked out from something else, such as a 13F's value divided by its shares | No, and never to be added |
+
+None is a current quote, and the files say so in `priceKinds`. The SEC dates the
+**settlement**, not the close, so the session is worked out from the New York
+calendar; `dateBasis` says that too. The SEC gives a price only when one is
+available and above one cent.
+
 ## What it is not
 
 - **Current.** Each half month appears two to four weeks after it ends, so the
@@ -38,9 +53,9 @@ cited. It does not guarantee these prices.
 `data/official-closes.auto.json`: the latest close of every symbol.
 
 ```json
-{ "asOf": "2026-11-27", "periods": ["202611a"], "columns": ["price", "date", "brokenOn", "unconfirmed"],
+{ "asOf": "2026-11-27", "periods": ["202611a"], "columns": ["price", "date", "brokenOn", "unconfirmed", "otc"],
   "markets": { "SPY": [["2026-11-27", 100.0]] },
-  "symbols": { "ABCD": [100.0, "2026-11-27", 0, 0] } }
+  "symbols": { "ABCD": [100.0, "2026-11-27", 0, 0, 0] } }
 ```
 
 `brokenOn` is the session of the last possible split, or 0. `unconfirmed` is 1
@@ -63,7 +78,7 @@ because a hole would look like a quiet share.
 ```bash
 node scripts/sync-official-closes.mjs             # what is new
 node scripts/sync-official-closes.mjs --rebuild   # two years again
-node scripts/sync-official-closes.mjs --out /tmp/x --files a.zip b.zip --symbols company_tickers.json   # offline
+node scripts/sync-official-closes.mjs --out /tmp/x --files a.zip b.zip --symbols company_tickers_exchange.json   # offline
 ```
 
 If the site shows no prices, check `asOf`: the site stops using a close after
