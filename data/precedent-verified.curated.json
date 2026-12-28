@@ -5852,6 +5852,584 @@
      "says": "$1,748.81"
     }
    ]
+  },
+  "0001193125-16-425647": {
+   "name": "Targa Resources Partners",
+   "acquirer": "Targa Resources Corp.",
+   "perShare": 35.43,
+   "perShareDate": "2015-10-30",
+   "shares": 184.871,
+   "announced": {
+    "headline": 6080
+   },
+   "note": "0.62 of a Targa Resources Corp. share at its close of $57.15 on 30 October 2015, on every common unit. The $6.08 billion is what the filing says the units the buyer did not already own were worth, at a later price.",
+   "paid": "stock",
+   "notItsPrice": "an analysts’ figure in the fairness opinion",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1379661/000119312516425647/0001193125-16-425647.txt",
+     "says": "the right to receive 0.62 of a share of common stock of TRC"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1379661/000119312516425647/0001193125-16-425647.txt",
+     "says": "closing price of TRC shares on October 30, 2015 of $57.15 per share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1379661/000119312516425647/0001193125-16-425647.txt",
+     "says": "approximately 184,870,693 TRP common units outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1379661/000119312516425647/0001193125-16-425647.txt",
+     "says": "the aggregate value of the Merger Consideration was approximately $6.08 billion"
+    }
+   ]
+  },
+  "0001193125-13-146017": {
+   "name": "Assisted Living Concepts",
+   "classes": [
+    {
+     "class": "Class A common stock",
+     "count": 20.073,
+     "price": 12.0
+    },
+    {
+     "class": "Class B common stock",
+     "count": 2.897,
+     "price": 12.9
+    }
+   ],
+   "acquirer": "TPG Partners VI, L.P.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/929994/000119312513146017/0001193125-13-146017.txt",
+     "says": "20,073,272 shares of Class A common stock and 2,897,286 shares of Class B common stock were outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/929994/000095015713000095/ex99-1.htm",
+     "says": "holders of ALC’s Class B common stock will receive $12.90 in cash per share"
+    }
+   ]
+  },
+  "0001193125-17-025952": {
+   "name": "JP Energy Partners",
+   "classes": [
+    {
+     "class": "Common and subordinated units, at the blended ratio of 0.55",
+     "count": 36.655,
+     "price": 8.22
+    }
+   ],
+   "acquirer": "American Midstream Partners, LP",
+   "note": "Public holders got 0.5775 of an American Midstream unit, worth $8.63, and ArcLight’s affiliates 0.5225. The blend of 0.55 is applied to every unit.",
+   "paid": "stock",
+   "notItsPrice": "the minimum quarterly distribution",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1523404/000110465916151696/a16-20326_1ex99d3.htm",
+     "says": "resulting in a blended average exchange ratio of 0.55:1"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1523404/000110465916151696/a16-20326_1ex99d3.htm",
+     "says": "valued at $8.63 per common unit based on American Midstream’s closing unit price as of October 21, 2016"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1523404/000119312517025952/0001193125-17-025952.txt",
+     "says": "18,532,132 JPE Common Units and 18,122,903 JPE Subordinated Units outstanding"
+    }
+   ]
+  },
+  "0001193125-15-002991": {
+   "name": "Simplicity Bancorp",
+   "acquirer": "HomeStreet, Inc.",
+   "perShare": 17.83,
+   "perShareDate": "2014-09-19",
+   "shares": 7.393,
+   "note": "One HomeStreet share for each, at the ten-day average price the filing uses for the value of the deal.",
+   "paid": "stock",
+   "notItsPrice": "the price at which the exchange ratio would be adjusted",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1412109/000141210914000049/form8-kmergeragreement.htm",
+     "says": "entitled to receive one share of HomeStreet’s common stock for each share of Simplicity’s common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1412109/000119312515002991/0001193125-15-002991.txt",
+     "says": "the assumed $17.83 per share, which represents HomeStreet’s 10-day average closing stock price"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1412109/000119312515002991/0001193125-15-002991.txt",
+     "says": "there were 7,392,908 shares of Simplicity common stock outstanding"
+    }
+   ]
+  },
+  "0001144204-15-072576": {
+   "name": "Southcoast Financial",
+   "acquirer": "BNC Bancorp",
+   "announced": {
+    "equity": 94.4
+   },
+   "valueAs": "announced",
+   "paid": "stock",
+   "notItsPrice": "a price a share in an example",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1083689/000114420415072576/0001144204-15-072576.txt",
+     "says": "the aggregate merger consideration payable would have been $94.4 million, based on a VWAP of $22.22"
+    }
+   ]
+  },
+  "0001193125-13-052122": {
+   "name": "Outdoor Channel",
+   "acquirer": "InterMedia Outdoor Holdings, LLC",
+   "perShare": 8.0,
+   "shares": 25.917,
+   "note": "Holders could take $8.00 in cash, a share of the combined company, or a mix. This is the first agreement; Outdoor Channel was later bought by Kroenke Sports & Entertainment for more.",
+   "paid": "cash and stock",
+   "notItsPrice": "the cash part of the mixed choice",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/760326/000119312512474196/d441003d425.htm",
+     "says": "$8.00 per share in cash, a share of common stock in the combined company or a combination of $4.46 in cash and 0.443 shares"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/760326/000119312513052122/0001193125-13-052122.txt",
+     "says": "Outdoor Channel had 25,916,839 shares of common stock outstanding"
+    }
+   ]
+  },
+  "0001193125-24-221483": {
+   "name": "Affinity Bancshares",
+   "acquirer": "Atlanta Postal Credit Union",
+   "perShare": 22.5,
+   "shares": 6.412,
+   "note": "A sale of the bank’s assets for $22.50 on each share outstanding. The price also covers options and the tax on the sale, which are not counted here.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312524221483/0001193125-24-221483.txt",
+     "says": "$22.50 per share of Company common stock outstanding as of closing"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1823406/000119312524221483/0001193125-24-221483.txt",
+     "says": "there were 6,412,430 shares of Company common stock outstanding"
+    }
+   ]
+  },
+  "0001193125-16-479530": {
+   "name": "ChipMOS TECHNOLOGIES (Bermuda)",
+   "acquirer": "ChipMOS TECHNOLOGIES INC.",
+   "perShare": 19.77,
+   "perShareDate": "2016-01-20",
+   "shares": 27.29,
+   "note": "The holding company was merged into the Taiwanese subsidiary it controlled, for US$3.71 in cash and shares worth the rest.",
+   "paid": "cash and stock",
+   "notItsPrice": "the cash part alone",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1133478/000119312516433954/d122729dex991.htm",
+     "says": "represent US$19.77 in total consideration as of January 20, 2016"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1133478/000119312516433954/0001193125-16-433954.txt",
+     "says": "there were outstanding (i) 27,289,941 IMOS Shares"
+    }
+   ]
+  },
+  "0001193125-11-214411": {
+   "name": "Natural Resources USA",
+   "acquirer": "Green SEA Resources Inc.",
+   "perShare": 0.57,
+   "shares": 352.489,
+   "note": "Its parent already owned about 95% of it; the price is applied to every share.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/811419/000119312511214411/0001193125-11-214411.txt",
+     "says": "NRUC had outstanding 352,488,582 shares of its common stock"
+    }
+   ]
+  },
+  "0001193125-10-006484": {
+   "name": "OpenTV",
+   "acquirer": "Kudelski SA",
+   "classes": [
+    {
+     "class": "Class A ordinary shares",
+     "count": 107.986,
+     "price": 1.55
+    },
+    {
+     "class": "Class B ordinary shares",
+     "count": 30.206,
+     "price": 1.55
+    }
+   ],
+   "note": "Kudelski already owned about 85% of the Class A shares and all of the Class B, which convert into Class A. The price is applied to every share.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1096958/000119312510006484/0001193125-10-006484.txt",
+     "says": "107,986,419, the number of Class A ordinary shares"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1096958/000119312510006484/0001193125-10-006484.txt",
+     "says": "30,206,154 Class B ordinary shares"
+    }
+   ]
+  },
+  "0001193125-10-041152": {
+   "name": "SkyTerra Communications",
+   "acquirer": "Harbinger Capital Partners",
+   "classes": [
+    {
+     "class": "Common stock",
+     "count": 48.865,
+     "price": 5.0
+    },
+    {
+     "class": "Non-voting common stock",
+     "count": 59.958,
+     "price": 5.0
+    }
+   ],
+   "note": "Harbinger already owned about 46% of the voting stock. The price is applied to every share, voting and non-voting.",
+   "paid": "cash",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/756502/000119312510041152/0001193125-10-041152.txt",
+     "says": "there were 48,865,453 shares of Common Stock issued and outstanding and 59,958,499 shares of Non-Voting Common Stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/756502/000119312510041152/0001193125-10-041152.txt",
+     "says": "for the per share merger consideration of $5.00"
+    }
+   ]
+  },
+  "0001558370-21-008661": {
+   "name": "Heron Lake BioEnergy",
+   "acquirer": "Granite Falls Energy, LLC",
+   "perShare": 0.364,
+   "shares": 77.932,
+   "announced": {
+    "headline": 14.0
+   },
+   "note": "Granite Falls already owned half. The $14 million announced is for the other half; the price is applied to every unit.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1286964/000155837021007634/0001558370-21-007634.txt",
+     "says": "77,932,107 units of HLBE issued and outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1286964/000155837021003481/hlb-20210324x8k.htm",
+     "says": "The purchase price for the entire Minority Interest is $14,000,000 in cash"
+    }
+   ]
+  },
+  "0001193125-23-194691": {
+   "name": "Surface Oncology",
+   "acquirer": "Coherus BioSciences, Inc.",
+   "announced": {
+    "equity": 64.2,
+    "enterprise": 41.2
+   },
+   "valueAs": "announced",
+   "evAs": "announced",
+   "note": "Holders also got rights to later payments, which are not counted.",
+   "paid": "stock",
+   "notItsPrice": "a figure read from the terms of the later payments",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1718108/000119312523194691/0001193125-23-194691.txt",
+     "says": "for a total transaction value equal to approximately $64.2 million, or $41.2 million in transaction enterprise value"
+    }
+   ]
+  },
+  "0001199835-13-000481": {
+   "name": "Gilman Ciocia",
+   "acquirer": "National Holdings Corporation",
+   "announced": {
+    "equity": 7.5,
+    "enterprise": 12.5
+   },
+   "valueAs": "announced",
+   "evAs": "announced",
+   "paid": "stock",
+   "notItsPrice": "a price a share the holders were not paid",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/914142/000119983513000481/0001199835-13-000481.txt",
+     "says": "the total enterprise value consideration of the transaction is approximately $12.5 million, and the total equity value consideration (“Equity Consideration”) is approximately $7.5 million"
+    }
+   ]
+  },
+  "0001193125-11-139964": {
+   "name": "Endwave",
+   "acquirer": "GigOptix, Inc.",
+   "classes": [
+    {
+     "class": "GigOptix shares issued for all of Endwave",
+     "count": 9.147,
+     "price": 2.5
+    }
+   ],
+   "note": "The number of GigOptix shares the filing expects to be issued, at the price it takes for 4 February 2011.",
+   "paid": "stock",
+   "notItsPrice": "a figure not paid to its holders",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1118941/000119312511139964/0001193125-11-139964.txt",
+     "says": "would be 9,146,700"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1118941/000119312511139964/0001193125-11-139964.txt",
+     "says": "an assumed GigOptix stock price of $2.50 on February 4, 2011"
+    }
+   ]
+  },
+  "0001193125-14-045688": {
+   "name": "Medistem",
+   "acquirer": "Intrexon Corporation",
+   "announced": {
+    "equity": 26.0
+   },
+   "valueAs": "announced",
+   "paid": "cash and stock",
+   "notItsPrice": "the cash and share parts quoted apart",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1186519/000119312513481450/d648224dex992.htm",
+     "says": "to acquire, for approximately $26 million, San Diego-based Medistem"
+    }
+   ]
+  },
+  "0001144204-10-063575": {
+   "name": "Tongjitang Chinese Medicines",
+   "acquirer": "Hanmax Investment Limited and Fosun Industrial Co., Limited",
+   "perShare": 1.125,
+   "shares": 104.067,
+   "note": "The buyers already owned most of it. The price, $4.50 for each depositary share of four, is applied to every share.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1386608/000114420410063575/0001144204-10-063575.txt",
+     "says": "104,066,526"
+    }
+   ]
+  },
+  "0001144204-14-043761": {
+   "name": "Galaxy Brand Holdings",
+   "target": {
+    "name": "Galaxy Brand Holdings, Inc.",
+    "cik": null
+   },
+   "acquirer": "Sequential Brands Group, Inc.",
+   "classes": [
+    {
+     "class": "Cash",
+     "count": 100.0,
+     "price": 1.0
+    },
+    {
+     "class": "Sequential shares",
+     "count": 13.75,
+     "price": 11.66
+    }
+   ],
+   "note": "Sequential, whose proxy this is, was the buyer. $100 million in cash, subject to adjustment, and 13.75 million shares at the close of 24 June 2014. Warrants came on top and are not counted.",
+   "paid": "cash and stock",
+   "notItsPrice": "the exercise price of the warrants",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/791770/000114420414039571/v382285_8k.htm",
+     "says": "$100,000,000 in cash (subject to adjustment as set forth in the Merger Agreement), 13,750,000 shares"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/791770/000114420414043761/0001144204-14-043761.txt",
+     "says": "approximately $160,325,000 value of such shares based on the Company’s closing stock price of $11.66 on June 24, 2014"
+    }
+   ]
+  },
+  "0001193125-22-207790": {
+   "name": "Constellation Brands",
+   "role": "not a deal",
+   "unvalued": "its founding family’s Class B shares were turned into Class A for $64.64 each; nobody bought the company",
+   "paid": "cash and stock",
+   "notItsPrice": "the payment for giving up ten votes a share",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/16918/000119312522207790/0001193125-22-207790.txt",
+     "says": "the right to receive a cash payment of $64.64"
+    }
+   ]
+  },
+  "0001193125-15-349466": {
+   "name": "Hubbell",
+   "role": "not a deal",
+   "unvalued": "its two classes of share were made one, with $28.00 paid on the Class A; nobody bought the company",
+   "paid": "cash and stock",
+   "notItsPrice": "the payment on the Class A shares",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/48898/000119312515349466/0001193125-15-349466.txt",
+     "says": "cash in the amount of $28.00 (the “Class A Cash Consideration”)"
+    }
+   ]
+  },
+  "0001193125-22-244738": {
+   "name": "Seritage Growth Properties",
+   "role": "not a deal",
+   "unvalued": "its holders were asked to approve selling its properties one by one and closing it; there was no buyer",
+   "paid": "cash",
+   "notItsPrice": "the price its share awards are valued at",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1628063/000119312522244738/0001193125-22-244738.txt",
+     "says": "a general plan of sale of our assets and dissolution"
+    }
+   ]
+  },
+  "0001144204-19-032467": {
+   "name": "BioScrip",
+   "role": "not a deal",
+   "unvalued": "BioScrip issued shares to buy Option Care, whose owner took about 80% of the two; its own holders were paid nothing",
+   "paid": "stock",
+   "notItsPrice": "a price a share worked out in the course of talks",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1014739/000114420419014367/tv516369_ex99-1.htm",
+     "says": "BioScrip to Issue New Shares to Option Care’s Shareholder, Which Will Own Approximately 80% of Combined Company"
+    }
+   ]
+  },
+  "0001193125-25-054902": {
+   "name": "Lionsgate",
+   "role": "not a deal",
+   "unvalued": "Lionsgate split its studio and Starz into two listed companies, held by the same holders; nobody bought either",
+   "paid": "stock",
+   "notItsPrice": "what investors paid for Studios shares in 2024",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/2006191/000119312525054902/0001193125-25-054902.txt",
+     "says": "New Lionsgate will be separated from Lionsgate and hold the LG Studios Business"
+    }
+   ]
+  },
+  "0001193125-15-005577": {
+   "name": "Skilled Healthcare Group",
+   "acquirer": "Genesis HealthCare",
+   "unvalued": "an all-share combination that left Skilled’s holders with 25.75%; Genesis was private, and the filing puts no price on it",
+   "paid": "stock",
+   "notItsPrice": "a price Skilled’s own shares had traded at",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1351051/000135105114000036/a8-kannouncement.htm",
+     "says": "will represent 25.75% of the equity of the combined entity"
+    }
+   ]
+  },
+  "0001193125-18-134923": {
+   "name": "Fairmount Santrol",
+   "acquirer": "Unimin Corporation",
+   "unvalued": "$170 million in cash and 35% of a combined company whose shares had no market price until it closed",
+   "paid": "cash and stock",
+   "notItsPrice": "a figure that is not the price",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1010858/000119312517367483/d485588d425.htm",
+     "says": "will own 35% of the new company when it publicly lists"
+    }
+   ]
+  },
+  "0001193125-15-286906": {
+   "name": "Globe Specialty Metals",
+   "acquirer": "Grupo FerroAtlántica, S.A.U.",
+   "unvalued": "an all-share combination that left Globe’s holders with 43%; FerroAtlántica was private, and the filing puts no price on it",
+   "paid": "stock",
+   "notItsPrice": "a nominal value",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1383571/000119312515286906/0001193125-15-286906.txt",
+     "says": "will own approximately 57% and 43%, respectively, of Holdco"
+    }
+   ]
+  },
+  "0001140361-25-018793": {
+   "name": "The Shyft Group",
+   "acquirer": "Aebi Schmidt Holding AG",
+   "unvalued": "an all-share combination that left Shyft’s holders with 48%; Aebi Schmidt was private, so its shares had no market price",
+   "paid": "stock",
+   "notItsPrice": "Shyft’s own average share price, used for a staff award",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/743238/000095010324017784/dp222148_ex9902.htm",
+     "says": "48% Shyft / 52% Aebi Schmidt shareholders"
+    }
+   ]
+  },
+  "0000950123-10-000189": {
+   "name": "Merix",
+   "acquirer": "Viasystems Group, Inc.",
+   "unvalued": "paid in Viasystems shares that were not listed when the deal was agreed; Merix’s holders got about 12.5%",
+   "paid": "stock",
+   "notItsPrice": "a figure that is not the price",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/921365/000095012310000189/0000950123-10-000189.txt",
+     "says": "Merix shareholders will own approximately 12.5% of the combined company"
+    }
+   ]
+  },
+  "0001571049-17-008085": {
+   "name": "Spark Networks",
+   "acquirer": "Affinitas GmbH",
+   "unvalued": "an all-share combination that left Spark’s holders with about 25%; Affinitas was private, and its shares had no market price",
+   "paid": "stock",
+   "notItsPrice": "a price Spark’s own shares had traded at",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1314475/000165495417003944/lov_ex991.htm",
+     "says": "Spark shareholders will own approximately 25%"
+    }
+   ]
+  },
+  "0001456016-19-000005": {
+   "name": "Griffin Capital Essential Asset REIT",
+   "acquirer": "Griffin Capital Essential Asset REIT II, Inc.",
+   "unvalued": "two sister companies under one manager exchanged shares at values they had set themselves; neither was listed",
+   "paid": "stock",
+   "notItsPrice": "the price its shares were first sold at",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1456016/000145601618000045/ex992gcearimergerdeckfin.htm",
+     "says": "will receive 1.04807 shares of Class E common stock of GCEAR II for each share of GCEAR"
+    }
+   ]
+  },
+  "0001193125-17-362938": {
+   "name": "NorthStar Real Estate Income Trust",
+   "acquirer": "Colony NorthStar Credit Real Estate, Inc.",
+   "unvalued": "three portfolios put into a new company whose shares had no price yet; its holders got about 32%",
+   "paid": "stock",
+   "notItsPrice": "the company’s own estimate of its value a share",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1455650/000119312517269287/d423836d8k.htm",
+     "says": "NorthStar I stockholders will own approximately 32%"
+    }
+   ]
+  },
+  "0001193125-21-230372": {
+   "name": "Griffin-American Healthcare REIT III",
+   "acquirer": "Griffin-American Healthcare REIT IV, Inc.",
+   "unvalued": "paid in shares of a sister company that were not listed; the only price is that company’s own estimate of its net assets, $9.22 a share",
+   "paid": "stock",
+   "notItsPrice": "an estimate of value, not a price",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1566912/000119312521198345/d147619d425.htm",
+     "says": "0.9266 of a share of GAHR IV’s Class I common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1566912/000119312521230372/0001193125-21-230372.txt",
+     "says": "an updated estimated per share NAV of GAHR IV Common Stock of $9.22"
+    }
+   ]
   }
  }
 }
