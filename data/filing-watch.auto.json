@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T22:15:36.076Z",
+ "generatedAt": "2026-12-28T15:02:34.830Z",
  "source": "US Securities and Exchange Commission, EDGAR",
  "eventDays": 400,
  "tradeDays": 180,
@@ -376,7 +376,7 @@
    "cik": "0001559720",
    "name": "Airbnb",
    "itemised": true,
-   "insiderForms": 49,
+   "insiderForms": 48,
    "events": [],
    "reports": [
     {
@@ -845,18 +845,6 @@
      "filed": "2026-07-01",
      "accession": "0001193125-26-292898",
      "url": "https://www.sec.gov/Archives/edgar/data/1559720/000119312526292898/xslF345X06/ownership.xml"
-    },
-    {
-     "code": "S",
-     "date": "2026-06-26",
-     "shares": 31033,
-     "value": 4544132,
-     "role": "Chief Strategy Officer",
-     "owner": "0001834147",
-     "plan": true,
-     "filed": "2026-06-30",
-     "accession": "0001193125-26-290807",
-     "url": "https://www.sec.gov/Archives/edgar/data/1559720/000119312526290807/xslF345X06/ownership.xml"
     }
    ],
    "formsRead": [
@@ -907,8 +895,7 @@
     "0001193125-26-297868",
     "0001193125-26-297867",
     "0001193125-26-293152",
-    "0001193125-26-292898",
-    "0001193125-26-290807"
+    "0001193125-26-292898"
    ],
    "formsOther": []
   },
@@ -917,7 +904,7 @@
    "cik": "0001652044",
    "name": "Alphabet",
    "itemised": true,
-   "insiderForms": 80,
+   "insiderForms": 79,
    "events": [
     {
      "kind": "leadership",
@@ -1109,18 +1096,6 @@
     },
     {
      "code": "S",
-     "date": "2026-06-30",
-     "shares": 112,
-     "value": 39343,
-     "role": "Director",
-     "owner": "0001665419",
-     "plan": true,
-     "filed": "2026-06-30",
-     "accession": "0001193125-26-290710",
-     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526290710/xslF345X06/ownership.xml"
-    },
-    {
-     "code": "S",
      "date": "2026-06-29",
      "shares": 8998,
      "value": 3142916,
@@ -1211,8 +1186,7 @@
     "0001193125-26-296327",
     "0001193125-26-296291",
     "0001193125-26-296243",
-    "0001193125-26-292904",
-    "0001193125-26-290710"
+    "0001193125-26-292904"
    ],
    "formsOther": [
     "0001168404-26-000041",
@@ -10743,7 +10717,7 @@
    "cik": "0000895421",
    "name": "Morgan Stanley",
    "itemised": true,
-   "insiderForms": 13,
+   "insiderForms": 14,
    "events": [],
    "reports": [
     {
@@ -10834,6 +10808,7 @@
     }
    ],
    "formsRead": [
+    "0001193125-26-509125",
     "0001628280-26-077099",
     "0001628280-26-077096",
     "0001628280-26-077094",
@@ -12934,7 +12909,7 @@
    "cik": "0000078003",
    "name": "Pfizer",
    "itemised": true,
-   "insiderForms": 30,
+   "insiderForms": 24,
    "events": [
     {
      "kind": "leadership",
@@ -13080,13 +13055,7 @@
     "0001225208-26-006900",
     "0001225208-26-006638",
     "0001225208-26-006587",
-    "0001225208-26-006273",
-    "0001225208-26-006260",
-    "0001225208-26-006259",
-    "0001225208-26-006258",
-    "0001225208-26-006257",
-    "0001225208-26-006256",
-    "0001225208-26-006255"
+    "0001225208-26-006273"
    ],
    "formsOther": []
   },
@@ -16503,7 +16472,7 @@
    "cik": "0001403161",
    "name": "Visa",
    "itemised": true,
-   "insiderForms": 37,
+   "insiderForms": 36,
    "events": [
     {
      "kind": "leadership",
@@ -16828,18 +16797,6 @@
      "filed": "2026-07-02",
      "accession": "0001403161-26-000089",
      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000089/xslF345X06/form4.xml"
-    },
-    {
-     "code": "S",
-     "date": "2026-06-29",
-     "shares": 20970,
-     "value": 7134967,
-     "role": "Chief Executive Officer",
-     "owner": "0001578261",
-     "plan": true,
-     "filed": "2026-06-30",
-     "accession": "0001403161-26-000088",
-     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000088/xslF345X06/form4.xml"
     }
    ],
    "formsRead": [
@@ -16878,8 +16835,7 @@
     "0001403161-26-000109",
     "0001403161-26-000107",
     "0001403161-26-000090",
-    "0001403161-26-000089",
-    "0001403161-26-000088"
+    "0001403161-26-000089"
    ],
    "formsOther": []
   },
