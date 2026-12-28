@@ -647,9 +647,31 @@ def finalize(row: dict) -> dict:
         flag(f"EV / LTM EBITDA {row['evLtmEbitda']:.1f}x outside 1x to 75x", "multiples")
     if row.get("evLtmRev") is not None and row["evLtmRev"] > 60:
         flag(f"EV / LTM revenue {row['evLtmRev']:.1f}x above 60x", "multiples")
+    _keep_borne_out(row)
     row["flags"] = flags
     row["doubt"] = sorted(doubt)
     return row
+
+
+def _keep_borne_out(row: dict) -> None:
+    """
+    Print an announced figure only beside a value of the row's own that it is
+    near. Read by its label alone, "enterprise value" took $420bn for a part of
+    Dominion (the two companies together) and TerraForm Power's "$300 million
+    of equity" was an issue of shares. The reading and its passage stay on
+    `announcement`; a figure a person read is printed as it is.
+    """
+    said = row.get("announcedValue")
+    if not said or said.get("because") == "read by a person":
+        return
+    own = {"equity": [row.get("equityValue")], "enterprise": [row.get("ev")], "headline": [row.get("equityValue"), row.get("ev")]}
+    for k, values in own.items():
+        if k in said and not any(v and v > 0 and 0.75 <= said[k] / v <= 1.35 for v in values):
+            del said[k]
+    if "headline" not in said:
+        said.pop("headlineIncludesDebt", None)
+    if not any(k in said for k in own):
+        del row["announcedValue"]
 
 
 # ── one row per transaction ──────────────────────────────────────────────────
@@ -1123,7 +1145,7 @@ METHOD = {
     "statedTotal": "the value of a package with shares where the filing prints it and cash + exchange ratio x the buyer's printed share price reproduces it to the cent: the day, the buyer's price assumed, and the passage. Only a reader version where none was found, which is not to say the filing gives none",
     "impliedValue": "what the filing says the whole package was worth on the last trading day before the deal, in a sentence or in a price table whose rows prove one exchange ratio; used where offerImplied and statedTotal give nothing, and not where a stated premium contradicts a table",
     "announcement": "what the target's own releases of the days around the deal (8-K, 425, 6-K and their exhibits) said it was worth, by label: equity, enterprise, headline (the figure put on the deal, with whether debt is said to be inside it), debt and perShare, each with its passage and document. As read, and by itself it values nothing",
-    "announcedValue": "the same three figures kept apart, and whether the rest of the row bears them out (stands, because). An equity value that stands values a deal whose package the proxy does not; an enterprise value that stands is used where no net debt was read (evBasis). One that does not stand is kept for the reader and used nowhere",
+    "announcedValue": "the same three figures kept apart, and whether the rest of the row bears them out (stands, because). An equity value that stands values a deal whose package the proxy does not; an enterprise value that stands is used where no net debt was read (evBasis). One that does not stand is used nowhere, and is printed only where it is within a quarter or so of the row's own value; every reading, printed or not, is on announcement",
     "verified": "figures a person read in the filings where no reader could settle them (data/precedent-verified.curated.json), each beside the words and the document that give it; scripts/precedent-verified.py checks the words. What the reader had is kept in beforeVerified",
     "counterpartOf": "a buyer's own proxy, or one step of a purchase, for a deal whose target has its own row: the row that carries the value. pairUnsettled: both companies' filings are on file and which was bought has not been settled, so neither is valued",
     "reverseSplit": "shares combined between the cover the count comes from and the deal, with the ratio, the day and the passage; the count after it is used",

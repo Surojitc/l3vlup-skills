@@ -1820,6 +1820,11 @@ def _facts_due(row: dict, today: date | None = None) -> bool:
             return ((today or date.today()) - date.fromisoformat(missing[:10])).days >= FACTS_404_RETRY_DAYS
         except ValueError:
             return True
+    # A deal whose agreement day has been corrected to an earlier one: accounts
+    # closed after it are not what the buyer paid for (EMC, agreed in October
+    # 2015, stood on its March 2016 balance sheet).
+    if row.get("balanceSheetDate") and row.get("announced") and row["balanceSheetDate"] > row["announced"][:10]:
+        return True
     return (row.get("financialsReader") or 1) < FACTS_CONCEPTS
 
 

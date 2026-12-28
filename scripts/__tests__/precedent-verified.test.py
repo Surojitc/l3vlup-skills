@@ -113,7 +113,10 @@ database.finalize(r)
 eq("a price and a sum that agree through the share count value the deal", r["equityValue"], 10750.0)
 r = row(announcement={"equity": {"value": 40000.0, "excerpt": "", "document": "u"}})
 database.finalize(r)
-eq("a sum nothing bears out is kept and values nothing", (r.get("equityValue"), r["announcedValue"]["equity"], r["announcedValue"]["stands"]), (None, 40000.0, False))
+eq("a sum nothing bears out values nothing and is not printed; the reading stays", (r.get("equityValue"), r.get("announcedValue"), r["announcement"]["equity"]["value"]), (None, None, 40000.0))
+r = {"equityValue": 3709.9, "ev": 9731.0, "announcedValue": {"equity": 300.0, "enterprise": 10000.0, "stands": False}}
+database._keep_borne_out(r)
+eq("TerraForm Power: an issue of $300m of shares is not the price", r["announcedValue"], {"enterprise": 10000.0, "stands": False})
 
 # ── the proxy's own value for the package ────────────────────────────────────
 v = implied.read("Based on the closing price of Parent common stock on October 21, 2016, the last trading day before the public announcement of the merger, the implied value of the merger consideration was $107.50 per share of Target common stock.", "2016-10-22", 53.75)
@@ -128,6 +131,9 @@ eq("a table with one ratio on both days and no cash in it is the whole, whatever
 from precedent_transactions import filings  # noqa: E402
 KBAL = "HNI Common Stock Kimball Common Stock Implied value of the stock consideration March 7, 2023 $ 29.96 $ 7.02 $ 3.90 April 25, 2023 $ 26.17 $ 12.20 $ 3.41"
 eq("but not where cash is paid beside it: Kimball's $9.00 and shares", filings.read_implied({"announced": "2023-03-07", "offerPrice": 9.0, "offerBasis": "$9.00 in cash", "wholePrice": {"reads": "part"}}, ["u"], [KBAL])["impliedValue"].get("value"), None)
+
+at = {"status": "ok", "offerPrice": 24.05, "announced": "2015-10-12", "financialsReader": 99}
+eq("EMC: accounts closed after the corrected agreement day are read again", [filings.needs_financials_reread({**at, "balanceSheetDate": d}) for d in ("2016-03-31", "2015-06-30")], [True, False])
 
 # ── whose shares, and which ──────────────────────────────────────────────────
 stated = {"tag": "stated in the transaction statement"}
