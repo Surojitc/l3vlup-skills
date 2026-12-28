@@ -1,6 +1,6 @@
 {
   "_comment": "Every collector fingerprint ever run, mapped by a person to a collection method. Written by scripts/collection-method.mjs; see lib/board-checks.mjs for why.",
-  "current": "2026-12-27b",
+  "current": "2026-12-28",
   "fingerprints": {
     "99b4a6dabe727975": {
       "method": "2026-09-24",
@@ -245,6 +245,11 @@
     "eec6e9e55527977b": {
       "method": "2026-12-27b",
       "note": "tal.net boards and Roland Berger are read under our own name instead of a desktop browser's. All nine answered it with their full boards on 28 December 2026.",
+      "recorded": "2026-12-28"
+    },
+    "e1bb3be59fb09a54": {
+      "method": "2026-12-28",
+      "note": "Montpellier, Guernsey, the Isle of Man, Monaco, Maastricht, Iasi, Chisinau and EU-wide roles are placed in Europe; Baku, Yerevan, Sri Lanka, Nepal and Metro Manila in Asia; Casablanca and Tel Aviv's TLV in the Middle East. Until now they defaulted to the US. No role is added or removed, but counts by region move.",
       "recorded": "2026-12-28"
     }
   }
