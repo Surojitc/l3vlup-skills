@@ -42,7 +42,7 @@ import { verdictFor } from '../lib/restricted-hosts.mjs';
 import { successFactorsSearchUrl, parseSuccessFactorsSearch, isSuccessFactorsEmptyShell, SUCCESSFACTORS_PAGE } from '../lib/successfactors.mjs';
 import { eightfoldToJob, eightfoldUrl, paginateEightfold } from '../lib/eightfold.mjs';
 import { parseJaneStreetFeed } from '../lib/janestreet.mjs';
-import { RETENTION_DAYS, emptyIsDoubtful, markVerified, retainRoles, verificationSummary } from '../lib/role-retention.mjs';
+import { RETENTION_DAYS, emptyIsDoubtful, markVerified, pausedRoles, retainRoles, verificationSummary } from '../lib/role-retention.mjs';
 import { normaliseRoleText } from '../lib/text-normalise.mjs';
 import { serialiseRegistry, updateRegistry } from '../lib/slug-registry.mjs';
 import { isNonRoleTitle, screenRoles } from '../lib/role-screen.mjs';
@@ -83,6 +83,7 @@ import {
 } from '../lib/deadline-ledger.mjs';
 import { paginateSmartRecruiters, smartRecruitersToJob, smartRecruitersUrl } from '../lib/smartrecruiters.mjs';
 import { recruiteeToJobs, recruiteeUrl } from '../lib/recruitee.mjs';
+import { JOBTECH_MAX, JOBTECH_PAGE, jobtechToJobs, jobtechUrl } from '../lib/jobtech.mjs';
 import { pinpointToJobs, pinpointUrl } from '../lib/pinpoint.mjs';
 import { workableToJobs, workableUrl } from '../lib/workable.mjs';
 import { employerListings } from '../lib/employer-listings.mjs';
@@ -1399,6 +1400,8 @@ export function toOpportunity(job, board) {
   // `availability`) is believed over the title, which there says nothing.
   const { programmeType, level } = job.programme ?? inferProgrammeAndLevel(job.title);
   const tags = ['Auto-sourced'];
+  // Read from the Swedish public employment service, not from the firm's own board.
+  if (board.ats === 'jobtech') tags.push('Platsbanken');
   if (job.department) tags.push(job.department);
   // The posting's date lets a deadline written without a year ("apply by
   // January 3rd") be read as the first such day after it went up.
@@ -1465,7 +1468,7 @@ export const isExperiencedRow = (o) => EXPERIENCED_PROGRAMMES.has(o?.programmeTy
  * experienced roles on it. Adding experienced queries is phase 2.
  */
 // Recruitee, Pinpoint and Workable also serve the whole board on one request (November 2026).
-const FULL_READ_ATS = new Set(['greenhouse', 'ashby', 'lever', 'recruitee', 'pinpoint', 'workable', 'careerspage', 'teamtailor', 'personio']);
+const FULL_READ_ATS = new Set(['greenhouse', 'ashby', 'lever', 'recruitee', 'pinpoint', 'workable', 'careerspage', 'teamtailor', 'personio', 'jobtech']);
 export function readsExperienced(firm) {
   if (!firm || firm.parked) return false;
   if (!FULL_READ_ATS.has(firm.ats) && firm.collect !== 'complete') return false;
@@ -2135,6 +2138,23 @@ async function fetchPinpoint(f) {
   return pinpointToJobs(await getJson(pinpointUrl(f.token)));
 }
 
+/* --------------------------------- JobTech -------------------------------- */
+// One employer's adverts in the Swedish agency's open data (lib/jobtech.mjs).
+// Walked to the total the service states: a page that comes back short of it
+// throws, so half an answer reads as a failed board and closes nothing.
+async function fetchJobtech(f) {
+  const jobs = new Map();
+  let read = 0;
+  for (let total = 1; read < total && read < JOBTECH_MAX; ) {
+    const answer = await getJson(jobtechUrl(f.token, read));
+    for (const j of jobtechToJobs(answer, f.token)) jobs.set(j.id, j);
+    total = answer.total.value;
+    if (read + answer.hits.length < Math.min(total, read + JOBTECH_PAGE)) throw new Error(`JobTech gave ${answer.hits.length} adverts at ${read} of ${total}`);
+    read += answer.hits.length;
+  }
+  return [...jobs.values()];
+}
+
 /* -------------------------------- Workable -------------------------------- */
 // The careers widget: the whole board on one request. lib/workable.mjs throws
 // on any answer that is not the widget's shape, so a rate limit or a changed
@@ -2380,7 +2400,7 @@ async function fetchEmployerSite(f, stats = newRequestStats()) {
   return [...jobs.values()];
 }
 
-export const FETCHERS = { greenhouse: fetchGreenhouse, ashby: fetchAshby, lever: fetchLever, workday: fetchWorkday, oracle: fetchOracle, talnet: fetchTalnet, eightfold: fetchEightfold, janestreet: fetchJaneStreet, smartrecruiters: fetchSmartRecruiters, rolandberger: fetchRolandBerger, avature: fetchAvature, phenom: fetchPhenom, employersite: fetchEmployerSite, successfactors: fetchSuccessFactors, recruitee: fetchRecruitee, pinpoint: fetchPinpoint, workable: fetchWorkable, careerspage: fetchCareersPage, teamtailor: fetchTeamtailor, personio: fetchPersonio };
+export const FETCHERS = { greenhouse: fetchGreenhouse, ashby: fetchAshby, lever: fetchLever, workday: fetchWorkday, oracle: fetchOracle, talnet: fetchTalnet, eightfold: fetchEightfold, janestreet: fetchJaneStreet, smartrecruiters: fetchSmartRecruiters, rolandberger: fetchRolandBerger, avature: fetchAvature, phenom: fetchPhenom, employersite: fetchEmployerSite, successfactors: fetchSuccessFactors, recruitee: fetchRecruitee, pinpoint: fetchPinpoint, workable: fetchWorkable, careerspage: fetchCareersPage, teamtailor: fetchTeamtailor, personio: fetchPersonio, jobtech: fetchJobtech };
 
 /**
  * Write a file the way a consumer may read it at any moment.
@@ -2775,6 +2795,10 @@ async function main() {
     collected: new Set(all.map((o) => String(o.id))),
     expired: expiredUnverified,
   });
+  // Boards we have paused: their roles are neither open nor closed.
+  const pausedOut = pausedRoles(previousRoles, registry.firms, previousStamp);
+  expiredUnverified.push(...pausedOut);
+  if (pausedOut.length) console.log(`\npaused: ${pausedOut.length} role(s) left the open list unverified, from boards we no longer read`);
   if (retained.length) {
     all.push(...retained);
     const byFirm = {};

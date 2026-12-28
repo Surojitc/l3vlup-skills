@@ -293,3 +293,45 @@ in `data/employer-discovery.json` (`secondPass` and `siteSurvey`).
   own row.
 - **Workday** is where the larger ones are (PIMCO, HOOPP, Sixth Street, Future
   Fund). No new Workday board is added without permission.
+
+### What those firms' terms allow (27 December 2026, later the same day)
+
+The estimate above counted roles, not permission. The terms were then read for the
+81 firms whose page named a role in scope, and for 20 larger employers on
+SuccessFactors, Avature, Phenom or tal.net that the tracker does not have.
+
+- **One new row**: C Cubed Capital Partners, one role in scope.
+- **Fifty employers bar links, republishing, commercial use or automated reading.**
+  Each is marked `permission` or `terms` in `data/employer-discovery.json`.
+- **The rest had nothing to add**: already collected (Heitman, Trexquant, Green
+  Century, Y-Intercept), applications on a system we do not read (BambooHR,
+  Rippling, Workday), a check in front of the page, or standing adverts with no
+  sign that a vacancy is open.
+
+So firms' own pages will not add 150 roles by themselves. Most of those roles need a
+letter first.
+
+**Worth asking first**, by roles in scope on the day. DZ Bank and ANZ were counted by
+the collector's rules in a trial read, never published; the others are counts of
+titles on the public page.
+
+| Employer | Roles | What they are |
+|---|---|---|
+| DZ Bank | 23 | 20 trainee programmes, an M&A analyst, two others |
+| Legal & General | 9 | two finance internships for 2027, a data apprenticeship, investment roles |
+| ANZ | 6 | graduate programme registrations, financial control, trading |
+| Network Corporate Finance | about 7 | M&A and debt advisory analysts, associates and trainees |
+| Waystone | about 6 | fund accounting, valuation, regulatory compliance |
+| Marathon Asset Management | 4 | commercial real estate debt, maritime, tax |
+| Green Court Capital | 4 | internships and analyst programmes in Hong Kong and Shanghai |
+| AltamarCAM | 4 | three internships, portfolio analytics |
+| K1 | 4 | three intern or analyst seats, a fund accountant |
+
+Swiss Re, Pictet, Macquarie, Truist, Brevan Howard, Berenberg, Carnegie, FMO, AIIB and
+Capital Fund Management also need permission; their boards were not read, so no count
+is given.
+
+DekaBank and Zürcher Kantonalbank show their vacancies only through the browser, by a
+path their robots.txt excludes. TMF Group and Vistra are readable but almost all their
+roles are payroll, company secretarial and local accounting, which the tracker leaves
+out.
