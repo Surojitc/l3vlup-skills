@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from precedent_transactions import database, whole  # noqa: E402
+from precedent_transactions import database, total, whole  # noqa: E402
 
 passed = failed = 0
 
@@ -77,7 +77,7 @@ eq("and says what the price is, and of which day", "the whole package as the fil
 eq("a package's multiples stay out of the medians", "multiples" in d["doubt"], True)
 d = deal(wholePrice={"reads": "part"})
 eq("the cash part alone: no equity value, no enterprise value, no multiple", (value(d), d.get("evLtmEbitda"), d.get("evLtmRev")), ((None, None), None, None))
-eq("with the reason", why(d), "no equity value: the filing pays this in cash together with shares, and states no value for the two near the agreement")
+eq("with the reason", why(d), "no equity value: the filing pays this in cash together with shares, and no value for the two near the agreement was found in it")
 eq("nothing read is not permission to assume", value(deal()), (None, None))
 eq("a price below what the shares traded at is part of one", value(deal(unaffectedPriceStated=80.0, wholePrice={"reads": "value"})), (None, None))
 for k in ("cash", "choice", "value"):
@@ -95,6 +95,32 @@ eq("a package valued only 38 days before the agreement has no value at signing",
 eq("an all-cash deal is as it was", value(deal(consideration="cash")), (5000.0, 6000.0))
 held = next(iter(database.HELD))
 eq("a row a person found wrong has no value, and says why", why(deal(id=held, offerImplied=87.89)), f"no equity value: {database.HELD[held]}")
+
+# ── a total the filing prints and the terms reproduce ──────────────────────
+TERMS = "Each Allergan ordinary share will be converted into the right to receive $120.30 in cash and 0.8660 of a share of AbbVie common stock. "
+
+
+def read(text, offer, signed, target="Target Co", alone=True):
+    t = total.stated_total([text], offer, signed, target, alone)
+    return t and (t["value"], t["date"], t["buyerPrice"])
+
+
+eq("Allergan: $120.30 + 0.8660 x $78.78 = $188.52, printed with its day", read(TERMS + "The scheme consideration has an implied value of $188.52 per share, based on the closing price of $78.78 on June 21, 2019.", 120.30, "2019-06-25"), (188.52, "2019-06-21", 78.78))
+eq("a total a cent and more out is not one", read(TERMS + "The scheme consideration has an implied value of $188.60 per share, based on the closing price of $78.78 on June 21, 2019.", 120.30, "2019-06-25"), None)
+eq("nor is one with no buyer's price beside it", read(TERMS + "The scheme consideration has an implied value of $188.52 per share.", 120.30, "2019-06-25"), None)
+eq("nor one of another month", read(TERMS + "The scheme consideration has an implied value of $188.52 per share, based on the closing price of $78.78 on May 21, 2019.", 120.30, "2019-06-25"), None)
+TABLE = "Each share will be converted into the right to receive $145.00 in cash and 0.8378 of a share of CVS Health common stock. Implied Per Share Value of Merger Consideration October 25, 2017 $ 75.53 $ 160.12 $ 208.28 December 1, 2017 $ 75.12 $ 181.31 $ 207.94 February 8, 2018 $ 70.55 $ 178.00 $ 204.11"
+eq("Aetna: of three rows of a table, the one before the agreement", read(TABLE, 145.0, "2017-12-03"), (207.94, "2017-12-01", 75.12))
+eq("Forest: a table's row alone, $26.04 + 0.3306 x $191.88", read("will be converted into the right to receive $26.04 in cash and 0.3306 of an Actavis ordinary share. Equivalent value February 14, 2014 $ 71.39 $ 191.88 $ 89.48", 26.04, "2014-02-17"), (89.48, "2014-02-14", 191.88))
+eq("ITC Holdings: shares of a buyer abroad", read("will be converted into the right to receive $22.57 in cash and 0.7520 of a Fortis common share. The merger consideration of US$45.05 as of February 5, 2016 based on a Fortis common share price of US$29.89.", 22.57, "2016-02-09"), (45.05, "2016-02-05", 29.89))
+ALONE = "Each share will be converted into the right to receive 0.735 shares of SLB common stock. Equivalent Per Share Value April 1, 2024 $ 55.22 $ 35.40 $ 40.59"
+eq("ChampionX: shares alone, 0.735 x $55.22", read(ALONE, 37.8, "2024-04-02"), (40.59, "2024-04-01", 55.22))
+eq("and not where the filing pays cash too, which that total would leave out", read(ALONE, 37.8, "2024-04-02", alone=False), None)
+eq("Zynga: a ratio that moves with the buyer's price is no ratio", read("will be converted into the right to receive $3.50 in cash and 0.0350 shares of Take-Two common stock if the price is greater than $181.88. The implied value was $9.26 based on the closing price of $164.60 on January 7, 2022.", 3.5, "2022-01-09"), None)
+d = deal(announced="2019-06-25", filed="2019-09-16", offerPrice=120.3, wholePrice={"reads": "part"}, statedTotal={"value": 188.52, "date": "2019-06-21", "cash": 120.3, "ratio": 0.866, "buyerPrice": 78.78})
+eq("the total is what the deal is valued at: $188.52 x 100m", (d["equityValue"], "($120.3 + 0.866 of the buyer's share at $78.78)" in d["equityValueBasis"]), (18852.0, True))
+d = deal(wholePrice={"reads": "part"}, unaffectedPriceStated=80.0, statedTotal={"value": 60.0, "date": "2019-01-02", "cash": 50.0, "ratio": 0.5, "buyerPrice": 20.0})
+eq("a total well below what the shares traded at is not this deal's", value(d), (None, None))
 
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

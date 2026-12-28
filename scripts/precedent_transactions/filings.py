@@ -34,7 +34,7 @@ import urllib.request
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 
-from . import balance, parse, whole
+from . import balance, parse, total, whole
 
 UA = os.environ.get("SEC_USER_AGENT", "L3VLUP open skills contact@l3vlup.com")
 ARCHIVES = "https://www.sec.gov/Archives/edgar"
@@ -558,6 +558,19 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
     if o["unresolved"]:
         row["offerUnresolved"] = o["unresolved"]
         read_whole_price(row, urls, texts)
+    if row.get("consideration") in ("cash and stock", "stock"):
+        read_stated_total(row, urls, texts)
+    return row
+
+
+def read_stated_total(row: dict, urls: list[str], texts: list[str]) -> dict:
+    """The package's value where the filing prints it and the terms reproduce it (total.py), with its day, the buyer's price and the passage."""
+    reads = (row.get("wholePrice") or {}).get("reads")
+    # A price that is all a holder is paid needs no sum (Nalco's $38.80, or 0.7005 of an Ecolab share).
+    if reads in ("cash", "choice", "value"):
+        return row
+    found = total.stated_total(texts, row.get("offerPrice"), row.get("announced"), (row.get("target") or {}).get("name"), reads != "part")
+    row["statedTotal"] = {"reader": total.TOTAL_READER} if not found else {**found, "document": _where(urls, [re.sub(r"\s+", " ", t) for t in texts], found["excerpt"]), "reader": total.TOTAL_READER}
     return row
 
 

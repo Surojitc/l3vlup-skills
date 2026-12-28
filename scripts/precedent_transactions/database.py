@@ -204,6 +204,20 @@ def _price_per_share(row: dict) -> float | None:
 
 #: rows whose price or share count was read by a person and found not to value the deal, by row id
 HELD: dict[str, str] = {
+    "0001140361-20-026471": "the $0.39492 in cash is paid beside the buyer's shares, and the one total found leaves it out",  # MVC Capital
+    "0001193125-12-032399": "every holder also receives 0.640 of a warrant, which the $25.91 leaves out",  # El Paso
+    "0001193125-21-207026": "the filing counts 63.2m shares and the last cover before the agreement 57.8m",  # Chiasma
+    "0001104659-21-088893": "the filing counts 159.4m shares and the last cover before the agreement 132.1m",  # KushCo
+    "0001193125-18-300842": "the filing pays 2.3m creditor warrants as shares, which the 7.2m counted leave out",  # GulfMark
+    "0001193125-21-077321": "the filer is the buyer: the price is what Inphi's holders are paid",  # MARVELL TECHNOLOGY GROUP
+    "0001493152-19-011133": "the filer is the buyer: the price is what Pointer Telocation's holders are paid",  # ID SYSTEMS
+    "0001193125-12-331824": "the filer is the buyer: the price is what the holders of Corporate Property Associates 15 are paid",  # W. P. Carey
+    "0001047469-12-009810": "the filer is the buyer: the price is what Savannah Bancorp's holders are paid",  # SouthState
+    "0001047469-19-005338": "the filer is the buyer: the price is what NRC Group's holders are paid",  # US Ecology Holdings
+    "0001047469-19-000306": "the filer is the buyer: the price is what the unitholders of Antero Midstream Partners are paid",  # Antero Midstream Corp
+    "0001047469-18-004165": "both companies' shares are exchanged for a new company's, whose shares had no price",  # BIOCRYST
+    "0001047469-18-002332": "both companies' shares are exchanged for a new company's, whose shares had no price",  # BIOCRYST
+    "0001193125-15-200274": "the $9.89 is a special dividend paid beside the buyer's shares and cash, and no one total is read",  # MONTPELIER RE
     "0001047469-14-008476": "the shares counted are Kinder Morgan, Inc.'s, and one agreement prices this company and Kinder Morgan Energy Partners apart",  # KINDER MORGAN MANAGEMENT LLC
     "0001104659-14-063466": "one agreement prices the common units and the shares of Kinder Morgan Management apart, and only the common units are counted",  # KINDER MORGAN ENERGY PARTNERS L P
     "0001047469-14-008474": "one agreement prices the common units and the shares of Kinder Morgan Management apart, and only the common units are counted",  # KINDER MORGAN ENERGY PARTNERS L P
@@ -232,22 +246,31 @@ HELD: dict[str, str] = {
 SIGNING_DAYS = 14
 
 
-def _at_signing(row: dict) -> tuple[float, str | None]:
+def _at_signing(row: dict) -> tuple[float | None, str | None, dict | None]:
     """
-    The value of the whole package nearest the agreement. offerImplied is the
-    value on the day the premium is measured to, which can be weeks before a
-    leak: ANSYS's $390.19 is of 21 December 2023 and its proxy also gives the
-    $367.57 of 12 January 2024, the last trading day before the agreement.
+    The value of the whole package nearest the agreement, its day, and the
+    arithmetic where the terms reproduce it. offerImplied is the value on the
+    day the premium is measured to, which can be weeks before a leak: ANSYS's
+    $390.19 is of 21 December 2023, and its proxy also gives $367.57 on 12
+    January 2024, the last trading day before the agreement.
     """
-    value, day = row["offerImplied"], row.get("offerImpliedDate")
-    if not day or not row.get("announced"):
-        return value, day
-    signed = date.fromisoformat(row["announced"][:10])
+    value, day, sums = row.get("offerImplied"), row.get("offerImpliedDate"), None
+    signed = date.fromisoformat(row["announced"][:10]) if row.get("announced") else None
     away = lambda d: abs((date.fromisoformat(d) - signed).days)  # noqa: E731
+    t = row.get("statedTotal") or {}
+    before = row.get("unaffectedPriceStated")
+    # Well below what the shares traded at, a total is some other company's or some other deal's.
+    if t.get("value") and not (before and t["value"] < 0.8 * before):
+        if value is None:
+            return t["value"], t["date"], t
+        if day and signed and away(t["date"]) < away(day) - 3:
+            value, day, sums = t["value"], t["date"], t
+    if value is None or not day or not signed:
+        return value, day, sums
     others = [(away(c["date"]), c["value"], c["date"]) for c in row.get("offerComponents") or []
               if c.get("part") in ("stated value", "filing's sum") and c.get("date") and c.get("value") and c.get("of") != "stock" and c["value"] > (row.get("offerPrice") or 0) * 0.98]
     best = min(others, default=None)
-    return (best[1], best[2]) if best and best[0] < away(day) - 3 else (value, day)
+    return (best[1], best[2], None) if best and best[0] < away(day) - 3 else (value, day, sums)
 
 
 def _valued_at(row: dict) -> tuple[float | None, str]:
@@ -266,12 +289,13 @@ def _valued_at(row: dict) -> tuple[float | None, str]:
     each = _price_per_share(row)
     if row.get("consideration") not in ("cash and stock", "stock"):
         return each, ""
-    if row.get("offerImplied") is not None:
-        value, day = _at_signing(row)
+    value, day, sums = _at_signing(row)
+    if value is not None:
         off = abs((date.fromisoformat(day) - date.fromisoformat(row["announced"][:10])).days) if day and row.get("announced") else 0
         if off > SIGNING_DAYS:
             return None, f"the filing values the package only on {day}, {off} days from the agreement"
-        return value, "the whole package as the filing values it" + (f" on {day}" if day else "")
+        made = f" ({f'${sums['cash']:g} + ' if sums['cash'] else ''}{sums['ratio']:g} of the buyer's share at ${sums['buyerPrice']:,.2f})" if sums else ""
+        return value, "the whole package as the filing values it" + (f" on {day}" if day else "") + made
     if each is None:
         return None, "the offer is quoted per ADS and the filing states no ADS ratio"
     before, premium = row.get("unaffectedPriceStated"), row.get("premium1Day")
@@ -279,7 +303,7 @@ def _valued_at(row: dict) -> tuple[float | None, str]:
         return None, f"${each:,.2f} is below the ${before:,.2f} the shares traded at, so it is a part of the price"
     reads = (row.get("wholePrice") or {}).get("reads")
     if reads == "part":
-        return None, "the filing pays this in cash together with shares, and states no value for the two near the agreement"
+        return None, "the filing pays this in cash together with shares, and no value for the two near the agreement was found in it"
     if reads == "cash":
         return each, "the cash the holders are paid, and nothing beside it"
     if reads == "choice":
@@ -952,6 +976,7 @@ METHOD = {
     "spacEvidence": "for a merger proxy, how often its documents mention a trust account, an initial business combination, a blank-check company and a special purpose acquisition company; a proxy with at least 100 of the first and 5 of any other is a de-SPAC and rejected (spacRule 2), whatever its counterparty is called",
     "offerPrice": "per-share cash consideration as stated in the filing: the figure stated most often (offerBasis is the phrase matched), never a proposal, framework or bid the background recites, the issuer's own repurchase or self-tender, a share count printed with a dollar sign, the company's own sale of shares in a placement or an offering, or a payment per $1,000 of a debt security's principal; a stored price the reader now refuses everywhere is withdrawn and offerWithdrawn says why, and a row that had none stands as a deal again once one is read where its holders are paid (offerReader 7)",
     "offerImplied": "the whole offer per share (offerReader 4): the cash of an all-cash deal, or a package with stock, an all-stock deal included, at the value its filing states for it on the last trading day before the announcement, as the agreed price or on a date near the agreement ('stated', offerImpliedDate), or as the filing works it from its own parts, an exchange ratio times the acquirer's stated close, plus any cash ('computed from stated components'). A value stated only at the proxy's practicable date is never the offer, no ratio is assumed and no price looked up: such a row carries offerUnresolved instead. offerComponents keeps every part with its passage and document; consideration is 'stock' where no cash is part of the package. premiumTie says whether the premium was checked against the whole offer: a stock package's premium is checked only on the day the package is valued, or where its stated price reproduces it",
+    "statedTotal": "the value of a package with shares where the filing prints it and cash + exchange ratio x the buyer's printed share price reproduces it to the cent: the day, the buyer's price assumed, and the passage. Only a reader version where none was found, which is not to say the filing gives none",
     "wholePrice": "for a package with shares that the filing does not value: what its wording says offerPrice is, with the passage. cash (all the holders are paid), choice (all in cash, in place of the shares), value (the filing's value for the whole package), part (paid together with shares), or null where the wording settles nothing",
     "premiums": "as the filing states them for its own deal, to the unaffected close (the last trading day before the news, as the filing defines it), the 30-trading-day VWAP and the 52-week high; a financial adviser's analysis (an illustrative range, comparable deals), an earlier proposal and the terms of another instrument (a capped call's cap, a conversion, exercise or strike price) are never read as the deal's premium, nor, for an all-cash deal, a statement whose reference price plus its premium is not the final offer to within two points (another bid's), unless it names the agreed consideration; a proposal's statement (proposal true) is the deal's premium only where it names the agreed offer, is measured to the unaffected price, makes the agreed offer from its stated reference price (fitsOffer), names the proposal only as the day its reference ends (proposalReference), or whose only proposal word is the filing's preliminary proxy (proposalDocument), and a row with no other statement carries no premium (premiumReader 7). premiumStatements lists every statement kept with its document, premiumsSetAside the ones left out and why, premiumBasis the sentences chosen. A 30-day VWAP or 52-week-high premium measured to the same day as a kept unaffected statement is kept with sharesReference true, and fills only a basis the agreement window left empty; a premium is borrowed from another reading only where that reading states the same offer",
     "unaffectedGapDays": "days from unaffectedDate to announced; a row whose gap exceeds 90 days is flagged 'long-unaffected-window: ...' with its premiums in doubt, and keeps the filing's own unaffected price. premiumPreAnnouncement (and its date) is the premium the filing states to the last close before the announcement, where it states one",
