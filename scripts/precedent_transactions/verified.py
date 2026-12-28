@@ -34,6 +34,11 @@ def of(row: dict) -> dict | None:
     return table().get(row.get("id") or "")
 
 
+def _said(field: str, value):
+    """A field as a correction left it. The name a company went by then is added to its target later (filings.read_announcement) and is no fresh reading of who was bought."""
+    return {k: v for k, v in value.items() if k != "nameThen"} if field == "target" and isinstance(value, dict) else value
+
+
 def undo(row: dict) -> None:
     """
     Take an earlier write's correction back off, so each write decides again
@@ -43,7 +48,7 @@ def undo(row: dict) -> None:
     was, left = row.pop("beforeVerified", None), row.pop("verifiedLeft", None)
     row.pop("verified", None)
     for k, v in (was or {}).items():
-        if left is not None and row.get(k) != left.get(k):
+        if left is not None and _said(k, row.get(k)) != _said(k, left.get(k)):
             continue
         if v is None:
             row.pop(k, None)
@@ -59,8 +64,17 @@ def seal(row: dict) -> None:
 
 def apply(row: dict) -> None:
     """The entry for this row, if there is one: who was bought by whom, and the entry itself for `finalize` to value it on."""
+    now = row.get("target") or {}
     undo(row)
     e = of(row)
+    target = row.get("target") or {}
+    if now.get("nameThen") and not target.get("nameThen") and now.get("cik") == (((e or {}).get("target") or {}).get("cik") or target.get("cik")):
+        # Kept through the undoing: it is read once, and belongs to the company with this number.
+        then = now["nameThen"]
+        if now.get("cik") == target.get("cik"):
+            row["target"] = {**target, "nameThen": then}
+    else:
+        then = None
     if not e:
         return
     was: dict = {}
@@ -92,7 +106,7 @@ def apply(row: dict) -> None:
         put("announced", e["agreed"])
         put("announcedBasis", "merger agreement")
     if e.get("target"):
-        put("target", {**(row.get("target") or {}), "name": e["target"]["name"], "cik": e["target"].get("cik") or (row.get("target") or {}).get("cik")})
+        put("target", {**(row.get("target") or {}), "name": e["target"]["name"], "cik": e["target"].get("cik") or (row.get("target") or {}).get("cik"), **({"nameThen": then} if then else {})})
         put("filedBy", (was.get("target") or {}).get("name"))
         # The accounts read are the filer's, which is not the company bought.
         for k in ("sharesOut", "statedShares", "netDebt", "ltmRevenue", "ltmEbitda", "ltmEbit"):

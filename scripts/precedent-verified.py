@@ -55,6 +55,11 @@ def review() -> int:
     for _, line in sorted(out, reverse=True):
         print(line)
     print(f"{len(out)} to look at")
+    held = [r for r in rows if (r.get("announcement") or {}).get("held")]
+    for r in sorted(held, key=lambda r: -(r.get("equityValue") or 0)):
+        moves = "; ".join(f"{k} {v[0]} to {v[1]}" for k, v in r["announcement"]["held"].items() if isinstance(v, list))
+        print(f"held  {r['id']}  {(r['target'].get('name') or '')[:34]:34}  {r['announced'][:7]}  {moves}")
+    print(f"{len(held)} readings held")
     return 0
 
 

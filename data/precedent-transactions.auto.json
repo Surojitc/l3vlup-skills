@@ -1,7 +1,9 @@
 {
- "generatedAt": "2026-12-28T15:05:21Z",
+ "generatedAt": "2026-12-28T16:01:40Z",
  "startedFrom": {
-  "dataset": "file on disk"
+  "dataset": "file on disk",
+  "generatedAt": "2026-12-28T16:01:36Z",
+  "sha256": "35b0983bd5e46969d8daed597a70086bbc43523adc102b97542e9c377215d516"
  },
  "method": {
   "source": "SEC EDGAR: Schedule 13E-3 transaction statements and the proxy statements attached to or filed with them (dealType take-private), and DEFM14A / DEFM14C definitive merger proxies found through the quarterly form index (dealType public merger); XBRL company facts for the target's financials",
@@ -40,13 +42,13 @@
   "transactions": 4486,
   "deals": 4144,
   "duplicates": 342,
-  "withOffer": 3062,
-  "withMultiples": 1150,
-  "withRevenueMultiple": 1594,
-  "withPremium": 2483,
-  "flagged": 1652,
+  "withOffer": 3058,
+  "withMultiples": 1151,
+  "withRevenueMultiple": 1592,
+  "withPremium": 2481,
+  "flagged": 1651,
   "noOffer": 953,
-  "noConsideration": 264,
+  "noConsideration": 268,
   "rejected": 232,
   "errors": 0,
   "takePrivates": 815,
@@ -1303,10 +1305,7 @@
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1799567/000119312526455784/0001193125-26-455784-index.htm",
    "announced": "2026-11-09",
    "announcedBasis": "merger agreement",
-   "offerPrice": 16.25,
-   "offerBasis": "$16.25 per ADS / 1 shares per ADS, as the filing states the ratio",
    "consideration": "cash",
-   "premium1Day": 0.768,
    "premium30DayVwap": null,
    "premium52WeekHigh": null,
    "premiumBasis": [
@@ -1330,7 +1329,6 @@
    "offerReader": 7,
    "unaffectedPriceStated": null,
    "unaffectedPricePer": null,
-   "unaffectedDate": "2026-04-27",
    "unaffectedPriceBasis": null,
    "premiumPreAnnouncement": 0.197,
    "premiumPreAnnouncementDate": "2026-11-06",
@@ -1452,41 +1450,9 @@
    "source": "SC 13E3",
    "dealType": "take-private",
    "flags": [
-    "long-unaffected-window: the unaffected date is 196 days before the announcement",
-    "no enterprise value: no balance sheet at announcement",
-    "equity value 40 vs fee-table value 265"
+    "no enterprise value: no balance sheet at announcement"
    ],
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 16.25,
-     "per": "ADS",
-     "excerpt": "$16.25 per ADS / 1 shares per ADS, as the filing states the ratio",
-     "document": null,
-     "reader": 7
-    },
-    {
-     "part": "ADS ratio",
-     "value": 1.0,
-     "excerpt": "n Annex B to the Transaction Agreement. Because twenty (20) ADSs represent one (1) Common Share, and DoubleU Games 48 owns 1,661,191",
-     "document": "https://www.sec.gov/Archives/edgar/data/1799567/000119312526455784/d469729dex99a1a.htm",
-     "reader": 7
-    },
-    {
-     "part": "cash",
-     "value": 16.25,
-     "per": "share",
-     "excerpt": "$16.25 per ADS / 1 shares per ADS, as the filing states the ratio",
-     "document": null,
-     "reader": 7
-    }
-   ],
-   "offerImplied": 16.25,
-   "offerImpliedMethod": "cash",
    "offerImpliedDate": null,
-   "offerImpliedBasis": "the per-share cash is the whole consideration",
-   "adsRatio": 1.0,
-   "offerPerAds": 16.25,
    "premiumTie": "tied to the whole offer",
    "ltmRevenue": null,
    "ltmEbitda": null,
@@ -1514,17 +1480,121 @@
     },
     "reader": 1
    },
+   "revisions": [
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPrice",
+     "from": 16.25,
+     "to": 325.0,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerImplied",
+     "from": 16.25,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "adsRatio",
+     "from": 1.0,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPerAds",
+     "from": 16.25,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "premium1Day",
+     "from": 0.768,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "unaffectedDate",
+     "from": "2026-04-27",
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    }
+   ],
+   "offerPrice": 325.0,
+   "offerBasis": "US$16.25 per ADS, equivalent to US$325.00 per Common Share",
+   "verified": {
+    "acquirer": "DoubleU Games Co., Ltd",
+    "perShare": 325.0,
+    "shares": 2.478,
+    "notItsPrice": "the price per depositary share, twenty of which make a common share",
+    "paid": "cash",
+    "note": "The whole company, with the 67.1% DoubleU Games already held.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1799567/000119312526455784/d469729dsctot.htm",
+      "says": "US$16.25 per ADS, equivalent to US$325.00 per Common Share"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 16.25,
+      "per": "ADS",
+      "excerpt": "$16.25 per ADS / 1 shares per ADS, as the filing states the ratio",
+      "document": null,
+      "reader": 7
+     },
+     {
+      "part": "ADS ratio",
+      "value": 1.0,
+      "excerpt": "n Annex B to the Transaction Agreement. Because twenty (20) ADSs represent one (1) Common Share, and DoubleU Games 48 owns 1,661,191",
+      "document": "https://www.sec.gov/Archives/edgar/data/1799567/000119312526455784/d469729dex99a1a.htm",
+      "reader": 7
+     },
+     {
+      "part": "cash",
+      "value": 16.25,
+      "per": "share",
+      "excerpt": "$16.25 per ADS / 1 shares per ADS, as the filing states the ratio",
+      "document": null,
+      "reader": 7
+     }
+    ],
+    "offerImplied": 16.25,
+    "offerImpliedMethod": "cash",
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPerAds": 16.25,
+    "adsRatio": 1.0,
+    "offerPrice": null,
+    "offerBasis": null,
+    "premium1Day": 0.768,
+    "unaffectedDate": "2026-04-27"
+   },
    "dealId": "0001799567:2026-11-09",
-   "unaffectedGapDays": 196,
-   "unaffectedPrice": 9.19,
-   "unaffectedPriceMethod": "computed from the offer and the stated premium",
-   "equityValue": 40.3,
-   "equityValueBasis": "$16.25 a share x 2.478m shares (dei:EntityCommonStockSharesOutstanding)",
-   "dealValueRatio": 0.15,
+   "equityValue": 805.4,
+   "equityValueBasis": "$325 a share, the whole package as the filings value it, read individually in the filings, x 2.478m shares (the count the filing prints)",
+   "dealValueRatio": 3.04,
    "doubt": [
-    "multiples",
-    "premiums"
-   ]
+    "multiples"
+   ],
+   "verifiedLeft": {
+    "offerComponents": null,
+    "offerImplied": null,
+    "offerImpliedMethod": null,
+    "offerImpliedBasis": null,
+    "offerPerAds": null,
+    "adsRatio": null,
+    "offerPrice": 325.0,
+    "offerBasis": "US$16.25 per ADS, equivalent to US$325.00 per Common Share",
+    "premium1Day": null,
+    "unaffectedDate": null
+   }
   },
   {
    "id": "0001213900-26-123393",
@@ -3316,7 +3386,6 @@
    "offerPrice": 6.6667,
    "offerBasis": "$6.6667 in cash",
    "consideration": "cash",
-   "acquirer": "Merck KGaA, Darmstadt, Germany",
    "acquirerBasis": null,
    "premium1Day": 1.3,
    "premium30DayVwap": null,
@@ -3517,6 +3586,16 @@
     },
     "reader": 1
    },
+   "revisions": [
+    {
+     "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Merck KGaA, Darmstadt, Germany",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    }
+   ],
+   "acquirer": "Merck KGaA, Darmstadt, Germany",
    "verified": {
     "acquirer": "Merck KGaA, Darmstadt, Germany",
     "announced": {
@@ -3553,15 +3632,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1479615/000119312526489943/0001193125-26-489943-index.htm",
      "status": "ok",
      "offerPrice": 6.6667
-    }
-   ],
-   "revisions": [
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Merck KGaA, Darmstadt, Germany",
-     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "unaffectedGapDays": 2,
@@ -11184,6 +11254,15 @@
     },
     "reader": 1
    },
+   "revisions": [
+    {
+     "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": "Altamont Capital Partners",
+     "to": "Thoma Bravo",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    }
+   ],
    "verified": {
     "acquirer": "Thoma Bravo",
     "classes": [
@@ -11218,15 +11297,6 @@
     "acquirer": "Altamont Capital Partners"
    },
    "dealId": "0001997350:2026-08-13",
-   "revisions": [
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": "Altamont Capital Partners",
-     "to": "Thoma Bravo",
-     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
-    }
-   ],
    "unaffectedGapDays": 1,
    "unaffectedPrice": 13.61,
    "unaffectedPriceMethod": "stated",
@@ -18766,8 +18836,6 @@
     ]
    },
    "beforeVerified": {
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -18780,7 +18848,9 @@
     ],
     "offerImplied": 0.95,
     "offerImpliedMethod": "cash",
-    "offerImpliedBasis": "the per-share cash is the whole consideration"
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001563922:2026-07-21",
    "announcedValue": {
@@ -18801,12 +18871,12 @@
    "evLtmRev": 9.02,
    "doubt": [],
    "verifiedLeft": {
-    "offerPrice": 1.71,
-    "offerBasis": "in a transaction with an equity value of approximately $350 million, or approximately $1.71 per share",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
-    "offerImpliedBasis": null
+    "offerImpliedBasis": null,
+    "offerPrice": 1.71,
+    "offerBasis": "in a transaction with an equity value of approximately $350 million, or approximately $1.71 per share"
    }
   },
   {
@@ -49864,8 +49934,6 @@
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1897245/000149315226006964/0001493152-26-006964-index.htm",
    "announced": "2026-02-05",
    "announcedBasis": "merger agreement",
-   "offerPrice": 0.68,
-   "offerBasis": "purchase price of $0.68",
    "consideration": "cash",
    "acquirer": null,
    "acquirerBasis": null,
@@ -49879,7 +49947,7 @@
    "readErrors": [
     "agreement date 2022-09-09 is not within a year of the filing"
    ],
-   "status": "ok",
+   "status": "no-consideration",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1897245/000149315226006964/formdefm14c.htm",
    "netDebt": -1.9,
    "balanceSheetDate": "2025-09-30",
@@ -49971,6 +50039,20 @@
      "from": -2.9,
      "to": -1.9,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPrice",
+     "from": 0.68,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerImplied",
+     "from": 0.68,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "statedShares": 507.61,
@@ -49987,32 +50069,53 @@
    "impairmentTag": null,
    "ebitdaBasis": null,
    "financialsReader": 7,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 0.68,
-     "per": "share",
-     "excerpt": "purchase price of $0.68",
-     "document": "https://www.sec.gov/Archives/edgar/data/1897245/000149315226006964/formdefm14c.htm",
-     "reader": 7
-    }
-   ],
-   "offerImplied": 0.68,
-   "offerImpliedMethod": "cash",
    "offerImpliedDate": null,
-   "offerImpliedBasis": "the per-share cash is the whole consideration",
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
    "announcement": {
     "reader": 1
    },
+   "verified": {
+    "unvalued": "HWH buying Hapi Metaverse from its own parent, not a purchase of HWH",
+    "notItsPrice": "what its parent paid for new shares in 2024",
+    "paid": "cash",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1897245/000149315226006964/formdefm14c.htm",
+      "says": "approved the acquisition of Hapi Metaverse Inc."
+     }
+    ]
+   },
+   "beforeVerified": {
+    "status": "ok",
+    "offerPrice": 0.68,
+    "offerBasis": "purchase price of $0.68",
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 0.68,
+      "per": "share",
+      "excerpt": "purchase price of $0.68",
+      "document": "https://www.sec.gov/Archives/edgar/data/1897245/000149315226006964/formdefm14c.htm",
+      "reader": 7
+     }
+    ],
+    "offerImplied": 0.68,
+    "offerImpliedMethod": "cash",
+    "offerImpliedBasis": "the per-share cash is the whole consideration"
+   },
    "dealId": "0001897245:2026-02-05",
-   "equityValue": 4.4,
-   "equityValueBasis": "$0.68 a share x 6.476m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 2.5,
-   "evLtmRev": 1.92,
-   "doubt": []
+   "doubt": [],
+   "verifiedLeft": {
+    "status": "no-consideration",
+    "offerPrice": null,
+    "offerBasis": null,
+    "offerComponents": null,
+    "offerImplied": null,
+    "offerImpliedMethod": null,
+    "offerImpliedBasis": null
+   }
   },
   {
    "id": "0001193125-26-138991",
@@ -61075,7 +61178,7 @@
    "offerPrice": 8.11,
    "offerBasis": "$8.11 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Compass Sub North, Inc.",
+   "acquirer": "CommerceOne Financial Corporation",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of November 23, 2025, by and among Green Dot, CommerceOne, Compass Sub North, Inc., a Delaware corporation and a direct, wholly owned subsidiary of CommerceOne (\u201c New CommerceOne \u201d), Compass Sub East, Inc., a newly formed Delaware corporation and a direct, wholly-owned subsidiary of New CommerceOne (\u201c Merger Sub One \u201d) and Compass Sub West, Inc., a newly form",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -61109,7 +61212,7 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no equity value: holders take $8.11 in cash and 0.2215 of a share in a private bank's new parent, and the filing prices that share only from Green Dot's own"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -61194,6 +61297,13 @@
      "from": -1637.3,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": "Compass Sub North, Inc.",
+     "to": "CommerceOne Financial Corporation",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "filedAfterAnnouncement": null,
@@ -61215,12 +61325,27 @@
     "reader": 1,
     "document": "https://www.sec.gov/Archives/edgar/data/1386278/000114036126020056/ny20062448x1_defm14a.htm"
    },
+   "verified": {
+    "acquirer": "CommerceOne Financial Corporation",
+    "unvalued": "holders take $8.11 in cash and 0.2215 of a share in a private bank's new parent, and the filing prices that share only from Green Dot's own",
+    "note": "The payments business goes to an affiliate of Smith Ventures in the same deal.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1386278/000114036126020056/ny20062448x1_defm14a.htm",
+      "says": "calculated by subtracting the cash consideration of $8.11 per share from the closing price of Green Dot Class A Common Stock"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Compass Sub North, Inc."
+   },
    "dealId": "0001386278:2025-11-23",
-   "equityValue": 654.0,
-   "equityValueBasis": "$11.8 a share, the whole package as the filing values it on 2025-11-21 ($8.11 + 0.2215 of the buyer's share at $16.66), x 55.422m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "CommerceOne Financial Corporation"
+   }
   },
   {
    "id": "0001493152-26-007487",
@@ -62174,8 +62299,6 @@
    },
    "beforeVerified": {
     "acquirer": "Hanmi Pharmaceutical Co. LTD.",
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -62188,7 +62311,9 @@
     ],
     "offerImplied": 2.41,
     "offerImpliedMethod": "cash",
-    "offerImpliedBasis": "the per-share cash is the whole consideration"
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0000882361:2025-11-18",
    "vwap30": 1.34,
@@ -62199,12 +62324,12 @@
    "doubt": [],
    "verifiedLeft": {
     "acquirer": "Hanmi Pharmaceutical Co., Ltd.",
-    "offerPrice": 1.7111,
-    "offerBasis": "at an exchange rate of $0.71 per Cdn$1.00",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
-    "offerImpliedBasis": null
+    "offerImpliedBasis": null,
+    "offerPrice": 1.7111,
+    "offerBasis": "at an exchange rate of $0.71 per Cdn$1.00"
    }
   },
   {
@@ -64641,7 +64766,7 @@
    },
    "sector": "Materials",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2025-12-16",
@@ -64651,7 +64776,6 @@
    "offerPrice": 3.5,
    "offerBasis": "$3.50 in cash",
    "consideration": "cash and stock",
-   "acquirer": null,
    "acquirerBasis": "Agreement and Plan of Merger, dated as of November 2, 2025 (which, as it may be further amended from time to time, we refer to as the \u201cmerger agreement\u201d), by and among Kenvue Inc. (which we refer to as \u201cKenvue\u201d), K-C, Vesta Sub I, Inc., a wholly owned subsidiary of K-C, and Vesta Sub II, LLC, a wholly owned subsidiary of K-C (which we refer to as the \u201cK-C issuance proposal\u201d); and \u2022 to vote on a pr",
    "premium1Day": 0.46,
    "premium30DayVwap": null,
@@ -64973,6 +65097,13 @@
      "from": -321.0,
      "to": 7540.0,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Kimberly-Clark Corporation",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 2387.0,
@@ -64996,6 +65127,19 @@
     "reader": 1,
     "document": "https://www.sec.gov/Archives/edgar/data/1944048/000114036125045607/ny20060344x1_defm14a.htm"
    },
+   "acquirer": "Kimberly-Clark Corporation",
+   "verified": {
+    "acquirer": "Kimberly-Clark Corporation",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1944048/000114036125045607/ny20060344x1_defm14a.htm",
+      "says": "Kimberly-Clark Corporation (which we refer to as \u201cK-C\u201d) and Kenvue Inc."
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": null
+   },
    "dealId": "0001944048:2025-11-02",
    "unaffectedGapDays": 2,
    "unaffectedPrice": 14.37,
@@ -65008,7 +65152,10 @@
    "evLtmEbitda": 15.97,
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "Kimberly-Clark Corporation"
+   }
   },
   {
    "id": "0001104659-25-123530",
@@ -69885,7 +70032,6 @@
    "offerPrice": 0.61,
    "offerBasis": "$0.61 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Rayonier Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.0825,
    "premium30DayVwap": null,
@@ -70091,6 +70237,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Rayonier Inc.",
    "verified": {
     "acquirer": "Rayonier Inc.",
     "perShare": 44.11,
@@ -75526,7 +75673,6 @@
     "accession": "0001628280-25-005299"
    },
    "formsUsed": [],
-   "acquirer": "TELUS Corporation",
    "flags": [],
    "source": "SC 13E3",
    "dealType": "take-private",
@@ -75728,6 +75874,7 @@
     },
     "reader": 1
    },
+   "acquirer": "TELUS Corporation",
    "verified": {
     "acquirer": "TELUS Corporation",
     "announced": {
@@ -84300,8 +84447,6 @@
    },
    "beforeVerified": {
     "acquirer": "Bo Yu LTD",
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -84324,7 +84469,9 @@
     "offerImpliedBasis": "the per-share cash is the whole consideration",
     "offerPerAds": 62.04,
     "adsRatio": 30.0,
-    "unaffectedPriceStated": 1.2
+    "unaffectedPriceStated": 1.2,
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001780531:2025-07-18",
    "unaffectedGapDays": 140,
@@ -84339,15 +84486,15 @@
    ],
    "verifiedLeft": {
     "acquirer": "Bo Yu Limited (Ping An Insurance)",
-    "offerPrice": 0.2635,
-    "offerBasis": "based on the sum of the aggregate cash payment of HK$2.068 per share (equivalent to US$0.26 per share",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
     "offerImpliedBasis": null,
     "offerPerAds": null,
     "adsRatio": null,
-    "unaffectedPriceStated": null
+    "unaffectedPriceStated": null,
+    "offerPrice": 0.2635,
+    "offerBasis": "based on the sum of the aggregate cash payment of HK$2.068 per share (equivalent to US$0.26 per share"
    }
   },
   {
@@ -84724,8 +84871,6 @@
    },
    "beforeVerified": {
     "acquirer": "Plan of Merger",
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -84738,7 +84883,9 @@
     ],
     "offerImplied": 1.7,
     "offerImpliedMethod": "cash",
-    "offerImpliedBasis": "the per-share cash is the whole consideration"
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001448597:2025-07-15",
    "unaffectedGapDays": 0,
@@ -84755,12 +84902,12 @@
    "doubt": [],
    "verifiedLeft": {
     "acquirer": "AngloGold Ashanti plc",
-    "offerPrice": 1.2315,
-    "offerBasis": "average reported exchange rate of one United States dollar into Canadian dollars as quoted by the Bank of Canada was US$1.00 = C$1.3804",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
-    "offerImpliedBasis": null
+    "offerImpliedBasis": null,
+    "offerPrice": 1.2315,
+    "offerBasis": "average reported exchange rate of one United States dollar into Canadian dollars as quoted by the Bank of Canada was US$1.00 = C$1.3804"
    }
   },
   {
@@ -98478,7 +98625,6 @@
    "announced": "2025-03-11",
    "announcedBasis": "merger agreement",
    "consideration": "cash",
-   "acquirer": "DP World Logistics US Holdings, Inc.",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of March 11, 2025 (the \u201c Merger Agreement \u201d), by and among the Company, DP World Logistics US Holdings, Inc., a Delaware corporation (\u201c DP World US \u201d), and Unique Merger Co., a Nevada corporation and a wholly-owned subsidiary of DP World US (\u201c Merger Sub \u201d).",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -98621,6 +98767,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "tags for both sides of the debt",
    "netDebtWhy": null,
+   "acquirer": "DP World Logistics US Holdings, Inc.",
    "verified": {
     "acquirer": "DP World Logistics US Holdings, Inc.",
     "announced": {
@@ -106227,8 +106374,10 @@
     "10-Q for 3Q to 2024-09-30",
     "10-K for FY2023"
    ],
-   "acquirer": "Nea Partners 15, L.P.",
-   "flags": [],
+   "acquirer": "New Enterprise Associates",
+   "flags": [
+    "the equity value counts the common stock alone; the convertible preferred, most of it the buyer's own, is not in it"
+   ],
    "source": "SC 13E3",
    "dealType": "take-private",
    "acquirerReader": 3,
@@ -106395,6 +106544,13 @@
      "from": null,
      "to": -123.9,
      "cause": "financialsReader 1 to 5"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": "Nea Partners 15, L.P.",
+     "to": "New Enterprise Associates",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "securitiesSought": {
@@ -106422,20 +106578,50 @@
     },
     "reader": 1
    },
+   "verified": {
+    "acquirer": "New Enterprise Associates",
+    "announced": {
+     "enterprise": 1300
+    },
+    "evAs": "announced",
+    "partial": "the common stock alone; the convertible preferred, most of it the buyer's own, is not in it",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1671284/000110465924131382/tm2431820d1_ex99-1.htm",
+      "says": "at an enterprise value of approximately $1.3 billion"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Nea Partners 15, L.P."
+   },
    "dealId": "0001671284:2024-12-23",
    "unaffectedGapDays": 0,
    "unaffectedPrice": 4.31,
    "unaffectedPriceMethod": "computed from the offer and the stated premium",
    "vwap30": 4.99,
+   "announcedValue": {
+    "enterprise": 1300,
+    "wholeStands": 1300,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1671284/000110465924131382/tm2431820d1_ex99-1.htm",
+      "says": "at an enterprise value of approximately $1.3 billion"
+     }
+    ]
+   },
+   "ev": 1300,
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 60.7,
    "equityValueBasis": "$7.33 a share x 8.285m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 62.3,
-   "evLtmRev": 0.06,
+   "evLtmRev": 1.3,
    "dealValueRatio": 2.43,
-   "announcedDiffers": {
-    "enterprise": 1300.0
-   },
-   "doubt": []
+   "doubt": [],
+   "verifiedLeft": {
+    "acquirer": "New Enterprise Associates"
+   }
   },
   {
    "id": "0001213900-25-019787",
@@ -106875,8 +107061,6 @@
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1422142/000119312525018470/0001193125-25-018470-index.htm",
    "announced": "2024-12-19",
    "announcedBasis": "merger agreement",
-   "offerPrice": 2.3999,
-   "offerBasis": "purchase price of $2.3999",
    "consideration": "cash",
    "acquirer": "Private Aadi",
    "acquirerBasis": "Agreement and Plan of Merger and Reorganization, dated May 16, 2021, by and among Aadi, Aspen Merger Subsidiary, Inc. (\u201cMerger Sub\u201d) and Private Aadi (the \u201cMerger Agreement\u201d), pursuant to which Merger Sub merged with and into Private Aadi, with Private Aadi surviving as a wholly owned subsidiary of ours (the \u201cMerger\u201d).",
@@ -106890,7 +107074,7 @@
    "readErrors": [
     "agreement date 2021-05-16 is not within a year of the filing"
    ],
-   "status": "ok",
+   "status": "no-consideration",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1422142/000119312525018470/d923919ddefm14a.htm",
    "statedShares": 24.697,
    "statedSharesBasis": "24,696,568 shares of common stock were outstanding",
@@ -106912,9 +107096,7 @@
     "10-Q for 3Q to 2024-09-30",
     "10-K for FY2023"
    ],
-   "flags": [
-    "enterprise value of -3.4 is not positive: net cash exceeds the price, so no multiple is a valuation"
-   ],
+   "flags": [],
    "acquirerReader": 3,
    "spacEvidence": {
     "trustAccount": 0,
@@ -106980,24 +107162,25 @@
      "from": -39.0,
      "to": -62.6,
      "cause": "financialsReader 1 to 5"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPrice",
+     "from": 2.3999,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerImplied",
+     "from": 2.3999,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "announcedReader": 2,
    "offerReader": 6,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 2.3999,
-     "per": "share",
-     "excerpt": "purchase price of $2.3999",
-     "document": "https://www.sec.gov/Archives/edgar/data/1422142/000119312525018470/d923919ddefm14a.htm",
-     "reader": 6
-    }
-   ],
-   "offerImplied": 2.3999,
-   "offerImpliedMethod": "cash",
    "offerImpliedDate": null,
-   "offerImpliedBasis": "the per-share cash is the whole consideration",
    "unaffectedPriceStated": null,
    "unaffectedPricePer": null,
    "unaffectedDate": null,
@@ -107034,13 +107217,50 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "verified": {
+    "unvalued": "the sale of its FYARRO business to Kaken and of new shares to investors, not of the company",
+    "notItsPrice": "the price of a pre-funded warrant",
+    "paid": "cash",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1422142/000119312525018470/d923919ddefm14a.htm",
+      "says": "Kaken will pay Aadi $100 million in cash at closing"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1422142/000119312525018470/d923919ddefm14a.htm",
+      "says": "at a purchase price of $2.3999 per pre-funded warrant"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "status": "ok",
+    "offerPrice": 2.3999,
+    "offerBasis": "purchase price of $2.3999",
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 2.3999,
+      "per": "share",
+      "excerpt": "purchase price of $2.3999",
+      "document": "https://www.sec.gov/Archives/edgar/data/1422142/000119312525018470/d923919ddefm14a.htm",
+      "reader": 6
+     }
+    ],
+    "offerImplied": 2.3999,
+    "offerImpliedMethod": "cash",
+    "offerImpliedBasis": "the per-share cash is the whole consideration"
+   },
    "dealId": "0001422142:2024-12-19",
-   "equityValue": 59.2,
-   "equityValueBasis": "$2.3999 a share x 24.647m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": -3.4,
-   "doubt": [
-    "multiples"
-   ]
+   "doubt": [],
+   "verifiedLeft": {
+    "status": "no-consideration",
+    "offerPrice": null,
+    "offerBasis": null,
+    "offerComponents": null,
+    "offerImplied": null,
+    "offerImpliedMethod": null,
+    "offerImpliedBasis": null
+   }
   },
   {
    "id": "0001140361-25-009815",
@@ -110303,7 +110523,6 @@
    "announced": "2024-12-02",
    "announcedBasis": "merger agreement",
    "consideration": "cash",
-   "acquirer": "Accord BioPharma, Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -110452,6 +110671,7 @@
    "announcement": {
     "reader": 1
    },
+   "acquirer": "Accord BioPharma, Inc.",
    "verified": {
     "acquirer": "Accord BioPharma, Inc.",
     "announced": {
@@ -111948,8 +112168,6 @@
     ]
    },
    "beforeVerified": {
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -111989,6 +112207,8 @@
     "offerImpliedBasis": "the value of the whole consideration as the filing states it on 2024-11-18: Dollar exchange rate, in each case, on November 18, 2024, the last trading day before the public announcement of the execution of the merger agreement, the implied value of the merger consideration to Piedmont stockholders was approximately $13.03 per share of Piedmont common stock",
     "offerPerAds": 130.3,
     "adsRatio": 10.0,
+    "offerPrice": null,
+    "offerBasis": null,
     "consideration": "cash and stock"
    },
    "dealId": "0001728205:2024-11-18",
@@ -112003,8 +112223,6 @@
     "multiples"
    ],
    "verifiedLeft": {
-    "offerPrice": 13.03,
-    "offerBasis": "the implied value of the merger consideration to Piedmont stockholders was approximately $13.03 per share of Piedmont common stock",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
@@ -112012,6 +112230,8 @@
     "offerImpliedBasis": null,
     "offerPerAds": null,
     "adsRatio": null,
+    "offerPrice": 13.03,
+    "offerBasis": "the implied value of the merger consideration to Piedmont stockholders was approximately $13.03 per share of Piedmont common stock",
     "consideration": "stock"
    }
   },
@@ -123827,13 +124047,10 @@
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1609809/000114036124038575/0001140361-24-038575-index.htm",
    "announced": "2024-08-05",
    "announcedBasis": "merger agreement",
-   "offerPrice": 1.05,
-   "offerBasis": "purchase price of $1.05",
    "consideration": "cash",
    "acquirer": null,
    "acquirerBasis": null,
    "premium1Day": null,
-   "premium30DayVwap": 0.1,
    "premium52WeekHigh": null,
    "premiumBasis": [
     "The revised MOU reflected the director designation right, set the price per share for the proposed equity investment at a 10% premium to the 30-day VWAP, removed the standstill and lock-up provision, and included registration rights for the shares to be purchased by Nestl\u00e9 Health Science"
@@ -123842,7 +124059,7 @@
     "https://www.sec.gov/Archives/edgar/data/1609809/000114036124038575/ny20030749x10_defm14a.htm"
    ],
    "readErrors": [],
-   "status": "ok",
+   "status": "no-consideration",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1609809/000114036124038575/ny20030749x10_defm14a.htm",
    "statedShares": 152.382,
    "statedSharesBasis": "152,381,739 shares of Seres common stock were issued and outstanding",
@@ -123943,6 +124160,27 @@
      "from": -1.2,
      "to": -9.2,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPrice",
+     "from": 1.05,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerImplied",
+     "from": 1.05,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "premium30DayVwap",
+     "from": 0.1,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "spacEvidence": {
@@ -124003,20 +124241,7 @@
    ],
    "premiumReader": 7,
    "financialsReader": 7,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 1.05,
-     "per": "share",
-     "excerpt": "purchase price of $1.05",
-     "document": "https://www.sec.gov/Archives/edgar/data/1609809/000114036124038575/ny20030749x10_defm14a.htm",
-     "reader": 7
-    }
-   ],
-   "offerImplied": 1.05,
-   "offerImpliedMethod": "cash",
    "offerImpliedDate": null,
-   "offerImpliedBasis": "the per-share cash is the whole consideration",
    "premiumTie": "tied to the whole offer",
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
@@ -124031,16 +124256,51 @@
     },
     "reader": 1
    },
-   "dealId": "0001609809:2024-08-05",
-   "vwap30": 0.95,
-   "equityValue": 159.0,
-   "equityValueBasis": "$1.05 a share x 151.448m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 149.8,
-   "evLtmRev": 1.18,
    "announcedDiffers": {
     "headline": 15.0
    },
-   "doubt": []
+   "verified": {
+    "unvalued": "the sale of one business, VOWST, to Nestl\u00e9, not of the company",
+    "notItsPrice": "what Nestl\u00e9 paid for new shares",
+    "paid": "cash",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1609809/000114036124035799/ny20030749x3_ex99-1.htm",
+      "says": "for the sale of its VOWST business to Nestl\u00e9 Health Science"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "status": "ok",
+    "offerPrice": 1.05,
+    "offerBasis": "purchase price of $1.05",
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 1.05,
+      "per": "share",
+      "excerpt": "purchase price of $1.05",
+      "document": "https://www.sec.gov/Archives/edgar/data/1609809/000114036124038575/ny20030749x10_defm14a.htm",
+      "reader": 7
+     }
+    ],
+    "offerImplied": 1.05,
+    "offerImpliedMethod": "cash",
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "premium30DayVwap": 0.1
+   },
+   "dealId": "0001609809:2024-08-05",
+   "doubt": [],
+   "verifiedLeft": {
+    "status": "no-consideration",
+    "offerPrice": null,
+    "offerBasis": null,
+    "offerComponents": null,
+    "offerImplied": null,
+    "offerImpliedMethod": null,
+    "offerImpliedBasis": null,
+    "premium30DayVwap": null
+   }
   },
   {
    "id": "0001193125-24-211835",
@@ -127617,7 +127877,6 @@
    "offerPrice": 15.0,
    "offerBasis": "$15.00 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Skydance Media, LLC",
    "acquirerBasis": null,
    "premium1Day": 0.48,
    "premium30DayVwap": null,
@@ -128025,6 +128284,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Skydance Media, LLC",
    "verified": {
     "acquirer": "Skydance Media, LLC",
     "classes": [
@@ -128606,7 +128866,6 @@
    "announced": "2024-06-30",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "The Boeing Company",
    "acquirerBasis": null,
    "premium30DayVwap": null,
    "premium52WeekHigh": null,
@@ -128818,6 +129077,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "The Boeing Company",
    "offerPrice": 37.25,
    "offerBasis": "will acquire Spirit for $37.25 per share in Boeing common stock (subject to the collar described below)",
    "verified": {
@@ -128842,8 +129102,6 @@
    },
    "beforeVerified": {
     "acquirer": null,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -128866,6 +129124,8 @@
      "reads": null,
      "reader": 1
     },
+    "offerPrice": null,
+    "offerBasis": null,
     "consideration": "cash and stock",
     "premium1Day": 0.3,
     "unaffectedPriceStated": 28.6,
@@ -128898,11 +129158,11 @@
    ],
    "verifiedLeft": {
     "acquirer": "The Boeing Company",
-    "offerPrice": 37.25,
-    "offerBasis": "will acquire Spirit for $37.25 per share in Boeing common stock (subject to the collar described below)",
     "offerComponents": null,
     "offerUnresolved": null,
     "wholePrice": null,
+    "offerPrice": 37.25,
+    "offerBasis": "will acquire Spirit for $37.25 per share in Boeing common stock (subject to the collar described below)",
     "consideration": "stock",
     "premium1Day": null,
     "unaffectedPriceStated": null,
@@ -138284,7 +138544,6 @@
    "offerPrice": 2.75,
    "offerBasis": "$2.75 in cash",
    "consideration": "cash and stock",
-   "acquirer": "CoStar Group, Inc.",
    "acquirerBasis": null,
    "premium1Day": 2.161,
    "premium30DayVwap": null,
@@ -138510,6 +138769,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "CoStar Group, Inc.",
    "verified": {
     "acquirer": "CoStar Group, Inc.",
     "perShare": 5.5,
@@ -146034,7 +146294,6 @@
    ],
    "sharesOut": null,
    "sharesBasis": null,
-   "acquirer": "CORE Industrial Partners",
    "flags": [],
    "source": "SC 13E3",
    "dealType": "take-private",
@@ -146185,6 +146444,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "CORE Industrial Partners",
    "verified": {
     "acquirer": "CORE Industrial Partners",
     "classes": [
@@ -151011,7 +151271,6 @@
    "announced": "2024-01-16",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "FirstSun Capital Bancorp",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -151144,6 +151403,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "FirstSun Capital Bancorp",
    "offerPrice": 14.75,
    "offerBasis": "which represents a value of $14.75 per share",
    "verified": {
@@ -151162,8 +151422,6 @@
    },
    "beforeVerified": {
     "acquirer": null,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -151195,6 +151453,8 @@
      "reads": null,
      "reader": 1
     },
+    "offerPrice": null,
+    "offerBasis": null,
     "consideration": "cash and stock"
    },
    "dealId": "0001518715:2024-01-16",
@@ -151205,11 +151465,11 @@
    ],
    "verifiedLeft": {
     "acquirer": "FirstSun Capital Bancorp",
-    "offerPrice": 14.75,
-    "offerBasis": "which represents a value of $14.75 per share",
     "offerComponents": null,
     "offerUnresolved": null,
     "wholePrice": null,
+    "offerPrice": 14.75,
+    "offerBasis": "which represents a value of $14.75 per share",
     "consideration": "stock"
    }
   },
@@ -167411,7 +167671,6 @@
    "offerPrice": 5.0,
    "offerBasis": "$5.00 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Smurfit Kappa Group plc",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -167594,6 +167853,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Smurfit Kappa Group plc",
    "verified": {
     "acquirer": "Smurfit Kappa Group plc",
     "perShare": 43.51,
@@ -168415,8 +168675,6 @@
     ]
    },
    "beforeVerified": {
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -168439,6 +168697,8 @@
      "reads": null,
      "reader": 1
     },
+    "offerPrice": null,
+    "offerBasis": null,
     "consideration": "cash and stock"
    },
    "dealId": "0001069308:2023-08-30",
@@ -168449,11 +168709,11 @@
     "multiples"
    ],
    "verifiedLeft": {
-    "offerPrice": 0.64,
-    "offerBasis": "August 30, 2023 $ 5.30 $ 0.61 $ 0.64",
     "offerComponents": null,
     "offerUnresolved": null,
     "wholePrice": null,
+    "offerPrice": 0.64,
+    "offerBasis": "August 30, 2023 $ 5.30 $ 0.61 $ 0.64",
     "consideration": "stock"
    }
   },
@@ -176476,7 +176736,6 @@
    "offerPrice": 38.85,
    "offerBasis": "$38.85 per share in cash",
    "consideration": "cash and stock",
-   "acquirer": "Brookfield Reinsurance Ltd.",
    "acquirerBasis": "AGREEMENT AND PLAN OF MERGER (this \u201c Agreement \u201d), dated as of July 4, 2023, is by and among American Equity Investment Life Holding Company, an Iowa corporation (the \u201c Company \u201d), Brookfield Reinsurance Ltd., a Bermuda exempted company limited by shares (\u201c Parent \u201d), Arches Merger Sub Inc., an Iowa corporation and a wholly owned Subsidiary of Parent (\u201c Merger Sub \u201d and, together with Parent, the ",
    "premium1Day": 0.35,
    "premium30DayVwap": null,
@@ -176687,6 +176946,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Brookfield Reinsurance Ltd.",
    "verified": {
     "acquirer": "Brookfield Reinsurance Ltd.",
     "perShare": 55.0,
@@ -181337,7 +181597,6 @@
    "offerPrice": 25.0,
    "offerBasis": "in cash equal to $25.00",
    "consideration": "cash and stock",
-   "acquirer": "Global Net Lease, Inc.",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of May 23, 2023 (as may be amended from time to time, the \u201cREIT Merger Agreement\u201d), by and among RTL, The Necessity Retail REIT Operating Partnership, L.P., GNL, Global Net Lease Operating Partnership, L.P., REIT Merger Sub, and Osmosis Sub II, LLC, and the other transactions contemplated by such REIT Merger Agreement (the \u201cRTL Merger Proposal\u201d); 2.",
    "premium1Day": null,
    "premium30DayVwap": 0.15,
@@ -181495,6 +181754,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Global Net Lease, Inc.",
    "verified": {
     "acquirer": "Global Net Lease, Inc.",
     "perShare": 7.08,
@@ -187786,8 +188046,6 @@
    },
    "beforeVerified": {
     "acquirer": "Saturn Merger Sub LLC",
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -187801,6 +188059,8 @@
     "offerImplied": 5.37,
     "offerImpliedMethod": "cash",
     "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null,
     "premium1Day": 0.239,
     "unaffectedDate": "2023-01-24"
    },
@@ -187812,12 +188072,12 @@
    "doubt": [],
    "verifiedLeft": {
     "acquirer": "GasLog Ltd.",
-    "offerPrice": 8.65,
-    "offerBasis": "for overall consideration of $8.65 per common unit in cash, consisting in part of a special distribution by the Partnership of $3.28 per common unit in cash",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
     "offerImpliedBasis": null,
+    "offerPrice": 8.65,
+    "offerBasis": "for overall consideration of $8.65 per common unit in cash, consisting in part of a special distribution by the Partnership of $3.28 per common unit in cash",
     "premium1Day": null,
     "unaffectedDate": null
    }
@@ -187846,7 +188106,6 @@
    "offerPrice": 105.77,
    "offerBasis": "per share price of $105.77",
    "consideration": "cash and stock",
-   "acquirer": "Endeavor Group Holdings, Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.23,
    "premium30DayVwap": null,
@@ -188085,6 +188344,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Endeavor Group Holdings, Inc.",
    "verified": {
     "acquirer": "Endeavor Group Holdings, Inc.",
     "perShare": 106.0,
@@ -195080,12 +195340,8 @@
    "announced": "2023-02-02",
    "announcedBasis": "merger agreement",
    "consideration": "cash",
-   "premium1Day": 0.617,
    "premium30DayVwap": null,
    "premium52WeekHigh": null,
-   "premiumBasis": [
-    "61.7% to the closing price of the Shares on February 2, 2023, the last trading day prior to the date of the announcement of the transaction"
-   ],
    "documentsRead": [
     "https://www.sec.gov/Archives/edgar/data/1159281/000110465923023036/tm236879d1_sc13e3.htm"
    ],
@@ -195119,25 +195375,9 @@
    "offerReader": 7,
    "unaffectedPriceStated": null,
    "unaffectedPricePer": null,
-   "unaffectedDate": "2023-02-02",
    "unaffectedPriceBasis": null,
    "premiumPreAnnouncement": null,
    "premiumPreAnnouncementDate": null,
-   "premiumStatements": [
-    {
-     "basis": "close",
-     "window": null,
-     "premium": 0.617,
-     "price": null,
-     "date": "2023-02-02",
-     "unaffected": true,
-     "proposal": false,
-     "namesOffer": false,
-     "sharesReference": null,
-     "excerpt": "61.7% to the closing price of the Shares on February 2, 2023, the last trading day prior to the date of the announcement of the transaction",
-     "document": "https://www.sec.gov/Archives/edgar/data/1159281/000110465923022993/tm236939d1_ex99-a1i.htm"
-    }
-   ],
    "premiumsSetAside": [],
    "premiumReader": 7,
    "revisions": [
@@ -195224,8 +195464,6 @@
    },
    "beforeVerified": {
     "acquirer": "Abp Acquisition 2 LLC",
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -195238,7 +195476,11 @@
     ],
     "offerImplied": 1.98,
     "offerImpliedMethod": "cash",
-    "offerImpliedBasis": "the per-share cash is the whole consideration"
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null,
+    "premium1Day": 0.617,
+    "unaffectedDate": "2023-02-02"
    },
    "dealId": "0001159281:2023-02-02",
    "readings": [
@@ -195259,6 +195501,26 @@
      "offerPrice": 1.31
     }
    ],
+   "premium1Day": 0.617,
+   "premiumBasis": [
+    "61.7% to the closing price of the Shares on February 2, 2023, the last trading day prior to the date of the announcement of the transaction"
+   ],
+   "unaffectedDate": "2023-02-02",
+   "premiumStatements": [
+    {
+     "basis": "close",
+     "window": null,
+     "premium": 0.617,
+     "price": null,
+     "date": "2023-02-02",
+     "unaffected": true,
+     "proposal": false,
+     "namesOffer": false,
+     "sharesReference": null,
+     "excerpt": "61.7% to the closing price of the Shares on February 2, 2023, the last trading day prior to the date of the announcement of the transaction",
+     "document": "https://www.sec.gov/Archives/edgar/data/1159281/000110465923022993/tm236939d1_ex99-a1i.htm"
+    }
+   ],
    "filledFrom": {
     "premium1Day": "0001104659-23-022993",
     "premiumBasis": "0001104659-23-022993",
@@ -195276,12 +195538,14 @@
    "doubt": [],
    "verifiedLeft": {
     "acquirer": "ABP Acquisition LLC",
-    "offerPrice": 1.31,
-    "offerBasis": "at a price of $1.31 per Share, net to the seller of such Shares in cash",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
-    "offerImpliedBasis": null
+    "offerImpliedBasis": null,
+    "offerPrice": 1.31,
+    "offerBasis": "at a price of $1.31 per Share, net to the seller of such Shares in cash",
+    "premium1Day": 0.617,
+    "unaffectedDate": "2023-02-02"
    }
   },
   {
@@ -204383,7 +204647,6 @@
    "announced": "2022-10-24",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "Canopy USA, LLC",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium52WeekHigh": null,
@@ -204593,6 +204856,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": "Canopy USA, LLC",
    "verified": {
     "acquirer": "Canopy USA, LLC",
     "unvalued": "paid at 0.3048 of a Canopy share under an option agreed in 2019; the filing puts no price on it",
@@ -206999,11 +207263,7 @@
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1725293/000114036122038857/0001140361-22-038857-index.htm",
    "announced": "2022-10-11",
    "announcedBasis": "merger agreement",
-   "offerPrice": 21.0,
-   "offerBasis": "$21.00 in cash",
    "consideration": "cash",
-   "premium1Day": 0.268,
-   "premium30DayVwap": 0.368,
    "premium52WeekHigh": null,
    "premiumBasis": [
     "This Transaction Value represents a 26.8% premium to the last traded price per Share of $20.50 as quoted on NASDAQ on August 26, 2022, which was the last full trading day before Offeror, TMI and the Company publicly announced their entry into a letter of intent with respect to the Offer",
@@ -207025,39 +207285,16 @@
     "accession": "0001575872-22-000215"
    },
    "formsUsed": [],
-   "acquirer": "Taylor Maritime Investments Ltd",
+   "acquirer": "Taylor Maritime Investments Limited",
    "source": "SC 13E3",
    "dealType": "take-private",
    "flags": [],
    "acquirerReader": 3,
    "announcedReader": 2,
    "offerReader": 6,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 21.0,
-     "per": "share",
-     "excerpt": "$21.00 in cash",
-     "document": "https://www.sec.gov/Archives/edgar/data/1725293/000114036122038857/ny20005531x3_exa1a.htm",
-     "reader": 6
-    },
-    {
-     "part": "with payout",
-     "value": 26.0,
-     "payout": 5.0,
-     "excerpt": "he issued ordinary shares (the \u201cShares\u201d), other than Shares held by Offeror and Shares held in treasury, in the capital of Grindrod Shipping Holdings Ltd., a Singapore public company (the \u201cCompany\u201d), at a price of $21.00 per Share, payable to the holder thereof in cash, without interest thereon, to be paid in conjunction with a special dividend from the Company of $5.00 per Share, representing an ",
-     "document": "https://www.sec.gov/Archives/edgar/data/1725293/000114036122038857/ny20005531x3_sctot.htm",
-     "reader": 6
-    }
-   ],
-   "offerImplied": 26.0,
-   "offerImpliedMethod": "stated",
    "offerImpliedDate": null,
-   "offerImpliedBasis": "$21.00 cash plus $5.00 paid beside it, which the filing values together at $26.00: he issued ordinary shares (the \u201cShares\u201d), other than Shares held by Offeror and Shares held in treasury, in the capital of Grindrod Shipping Holdings Ltd., a Singapore public company (the \u201cCompany\u201d), at a price of $21.00 per Share, payable to the holder thereof in cash, without interest thereon, to be paid in conjunction with a special dividend from the Company of $5.00 per Share, representing an ",
    "premiumTie": "tied to the whole offer",
-   "unaffectedPriceStated": 20.5,
    "unaffectedPricePer": "share",
-   "unaffectedDate": "2022-08-26",
    "unaffectedPriceBasis": "stated with the premium",
    "premiumPreAnnouncement": null,
    "premiumPreAnnouncementDate": null,
@@ -207139,6 +207376,55 @@
      "from": null,
      "to": 141.4,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": "Taylor Maritime Investments Ltd",
+     "to": "Taylor Maritime Investments Limited",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPrice",
+     "from": 21.0,
+     "to": 26.0,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerImplied",
+     "from": 26.0,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "premium1Day",
+     "from": 0.268,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "premium30DayVwap",
+     "from": 0.368,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "unaffectedPriceStated",
+     "from": 20.5,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "unaffectedDate",
+     "from": "2022-08-26",
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "securitiesSought": {
@@ -207167,6 +207453,63 @@
    "announcement": {
     "reader": 1
    },
+   "offerPrice": 26.0,
+   "offerBasis": "providing for an aggregate transaction value of US$26.00 per share",
+   "verified": {
+    "acquirer": "Taylor Maritime Investments Limited",
+    "perShare": 26.0,
+    "shares": 18.997,
+    "announced": {
+     "headline": 506
+    },
+    "notItsPrice": "the buyer's part of it: the company itself paid the other $5.00 as a special dividend",
+    "paid": "cash",
+    "note": "$26.00 a share in all: $21.00 from the buyer and a $5.00 special dividend paid by the company.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1725293/000119312522261070/d361132d6k.htm",
+      "says": "providing for an aggregate transaction value of US$26.00 per share"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1725293/000119312522261070/d361132dex992.htm",
+      "says": "at approximately US$506 million on a fully diluted basis"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1725293/000119312522263394/d367136dex991.htm",
+      "says": "computed based on a total of 18,996,673 Shares"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Taylor Maritime Investments Ltd",
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 21.0,
+      "per": "share",
+      "excerpt": "$21.00 in cash",
+      "document": "https://www.sec.gov/Archives/edgar/data/1725293/000114036122038857/ny20005531x3_exa1a.htm",
+      "reader": 6
+     },
+     {
+      "part": "with payout",
+      "value": 26.0,
+      "payout": 5.0,
+      "excerpt": "he issued ordinary shares (the \u201cShares\u201d), other than Shares held by Offeror and Shares held in treasury, in the capital of Grindrod Shipping Holdings Ltd., a Singapore public company (the \u201cCompany\u201d), at a price of $21.00 per Share, payable to the holder thereof in cash, without interest thereon, to be paid in conjunction with a special dividend from the Company of $5.00 per Share, representing an ",
+      "document": "https://www.sec.gov/Archives/edgar/data/1725293/000114036122038857/ny20005531x3_sctot.htm",
+      "reader": 6
+     }
+    ],
+    "offerImplied": 26.0,
+    "offerImpliedMethod": "stated",
+    "offerImpliedBasis": "$21.00 cash plus $5.00 paid beside it, which the filing values together at $26.00: he issued ordinary shares (the \u201cShares\u201d), other than Shares held by Offeror and Shares held in treasury, in the capital of Grindrod Shipping Holdings Ltd., a Singapore public company (the \u201cCompany\u201d), at a price of $21.00 per Share, payable to the holder thereof in cash, without interest thereon, to be paid in conjunction with a special dividend from the Company of $5.00 per Share, representing an ",
+    "offerPrice": null,
+    "offerBasis": null,
+    "premium1Day": 0.268,
+    "premium30DayVwap": 0.368,
+    "unaffectedPriceStated": 20.5,
+    "unaffectedDate": "2022-08-26"
+   },
    "dealId": "0001725293:2022-10-11",
    "readings": [
     {
@@ -207175,7 +207518,7 @@
      "filed": "2022-10-28",
      "url": "https://www.sec.gov/Archives/edgar/data/1725293/000114036122038857/0001140361-22-038857-index.htm",
      "status": "ok",
-     "offerPrice": 21.0
+     "offerPrice": 26.0
     },
     {
      "id": "0001140361-22-038873",
@@ -207186,15 +207529,44 @@
      "offerPrice": null
     }
    ],
-   "unaffectedGapDays": 46,
-   "unaffectedPrice": 20.5,
-   "unaffectedPriceMethod": "stated",
-   "vwap30": 15.35,
-   "equityValue": 388.2,
-   "equityValueBasis": "$21 a share x 18.485m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 529.6,
-   "dealValueRatio": 1.27,
-   "doubt": []
+   "announcedValue": {
+    "headline": 506,
+    "wholeStands": null,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1725293/000119312522261070/d361132d6k.htm",
+      "says": "providing for an aggregate transaction value of US$26.00 per share"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1725293/000119312522261070/d361132dex992.htm",
+      "says": "at approximately US$506 million on a fully diluted basis"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1725293/000119312522263394/d367136dex991.htm",
+      "says": "computed based on a total of 18,996,673 Shares"
+     }
+    ]
+   },
+   "equityValue": 493.9,
+   "equityValueBasis": "$26 a share, the whole package as the filings value it, read individually in the filings, x 18.997m shares (the count the filing prints)",
+   "ev": 635.3,
+   "dealValueRatio": 1.62,
+   "doubt": [],
+   "verifiedLeft": {
+    "acquirer": "Taylor Maritime Investments Limited",
+    "offerComponents": null,
+    "offerImplied": null,
+    "offerImpliedMethod": null,
+    "offerImpliedBasis": null,
+    "offerPrice": 26.0,
+    "offerBasis": "providing for an aggregate transaction value of US$26.00 per share",
+    "premium1Day": null,
+    "premium30DayVwap": null,
+    "unaffectedPriceStated": null,
+    "unaffectedDate": null
+   }
   },
   {
    "id": "0001193125-22-291370",
@@ -208114,8 +208486,6 @@
     ]
    },
    "beforeVerified": {
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -208137,7 +208507,9 @@
     "offerImpliedMethod": "cash",
     "offerImpliedBasis": "the per-share cash is the whole consideration",
     "offerPerAds": 979.92,
-    "adsRatio": 12.0
+    "adsRatio": 12.0,
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001044896:2022-10-06",
    "unaffectedPrice": 3.31,
@@ -208149,14 +208521,14 @@
     "multiples"
    ],
    "verifiedLeft": {
-    "offerPrice": 4.0597,
-    "offerBasis": "a Mexican Peso-to-USD exchange rate of Ps.20.1150 per U.S.$1.00",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
     "offerImpliedBasis": null,
     "offerPerAds": null,
-    "adsRatio": null
+    "adsRatio": null,
+    "offerPrice": 4.0597,
+    "offerBasis": "a Mexican Peso-to-USD exchange rate of Ps.20.1150 per U.S.$1.00"
    }
   },
   {
@@ -211693,8 +212065,6 @@
    },
    "beforeVerified": {
     "acquirer": "46117 Yukon Inc.",
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -211708,7 +212078,9 @@
     "offerImplied": 43.0,
     "offerImpliedMethod": "cash",
     "offerImpliedBasis": "the per-share cash is the whole consideration",
-    "unaffectedPriceStated": 25.68
+    "unaffectedPriceStated": 25.68,
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001158041:2022-09-05",
    "unaffectedGapDays": 178,
@@ -211723,13 +212095,13 @@
    ],
    "verifiedLeft": {
     "acquirer": "Rio Tinto plc",
-    "offerPrice": 31.3255,
-    "offerBasis": "converted to US dollars using the daily average exchange rate of C$1.00 to US$0.7285 as reported by the Bank of Canada on September 27, 2022",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
     "offerImpliedBasis": null,
-    "unaffectedPriceStated": null
+    "unaffectedPriceStated": null,
+    "offerPrice": 31.3255,
+    "offerBasis": "converted to US dollars using the daily average exchange rate of C$1.00 to US$0.7285 as reported by the Bank of Canada on September 27, 2022"
    }
   },
   {
@@ -223745,6 +224117,20 @@
      "from": null,
      "to": "Innoviva, Inc.",
      "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Innoviva, Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Innoviva, Inc.",
+     "cause": "read again"
     }
    ],
    "announcedReader": 2,
@@ -225039,7 +225425,6 @@
    "announced": "2022-05-10",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "Chicken Soup for the Soul Entertainment Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -225237,6 +225622,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Chicken Soup for the Soul Entertainment Inc.",
    "offerPrice": 0.69,
    "offerBasis": "Implied Value for each Redbox Share as of May 10, 2022 $ 0.69",
    "verified": {
@@ -225260,8 +225646,6 @@
    },
    "beforeVerified": {
     "acquirer": null,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -225284,6 +225668,8 @@
      "reads": null,
      "reader": 1
     },
+    "offerPrice": null,
+    "offerBasis": null,
     "consideration": "cash and stock"
    },
    "dealId": "0001820201:2022-05-10",
@@ -225296,11 +225682,11 @@
    ],
    "verifiedLeft": {
     "acquirer": "Chicken Soup for the Soul Entertainment Inc.",
-    "offerPrice": 0.69,
-    "offerBasis": "Implied Value for each Redbox Share as of May 10, 2022 $ 0.69",
     "offerComponents": null,
     "offerUnresolved": null,
     "wholePrice": null,
+    "offerPrice": 0.69,
+    "offerBasis": "Implied Value for each Redbox Share as of May 10, 2022 $ 0.69",
     "consideration": "stock"
    }
   },
@@ -234177,7 +234563,6 @@
    "offerPrice": 4.82,
    "offerBasis": "$4.82 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Healthcare Realty Trust Incorporated",
    "acquirerBasis": "AGREEMENT AND PLAN OF MERGER, dated as of February 28, 2022 (this \u201c Agreement \u201d), is by and among Healthcare Realty Trust Incorporated, a Maryland corporation (\u201c HR \u201d), Healthcare Trust of America, Inc., a Maryland corporation (the \u201c Company \u201d), Healthcare Trust of America Holdings, LP, a Delaware limited partnership (the \u201c Company OP \u201d), and HR Acquisition 2, LLC, a Maryland limited liability com",
    "premium1Day": 0.182,
    "premium30DayVwap": null,
@@ -234361,6 +234746,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Healthcare Realty Trust Incorporated",
    "filedBy": "HEALTHCARE REALTY TRUST INC",
    "verified": {
     "acquirer": "Healthcare Realty Trust Incorporated",
@@ -250221,7 +250607,6 @@
    "offerPrice": 87.5,
    "offerBasis": "$87.50 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Emerson Electric Co.",
    "acquirerBasis": "AGREEMENT AND PLAN OF MERGER (this \u201c Amendment No. 1 \u201d), dated as of March 23, 2022, is by and among Aspen Technology, Inc., a Delaware corporation (\u201c Aspen \u201d), Emerson Electric Co., a Missouri corporation (\u201c Emerson \u201d), EMR Worldwide Inc., a Delaware corporation and a wholly owned subsidiary of Emerson (\u201c Emerson Sub \u201d), Emersub CX, Inc., a Delaware corporation and a wholly owned subsidiary of Em",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -250384,6 +250769,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Emerson Electric Co.",
    "verified": {
     "acquirer": "Emerson Electric Co.",
     "unvalued": "Emerson paid cash and two of its businesses for 55% of a new company, and the value the filing gives AspenTech's holders counts savings yet to be made",
@@ -252303,8 +252689,6 @@
     ]
    },
    "beforeVerified": {
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -252317,7 +252701,9 @@
     ],
     "offerImplied": 4.1,
     "offerImpliedMethod": "cash",
-    "offerImpliedBasis": "the per-share cash is the whole consideration"
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001507964:2021-09-13",
    "unaffectedGapDays": 63,
@@ -252330,12 +252716,12 @@
     "multiples"
    ],
    "verifiedLeft": {
-    "offerPrice": 3.2847,
-    "offerBasis": "using the average daily exchange rate as reported by the Bank of Canada on October 8, 2021 of US$1.00=C$1.2482",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
-    "offerImpliedBasis": null
+    "offerImpliedBasis": null,
+    "offerPrice": 3.2847,
+    "offerBasis": "using the average daily exchange rate as reported by the Bank of Canada on October 8, 2021 of US$1.00=C$1.2482"
    }
   },
   {
@@ -254497,8 +254883,6 @@
     ]
    },
    "beforeVerified": {
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -254512,6 +254896,8 @@
     "offerImplied": 39.0,
     "offerImpliedMethod": "cash",
     "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null,
     "premium1Day": 0.143,
     "unaffectedDate": "2021-07-01"
    },
@@ -254541,12 +254927,12 @@
     "multiples"
    ],
    "verifiedLeft": {
-    "offerPrice": 41.5,
-    "offerBasis": "$41.50, which is the per Share tender offer price",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
     "offerImpliedBasis": null,
+    "offerPrice": 41.5,
+    "offerBasis": "$41.50, which is the per Share tender offer price",
     "premium1Day": null,
     "unaffectedDate": null
    }
@@ -257946,7 +258332,6 @@
    "offerPrice": 42.0,
    "offerBasis": "$42.00 per unit in cash",
    "consideration": "cash and stock",
-   "acquirer": "VICI Properties Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.16,
    "premium30DayVwap": null,
@@ -258186,6 +258571,7 @@
     "document": "https://www.sec.gov/Archives/edgar/data/1656936/000119312521280700/d233335ddefm14c.htm",
     "reader": 1
    },
+   "acquirer": "VICI Properties Inc.",
    "verified": {
     "acquirer": "VICI Properties Inc.",
     "perShare": 43.0,
@@ -258734,6 +259120,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Montage Resources Corporation",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Montage Resources Corporation",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "Montage Resources Corporation",
@@ -259414,6 +259814,15 @@
     "document": "https://www.sec.gov/Archives/edgar/data/1585219/000119312521286812/d183700ddefm14a.htm",
     "reader": 1
    },
+   "revisions": [
+    {
+     "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": "Independence Realty Operating Partnership, LP",
+     "to": "Independence Realty Trust, Inc.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    }
+   ],
    "verified": {
     "acquirer": "Independence Realty Trust, Inc.",
     "perShare": 18.1,
@@ -259429,15 +259838,6 @@
     "acquirer": "Independence Realty Operating Partnership, LP"
    },
    "dealId": "0001585219:2021-07-26",
-   "revisions": [
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": "Independence Realty Operating Partnership, LP",
-     "to": "Independence Realty Trust, Inc.",
-     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
-    }
-   ],
    "equityValue": 1996.3,
    "equityValueBasis": "$18.1 a share, the whole package as the filings value it on 2021-07-23, read individually in the filings, x 110.293m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 3969.2,
@@ -267799,7 +268199,6 @@
    "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1116284/000114036121024519/brhc10026877_sc13e3.htm",
    "formsUsed": [],
-   "acquirer": "11172239 Canada Inc.",
    "flags": [],
    "source": "SC 13E3",
    "dealType": "take-private",
@@ -267977,6 +268376,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "11172239 Canada Inc.",
    "verified": {
     "acquirer": "11172239 Canada Inc.",
     "shares": 57.469,
@@ -278571,7 +278971,6 @@
    "offerPrice": 1.65,
    "offerBasis": "offer price of $1.65",
    "consideration": "cash and stock",
-   "acquirer": "Greenlane Holdings, Inc.",
    "acquirerBasis": "agreement and plan of merger (the \u201cMerger Agreement\u201d), dated as of March 31, 2021, by and among Greenlane, Merger Sub Gotham 1, LLC, a wholly-owned subsidiary of Greenlane (\u201cMerger Sub 1\u201d), Merger Sub Gotham 2, LLC, a wholly owned subsidiary of Greenlane (\u201cMerger Sub 2\u201d) and KushCo Holdings, Inc. (\u201cKushCo\u201d).",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -278750,6 +279149,7 @@
     "document": "https://www.sec.gov/Archives/edgar/data/1604627/000110465921088893/tm2117168-6_defm14a.htm",
     "reader": 1
    },
+   "acquirer": "Greenlane Holdings, Inc.",
    "verified": {
     "acquirer": "Greenlane Holdings, Inc.",
     "perShare": 1.36,
@@ -287380,7 +287780,6 @@
    "offerPrice": 16.66,
    "offerBasis": "right to receive for each GW ordinary share held by them at such time an amount equal to $16.66",
    "consideration": "cash and stock",
-   "acquirer": "Jazz Pharmaceuticals plc",
    "acquirerBasis": null,
    "premium1Day": 0.53,
    "premium30DayVwap": 0.61,
@@ -287735,6 +288134,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Jazz Pharmaceuticals plc",
    "verified": {
     "acquirer": "Jazz Pharmaceuticals plc",
     "perShare": 18.3333,
@@ -305240,7 +305640,6 @@
    "offerPrice": 10.9,
    "offerBasis": "merger consideration of $10.90",
    "consideration": "cash and stock",
-   "acquirer": "Pioneer Natural Resources Company",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of October 20, 2020 (as amended from time to time, the \u201cmerger agreement\u201d), by and among Pioneer, Parsley Energy, Inc. (\u201cParsley\u201d) and certain subsidiaries of Pioneer and Parsley, and other shares of Pioneer common stock reserved for issuance in connection with the transactions contemplated by the merger agreement (collectively, the \u201cstock issuance\u201d and such ",
    "premium1Day": 0.079,
    "premium30DayVwap": null,
@@ -305548,6 +305947,7 @@
     "document": "https://www.sec.gov/Archives/edgar/data/1594466/000119312520310742/d55605ddefm14a.htm",
     "reader": 1
    },
+   "acquirer": "Pioneer Natural Resources Company",
    "verified": {
     "acquirer": "Pioneer Natural Resources Company",
     "announced": {
@@ -310074,7 +310474,6 @@
    "offerPrice": 10.0,
    "offerBasis": "purchase price of $10.00",
    "consideration": "cash and stock",
-   "acquirer": "Resource Real Estate Opportunity REIT II, Inc.",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of September 8, 2020, by and among Resource Real Estate Opportunity REIT II, Inc., Resource Apartment REIT III, Inc. and the other parties thereto, which we refer to as the \u201cMerger Proposal.\u201d The REIT III Board of Directors recommends a vote FOR this proposal.",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -310211,6 +310610,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Resource Real Estate Opportunity REIT II, Inc.",
    "verified": {
     "acquirer": "Resource Real Estate Opportunity REIT II, Inc.",
     "perShare": 8.41,
@@ -312749,17 +313149,14 @@
    },
    "sector": "Financials",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2020-12-11",
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/0001193125-20-315770-index.htm",
    "announced": "2020-08-12",
    "announcedBasis": "merger agreement",
-   "offerPrice": 58.0,
-   "offerBasis": "$58.00 in cash",
-   "consideration": "cash and stock",
-   "acquirer": null,
+   "consideration": "stock",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -312810,43 +313207,6 @@
    "targetReader": 3,
    "announcedReader": 2,
    "offerReader": 6,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 58.0,
-     "per": "share",
-     "excerpt": "$58.00 in cash",
-     "document": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
-     "reader": 6
-    },
-    {
-     "part": "stock",
-     "exchangeRatio": 0.5,
-     "excerpt": "ue Ridge and/or Bay Banks shareholder, to approve the merger. In the merger, each share of Bay Banks common stock will be converted into the right to receive 0.5000 shares of Blue Ridge common stock, plus cash in lieu of any fracti",
-     "document": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
-     "reader": 6
-    },
-    {
-     "part": "stated value",
-     "value": 7.23,
-     "date": "2020-08-12",
-     "day": "dated",
-     "price": 14.45,
-     "excerpt": "Based on the closing price of $14.45 per share Blue Ridge common stock on August 12, 2020, the date preceding the public announcement of the merger, the merger consideration represented approximately $7.23 in value for each share of Bay Banks common stock, or $96.4 million on an aggregate basis",
-     "document": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
-     "reader": 6
-    },
-    {
-     "part": "stated value",
-     "value": 8.06,
-     "date": "2020-12-08",
-     "day": "practicable",
-     "excerpt": "Based on the closing price of Blue Ridge common stock on December 8, 2020, the last practicable date before the date of this joint proxy statement/prospectus, the merger consideration represented approximately $8.06 in value for each share of Bay Banks common stock, or $107.4 million on an aggregate basis",
-     "document": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
-     "reader": 6
-    }
-   ],
-   "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement (only at 2020-12-08: $8.06), nor parts that add up to it",
    "unaffectedPriceStated": null,
    "unaffectedPricePer": null,
    "unaffectedDate": null,
@@ -312890,27 +313250,131 @@
      "from": -39.4,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Blue Ridge Bankshares, Inc.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPrice",
+     "from": 58.0,
+     "to": 7.23,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "consideration",
+     "from": "cash and stock",
+     "to": "stock",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "financialsReader": 7,
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "wholePrice": {
-    "reads": "choice",
-    "excerpt": "Pursuant to the terms of the agreement, each share of VCB common stock was converted into the right to receive either $58.00 in cash or 3.05 shares of Blue Ridge\u2019s common stock at the election of each VCB shareholder",
-    "document": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
-    "reader": 1
-   },
    "announcement": {
     "reader": 1
    },
+   "acquirer": "Blue Ridge Bankshares, Inc.",
+   "offerPrice": 7.23,
+   "offerBasis": "the merger consideration represented approximately $7.23 in value for each share of Bay Banks common stock, or $96.4 million on an aggregate basis",
+   "verified": {
+    "acquirer": "Blue Ridge Bankshares, Inc.",
+    "perShare": 7.23,
+    "perShareDate": "2020-08-12",
+    "announced": {
+     "equity": 96.4
+    },
+    "notItsPrice": "what Blue Ridge had paid for Virginia Community Bankshares",
+    "paid": "stock",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
+      "says": "the merger consideration represented approximately $7.23 in value for each share of Bay Banks common stock, or $96.4 million on an aggregate basis"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": null,
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 58.0,
+      "per": "share",
+      "excerpt": "$58.00 in cash",
+      "document": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
+      "reader": 6
+     },
+     {
+      "part": "stock",
+      "exchangeRatio": 0.5,
+      "excerpt": "ue Ridge and/or Bay Banks shareholder, to approve the merger. In the merger, each share of Bay Banks common stock will be converted into the right to receive 0.5000 shares of Blue Ridge common stock, plus cash in lieu of any fracti",
+      "document": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
+      "reader": 6
+     },
+     {
+      "part": "stated value",
+      "value": 7.23,
+      "date": "2020-08-12",
+      "day": "dated",
+      "price": 14.45,
+      "excerpt": "Based on the closing price of $14.45 per share Blue Ridge common stock on August 12, 2020, the date preceding the public announcement of the merger, the merger consideration represented approximately $7.23 in value for each share of Bay Banks common stock, or $96.4 million on an aggregate basis",
+      "document": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
+      "reader": 6
+     },
+     {
+      "part": "stated value",
+      "value": 8.06,
+      "date": "2020-12-08",
+      "day": "practicable",
+      "excerpt": "Based on the closing price of Blue Ridge common stock on December 8, 2020, the last practicable date before the date of this joint proxy statement/prospectus, the merger consideration represented approximately $8.06 in value for each share of Bay Banks common stock, or $107.4 million on an aggregate basis",
+      "document": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
+      "reader": 6
+     }
+    ],
+    "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement (only at 2020-12-08: $8.06), nor parts that add up to it",
+    "wholePrice": {
+     "reads": "choice",
+     "excerpt": "Pursuant to the terms of the agreement, each share of VCB common stock was converted into the right to receive either $58.00 in cash or 3.05 shares of Blue Ridge\u2019s common stock at the election of each VCB shareholder",
+     "document": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
+     "reader": 1
+    },
+    "offerPrice": null,
+    "offerBasis": null,
+    "consideration": "cash and stock"
+   },
    "dealId": "0001034594:2020-08-12",
-   "equityValue": 773.4,
-   "equityValueBasis": "$58 a share, the cash a holder may choose in place of the shares, x 13.334m shares (dei:EntityCommonStockSharesOutstanding)",
+   "announcedValue": {
+    "equity": 96.4,
+    "wholeStands": null,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
+      "says": "the merger consideration represented approximately $7.23 in value for each share of Bay Banks common stock, or $96.4 million on an aggregate basis"
+     }
+    ]
+   },
+   "equityValue": 96.4,
+   "equityValueBasis": "$7.23 a share, the whole package as the filings value it on 2020-08-12, read individually in the filings, x 13.334m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "Blue Ridge Bankshares, Inc.",
+    "offerComponents": null,
+    "offerUnresolved": null,
+    "wholePrice": null,
+    "offerPrice": 7.23,
+    "offerBasis": "the merger consideration represented approximately $7.23 in value for each share of Bay Banks common stock, or $96.4 million on an aggregate basis",
+    "consideration": "stock"
+   }
   },
   {
    "id": "0001193125-20-264836",
@@ -322411,7 +322875,6 @@
    "offerPrice": 34.5,
    "offerBasis": "purchase price of $34.50",
    "consideration": "cash and stock",
-   "acquirer": "Brookfield Renewable Partners L.P.",
    "acquirerBasis": null,
    "premium1Day": 0.17,
    "premium30DayVwap": null,
@@ -322702,6 +323165,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Brookfield Renewable Partners L.P.",
    "verified": {
     "acquirer": "Brookfield Renewable Partners L.P.",
     "perShare": 16.34,
@@ -329675,8 +330139,6 @@
    },
    "beforeVerified": {
     "announced": "2019-10-30",
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -329699,6 +330161,8 @@
      "reads": null,
      "reader": 1
     },
+    "offerPrice": null,
+    "offerBasis": null,
     "premium1Day": 0.403,
     "premium52WeekHigh": 0.403,
     "unaffectedDate": "2019-10-29"
@@ -329720,11 +330184,11 @@
    ],
    "verifiedLeft": {
     "announced": "2020-01-10",
-    "offerPrice": 100.0,
-    "offerBasis": "the implied value of the per share merger consideration was: (i) $100.00, on January 10, 2020",
     "offerComponents": null,
     "offerUnresolved": null,
     "wholePrice": null,
+    "offerPrice": 100.0,
+    "offerBasis": "the implied value of the per share merger consideration was: (i) $100.00, on January 10, 2020",
     "premium1Day": null,
     "premium52WeekHigh": null,
     "unaffectedDate": null
@@ -334311,10 +334775,8 @@
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/0001193125-20-035374-index.htm",
    "announced": "2019-11-17",
    "announcedBasis": "merger agreement",
-   "offerPrice": 10.57,
-   "offerBasis": "$10.57 in cash",
-   "consideration": "cash and stock",
-   "acquirer": "United Bankshares",
+   "consideration": "stock",
+   "acquirer": "United Bankshares, Inc.",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of November 17, 2019, by and between United Bankshares and Carolina Financial Corporation, which we refer to as Carolina Financial, as may be amended from time to time, which we refer to as the merger agreement; (2) a proposal to approve the issuance of the shares of United Bankshares common stock to Carolina Financial stockholders pursuant to the merger agre",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -334366,44 +334828,6 @@
    "targetReader": 3,
    "announcedReader": 2,
    "offerReader": 6,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 10.57,
-     "per": "share",
-     "excerpt": "$10.57 in cash",
-     "document": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
-     "reader": 6
-    },
-    {
-     "part": "stock",
-     "exchangeRatio": 1.13,
-     "excerpt": "ockholders being held by each company to allow you to vote on the merger. If the merger is completed, holders of Carolina Financial common stock will receive 1.13 shares of United Bankshares common stock in exchange for each shar",
-     "document": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
-     "reader": 6
-    },
-    {
-     "part": "stated value",
-     "value": 44.65,
-     "date": "2019-11-15",
-     "day": "reference",
-     "of": "stock",
-     "excerpt": "Based on the closing price of United Bankshares common stock on The NASDAQ Stock Market, which we refer to as Nasdaq (trading symbol \u201cUBSI\u201d), on November 15, 2019, the last trading day before public announcement of the merger, the 1.13 exchange ratio represented approximately $44.65 in value for each share of Carolina Financial common stock",
-     "document": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
-     "reader": 6
-    },
-    {
-     "part": "stated value",
-     "value": 39.45,
-     "date": "2019-11-15",
-     "day": "reference",
-     "of": "stock",
-     "excerpt": "es common stock on The NASDAQ Stock Market, which we refer to as Nasdaq (trading symbol \u201cUBSI\u201d), on November 15, 2019, the last trading day before public announcement of the merger, the 1.13 exchange ratio represented approximately $44.65 in value for each share of Carolina Financial common stock. Based on the closing price of United Bankshares common stock on February 6, 2020 of $34.91, the 1.13 ",
-     "document": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
-     "reader": 6
-    }
-   ],
-   "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it",
    "unaffectedPriceStated": null,
    "unaffectedPricePer": null,
    "unaffectedDate": null,
@@ -334423,14 +334847,29 @@
      "from": 382.7,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": "United Bankshares",
+     "to": "United Bankshares, Inc.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPrice",
+     "from": 10.57,
+     "to": 44.65,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "consideration",
+     "from": "cash and stock",
+     "to": "stock",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
-   "wholePrice": {
-    "reads": "choice",
-    "excerpt": "Under the terms of merger agreement with Carolina Trust, at the effective time of the merger, each outstanding share of Carolina Trust common stock was converted into the right to receive 0.3000 shares of Carolina Financial common stock or $10.57 in cash, subject to election and proration such that the aggregate consideration consists of 90% Carolina Financial common stock and 10% cash",
-    "document": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
-    "reader": 1
-   },
    "announcement": {
     "headline": {
      "value": 1100.0,
@@ -334441,15 +334880,119 @@
     },
     "reader": 1
    },
-   "dealId": "0000870385:2019-11-17",
-   "equityValue": 235.1,
-   "equityValueBasis": "$10.57 a share, the cash a holder may choose in place of the shares, x 22.245m shares (dei:EntityCommonStockSharesOutstanding)",
-   "announcedDiffers": {
-    "headline": 1100.0
+   "offerPrice": 44.65,
+   "offerBasis": "the 1.13 exchange ratio represented approximately $44.65 in value for each share of Carolina Financial common stock",
+   "verified": {
+    "acquirer": "United Bankshares, Inc.",
+    "perShare": 44.65,
+    "perShareDate": "2019-11-15",
+    "shares": 24.829,
+    "announced": {
+     "headline": 1100
+    },
+    "notItsPrice": "what Carolina Financial was paying for Carolina Trust",
+    "paid": "stock",
+    "note": "The count is the one on the record date, with the shares given for Carolina Trust at the end of 2019.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
+      "says": "the 1.13 exchange ratio represented approximately $44.65 in value for each share of Carolina Financial common stock"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
+      "says": "24,828,593 shares of Carolina Financial common stock were issued and outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/870385/000155278119000482/e19491_ex99-1.htm",
+      "says": "resulting in an aggregate transaction value of approximately $1.1 billion"
+     }
+    ]
    },
+   "beforeVerified": {
+    "acquirer": "United Bankshares",
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 10.57,
+      "per": "share",
+      "excerpt": "$10.57 in cash",
+      "document": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
+      "reader": 6
+     },
+     {
+      "part": "stock",
+      "exchangeRatio": 1.13,
+      "excerpt": "ockholders being held by each company to allow you to vote on the merger. If the merger is completed, holders of Carolina Financial common stock will receive 1.13 shares of United Bankshares common stock in exchange for each shar",
+      "document": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
+      "reader": 6
+     },
+     {
+      "part": "stated value",
+      "value": 44.65,
+      "date": "2019-11-15",
+      "day": "reference",
+      "of": "stock",
+      "excerpt": "Based on the closing price of United Bankshares common stock on The NASDAQ Stock Market, which we refer to as Nasdaq (trading symbol \u201cUBSI\u201d), on November 15, 2019, the last trading day before public announcement of the merger, the 1.13 exchange ratio represented approximately $44.65 in value for each share of Carolina Financial common stock",
+      "document": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
+      "reader": 6
+     },
+     {
+      "part": "stated value",
+      "value": 39.45,
+      "date": "2019-11-15",
+      "day": "reference",
+      "of": "stock",
+      "excerpt": "es common stock on The NASDAQ Stock Market, which we refer to as Nasdaq (trading symbol \u201cUBSI\u201d), on November 15, 2019, the last trading day before public announcement of the merger, the 1.13 exchange ratio represented approximately $44.65 in value for each share of Carolina Financial common stock. Based on the closing price of United Bankshares common stock on February 6, 2020 of $34.91, the 1.13 ",
+      "document": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
+      "reader": 6
+     }
+    ],
+    "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it",
+    "wholePrice": {
+     "reads": "choice",
+     "excerpt": "Under the terms of merger agreement with Carolina Trust, at the effective time of the merger, each outstanding share of Carolina Trust common stock was converted into the right to receive 0.3000 shares of Carolina Financial common stock or $10.57 in cash, subject to election and proration such that the aggregate consideration consists of 90% Carolina Financial common stock and 10% cash",
+     "document": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
+     "reader": 1
+    },
+    "offerPrice": null,
+    "offerBasis": null,
+    "consideration": "cash and stock"
+   },
+   "dealId": "0000870385:2019-11-17",
+   "announcedValue": {
+    "headline": 1100,
+    "wholeStands": null,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
+      "says": "the 1.13 exchange ratio represented approximately $44.65 in value for each share of Carolina Financial common stock"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
+      "says": "24,828,593 shares of Carolina Financial common stock were issued and outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/870385/000155278119000482/e19491_ex99-1.htm",
+      "says": "resulting in an aggregate transaction value of approximately $1.1 billion"
+     }
+    ]
+   },
+   "equityValue": 1108.6,
+   "equityValueBasis": "$44.65 a share, the whole package as the filings value it on 2019-11-15, read individually in the filings, x 24.829m shares (the count the filing prints)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "United Bankshares, Inc.",
+    "offerComponents": null,
+    "offerUnresolved": null,
+    "wholePrice": null,
+    "offerPrice": 44.65,
+    "offerBasis": "the 1.13 exchange ratio represented approximately $44.65 in value for each share of Carolina Financial common stock",
+    "consideration": "stock"
+   }
   },
   {
    "id": "0001193125-19-293398",
@@ -341789,8 +342332,6 @@
    },
    "beforeVerified": {
     "acquirer": "NNN Reit",
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -341804,6 +342345,8 @@
     "offerImplied": 10.0,
     "offerImpliedMethod": "cash",
     "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null,
     "consideration": "cash"
    },
    "dealId": "0001672754:2019-09-19",
@@ -341816,12 +342359,12 @@
    ],
    "verifiedLeft": {
     "acquirer": "RW Holdings NNN REIT, Inc.",
-    "offerPrice": 10.16,
-    "offerBasis": "which is equivalent to $10.16 per REIT I share based on NNN REIT's most recent estimated net asset value per share of $10.16",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
     "offerImpliedBasis": null,
+    "offerPrice": 10.16,
+    "offerBasis": "which is equivalent to $10.16 per REIT I share based on NNN REIT's most recent estimated net asset value per share of $10.16",
     "consideration": "stock"
    }
   },
@@ -344471,7 +345014,6 @@
    "offerPrice": 15.0,
    "offerBasis": "$15.00 in cash",
    "consideration": "cash and stock",
-   "acquirer": "VMware, Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.81,
    "premium30DayVwap": null,
@@ -344749,6 +345291,7 @@
     "document": "https://www.sec.gov/Archives/edgar/data/1574135/000104746919006545/a2240109zdefm14a.htm",
     "reader": 1
    },
+   "acquirer": "VMware, Inc.",
    "verified": {
     "acquirer": "VMware, Inc.",
     "perShare": 11.71,
@@ -344841,7 +345384,6 @@
    "announced": "2019-08-20",
    "announcedBasis": "merger agreement",
    "consideration": "cash",
-   "acquirer": "Pembina Pipeline Corporation",
    "acquirerBasis": null,
    "premium1Day": 0.38,
    "premium30DayVwap": null,
@@ -344998,6 +345540,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Pembina Pipeline Corporation",
    "offerPrice": 11.34,
    "offerBasis": "an aggregate of 116,298,813 Voting Shares were issued and outstanding",
    "verified": {
@@ -345028,8 +345571,6 @@
    },
    "beforeVerified": {
     "acquirer": null,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -345042,7 +345583,9 @@
     ],
     "offerImplied": 15.0,
     "offerImpliedMethod": "cash",
-    "offerImpliedBasis": "the per-share cash is the whole consideration"
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001714973:2019-08-20",
    "unaffectedGapDays": 0,
@@ -345059,12 +345602,12 @@
    ],
    "verifiedLeft": {
     "acquirer": "Pembina Pipeline Corporation",
-    "offerPrice": 11.34,
-    "offerBasis": "an aggregate of 116,298,813 Voting Shares were issued and outstanding",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
-    "offerImpliedBasis": null
+    "offerImpliedBasis": null,
+    "offerPrice": 11.34,
+    "offerBasis": "an aggregate of 116,298,813 Voting Shares were issued and outstanding"
    }
   },
   {
@@ -347974,7 +348517,6 @@
    "offerPrice": 15.0,
    "offerBasis": "purchase price of $15.00",
    "consideration": "cash and stock",
-   "acquirer": "Steadfast Apartment REIT, Inc.",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of August 5, 2019, by and among Steadfast Apartment REIT, Inc., Steadfast Apartment REIT Operating Partnership, L.P., SIII Subsidiary, LLC, Steadfast Apartment REIT III, Inc. and Steadfast Apartment REIT III Operating Partnership, L.P. (included as Exhibit 2.1 to the Company\u2019s Current Report on Form 8-K (File No. 000-55772) filed with the SEC on August 6, 201",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -348140,6 +348682,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Steadfast Apartment REIT, Inc.",
    "verified": {
     "acquirer": "Steadfast Apartment REIT, Inc.",
     "perShare": 22.65,
@@ -365857,7 +366400,6 @@
    "offerPrice": 1.0,
    "offerBasis": "$1.00 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Carter Validus Mission Critical REIT II, Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -366013,6 +366555,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Carter Validus Mission Critical REIT II, Inc.",
    "verified": {
     "acquirer": "Carter Validus Mission Critical REIT II, Inc.",
     "announced": {
@@ -380882,7 +381425,7 @@
    },
    "sector": "Healthcare",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2018-12-21",
@@ -380892,7 +381435,6 @@
    "offerPrice": 13.92,
    "offerBasis": "$13.92 per share in cash",
    "consideration": "cash",
-   "acquirer": null,
    "acquirerBasis": null,
    "premium1Day": 2.346,
    "premium30DayVwap": null,
@@ -380921,7 +381463,8 @@
    },
    "formsUsed": [],
    "flags": [
-    "premium of 235%: distressed or misread"
+    "premium of 235%: distressed or misread",
+    "no enterprise value: the buyer first pays the company $35 million for new shares, which is not in its last balance sheet"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -381037,6 +381580,13 @@
      "from": -4.8,
      "to": -8.9,
      "cause": "financialsReader 5 to 6"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "InvaGen Pharmaceuticals Inc.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": null,
@@ -381063,19 +381613,58 @@
     },
     "reader": 1
    },
+   "acquirer": "InvaGen Pharmaceuticals Inc.",
+   "verified": {
+    "acquirer": "InvaGen Pharmaceuticals Inc.",
+    "perShare": 13.92,
+    "announced": {
+     "headline": 180
+    },
+    "noEv": "the buyer first pays the company $35 million for new shares, which is not in its last balance sheet",
+    "note": "A purchase in two steps: $35 million for new shares, a third of the company, then up to $180 million for the rest. The value is of the shares already in issue.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1644963/000114420418059979/tv507211_ex99-1.htm",
+      "says": "for up to $180 million in the aggregate"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1644963/000114420418059979/tv507211_ex99-1.htm",
+      "says": "is expected to represent approximately $13.92 per share"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": null
+   },
    "dealId": "0001644963:2018-11-12",
    "unaffectedGapDays": 0,
    "unaffectedPrice": 4.16,
    "unaffectedPriceMethod": "computed from the offer and the stated premium",
-   "equityValue": 146.9,
-   "equityValueBasis": "$13.92 a share x 10.554m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 138.0,
-   "announcedDiffers": {
-    "headline": 35.0
+   "announcedValue": {
+    "headline": 180,
+    "wholeStands": null,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1644963/000114420418059979/tv507211_ex99-1.htm",
+      "says": "for up to $180 million in the aggregate"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1644963/000114420418059979/tv507211_ex99-1.htm",
+      "says": "is expected to represent approximately $13.92 per share"
+     }
+    ]
    },
+   "equityValue": 146.9,
+   "equityValueBasis": "$13.92 a share, the whole package as the filings value it, read individually in the filings, x 10.554m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
+    "multiples",
     "premiums"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "InvaGen Pharmaceuticals Inc."
+   }
   },
   {
    "id": "0001193125-18-354883",
@@ -401754,7 +402343,6 @@
    "offerPrice": 22.5,
    "offerBasis": "purchase price of $22.50",
    "consideration": "cash and stock",
-   "acquirer": "Phillips Edison & Company, Inc.",
    "acquirerBasis": "Agreement and Plan of Merger, dated July 17, 2018, by and among Phillips Edison & Company, Inc., REIT Merger Sub, LLC, Phillips Edison Grocery Center Operating Partnership I, L.P., OP Merger Sub, LLC, OP Merger Sub 2, LLC, Phillips Edison Grocery Center REIT II, Inc. and Phillips Edison Grocery Center Operating Partnership II, L.P. A-1 Annex B: Form of Articles of Amendment.",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -401885,6 +402473,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Phillips Edison & Company, Inc.",
    "verified": {
     "acquirer": "Phillips Edison & Company, Inc.",
     "perShare": 22.54,
@@ -401959,7 +402548,6 @@
    "offerPrice": 34.24,
    "offerBasis": "per share price of $34.24",
    "consideration": "cash and stock",
-   "acquirer": "Tidewater Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -402097,6 +402685,7 @@
     "document": "https://www.sec.gov/Archives/edgar/data/1030749/000119312518300842/d642026ddefm14a.htm",
     "reader": 1
    },
+   "acquirer": "Tidewater Inc.",
    "verified": {
     "acquirer": "Tidewater Inc.",
     "announced": {
@@ -419635,7 +420224,6 @@
    "offerPrice": 48.75,
    "offerBasis": "$48.75 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Cigna Corporation",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of March 8, 2018, as amended by Amendment No. 1, dated as of June 27, 2018, and as it may be further amended from time to time, which agreement we refer to as the merger agreement, by and among Cigna, Express Scripts, Halfmoon Parent, Inc., a direct wholly owned subsidiary of Cigna, which we refer to as New Cigna, Halfmoon I, Inc., a direct wholly owned subsi",
    "premium1Day": 0.308,
    "premium30DayVwap": null,
@@ -419984,6 +420572,7 @@
     "document": "https://www.sec.gov/Archives/edgar/data/1532063/000114036118032612/s002268x13_defm14a.htm",
     "reader": 1
    },
+   "acquirer": "Cigna Corporation",
    "verified": {
     "acquirer": "Cigna Corporation",
     "announced": {
@@ -425193,8 +425782,6 @@
    },
    "beforeVerified": {
     "acquirer": "Maple Parent Holdings Corp.",
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -425208,6 +425795,8 @@
     "offerImplied": 92.0,
     "offerImpliedMethod": "cash",
     "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null,
     "consideration": "cash",
     "offerUnresolved": null
    },
@@ -425217,12 +425806,12 @@
    ],
    "verifiedLeft": {
     "acquirer": "Keurig Green Mountain, Inc.",
-    "offerPrice": 103.75,
-    "offerBasis": "Dr Pepper Snapple shareholders receive a",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
     "offerImpliedBasis": null,
+    "offerPrice": 103.75,
+    "offerBasis": "Dr Pepper Snapple shareholders receive a",
     "consideration": "cash and stock",
     "offerUnresolved": "holders took a $103.75 dividend and kept their shares, 13% of the combined company; the filings put no price on what they kept"
    }
@@ -425489,7 +426078,6 @@
    "offerPrice": 35.0,
    "offerBasis": "$35.00 in cash",
    "consideration": "cash and stock",
-   "acquirer": "WestRock Company",
    "acquirerBasis": null,
    "premium1Day": 0.319,
    "premium30DayVwap": 0.537,
@@ -425742,6 +426330,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "WestRock Company",
    "verified": {
     "acquirer": "WestRock Company",
     "perShare": 35.0,
@@ -426806,20 +427395,6 @@
    ],
    "revisions": [
     {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "ltmEbit",
-     "from": null,
-     "to": -57.4,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
      "run": "2026-12-02T05:14:20Z",
      "field": "acquirer",
      "from": null,
@@ -426940,6 +427515,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Idera Pharmaceuticals, Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Idera Pharmaceuticals, Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "Idera Pharmaceuticals, Inc.",
@@ -427098,20 +427687,6 @@
    ],
    "revisions": [
     {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "ltmRevenue",
-     "from": 0.9,
-     "to": 0.902,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "ltmEbit",
-     "from": null,
-     "to": -66.5,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
      "run": "2026-12-02T05:14:20Z",
      "field": "acquirer",
      "from": null,
@@ -427232,6 +427807,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "BioCryst Pharmaceuticals, Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "BioCryst Pharmaceuticals, Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "BioCryst Pharmaceuticals, Inc.",
@@ -427540,20 +428129,6 @@
    ],
    "revisions": [
     {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "acquirerReader 1 to 2"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
      "run": "2026-11-07T21:16:27Z",
      "field": "offerImplied",
      "from": null,
@@ -427674,6 +428249,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Starfire Holding Corporation",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Starfire Holding Corporation",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "Starfire Holding Corporation",
@@ -429304,7 +429893,6 @@
    "announced": "2018-01-05",
    "announcedBasis": "merger agreement",
    "consideration": "cash",
-   "acquirer": "Celularity Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -429453,6 +430041,7 @@
    "announcement": {
     "reader": 1
    },
+   "acquirer": "Celularity Inc.",
    "verified": {
     "acquirer": "Celularity Inc.",
     "announced": {
@@ -438977,7 +439566,6 @@
    "announced": "2017-10-17",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "Amneal Holdings, LLC",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -439155,6 +439743,7 @@
    "announcement": {
     "reader": 1
    },
+   "acquirer": "Amneal Holdings, LLC",
    "verified": {
     "acquirer": "Amneal Holdings, LLC",
     "unvalued": "an all-share merger that left Impax's holders with 25% of the new company; the filings put no price on it",
@@ -444829,7 +445418,6 @@
    "offerPrice": 1.925,
    "offerBasis": "$1.925 in cash",
    "consideration": "cash and stock",
-   "acquirer": "CenterState Bank Corporation",
    "acquirerBasis": "Agreement and Plan of Merger dated August 12, 2017, as it may be amended from time to time (\u201cmerger agreement\u201d), by and between CenterState and HCBF Holding Company, Inc. (\u201cHCBF\u201d) pursuant to which HCBF will merge with and into CenterState on and subject to the terms and conditions contained therein, including the plan of merger contemplated thereby, with CenterState as the surviving company, as m",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -444964,6 +445552,7 @@
    "announcement": {
     "reader": 1
    },
+   "acquirer": "CenterState Bank Corporation",
    "verified": {
     "acquirer": "CenterState Bank Corporation",
     "perShare": 18.08,
@@ -448793,7 +449382,6 @@
    "announced": "2017-07-13",
    "announcedBasis": "merger agreement",
    "consideration": "cash",
-   "acquirer": "Oaktree Capital Management, L.P.",
    "acquirerBasis": null,
    "premium30DayVwap": null,
    "premium52WeekHigh": null,
@@ -448969,6 +449557,7 @@
    "announcement": {
     "reader": 1
    },
+   "acquirer": "Oaktree Capital Management, L.P.",
    "verified": {
     "acquirer": "Oaktree Capital Management, L.P.",
     "announced": {
@@ -457218,7 +457807,6 @@
    "announced": "2017-05-25",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "Bendon Limited",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -457374,6 +457962,7 @@
    "announcement": {
     "reader": 1
    },
+   "acquirer": "Bendon Limited",
    "verified": {
     "acquirer": "Bendon Limited",
     "unvalued": "paid in shares of Bendon's new holding company, which had no market price",
@@ -459153,7 +459742,6 @@
    "announced": "2017-05-08",
    "announcedBasis": "filing date",
    "consideration": "cash",
-   "acquirer": "Brookfield Property Partners L.P.",
    "acquirerBasis": null,
    "premium1Day": 0.24,
    "premium30DayVwap": 0.22,
@@ -459400,6 +459988,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Brookfield Property Partners L.P.",
    "offerPrice": 23.6484,
    "offerBasis": "26,432,723 67,088,022",
    "verified": {
@@ -459426,8 +460015,6 @@
    },
    "beforeVerified": {
     "acquirer": null,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -459440,7 +460027,9 @@
     ],
     "offerImplied": 32.5,
     "offerImpliedMethod": "cash",
-    "offerImpliedBasis": "the per-share cash is the whole consideration"
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001537063:2017-05-08",
    "unaffectedGapDays": 108,
@@ -459458,12 +460047,12 @@
    ],
    "verifiedLeft": {
     "acquirer": "Brookfield Property Partners L.P.",
-    "offerPrice": 23.6484,
-    "offerBasis": "26,432,723 67,088,022",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
-    "offerImpliedBasis": null
+    "offerImpliedBasis": null,
+    "offerPrice": 23.6484,
+    "offerBasis": "26,432,723 67,088,022"
    }
   },
   {
@@ -460674,8 +461263,6 @@
     ]
    },
    "beforeVerified": {
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -460688,7 +461275,9 @@
     ],
     "offerImplied": 0.55,
     "offerImpliedMethod": "cash",
-    "offerImpliedBasis": "the per-share cash is the whole consideration"
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001378774:2017-05-03",
    "equityValue": 165.8,
@@ -460697,12 +461286,12 @@
     "multiples"
    ],
    "verifiedLeft": {
-    "offerPrice": 14.37,
-    "offerBasis": "no less than $14.37 per share in cash at the closing of the Merger",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
-    "offerImpliedBasis": null
+    "offerImpliedBasis": null,
+    "offerPrice": 14.37,
+    "offerBasis": "no less than $14.37 per share in cash at the closing of the Merger"
    }
   },
   {
@@ -465224,7 +465813,6 @@
    "offerPrice": 5.32,
    "offerBasis": "$5.32 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Century Communities, Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.22,
    "premium30DayVwap": 0.12,
@@ -465509,6 +466097,7 @@
     "document": "https://www.sec.gov/Archives/edgar/data/1572684/000119312517220761/d391974ddefm14a.htm",
     "reader": 1
    },
+   "acquirer": "Century Communities, Inc.",
    "verified": {
     "acquirer": "Century Communities, Inc.",
     "perShare": 11.35,
@@ -472984,7 +473573,6 @@
    "announced": "2017-02-08",
    "announcedBasis": "filing date",
    "consideration": "cash",
-   "acquirer": "Cardinal Health 414, LLC",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -473132,6 +473720,7 @@
     },
     "reader": 1
    },
+   "acquirer": "Cardinal Health 414, LLC",
    "verified": {
     "acquirer": "Cardinal Health 414, LLC",
     "announced": {
@@ -476632,7 +477221,7 @@
    "offerPrice": 29.44,
    "offerBasis": "$29.44 in cash",
    "consideration": "cash and stock",
-   "acquirer": "BATUS Holdings, Inc.",
+   "acquirer": "British American Tobacco p.l.c.",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of January 16, 2017 (the \u201cAgreement\u201d), by and among BAT, BATUS Holdings, Inc., an indirect wholly owned subsidiary of BAT, Flight Acquisition Corporation, an indirect wholly owned subsidiary of BAT (\u201cAcquisition Sub\u201d), and the Company.",
    "premium30DayVwap": null,
    "documentsRead": [
@@ -476742,6 +477331,13 @@
      "from": 11053.0,
      "to": 11220.0,
      "cause": "financialsReader 5 to 6"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": "BATUS Holdings, Inc.",
+     "to": "British American Tobacco p.l.c.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "premiumBasis": [
@@ -476936,6 +477532,22 @@
     },
     "reader": 1
    },
+   "verified": {
+    "acquirer": "British American Tobacco p.l.c.",
+    "announced": {
+     "headline": 49400
+    },
+    "note": "BAT already held 42.2%. The $49.4 billion is for the other 57.8%; the values here are of the whole company.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1275283/000095015717000090/form425.htm",
+      "says": "approximately $49.4 billion for the 57.8% of Reynolds not already owned by BAT"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "BATUS Holdings, Inc."
+   },
    "dealId": "0001275283:2017-01-16",
    "readings": [
     {
@@ -476973,10 +477585,16 @@
    },
    "unaffectedGapDays": 88,
    "announcedValue": {
-    "enterprise": 97000.0,
-    "perShare": 59.64,
+    "headline": 49400,
+    "wholeStands": null,
     "stands": true,
-    "because": "the price, the share count and the net debt filed make the enterprise value announced"
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1275283/000095015717000090/form425.htm",
+      "says": "approximately $49.4 billion for the 57.8% of Reynolds not already owned by BAT"
+     }
+    ]
    },
    "equityValue": 85034.0,
    "equityValueBasis": "$59.64 a share, the whole package as the filing values it on 2017-01-16, x 1,425.788m shares (dei:EntityCommonStockSharesOutstanding)",
@@ -476984,13 +477602,12 @@
    "evLtmRev": 7.78,
    "evLtmEbit": 9.85,
    "evLtmEbitda": 9.73,
-   "announcedDiffers": {
-    "equity": 49400.0,
-    "headline": 49400.0
-   },
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "British American Tobacco p.l.c."
+   }
   },
   {
    "id": "0001193125-17-168761",
@@ -479686,8 +480303,6 @@
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1484565/000119312517038579/0001193125-17-038579-index.htm",
    "announced": "2016-12-22",
    "announcedBasis": "merger agreement",
-   "offerPrice": 0.96,
-   "offerBasis": "purchase price of $0.96",
    "consideration": "cash",
    "acquirer": "Essentialis, Inc.",
    "acquirerBasis": "AGREEMENT AND PLAN OF MERGER (this \u201c Agreement \u201d), dated as of December 22, 2016, is made by and among Essentialis, Inc., a Delaware corporation (the \u201c Company \u201d), Capnia, Inc., a Delaware corporation (\u201c Parent \u201d), Company E Merger Sub, Inc., a Delaware corporation and direct wholly owned subsidiary of Parent (\u201c Merger Sub \u201d), and Neil Cowen (the \u201c Stockholders Representative \u201d), solely in his cap",
@@ -479699,7 +480314,7 @@
     "https://www.sec.gov/Archives/edgar/data/1484565/000119312517038579/d278212ddefm14a.htm"
    ],
    "readErrors": [],
-   "status": "ok",
+   "status": "no-consideration",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1484565/000119312517038579/d278212ddefm14a.htm",
    "statedShares": 18.146,
    "statedSharesBasis": "18,146,272 shares of Capnia common stock outstanding",
@@ -479723,20 +480338,7 @@
    "acquirerReader": 3,
    "announcedReader": 2,
    "offerReader": 6,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 0.96,
-     "per": "share",
-     "excerpt": "purchase price of $0.96",
-     "document": "https://www.sec.gov/Archives/edgar/data/1484565/000119312517038579/d278212ddefm14a.htm",
-     "reader": 6
-    }
-   ],
-   "offerImplied": 0.96,
-   "offerImpliedMethod": "cash",
    "offerImpliedDate": null,
-   "offerImpliedBasis": "the per-share cash is the whole consideration",
    "unaffectedPriceStated": null,
    "unaffectedPricePer": null,
    "unaffectedDate": null,
@@ -479768,6 +480370,20 @@
      "from": null,
      "to": 0.607,
      "cause": "financialsReader 5 to 6"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPrice",
+     "from": 0.96,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerImplied",
+     "from": 0.96,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": 0.607,
@@ -479792,12 +480408,46 @@
    "announcement": {
     "reader": 1
    },
+   "verified": {
+    "unvalued": "Capnia buying Essentialis with its own shares, not a purchase of Capnia",
+    "notItsPrice": "what investors paid for new shares",
+    "paid": "cash",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1484565/000119312516803934/d282262d8k.htm",
+      "says": "Merger Sub will merge with and into Essentialis with Essentialis surviving the Merger as a wholly owned subsidiary of Capnia"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "status": "ok",
+    "offerPrice": 0.96,
+    "offerBasis": "purchase price of $0.96",
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 0.96,
+      "per": "share",
+      "excerpt": "purchase price of $0.96",
+      "document": "https://www.sec.gov/Archives/edgar/data/1484565/000119312517038579/d278212ddefm14a.htm",
+      "reader": 6
+     }
+    ],
+    "offerImplied": 0.96,
+    "offerImpliedMethod": "cash",
+    "offerImpliedBasis": "the per-share cash is the whole consideration"
+   },
    "dealId": "0001484565:2016-12-22",
-   "equityValue": 15.1,
-   "equityValueBasis": "$0.96 a share x 15.762m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 9.7,
-   "evLtmRev": 15.98,
-   "doubt": []
+   "doubt": [],
+   "verifiedLeft": {
+    "status": "no-consideration",
+    "offerPrice": null,
+    "offerBasis": null,
+    "offerComponents": null,
+    "offerImplied": null,
+    "offerImpliedMethod": null,
+    "offerImpliedBasis": null
+   }
   },
   {
    "id": "0001193125-17-099992",
@@ -481231,7 +481881,7 @@
    },
    "sector": "Financials",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2017-05-12",
@@ -481241,7 +481891,7 @@
    "offerPrice": 9.72,
    "offerBasis": "merger consideration of $9.72",
    "consideration": "cash and stock",
-   "acquirer": "Plan of Merger",
+   "acquirer": "Southern National Bancorp of Virginia, Inc.",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of December 13, 2016, by and between SONA and EVBS, as amended by Amendment No. 1 to Agreement and Plan of Merger, dated as of March 8, 2017, and as further amended by Amendment No. 2 to Agreement and Plan of Merger, dated as of April 5, 2017 (the \u201c Agreement \u201d), at the Effective Date (as defined herein), EVBS will be merged with and into SONA (the \u201c Merger \u201d",
    "premium1Day": 0.072,
    "premium30DayVwap": null,
@@ -481344,6 +481994,13 @@
      "from": 107.2,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": "Plan of Merger",
+     "to": "Southern National Bancorp of Virginia, Inc.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": null,
@@ -481435,16 +482092,47 @@
     "document": "https://www.sec.gov/Archives/edgar/data/1047170/000157104917004905/t1701550-def14a.htm",
     "reader": 1
    },
+   "verified": {
+    "acquirer": "Southern National Bancorp of Virginia, Inc.",
+    "perShare": 9.72,
+    "perShareDate": "2016-12-12",
+    "announced": {
+     "equity": 178.3
+    },
+    "valueAs": "announced",
+    "note": "The value counts the convertible preferred, which was exchanged at the same ratio as the common.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1047170/000157104916020619/t1603065_ex99-1.htm",
+      "says": "the transaction is valued at approximately $178.3 million, or $9.72 per share of Eastern Virginia common and preferred stock"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Plan of Merger"
+   },
    "dealId": "0001047170:2016-12-13",
    "unaffectedGapDays": 1,
-   "equityValue": 127.5,
-   "equityValueBasis": "$9.72 a share, the whole package as the filing values it on 2016-12-12, x 13.117m shares (dei:EntityCommonStockSharesOutstanding)",
-   "announcedDiffers": {
-    "headline": 178.3
+   "announcedValue": {
+    "equity": 178.3,
+    "wholeStands": null,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1047170/000157104916020619/t1603065_ex99-1.htm",
+      "says": "the transaction is valued at approximately $178.3 million, or $9.72 per share of Eastern Virginia common and preferred stock"
+     }
+    ]
    },
+   "equityValue": 178.3,
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "Southern National Bancorp of Virginia, Inc."
+   }
   },
   {
    "id": "0001193125-17-024173",
@@ -483375,7 +484063,6 @@
    "announced": "2016-11-22",
    "announcedBasis": "filing date",
    "consideration": "cash",
-   "acquirer": "Advanced Semiconductor Engineering, Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.089,
    "premium30DayVwap": null,
@@ -483690,6 +484377,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Advanced Semiconductor Engineering, Inc.",
    "offerPrice": 1.6116,
    "offerBasis": "3,116,361,139 shares (including share represented by the American depositary shares) subject to the transaction",
    "verified": {
@@ -483716,8 +484404,6 @@
    },
    "beforeVerified": {
     "acquirer": null,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -483739,7 +484425,9 @@
     "offerImpliedMethod": "cash",
     "offerImpliedBasis": "the per-share cash is the whole consideration",
     "offerPerAds": 256.0,
-    "adsRatio": 5.0
+    "adsRatio": 5.0,
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001111759:2016-11-22",
    "unaffectedPrice": 1.48,
@@ -483751,14 +484439,14 @@
    ],
    "verifiedLeft": {
     "acquirer": "Advanced Semiconductor Engineering, Inc.",
-    "offerPrice": 1.6116,
-    "offerBasis": "3,116,361,139 shares (including share represented by the American depositary shares) subject to the transaction",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
     "offerImpliedBasis": null,
     "offerPerAds": null,
-    "adsRatio": null
+    "adsRatio": null,
+    "offerPrice": 1.6116,
+    "offerBasis": "3,116,361,139 shares (including share represented by the American depositary shares) subject to the transaction"
    }
   },
   {
@@ -487602,7 +488290,6 @@
    "offerPrice": 2.25,
    "offerBasis": "$2.25 per share of CLP common stock, in cash",
    "consideration": "cash and stock",
-   "acquirer": "EPR Properties and Ski Resort Holdings LLC",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -487779,6 +488466,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "EPR Properties and Ski Resort Holdings LLC",
    "verified": {
     "acquirer": "EPR Properties and Ski Resort Holdings LLC",
     "announced": {
@@ -513645,8 +514333,6 @@
     ]
    },
    "beforeVerified": {
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -513659,7 +514345,9 @@
     ],
     "offerImplied": 1.12,
     "offerImpliedMethod": "cash",
-    "offerImpliedBasis": "the per-share cash is the whole consideration"
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0000806888:2016-06-02",
    "unaffectedPrice": 0.57,
@@ -513670,12 +514358,12 @@
     "multiples"
    ],
    "verifiedLeft": {
-    "offerPrice": 0.8576,
-    "offerBasis": "as quoted by the Bank of Canada, was US$1.00=CDN$1.3060",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
-    "offerImpliedBasis": null
+    "offerImpliedBasis": null,
+    "offerPrice": 0.8576,
+    "offerBasis": "as quoted by the Bank of Canada, was US$1.00=CDN$1.3060"
    }
   },
   {
@@ -516260,7 +516948,6 @@
    "announced": "2016-05-24",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "Computer Sciences Corporation",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -516446,6 +517133,7 @@
    "announcement": {
     "reader": 1
    },
+   "acquirer": "Computer Sciences Corporation",
    "filedBy": "COMPUTER SCIENCES CORP",
    "verified": {
     "acquirer": "Computer Sciences Corporation",
@@ -519213,20 +519901,6 @@
    "flags": [],
    "revisions": [
     {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "ltmEbit",
-     "from": null,
-     "to": 12.2,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
-     "run": "2026-12-02T05:14:20Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-02T05:14:40Z",
      "field": "acquirer",
      "from": null,
@@ -519347,6 +520021,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "SBEEG Holdings, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "SBEEG Holdings, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "SBEEG Holdings, LLC",
@@ -524028,7 +524716,6 @@
    "offerPrice": 1.0,
    "offerBasis": "$1.00 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Apple Hospitality REIT, Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -524183,6 +524870,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Apple Hospitality REIT, Inc.",
    "verified": {
     "acquirer": "Apple Hospitality REIT, Inc.",
     "perShare": 10.85,
@@ -542337,8 +543025,6 @@
     ]
    },
    "beforeVerified": {
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -542362,6 +543048,8 @@
      "reads": null,
      "reader": 1
     },
+    "offerPrice": null,
+    "offerBasis": null,
     "consideration": "cash and stock",
     "premium1Day": 0.26,
     "unaffectedPriceStated": 2.99,
@@ -542378,12 +543066,12 @@
     "multiples"
    ],
    "verifiedLeft": {
-    "offerPrice": 0.1884,
-    "offerBasis": "US$0.1884 per Share or US$3.767 per ADS, in each case, in cash",
     "offerComponents": null,
     "offerUnresolved": null,
     "adsRatio": null,
     "wholePrice": null,
+    "offerPrice": 0.1884,
+    "offerBasis": "US$0.1884 per Share or US$3.767 per ADS, in each case, in cash",
     "consideration": "cash",
     "premium1Day": null,
     "unaffectedPriceStated": null,
@@ -547268,8 +547956,6 @@
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1373060/000114420415066183/0001144204-15-066183-index.htm",
    "announced": "2015-11-04",
    "announcedBasis": "merger agreement",
-   "offerPrice": 0.05,
-   "offerBasis": "$0.05 per ADS / 1 shares per ADS, as the filing states the ratio",
    "consideration": "cash",
    "acquirer": null,
    "acquirerBasis": null,
@@ -547301,9 +547987,7 @@
    "formsUsed": [
     "20-F for FY2014"
    ],
-   "flags": [
-    "enterprise value of -820.6 is not positive: net cash exceeds the price, so no multiple is a valuation"
-   ],
+   "flags": [],
    "acquirerReader": 3,
    "announcedReader": 2,
    "offerReader": 7,
@@ -547389,6 +548073,34 @@
      "from": -1093.0,
      "to": -826.5,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPrice",
+     "from": 0.05,
+     "to": 28.0,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerImplied",
+     "from": 0.05,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "adsRatio",
+     "from": 1.0,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPerAds",
+     "from": 0.05,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "securitiesSought": {
@@ -547423,47 +548135,81 @@
    "ltmImpairment": null,
    "impairmentTag": null,
    "financialsReader": 7,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 0.05,
-     "per": "ADS",
-     "excerpt": "$0.05 per ADS / 1 shares per ADS, as the filing states the ratio",
-     "document": null,
-     "reader": 7
-    },
-    {
-     "part": "ADS ratio",
-     "value": 1.0,
-     "excerpt": "Statement) Ordinary Shares, par value HK$0.001 per share American depositary shares, each representing one Class A Ordinary Share (Title of Class of Securities) 60267",
-     "document": "https://www.sec.gov/Archives/edgar/data/1373060/000114420415066183/v423885_sc13e3.htm",
-     "reader": 7
-    },
-    {
-     "part": "cash",
-     "value": 0.05,
-     "per": "share",
-     "excerpt": "$0.05 per ADS / 1 shares per ADS, as the filing states the ratio",
-     "document": null,
-     "reader": 7
-    }
-   ],
-   "offerImplied": 0.05,
-   "offerImpliedMethod": "cash",
    "offerImpliedDate": null,
-   "offerImpliedBasis": "the per-share cash is the whole consideration",
-   "adsRatio": 1.0,
-   "offerPerAds": 0.05,
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "offerPrice": 28.0,
+   "offerBasis": "based on 118,329,023 ordinary shares outstanding",
+   "verified": {
+    "perShare": 28.0,
+    "shares": 118.329,
+    "notItsPrice": "the fee for cancelling a depositary share",
+    "paid": "cash",
+    "note": "The whole company, with the 27.7% its founders held and kept.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1373060/000114420415066183/v423885_exa-1.htm",
+      "says": "based on 118,329,023 ordinary shares outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1373060/000114420415066183/v423885_exa-1.htm",
+      "says": "the right to receive $28.0 in cash per Share without interest"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 0.05,
+      "per": "ADS",
+      "excerpt": "$0.05 per ADS / 1 shares per ADS, as the filing states the ratio",
+      "document": null,
+      "reader": 7
+     },
+     {
+      "part": "ADS ratio",
+      "value": 1.0,
+      "excerpt": "Statement) Ordinary Shares, par value HK$0.001 per share American depositary shares, each representing one Class A Ordinary Share (Title of Class of Securities) 60267",
+      "document": "https://www.sec.gov/Archives/edgar/data/1373060/000114420415066183/v423885_sc13e3.htm",
+      "reader": 7
+     },
+     {
+      "part": "cash",
+      "value": 0.05,
+      "per": "share",
+      "excerpt": "$0.05 per ADS / 1 shares per ADS, as the filing states the ratio",
+      "document": null,
+      "reader": 7
+     }
+    ],
+    "offerImplied": 0.05,
+    "offerImpliedMethod": "cash",
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPerAds": 0.05,
+    "adsRatio": 1.0,
+    "offerPrice": null,
+    "offerBasis": null
+   },
    "dealId": "0001373060:2015-11-04",
-   "equityValue": 5.9,
-   "equityValueBasis": "$0.05 a share x 117.302m shares (us-gaap:CommonStockSharesOutstanding)",
-   "ev": -820.6,
-   "doubt": [
-    "multiples"
-   ]
+   "equityValue": 3313.2,
+   "equityValueBasis": "$28 a share, the whole package as the filings value it, read individually in the filings, x 118.329m shares (the count the filing prints)",
+   "ev": 2486.7,
+   "evLtmRev": 1.88,
+   "evLtmEbit": 12.92,
+   "evLtmEbitda": 9.95,
+   "doubt": [],
+   "verifiedLeft": {
+    "offerComponents": null,
+    "offerImplied": null,
+    "offerImpliedMethod": null,
+    "offerImpliedBasis": null,
+    "offerPerAds": null,
+    "adsRatio": null,
+    "offerPrice": 28.0,
+    "offerBasis": "based on 118,329,023 ordinary shares outstanding"
+   }
   },
   {
    "id": "0001193125-16-425647",
@@ -553102,7 +553848,6 @@
    "offerPrice": 24.05,
    "offerBasis": "$24.05 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Dell Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.05,
    "premium30DayVwap": null,
@@ -553328,6 +554073,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Dell Inc.",
    "verified": {
     "acquirer": "Dell Inc.",
     "perShare": 33.15,
@@ -571226,7 +571972,6 @@
    "announced": "2015-06-08",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "Pozen Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -571408,6 +572153,7 @@
     },
     "reader": 1
    },
+   "acquirer": "Pozen Inc.",
    "filedBy": "POZEN INC /NC",
    "verified": {
     "acquirer": "Pozen Inc.",
@@ -571533,7 +572279,6 @@
    "announced": "2015-06-08",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "Pozen Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -571562,43 +572307,6 @@
    "flags": [],
    "acquirerReader": 3,
    "targetReader": 2,
-   "filedBy": "POZEN INC /NC",
-   "verified": {
-    "acquirer": "Pozen Inc.",
-    "announced": {
-     "headline": 146
-    },
-    "unvalued": "read from Pozen's own proxy; the $146m announced does not say whether it counts Tribute's debt",
-    "notItsPrice": "what investors paid for shares in the new company",
-    "paid": "stock",
-    "sources": [
-     {
-      "url": "https://www.sec.gov/Archives/edgar/data/1059790/000114036115023853/ex99_1.htm",
-      "says": "in a transaction valued at approximately US$146 million"
-     }
-    ]
-   },
-   "beforeVerified": {
-    "acquirer": null,
-    "target": {
-     "name": "POZEN INC /NC",
-     "cik": "0001059790",
-     "sic": "2834",
-     "sicDescription": "Pharmaceutical Preparations",
-     "state": ""
-    },
-    "filedBy": null,
-    "sharesOut": 32.372,
-    "statedShares": 32.766,
-    "netDebt": -43.9,
-    "ltmRevenue": 16.5,
-    "offerPrice": 7.2,
-    "offerBasis": "purchase price of $7.20",
-    "consideration": "cash"
-   },
-   "readStatus": "ok",
-   "duplicateOf": "0001047469-15-009431",
-   "dealId": "0001059790:2015-06-08",
    "revisions": [
     {
      "run": "2026-12-28T15:05:17Z",
@@ -571650,6 +572358,44 @@
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
+   "acquirer": "Pozen Inc.",
+   "filedBy": "POZEN INC /NC",
+   "verified": {
+    "acquirer": "Pozen Inc.",
+    "announced": {
+     "headline": 146
+    },
+    "unvalued": "read from Pozen's own proxy; the $146m announced does not say whether it counts Tribute's debt",
+    "notItsPrice": "what investors paid for shares in the new company",
+    "paid": "stock",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1059790/000114036115023853/ex99_1.htm",
+      "says": "in a transaction valued at approximately US$146 million"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": null,
+    "target": {
+     "name": "POZEN INC /NC",
+     "cik": "0001059790",
+     "sic": "2834",
+     "sicDescription": "Pharmaceutical Preparations",
+     "state": ""
+    },
+    "filedBy": null,
+    "sharesOut": 32.372,
+    "statedShares": 32.766,
+    "netDebt": -43.9,
+    "ltmRevenue": 16.5,
+    "offerPrice": 7.2,
+    "offerBasis": "purchase price of $7.20",
+    "consideration": "cash"
+   },
+   "readStatus": "ok",
+   "duplicateOf": "0001047469-15-009431",
+   "dealId": "0001059790:2015-06-08",
    "doubt": [],
    "verifiedLeft": {
     "acquirer": "Pozen Inc.",
@@ -583669,7 +584415,6 @@
    "announced": "2015-03-24",
    "announcedBasis": "merger agreement",
    "consideration": "cash and stock",
-   "acquirer": "H.J. Heinz Holding Corporation",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of March 24, 2015, by and among Heinz, merger sub I, merger sub II and Kraft Annex B Opinion of Centerview Partners LLC Annex C Form of Second Amended and Restated Certificate of Incorporation of The Kraft Heinz Company Annex D Form of Amended and Restated By-Laws of The Kraft Heinz Company Annex E Form of Registration Rights Agreement Annex F Form of Shareho",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -583803,6 +584548,7 @@
     },
     "reader": 1
    },
+   "acquirer": "H.J. Heinz Holding Corporation",
    "offerPrice": 16.5,
    "offerBasis": "with Kraft shareholders to receive a special cash dividend of $16.50 per share upon closing and stock in the combined company representing a 49% stake",
    "offerUnresolved": "holders took a $16.50 dividend and a share of the new company, of which they own 49%; the filings put no price on that share",
@@ -583821,8 +584567,6 @@
    },
    "beforeVerified": {
     "acquirer": null,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -583836,6 +584580,8 @@
     "offerImplied": 72.5,
     "offerImpliedMethod": "cash",
     "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null,
     "consideration": "cash",
     "offerUnresolved": null
    },
@@ -583845,12 +584591,12 @@
    ],
    "verifiedLeft": {
     "acquirer": "H.J. Heinz Holding Corporation",
-    "offerPrice": 16.5,
-    "offerBasis": "with Kraft shareholders to receive a special cash dividend of $16.50 per share upon closing and stock in the combined company representing a 49% stake",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
     "offerImpliedBasis": null,
+    "offerPrice": 16.5,
+    "offerBasis": "with Kraft shareholders to receive a special cash dividend of $16.50 per share upon closing and stock in the combined company representing a 49% stake",
     "consideration": "cash and stock",
     "offerUnresolved": "holders took a $16.50 dividend and a share of the new company, of which they own 49%; the filings put no price on that share"
    }
@@ -585166,9 +585912,7 @@
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1123735/000110465915043728/0001104659-15-043728-index.htm",
    "announced": "2015-03-02",
    "announcedBasis": "merger agreement",
-   "offerPrice": 0.71,
-   "offerBasis": "$0.71 in cash",
-   "consideration": "cash",
+   "consideration": "cash and stock",
    "acquirer": "Wintrust Financial Corporation",
    "acquirerBasis": "AGREEMENT AND PLAN OF MERGER (this \u201c Agreement \u201d), is entered into as of the 2nd day of March, 2015, by and among WINTRUST FINANCIAL CORPORATION, an Illinois corporation (\u201c Wintrust \u201d), WINTRUST MERGER SUB LLC, an Illinois limited liability company and wholly owned subsidiary of Wintrust (\u201c Merger Co. \u201d), and COMMUNITY FINANCIAL SHARES, INC., a Maryland corporation (the \u201c Company \u201d).",
    "premium1Day": null,
@@ -585195,6 +585939,7 @@
    },
    "formsUsed": [],
    "flags": [
+    "consideration includes stock: its value moves with the buyer's shares",
     "no enterprise value: a bank: its deposits and borrowings fund its loans"
    ],
    "acquirerReader": 3,
@@ -585235,20 +585980,7 @@
     "specialPurpose": 0
    },
    "spacRule": 2,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 0.71,
-     "per": "share",
-     "excerpt": "$0.71 in cash",
-     "document": "https://www.sec.gov/Archives/edgar/data/1123735/000110465915043728/a15-10515_5defm14a.htm",
-     "reader": 7
-    }
-   ],
-   "offerImplied": 0.71,
-   "offerImpliedMethod": "cash",
    "offerImpliedDate": null,
-   "offerImpliedBasis": "the per-share cash is the whole consideration",
    "revisions": [
     {
      "run": "2026-12-05T03:31:33Z",
@@ -585277,6 +586009,27 @@
      "from": -11.1,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerPrice",
+     "from": 0.71,
+     "to": 1.42,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "consideration",
+     "from": "cash",
+     "to": "cash and stock",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "offerImplied",
+     "from": 0.71,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "filedAfterAnnouncement": null,
@@ -585292,15 +586045,78 @@
     },
     "reader": 1
    },
-   "dealId": "0001123735:2015-03-02",
-   "equityValue": 7.7,
-   "equityValueBasis": "$0.71 a share x 10.782m shares (dei:EntityCommonStockSharesOutstanding)",
-   "announcedDiffers": {
-    "headline": 42.375
+   "offerPrice": 1.42,
+   "offerBasis": "is intended to total $42,375,000",
+   "verified": {
+    "acquirer": "Wintrust Financial Corporation",
+    "perShare": 1.42,
+    "announced": {
+     "equity": 42.375
+    },
+    "valueAs": "announced",
+    "notItsPrice": "the cash half of it",
+    "paid": "cash and stock",
+    "note": "The sum for the common stock and the three classes of preferred, which convert into it just before.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1123735/000114420415013389/v403303_8k.htm",
+      "says": "is intended to total $42,375,000"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1123735/000110465915043728/a15-10515_5defm14a.htm",
+      "says": "calculated the per share merger consideration to be $1.42 per share"
+     }
+    ]
    },
+   "beforeVerified": {
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 0.71,
+      "per": "share",
+      "excerpt": "$0.71 in cash",
+      "document": "https://www.sec.gov/Archives/edgar/data/1123735/000110465915043728/a15-10515_5defm14a.htm",
+      "reader": 7
+     }
+    ],
+    "offerImplied": 0.71,
+    "offerImpliedMethod": "cash",
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null,
+    "consideration": "cash"
+   },
+   "dealId": "0001123735:2015-03-02",
+   "announcedValue": {
+    "equity": 42.375,
+    "wholeStands": null,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1123735/000114420415013389/v403303_8k.htm",
+      "says": "is intended to total $42,375,000"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1123735/000110465915043728/a15-10515_5defm14a.htm",
+      "says": "calculated the per share merger consideration to be $1.42 per share"
+     }
+    ]
+   },
+   "equityValue": 42.4,
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "offerComponents": null,
+    "offerImplied": null,
+    "offerImpliedMethod": null,
+    "offerImpliedBasis": null,
+    "offerPrice": 1.42,
+    "offerBasis": "is intended to total $42,375,000",
+    "consideration": "cash and stock"
+   }
   },
   {
    "id": "0001193125-15-209246",
@@ -590992,7 +591808,6 @@
    "announced": "2014-12-17",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "Vapor Corp.",
    "acquirerBasis": "Agreement and Plan of Merger by and between Vapor Corp. and Vaporin, Inc., dated December 17, 2014; (2) Ratification of Vapor Corp.\u2019s previous issuance of $1,250,000 of convertible debt and the common stock issuable upon conversion thereof; (3) Approval of the issuance of shares of Vapor Corp. common stock in connection with the conversion of up to $1,000,000 in Vaporin convertible debt; (4) Appro",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -591109,6 +591924,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Vapor Corp.",
    "verified": {
     "acquirer": "Vapor Corp.",
     "unvalued": "an all-share merger that left Vaporin's holders with 45% of the combined company, with no value given",
@@ -591321,7 +592137,6 @@
    "announced": "2014-12-14",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "Majesco",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -591441,6 +592256,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Majesco",
    "verified": {
     "acquirer": "Majesco",
     "unvalued": "an all-share merger that left Cover-All's holders with 16.5% of the combined company, with no value given",
@@ -594083,7 +594899,7 @@
    "offerPrice": 19.0,
    "offerBasis": "$19.00 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Red Tiger LLC",
+   "acquirer": "Halliburton Company",
    "acquirerBasis": "Agreement and Plan of Merger (as it may be amended from time to time, sometimes referred to as the merger agreement), dated as of November 16, 2014, by and among Halliburton, Red Tiger LLC (sometimes referred to herein as \u201cMerger Sub\u201d) and Baker Hughes, and a proposal to adjourn the special meeting if necessary or advisable to permit further solicitation of proxies in the event there are not suffi",
    "premium1Day": 0.408,
    "premium30DayVwap": 0.469,
@@ -594412,6 +595228,13 @@
      "from": null,
      "to": 2326.0,
      "cause": "financialsReader 1 to 5"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": "Red Tiger LLC",
+     "to": "Halliburton Company",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 2326.0,
@@ -594471,6 +595294,18 @@
     "document": "https://www.sec.gov/Archives/edgar/data/808362/000119312515053038/d822859ddefm14a.htm",
     "reader": 1
    },
+   "verified": {
+    "acquirer": "Halliburton Company",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/808362/000095010314008068/dp51161_ex9901.htm",
+      "says": "Halliburton will acquire all the outstanding shares of Baker Hughes"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Red Tiger LLC"
+   },
    "dealId": "0000808362:2014-11-16",
    "unaffectedGapDays": 37,
    "announcedValue": {
@@ -594489,7 +595324,10 @@
    "evLtmEbitda": 9.06,
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "Halliburton Company"
+   }
   },
   {
    "id": "0001193125-15-021005",
@@ -594786,7 +595624,6 @@
    "announced": "2014-11-14",
    "announcedBasis": "merger agreement",
    "consideration": "cash",
-   "acquirer": "MetLife, Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -594884,6 +595721,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "MetLife, Inc.",
    "offerPrice": 8.3215,
    "offerBasis": "there were 331,316,623 outstanding Common Shares",
    "verified": {
@@ -594910,8 +595748,6 @@
    },
    "beforeVerified": {
     "acquirer": null,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -594924,7 +595760,9 @@
     ],
     "offerImplied": 4979.56,
     "offerImpliedMethod": "cash",
-    "offerImpliedBasis": "the per-share cash is the whole consideration"
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0000931588:2014-11-14",
    "equityValue": 2757.1,
@@ -594934,12 +595772,12 @@
    ],
    "verifiedLeft": {
     "acquirer": "MetLife, Inc.",
-    "offerPrice": 8.3215,
-    "offerBasis": "there were 331,316,623 outstanding Common Shares",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
-    "offerImpliedBasis": null
+    "offerImpliedBasis": null,
+    "offerPrice": 8.3215,
+    "offerBasis": "there were 331,316,623 outstanding Common Shares"
    }
   },
   {
@@ -607800,8 +608638,6 @@
     "ltmRevenue": 1042.4,
     "ltmEbitda": 634.8,
     "ltmEbit": 569.4,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -607825,7 +608661,9 @@
      "excerpt": "If the arrangement is completed, each holder of a common share of Tim Hortons will be entitled to receive C$65.50 in cash and 0.8025 newly issued Holdings common shares in exchange for each Tim Hortons common share held by such shareholder",
      "document": "https://www.sec.gov/Archives/edgar/data/1547282/000119312514398471/d786007ddefm14c.htm",
      "reader": 1
-    }
+    },
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001547282:2014-08-26",
    "unaffectedGapDays": 4,
@@ -607850,11 +608688,11 @@
     "ltmRevenue": null,
     "ltmEbitda": null,
     "ltmEbit": null,
-    "offerPrice": 85.66,
-    "offerBasis": "Tim Hortons had 132,576,171 Tim Hortons common shares issued and outstanding",
     "offerComponents": null,
     "offerUnresolved": null,
-    "wholePrice": null
+    "wholePrice": null,
+    "offerPrice": 85.66,
+    "offerBasis": "Tim Hortons had 132,576,171 Tim Hortons common shares issued and outstanding"
    }
   },
   {
@@ -618479,7 +619317,7 @@
    },
    "sector": "Healthcare",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2014-11-21",
@@ -618489,7 +619327,6 @@
    "offerPrice": 35.19,
    "offerBasis": "$35.19 in cash",
    "consideration": "cash and stock",
-   "acquirer": null,
    "acquirerBasis": null,
    "premium1Day": 0.294,
    "premium30DayVwap": null,
@@ -618776,6 +619613,13 @@
      "from": 1991.0,
      "to": 2127.0,
      "cause": "financialsReader 5 to 6"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Medtronic, Inc.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": 10375.0,
@@ -618835,6 +619679,19 @@
     },
     "reader": 1
    },
+   "acquirer": "Medtronic, Inc.",
+   "verified": {
+    "acquirer": "Medtronic, Inc.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1385187/000119312514237010/d741817d8k.htm",
+      "says": "by and among Covidien, Medtronic, Inc., a Minnesota corporation"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": null
+   },
    "dealId": "0001385187:2014-06-15",
    "unaffectedGapDays": 2,
    "unaffectedPrice": 72.02,
@@ -618854,7 +619711,10 @@
    "evLtmEbitda": 17.57,
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "Medtronic, Inc."
+   }
   },
   {
    "id": "0001193125-14-420373",
@@ -639306,7 +640166,6 @@
    "announced": "2013-12-16",
    "announcedBasis": "merger agreement",
    "consideration": "cash",
-   "acquirer": "Petroandina Resources Corporation N.V.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -639465,6 +640324,7 @@
     },
     "reader": 1
    },
+   "acquirer": "Petroandina Resources Corporation N.V.",
    "verified": {
     "acquirer": "Petroandina Resources Corporation N.V.",
     "announced": {
@@ -639935,20 +640795,6 @@
    "revisions": [
     {
      "run": "2026-11-07T20:47:02Z",
-     "field": "premium1Day",
-     "from": null,
-     "to": 0.35,
-     "cause": "read again"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "premium52WeekHigh",
-     "from": null,
-     "to": 0.096,
-     "cause": "read again"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
      "field": "unaffectedPriceStated",
      "from": null,
      "to": 9.45,
@@ -640068,6 +640914,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "KKR Fund Holdings L.P.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "KKR Fund Holdings L.P.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "KKR Fund Holdings L.P.",
@@ -675575,20 +676435,6 @@
    "flags": [],
    "revisions": [
     {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "ltmEbit",
-     "from": null,
-     "to": -5.0,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-02T05:14:20Z",
      "field": "acquirer",
      "from": null,
@@ -675709,6 +676555,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "LaunchEquity Acquisition Partners",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "LaunchEquity Acquisition Partners",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "LaunchEquity Acquisition Partners",
@@ -697148,7 +698008,6 @@
    "offerPrice": 2.0,
    "offerBasis": "purchase price of $2.00",
    "consideration": "cash and stock",
-   "acquirer": "Armada Oil, Inc.",
    "acquirerBasis": null,
    "premium1Day": 1.09,
    "premium30DayVwap": null,
@@ -697391,6 +698250,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Armada Oil, Inc.",
    "verified": {
     "acquirer": "Armada Oil, Inc.",
     "perShare": 0.34,
@@ -703503,7 +704363,6 @@
    "announced": "2012-09-17",
    "announcedBasis": "merger agreement",
    "consideration": "cash",
-   "acquirer": "ITOCHU Corporation",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -703670,6 +704529,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": "ITOCHU Corporation",
    "verified": {
     "acquirer": "ITOCHU Corporation",
     "announced": {
@@ -714459,20 +715319,6 @@
    "revisions": [
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "offerImplied",
-     "from": null,
-     "to": 9.5,
-     "cause": "offerReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "unaffectedDate",
-     "from": null,
-     "to": "2012-06-22",
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "ltmEbitda",
      "from": 60.4,
      "to": null,
@@ -714592,6 +715438,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Green Dynasty Holdings Limited",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Green Dynasty Holdings Limited",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "Green Dynasty Holdings Limited",
@@ -723771,20 +724631,6 @@
    "revisions": [
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "premium1Day",
-     "from": 0.43,
-     "to": 0.392,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "premium52WeekHigh",
-     "from": null,
-     "to": 0.025,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "unaffectedPriceStated",
      "from": null,
      "to": 6.36,
@@ -723904,6 +724750,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "The Edelman Financial Group Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "The Edelman Financial Group Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "The Edelman Financial Group Inc.",
@@ -726179,7 +727039,6 @@
    "announced": "2012-03-27",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "Pentair, Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -726384,6 +727243,7 @@
     },
     "reader": 1
    },
+   "acquirer": "Pentair, Inc.",
    "filedBy": "Johnson Controls International plc",
    "verified": {
     "acquirer": "Pentair, Inc.",
@@ -745841,7 +746701,6 @@
    "offerPrice": 23.04,
    "offerBasis": "purchase price of $23.04",
    "consideration": "cash and stock",
-   "acquirer": "Colfax Corporation",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -746042,6 +746901,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Colfax Corporation",
    "filedBy": "Enovis CORP",
    "verified": {
     "acquirer": "Colfax Corporation",
@@ -746155,13 +747015,6 @@
     "long-unaffected-window: the unaffected date is 94 days before the announcement"
    ],
    "revisions": [
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "acquirerReader 1 to 2"
-    },
     {
      "run": "2026-11-07T20:47:02Z",
      "field": "premium1Day",
@@ -746283,6 +747136,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "MX Holdings One, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "MX Holdings One, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "MX Holdings One, LLC",
@@ -752859,7 +753726,6 @@
    "offerPrice": 28.8,
    "offerBasis": "$28.80 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Express Scripts, Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.279,
    "premium30DayVwap": null,
@@ -753224,6 +754090,7 @@
    "announcement": {
     "reader": 1
    },
+   "acquirer": "Express Scripts, Inc.",
    "verified": {
     "acquirer": "Express Scripts, Inc.",
     "perShare": 71.36,
@@ -753683,7 +754550,6 @@
    "offerPrice": 38.8,
    "offerBasis": "$38.80 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Ecolab Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.344,
    "premium30DayVwap": 0.408,
@@ -753908,6 +754774,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Ecolab Inc.",
    "verified": {
     "acquirer": "Ecolab Inc.",
     "perShare": 38.8,
@@ -757119,7 +757986,7 @@
    },
    "sector": "Materials",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2011-07-18",
@@ -757129,7 +757996,6 @@
    "offerPrice": 2.5,
    "offerBasis": "$2.50 in cash",
    "consideration": "cash",
-   "acquirer": null,
    "acquirerBasis": null,
    "premium1Day": 0.761,
    "premium30DayVwap": null,
@@ -757249,6 +758115,13 @@
      "from": null,
      "to": 2.5,
      "cause": "offerReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Eastman Chemical Company",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "statedShares": 2.828,
@@ -757288,18 +758161,49 @@
     },
     "reader": 1
    },
+   "acquirer": "Eastman Chemical Company",
+   "verified": {
+    "acquirer": "Eastman Chemical Company",
+    "perShare": 2.5,
+    "announced": {
+     "equity": 100
+    },
+    "valueAs": "announced",
+    "note": "$2.50 for each common share, and what is left of the $100 million to the preferred.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1014669/000095012311060792/h83091exv99w1.htm",
+      "says": "will acquire all of the outstanding equity of Sterling Chemicals for $100 million in cash"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": null
+   },
    "dealId": "0001014669:2011-06-22",
    "unaffectedGapDays": 2,
    "unaffectedPrice": 1.42,
    "unaffectedPriceMethod": "stated",
-   "equityValue": 7.1,
-   "equityValueBasis": "$2.5 a share x 2.828m shares (stated in the transaction statement)",
-   "announcedDiffers": {
-    "headline": 100.0
+   "announcedValue": {
+    "equity": 100,
+    "wholeStands": null,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1014669/000095012311060792/h83091exv99w1.htm",
+      "says": "will acquire all of the outstanding equity of Sterling Chemicals for $100 million in cash"
+     }
+    ]
    },
+   "equityValue": 100,
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "Eastman Chemical Company"
+   }
   },
   {
    "id": "0000950123-11-060853",
@@ -761353,7 +762257,6 @@
    "announced": "2011-05-23",
    "announcedBasis": "merger agreement",
    "consideration": "stock",
-   "acquirer": "Acadia Healthcare Company, Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -761450,6 +762353,7 @@
    "announcement": {
     "reader": 1
    },
+   "acquirer": "Acadia Healthcare Company, Inc.",
    "verified": {
     "acquirer": "Acadia Healthcare Company, Inc.",
     "unvalued": "paid at a quarter of a share of Acadia, which was private and had no market price",
@@ -768653,7 +769557,6 @@
    "offerPrice": 9.32,
    "offerBasis": "cash of $9.32",
    "consideration": "cash and stock",
-   "acquirer": "Level 3 Communications, Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.557,
    "premium30DayVwap": null,
@@ -768932,6 +769835,7 @@
     "document": "https://www.sec.gov/Archives/edgar/data/1061322/000104746911005940/a2204503zdefm14a.htm",
     "reader": 1
    },
+   "acquirer": "Level 3 Communications, Inc.",
    "verified": {
     "acquirer": "Level 3 Communications, Inc.",
     "perShare": 23.04,
@@ -774113,7 +775017,6 @@
    "offerPrice": 37.0,
    "offerBasis": "$37.00 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Cumulus Media Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -774250,6 +775153,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Cumulus Media Inc.",
    "verified": {
     "acquirer": "Cumulus Media Inc.",
     "announced": {
@@ -776615,7 +777519,6 @@
    "offerPrice": 14.24,
    "offerBasis": "$14.24 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Deutsche B\u00f6rse AG",
    "acquirerBasis": null,
    "premium1Day": 0.105,
    "premium30DayVwap": null,
@@ -776867,6 +777770,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Deutsche B\u00f6rse AG",
    "verified": {
     "acquirer": "Deutsche B\u00f6rse AG",
     "perShare": 36.92,
@@ -780599,6 +781503,15 @@
    "impliedValue": {
     "reader": 1
    },
+   "revisions": [
+    {
+     "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": "People\u2019s United Financial, Inc.",
+     "to": "People's United Financial, Inc.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    }
+   ],
    "verified": {
     "acquirer": "People's United Financial, Inc.",
     "announced": {
@@ -780616,15 +781529,6 @@
     "acquirer": "People\u2019s United Financial, Inc."
    },
    "dealId": "0001410703:2011-01-20",
-   "revisions": [
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": "People\u2019s United Financial, Inc.",
-     "to": "People's United Financial, Inc.",
-     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
-    }
-   ],
    "announcedValue": {
     "equity": 493,
     "wholeStands": null,
@@ -780902,13 +781806,6 @@
    "revisions": [
     {
      "run": "2026-11-07T20:47:02Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "acquirerReader 1 to 2"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
      "field": "premium1Day",
      "from": null,
      "to": 0.68,
@@ -781028,6 +781925,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Ray Holding Corporation",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Ray Holding Corporation",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "Ray Holding Corporation",
@@ -784038,8 +784949,6 @@
     ]
    },
    "beforeVerified": {
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -784052,7 +784961,9 @@
     ],
     "offerImplied": 2.6,
     "offerImpliedMethod": "cash",
-    "offerImpliedBasis": "the per-share cash is the whole consideration"
+    "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0000782879:2010-12-17",
    "unaffectedGapDays": 94,
@@ -784066,12 +784977,12 @@
     "premiums"
    ],
    "verifiedLeft": {
-    "offerPrice": 2.64,
-    "offerBasis": "$2.64 (the U.S. dollar equivalent of C$2.60, based on the noon rate in Canada",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
-    "offerImpliedBasis": null
+    "offerImpliedBasis": null,
+    "offerPrice": 2.64,
+    "offerBasis": "$2.64 (the U.S. dollar equivalent of C$2.60, based on the noon rate in Canada"
    }
   },
   {
@@ -785196,7 +786107,6 @@
    "offerPrice": 10.5,
    "offerBasis": "$10.50 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Corporate Property Associates 16 - Global Incorporated",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -785288,6 +786198,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Corporate Property Associates 16 - Global Incorporated",
    "verified": {
     "acquirer": "Corporate Property Associates 16 - Global Incorporated",
     "perShare": 11.5,
@@ -790153,20 +791064,6 @@
    "revisions": [
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "offerImplied",
-     "from": null,
-     "to": 2.25,
-     "cause": "offerReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "premium1Day",
-     "from": 0.09,
-     "to": 0.364,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "premium30DayVwap",
      "from": 0.09,
      "to": 0.229,
@@ -790286,6 +791183,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Family Dog, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Family Dog, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "Family Dog, LLC",
@@ -799317,7 +800228,6 @@
    "offerPrice": 4.5,
    "offerBasis": "$4.50 in cash",
    "consideration": "cash",
-   "acquirer": "Bayside Capital Partners LLC",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -799433,6 +800343,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Bayside Capital Partners LLC",
    "verified": {
     "acquirer": "Bayside Capital Partners LLC",
     "announced": {
@@ -804010,7 +804921,6 @@
    "offerPrice": 14.28,
    "offerBasis": "$14.28 in cash",
    "consideration": "cash and stock",
-   "acquirer": "First Niagara Financial Group, Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.248,
    "premium30DayVwap": null,
@@ -804205,6 +805115,7 @@
     },
     "reader": 1
    },
+   "acquirer": "First Niagara Financial Group, Inc.",
    "verified": {
     "acquirer": "First Niagara Financial Group, Inc.",
     "perShare": 14.09,
@@ -806519,20 +807430,6 @@
    "revisions": [
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "offerImplied",
-     "from": null,
-     "to": 8.5,
-     "cause": "offerReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "premium1Day",
-     "from": 0.17,
-     "to": 0.7,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "premium52WeekHigh",
      "from": null,
      "to": 0.172,
@@ -806652,6 +807549,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Fenist, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Fenist, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "Fenist, LLC",
@@ -808232,7 +809143,7 @@
    },
    "sector": "Financials",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2010-09-01",
@@ -808242,7 +809153,6 @@
    "offerPrice": 24.5,
    "offerBasis": "$24.50 in cash",
    "consideration": "cash",
-   "acquirer": null,
    "acquirerBasis": null,
    "premium1Day": 0.244,
    "premium30DayVwap": null,
@@ -808357,6 +809267,13 @@
      "from": -282.3,
      "to": null,
      "cause": "financialsReader 5 to 6"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "General Motors Holdings LLC",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbitda": null,
@@ -808382,6 +809299,19 @@
    ],
    "netDebtProof": null,
    "netDebtWhy": null,
+   "acquirer": "General Motors Holdings LLC",
+   "verified": {
+    "acquirer": "General Motors Holdings LLC",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/804269/000104746910007817/a2200015zdefm14a.htm",
+      "says": "AmeriCredit to be acquired by General Motors Holdings LLC"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": null
+   },
    "dealId": "0000804269:2010-07-21",
    "unaffectedGapDays": 0,
    "unaffectedPrice": 19.69,
@@ -808390,7 +809320,10 @@
    "equityValueBasis": "$24.5 a share x 135.390m shares (stated in the transaction statement)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "General Motors Holdings LLC"
+   }
   },
   {
    "id": "0000950123-10-066229",
@@ -816859,7 +817792,6 @@
    "announced": "2010-05-17",
    "announcedBasis": "merger agreement",
    "consideration": "cash and stock",
-   "acquirer": "Man Group plc",
    "acquirerBasis": null,
    "premium30DayVwap": null,
    "premium52WeekHigh": null,
@@ -816893,7 +817825,6 @@
    "acquirerReader": 3,
    "announcedReader": 2,
    "offerReader": 7,
-   "unaffectedPriceStated": 2.91,
    "unaffectedPricePer": null,
    "unaffectedPriceBasis": "the stated price $2.68 does not reproduce the stated premium with the offer of $0.13 a share, so it is not used",
    "premiumPreAnnouncement": null,
@@ -817094,6 +818025,7 @@
     },
     "reader": 1
    },
+   "acquirer": "Man Group plc",
    "offerPrice": 4.5,
    "offerBasis": "Man will acquire the outstanding common stock of GLG not subject to the share exchange for $4.50 per share",
    "verified": {
@@ -817119,8 +818051,6 @@
    },
    "beforeVerified": {
     "acquirer": null,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -817143,8 +818073,11 @@
     "offerImplied": 0.129,
     "offerImpliedMethod": "cash",
     "offerImpliedBasis": "the per-share cash is the whole consideration",
+    "offerPrice": null,
+    "offerBasis": null,
     "consideration": "cash",
     "premium1Day": 0.4,
+    "unaffectedPriceStated": 2.91,
     "unaffectedDate": "2010-03-25"
    },
    "dealId": "0001365790:2010-05-17",
@@ -817175,6 +818108,7 @@
     }
    ],
    "premium1Day": 0.55,
+   "unaffectedPriceStated": 2.91,
    "unaffectedDate": "2010-05-14",
    "filledFrom": {
     "premium1Day": "0000950123-10-085533",
@@ -817207,14 +818141,15 @@
    ],
    "verifiedLeft": {
     "acquirer": "Man Group plc",
-    "offerPrice": 4.5,
-    "offerBasis": "Man will acquire the outstanding common stock of GLG not subject to the share exchange for $4.50 per share",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
     "offerImpliedBasis": null,
+    "offerPrice": 4.5,
+    "offerBasis": "Man will acquire the outstanding common stock of GLG not subject to the share exchange for $4.50 per share",
     "consideration": "cash and stock",
     "premium1Day": 0.55,
+    "unaffectedPriceStated": 2.91,
     "unaffectedDate": "2010-05-14"
    }
   },
@@ -826913,7 +827848,6 @@
    "announced": "2010-03-15",
    "announcedBasis": "filing date",
    "consideration": "cash",
-   "acquirer": "Hutchison Whampoa Limited",
    "acquirerBasis": null,
    "premium1Day": 0.37,
    "premium30DayVwap": null,
@@ -827259,6 +828193,7 @@
    "announcement": {
     "reader": 1
    },
+   "acquirer": "Hutchison Whampoa Limited",
    "offerPrice": 0.2835,
    "offerBasis": "using the exchange rate of HK$7.7593 to US$1.00",
    "verified": {
@@ -827284,8 +828219,6 @@
    },
    "beforeVerified": {
     "acquirer": null,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -827307,7 +828240,9 @@
     "offerImpliedMethod": "cash",
     "offerImpliedBasis": "the per-share cash is the whole consideration",
     "offerPerAds": 33.0,
-    "adsRatio": 15.0
+    "adsRatio": 15.0,
+    "offerPrice": null,
+    "offerBasis": null
    },
    "dealId": "0001293257:2010-03-15",
    "unaffectedPrice": 0.21,
@@ -827319,14 +828254,14 @@
    ],
    "verifiedLeft": {
     "acquirer": "Hutchison Whampoa Limited",
-    "offerPrice": 0.2835,
-    "offerBasis": "using the exchange rate of HK$7.7593 to US$1.00",
     "offerComponents": null,
     "offerImplied": null,
     "offerImpliedMethod": null,
     "offerImpliedBasis": null,
     "offerPerAds": null,
-    "adsRatio": null
+    "adsRatio": null,
+    "offerPrice": 0.2835,
+    "offerBasis": "using the exchange rate of HK$7.7593 to US$1.00"
    }
   },
   {
@@ -829074,7 +830009,6 @@
    "announced": "2010-02-25",
    "announcedBasis": "merger agreement",
    "consideration": "cash and stock",
-   "acquirer": "The Coca-Cola Company",
    "acquirerBasis": null,
    "premium30DayVwap": null,
    "premium52WeekHigh": null,
@@ -829343,6 +830277,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "The Coca-Cola Company",
    "filedBy": "COCA-COLA REFRESHMENTS USA, INC.",
    "offerPrice": 10.0,
    "offerBasis": "is acquiring the assets and liabilities of CCE\u2019s North American business for consideration of $12.3 billion",
@@ -829387,8 +830322,6 @@
     "ltmRevenue": 21645.0,
     "ltmEbitda": 2570.0,
     "ltmEbit": 1527.0,
-    "offerPrice": null,
-    "offerBasis": null,
     "offerComponents": [
      {
       "part": "cash",
@@ -829399,13 +830332,15 @@
       "reader": 7
      }
     ],
-    "offerUnresolved": null,
     "wholePrice": {
      "reads": "part",
      "excerpt": "vides that at the effective time of the Merger each outstanding share of CCE common stock not held by TCCC or any of its subsidiaries, and with respect to which appraisal rights have not been properly exercised and perfected under Delaware law, will be converted into the right to receive one share of New CCE stock and $10.00 in cash, without interest",
      "document": "https://www.sec.gov/Archives/edgar/data/804055/000119312510197473/ddefm14a.htm",
      "reader": 1
     },
+    "offerPrice": null,
+    "offerBasis": null,
+    "offerUnresolved": null,
     "premium1Day": 0.593,
     "unaffectedPriceStated": 19.52,
     "unaffectedDate": "2010-02-17"
@@ -829476,11 +830411,11 @@
     "ltmRevenue": null,
     "ltmEbitda": null,
     "ltmEbit": null,
+    "offerComponents": null,
+    "wholePrice": null,
     "offerPrice": 10.0,
     "offerBasis": "is acquiring the assets and liabilities of CCE\u2019s North American business for consideration of $12.3 billion",
-    "offerComponents": null,
     "offerUnresolved": "Coca-Cola paid with its own 34% of the company and took on $8.88 billion of debt: the $3.4 billion is what that existing stake was worth, not a price paid to holders",
-    "wholePrice": null,
     "premium1Day": null,
     "unaffectedPriceStated": null,
     "unaffectedDate": null
@@ -835554,7 +836489,6 @@
    "offerPrice": 0.29,
    "offerBasis": "$0.29 in cash",
    "consideration": "cash",
-   "acquirer": "Alta Mesa Holdings, LP",
    "acquirerBasis": null,
    "premium1Day": 0.12,
    "premium30DayVwap": null,
@@ -835710,6 +836644,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "Alta Mesa Holdings, LP",
    "verified": {
     "acquirer": "Alta Mesa Holdings, LP",
     "announced": {
@@ -836154,20 +837089,6 @@
    ],
    "revisions": [
     {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "acquirerReader 1 to 2"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
      "run": "2026-11-07T21:16:27Z",
      "field": "offerImplied",
      "from": null,
@@ -836288,6 +837209,20 @@
     },
     {
      "run": "2026-12-28T15:05:17Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "72 Mobile Holdings, LLC.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:32Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "72 Mobile Holdings, LLC.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "72 Mobile Holdings, LLC.",
@@ -838010,7 +838945,6 @@
    "announced": "2009-12-04",
    "announcedBasis": "merger agreement",
    "consideration": "cash and stock",
-   "acquirer": "AsiaInfo Holdings, Inc.",
    "acquirerBasis": null,
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -838144,6 +839078,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "AsiaInfo Holdings, Inc.",
    "filedBy": "ASIAINFO-LINKAGE, INC",
    "verified": {
     "acquirer": "AsiaInfo Holdings, Inc.",
@@ -838314,7 +839249,6 @@
    "offerPrice": 3.63,
    "offerBasis": "$3.63 per share in cash",
    "consideration": "cash and stock",
-   "acquirer": "A. Schulman, Inc.",
    "acquirerBasis": null,
    "premium1Day": 0.626,
    "premium30DayVwap": null,
@@ -838544,6 +839478,7 @@
    "impliedValue": {
     "reader": 1
    },
+   "acquirer": "A. Schulman, Inc.",
    "verified": {
     "acquirer": "A. Schulman, Inc.",
     "announced": {

@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from precedent_transactions import announcement, database, filings, guard, implied, split, verified  # noqa: E402
+from precedent_transactions import announcement, database, filings, guard, implied, split, total, verified, whole  # noqa: E402
 
 passed = failed = 0
 
@@ -261,6 +261,73 @@ r = row(consideration="cash", announcement={"enterprise": say(420000.0, "an ente
 database.finalize(r)
 eq("an announced figure unlike the row's is kept for review and not printed", (r["announcedDiffers"], "enterprise" in (r.get("announcedValue") or {})), ({"enterprise": 420000.0}, False))
 
+# ── whose price, and whose money ──────────────────────────────────────────────
+doc = ("At the effective time each share of Green Dot common stock will be converted into the right to receive $8.11 in cash and 0.2215 shares of New CommerceOne common stock. "
+       "This table shows the implied value of one share of New CommerceOne Common Stock, which was calculated by subtracting the cash consideration of $8.11 per share from the closing price of Green Dot Class A Common Stock on those dates and dividing the result by the Exchange Ratio of 0.2215. "
+       "November 21, 2025 $11.80 $16.66 ")
+eq("a buyer's price worked back from the target's own proves no value (Green Dot)", total.stated_total([doc], 8.11, "2025-11-23", "Green Dot Corp"), None)
+plain = doc.replace("calculated by subtracting the cash consideration of $8.11 per share from the closing price of Green Dot Class A Common Stock on those dates and dividing the result by the Exchange Ratio of 0.2215", "the closing price on that day, and the implied value of the merger consideration")
+eq("the same table with a price of the buyer's own is read", (total.stated_total([plain], 8.11, "2025-11-23", "Green Dot Corp") or {}).get("value"), 11.8)
+eq("but not where the sum is the target's own price before the news", total.stated_total([plain], 8.11, "2025-11-23", "Green Dot Corp", own=11.8), None)
+for money, want in (("$5.2 billion", True), ("US$5.2 billion", True), ("C$5.2 billion", False), ("A$5.2 billion", False), ("HK$5.2 billion", False), ("Cdn$5.2 billion", False)):
+    eq(f"{money} is{'' if want else ' not'} read as US dollars", bool(announcement._SUM.search("valued at " + money)), want)
+r = row(consideration="cash", offerPrice=50.0, offerCurrency="CAD", announcement={"equity": say(5000.0, "an equity value of $5.0 billion")})
+database.finalize(r)
+eq("a deal priced in other money takes no value from a sum announced, though its arithmetic agrees", (announcement.settle(copy.deepcopy(r))["stands"], r.get("equityValue")), (True, None))
+eq("Carolina Trust is not Carolina Financial", whole._anothers("each share of Carolina Trust common stock will be converted into the right to receive", "CAROLINA FINANCIAL CORP"), True)
+eq("Carolina Financial is", whole._anothers("each share of Carolina Financial common stock will be converted into the right to receive", "CAROLINA FINANCIAL CORP"), False)
+VCB = ["its acquisition of Virginia Community Bankshares, Inc. (“VCB”) in December 2019"]
+eq("a short name the document gives another company is that company's", whole._anothers("each share of VCB common stock was converted into the right to receive either", "BAY BANKS OF VIRGINIA INC", VCB), True)
+eq("one it never explains has the benefit of the doubt", whole._anothers("each share of WMB common stock will be converted", "WILLIAMS COMPANIES INC"), False)
+
+# ── a correction outlives the name the company went by ────────────────────────
+verified._table = {"test-1": {"name": "T", "target": {"name": "Right Co", "cik": "0000000002"}, "sources": src}}
+r = row(target={"name": "Filer Co", "cik": "0000000001"}); verified.apply(r); verified.seal(r)
+r["target"]["nameThen"] = "Older Right Co"  # as filings.read_announcement leaves it
+verified.apply(r)
+eq("a name read later does not make the corrected target a fresh reading", (r["target"], r["filedBy"], r["beforeVerified"]["target"]["name"]), ({"name": "Right Co", "cik": "0000000002", "nameThen": "Older Right Co"}, "Filer Co", "Filer Co"))
+verified._table = {}
+verified.apply(r)
+eq("and with the entry gone the filer is back, without the other company's name", r["target"], {"name": "Filer Co", "cik": "0000000001"})
+verified._table = None
+
+# ── a run changes no published value on a reading nobody has seen ─────────────
+READ = {"equity": say(5100.0, "an equity value of $5.1 billion"), "enterprise": say(5300.0, "an enterprise value of $5.3 billion"), "debt": say(200.0, "$200 million of net debt")}
+
+
+def reading(published: bool, said: dict) -> dict:
+    r = row(consideration="cash and stock", offerPrice=20.0, target={"name": "T Co", "cik": "0000000001"})
+    r.pop("announcement", None)
+    keep, real, budget = database._baseline, filings.read_announcement, filings.time.sleep
+    database._baseline = {"test-1": copy.deepcopy(r)} if published else {"other": {}}
+    filings.read_announcement = lambda x: x.update(announcement={**copy.deepcopy(said), "reader": announcement.ANNOUNCEMENT_READER})
+    try:
+        filings.reread_stale_announcements({"test-1": r}, ["test-1"], lambda rows: None)
+    finally:
+        database._baseline, filings.read_announcement = keep, real
+    return database.finalize(r)
+
+
+r = reading(False, READ)
+eq("on a deal new in this run the reading values it", (r.get("equityValue"), "held" in r["announcement"]), (5100.0, False))
+r = reading(True, READ)
+eq("on one already published it is held, with what it would change", (r.get("equityValue"), r["announcement"]["held"].get("equityValue")), (None, [None, 5100.0]))
+r = reading(True, {"headline": say(9.0, "valued at $9 million")})
+eq("a reading that moves nothing is not held", "held" in r["announcement"], False)
+
+# ── one deal read twice keeps its row from one write to the next ──────────────
+verified._table = {i: {"name": "T", "unvalued": "holders took a share of a new company", "notItsPrice": "what staff paid", "paid": "stock", "sources": src} for i in ("a-1", "a-2")}
+pair = {i: row(id=i, offerPrice=None, consideration="stock", filed="2016-12-01", source="DEFM14A") for i in ("a-1", "a-2")}
+held_by = []
+for _ in range(4):
+    for r in pair.values():
+        verified.apply(r)
+    database.dedupe(pair)
+    pair = {i: database.finalize(r) for i, r in pair.items()}
+    held_by.append([i for i, r in pair.items() if r["status"] == "ok"])
+verified._table = None
+eq("two proxies of one day with no price a share do not trade places", len({tuple(x) for x in held_by}), 1)
+
 # ── only the SEC is read ──────────────────────────────────────────────────────
 for url in ("https://example.com/a.htm", "http://www.sec.gov/a.htm", "https://sec.gov.example.com/a.htm", "file:///etc/hosts"):
     try:
@@ -269,6 +336,13 @@ for url in ("https://example.com/a.htm", "http://www.sec.gov/a.htm", "https://se
     except ValueError:
         got = "refused"
     eq(f"{url} is not read", got, "refused")
+
+try:
+    filings._StayAtTheSec().redirect_request(filings.urllib.request.Request("https://www.sec.gov/a.htm"), None, 302, "Found", {}, "https://example.com/a.htm")
+    got = "followed"
+except ValueError:
+    got = "refused"
+eq("nor is an address the SEC's page redirects to elsewhere", got, "refused")
 
 # ── the published file ───────────────────────────────────────────────────────
 rows = {r["id"]: r for r in json.loads((ROOT / "data" / "precedent-transactions.auto.json").read_text())["transactions"]}

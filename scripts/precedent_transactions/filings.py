@@ -24,6 +24,7 @@ the one reaching the most recent period wins, because filers abandon concepts.
 
 from __future__ import annotations
 
+import copy
 import html
 import json
 import os
@@ -99,18 +100,34 @@ IMPAIRMENT_SHARE = 0.10
 _last = 0.0
 
 
-def _get(url: str, accept: str = "application/json", cap: int = 15_000_000) -> bytes:
-    """One polite request to the SEC: a contact in the user agent and a short gap. Nowhere else is read, whatever a link in the data says."""
-    global _last
+def _of_the_sec(url: str) -> str:
+    """The address, if it is the SEC's; an error if it is anyone else's."""
     host = urllib.parse.urlsplit(url)
     if host.scheme != "https" or not (host.hostname == "sec.gov" or (host.hostname or "").endswith(".sec.gov")):
         raise ValueError(f"not an SEC address: {url[:120]}")
+    return url
+
+
+class _StayAtTheSec(urllib.request.HTTPRedirectHandler):
+    """Every hop of a redirect is held to the rule the first address is."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, _of_the_sec(newurl))
+
+
+_opener = urllib.request.build_opener(_StayAtTheSec)
+
+
+def _get(url: str, accept: str = "application/json", cap: int = 15_000_000) -> bytes:
+    """One polite request to the SEC: a contact in the user agent and a short gap. Nowhere else is read, whatever a link in the data says."""
+    global _last
+    _of_the_sec(url)
     wait = _last + 0.15 - time.time()
     if wait > 0:
         time.sleep(wait)
     _last = time.time()
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
-    with urllib.request.urlopen(req, timeout=60) as res:
+    with _opener.open(req, timeout=60) as res:
         return res.read(cap)
 
 
@@ -623,7 +640,7 @@ def read_stated_total(row: dict, urls: list[str], texts: list[str]) -> dict:
     # A price that is all a holder is paid needs no sum (Nalco's $38.80, or 0.7005 of an Ecolab share).
     if reads in ("cash", "choice", "value"):
         return row
-    found = total.stated_total(texts, row.get("offerPrice"), row.get("announced"), (row.get("target") or {}).get("name"), reads != "part")
+    found = total.stated_total(texts, row.get("offerPrice"), row.get("announced"), (row.get("target") or {}).get("name"), reads != "part", row.get("unaffectedPriceStated"))
     row["statedTotal"] = {"reader": total.TOTAL_READER} if not found else {**found, "document": _where(urls, [re.sub(r"\s+", " ", t) for t in texts], found["excerpt"]), "reader": total.TOTAL_READER}
     return row
 
@@ -2105,6 +2122,29 @@ def name_at(sub: dict, day: str) -> str | None:
     return None
 
 
+def hold_if_it_moves(row: dict, before: dict) -> dict:
+    """
+    A reading made on a deal already published, set beside what it would change.
+
+    A run reads announcements with nobody looking on, and some of what they
+    say is another deal's or another measure's. Where the reading would move
+    the value or the status of a deal on the site, it is kept on the row under
+    announcement.held, with the figures before and after, and values nothing.
+    scripts/precedent-verified.py --review lists what is held; an entry in
+    data/precedent-verified.curated.json, with its passage, is how one is let
+    through. A reading that changes nothing published stands as read.
+    """
+    from . import database
+
+    was, now = (database.finalize(copy.deepcopy(r)) for r in (before, row))
+    moved = {k: [was.get(k), now.get(k)] for k in ("status", "equityValue", "ev") if was.get(k) != now.get(k)}
+    if moved:
+        then = (row.get("target") or {}).get("nameThen")
+        row["target"] = copy.deepcopy(before.get("target"))
+        row["announcement"]["held"] = {**moved, **({"nameThen": then} if then and then != row["target"].get("nameThen") else {})}
+    return row
+
+
 def announcement_due(row: dict) -> bool:
     return row.get("status") == "ok" and bool(row.get("announced")) and bool((row.get("target") or {}).get("cik")) and ((row.get("announcement") or {}).get("reader") or 0) < announcement.ANNOUNCEMENT_READER
 
@@ -2121,18 +2161,24 @@ def read_announcement(row: dict) -> dict:
 
 
 def reread_stale_announcements(rows: dict[str, dict], ids: list[str], write, *, minutes: float = 15) -> int:
-    """The priced rows in `ids` whose announcement has not been read, read until the budget is spent: those with no equity value first, recent filings first within each."""
+    """The priced rows in `ids` whose announcement has not been read, read until the budget is spent: those with no equity value first, recent filings first within each. What would move a published value is held for a review (hold_if_it_moves)."""
+    from . import database
+
     budget = float(os.environ.get("PRECEDENTS_ANNOUNCEMENT_MINUTES", minutes)) * 60
     todo = recent_first([i for i in ids if announcement_due(rows[i])], rows, key=lambda i: (rows[i].get("equityValue") is not None, rows[i].get("filed") or ""))
     if not todo:
         return 0
     print(f"{len(todo)} priced rows whose announcement is unread; reading them for up to {budget / 60:.0f} minutes", file=sys.stderr, flush=True)
     started, done = time.time(), 0
+    published = set(database._baseline or {})
     for i in todo:
         if time.time() - started > budget:
             break
+        before = copy.deepcopy(rows[i])
         try:
             read_announcement(rows[i])
+            if i in published:
+                hold_if_it_moves(rows[i], before)
         except Exception as e:  # noqa: BLE001
             # Left due: the next run asks again.
             rows[i].setdefault("readErrors", []).append(f"announcement: {str(e)[:90]}")

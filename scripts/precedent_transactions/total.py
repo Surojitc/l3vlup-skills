@@ -24,7 +24,7 @@ import re
 from collections import Counter
 from datetime import date
 
-from . import whole
+from . import announcement, whole
 
 TOTAL_READER = 1
 #: how far before the agreement (and after it) a day may be and still be the deal's
@@ -32,7 +32,7 @@ BEFORE, AFTER = 14, 1
 
 _MONTHS = "January February March April May June July August September October November December".split()
 _DAY = re.compile(r"\b(" + "|".join(_MONTHS) + r")\s+(\d{1,2}),?\s+(20\d\d)\b")
-_USD = re.compile(r"(?:US)?\$\s?(\d{1,4}(?:,\d{3})*\.\d{1,4})(?!\d)(?!\s*(?:million|billion))")
+_USD = re.compile(announcement.USD + r"\s?(\d{1,4}(?:,\d{3})*\.\d{1,4})(?!\d)(?!\s*(?:million|billion))")
 _RATIO = re.compile(r"(?<![\d.,$])(\d{0,2}\.\d{2,6})(?![\d%])")
 _UNIT = re.compile(r"^\)?\s*(?:\([^)]{0,60}\)\s*)?(?:(?:of|an?|one|validly|issued|fully|paid|and|non-?assessable|newly|duly|authorized|the|exchange|ratio)[,\s]+|\(the [^)]{0,60}\)\s*){0,10}(?:[A-Z][\w.&’'-]*[,\s]+){0,7}(?:(?:Class\s+\w+|common|ordinary|voting|subordinate|series\s+\w+)\s+){0,3}(?:shares?|units?|stock|ADSs?)\b")
 _CASH = re.compile(r"\bcash\b", re.I)
@@ -59,7 +59,7 @@ def terms(texts: list[str], offer: float | None, target: str | None = None, alon
                 continue
             before, after = whole._sentence(flat, m.start(), m.end())
             paid = list(whole._PAID.finditer(before)) or list(re.finditer(r"exchange\s+(?:ratio|for)", before, re.I))
-            if not paid or re.search(r"\bproposal|\bproposed\b|non-?binding|\boptions?\b|warrants?\b|preferred|terminated|counter", before + after, re.I) or whole._anothers(before, target):
+            if not paid or re.search(r"\bproposal|\bproposed\b|non-?binding|\boptions?\b|warrants?\b|preferred|terminated|counter", before + after, re.I) or whole._anothers(before, target, texts):
                 continue
             lead, tail = before[paid[-1].end():], after[:260]
             # A ratio that moves with the buyer's price (Zynga: 0.0406 at $156.50 or less, 0.0350 at $181.88 or more) is not the ratio at signing.
@@ -82,6 +82,10 @@ def terms(texts: list[str], offer: float | None, target: str | None = None, alon
     return (offer if both else 0.0), k
 
 
+#: the buyer's price got by taking the cash off the target's own and dividing by the ratio (Green Dot's $16.66 for a private bank): the sum then proves nothing
+_WORKED_BACK = re.compile(r"subtract\w*[^.]{0,300}\bdivid\w+|\bdivid\w+[^.]{0,300}exchange\s+ratio", re.I)
+
+
 def _beside(flat: str, at: int, end: int, lo: int, hi: int) -> date | None:
     """The day a price at `at` is of: in a table the day that opens its row, in a sentence the nearest one; None where two are as near."""
     days = [(m.start(), m.end(), _day(m)) for m in _DAY.finditer(flat, max(0, lo - 200), min(len(flat), hi + 200))]
@@ -95,8 +99,8 @@ def _beside(flat: str, at: int, end: int, lo: int, hi: int) -> date | None:
     return near[0][1]
 
 
-def stated_total(texts: list[str], offer: float | None, announced: str | None, target: str | None = None, alone_too: bool = True) -> dict | None:
-    """{"value", "date", "cash", "ratio", "buyerPrice", "excerpt"} of the total nearest the agreement, or None."""
+def stated_total(texts: list[str], offer: float | None, announced: str | None, target: str | None = None, alone_too: bool = True, own: float | None = None) -> dict | None:
+    """{"value", "date", "cash", "ratio", "buyerPrice", "excerpt"} of the total nearest the agreement, or None. `own` is the target's price before the news, which is no value of what it was offered."""
     if not announced:
         return None
     flats = [re.sub(r"\s+", " ", t) for t in texts]
@@ -118,6 +122,8 @@ def stated_total(texts: list[str], offer: float | None, announced: str | None, t
                 if v == price or abs(v - total) > 0.0055 + 1e-9 or not (s - end < 420 and at - e < 420):
                     continue
                 lo, hi = min(at, s), max(end, e)
+                if v == own or _WORKED_BACK.search(re.sub(r"(?<=\d)\.(?=\d)", "", flat[max(0, lo - 900):hi + 300])):
+                    continue
                 day = _beside(flat, at, end, lo, hi)
                 if not day or not -BEFORE <= (day - signed).days <= AFTER or not _WORTH.search(flat[max(0, lo - 700):hi + 200]):
                     continue

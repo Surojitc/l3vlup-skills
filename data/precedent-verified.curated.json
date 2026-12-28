@@ -5167,6 +5167,321 @@
      "says": "with an enterprise value of $1.1 billion and an equity value of approximately $1.3 billion"
     }
    ]
+  },
+  "0001140361-26-020056": {
+   "name": "Green Dot",
+   "acquirer": "CommerceOne Financial Corporation",
+   "unvalued": "holders take $8.11 in cash and 0.2215 of a share in a private bank's new parent, and the filing prices that share only from Green Dot's own",
+   "note": "The payments business goes to an affiliate of Smith Ventures in the same deal.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1386278/000114036126020056/ny20062448x1_defm14a.htm",
+     "says": "calculated by subtracting the cash consideration of $8.11 per share from the closing price of Green Dot Class A Common Stock"
+    }
+   ]
+  },
+  "0001144204-15-066183": {
+   "name": "Mindray Medical International",
+   "perShare": 28.0,
+   "shares": 118.329,
+   "paid": "cash",
+   "notItsPrice": "the fee for cancelling a depositary share",
+   "note": "The whole company, with the 27.7% its founders held and kept.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1373060/000114420415066183/v423885_exa-1.htm",
+     "says": "based on 118,329,023 ordinary shares outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1373060/000114420415066183/v423885_exa-1.htm",
+     "says": "the right to receive $28.0 in cash per Share without interest"
+    }
+   ]
+  },
+  "0001193125-26-455784": {
+   "name": "DoubleDown Interactive",
+   "acquirer": "DoubleU Games Co., Ltd",
+   "perShare": 325.0,
+   "shares": 2.478,
+   "paid": "cash",
+   "notItsPrice": "the price per depositary share, twenty of which make a common share",
+   "note": "The whole company, with the 67.1% DoubleU Games already held.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1799567/000119312526455784/d469729dsctot.htm",
+     "says": "US$16.25 per ADS, equivalent to US$325.00 per Common Share"
+    }
+   ]
+  },
+  "0001193125-20-035374": {
+   "name": "Carolina Financial",
+   "acquirer": "United Bankshares, Inc.",
+   "perShare": 44.65,
+   "perShareDate": "2019-11-15",
+   "shares": 24.829,
+   "announced": {
+    "headline": 1100
+   },
+   "paid": "stock",
+   "notItsPrice": "what Carolina Financial was paying for Carolina Trust",
+   "note": "The count is the one on the record date, with the shares given for Carolina Trust at the end of 2019.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
+     "says": "the 1.13 exchange ratio represented approximately $44.65 in value for each share of Carolina Financial common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/870385/000119312520035374/d884099ddefm14a.htm",
+     "says": "24,828,593 shares of Carolina Financial common stock were issued and outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/870385/000155278119000482/e19491_ex99-1.htm",
+     "says": "resulting in an aggregate transaction value of approximately $1.1 billion"
+    }
+   ]
+  },
+  "0001193125-20-315770": {
+   "name": "Bay Banks of Virginia",
+   "acquirer": "Blue Ridge Bankshares, Inc.",
+   "perShare": 7.23,
+   "perShareDate": "2020-08-12",
+   "announced": {
+    "equity": 96.4
+   },
+   "paid": "stock",
+   "notItsPrice": "what Blue Ridge had paid for Virginia Community Bankshares",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1034594/000119312520315770/d71382ddefm14a.htm",
+     "says": "the merger consideration represented approximately $7.23 in value for each share of Bay Banks common stock, or $96.4 million on an aggregate basis"
+    }
+   ]
+  },
+  "0001140361-24-038575": {
+   "name": "Seres Therapeutics",
+   "role": "not a deal",
+   "unvalued": "the sale of one business, VOWST, to Nestlé, not of the company",
+   "notItsPrice": "what Nestlé paid for new shares",
+   "paid": "cash",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1609809/000114036124035799/ny20030749x3_ex99-1.htm",
+     "says": "for the sale of its VOWST business to Nestlé Health Science"
+    }
+   ]
+  },
+  "0001193125-25-018470": {
+   "name": "Aadi Bioscience",
+   "role": "not a deal",
+   "unvalued": "the sale of its FYARRO business to Kaken and of new shares to investors, not of the company",
+   "notItsPrice": "the price of a pre-funded warrant",
+   "paid": "cash",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1422142/000119312525018470/d923919ddefm14a.htm",
+     "says": "Kaken will pay Aadi $100 million in cash at closing"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1422142/000119312525018470/d923919ddefm14a.htm",
+     "says": "at a purchase price of $2.3999 per pre-funded warrant"
+    }
+   ]
+  },
+  "0001493152-26-006964": {
+   "name": "HWH International",
+   "role": "not a deal",
+   "unvalued": "HWH buying Hapi Metaverse from its own parent, not a purchase of HWH",
+   "notItsPrice": "what its parent paid for new shares in 2024",
+   "paid": "cash",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1897245/000149315226006964/formdefm14c.htm",
+     "says": "approved the acquisition of Hapi Metaverse Inc."
+    }
+   ]
+  },
+  "0001193125-17-038579": {
+   "name": "Capnia",
+   "role": "not a deal",
+   "unvalued": "Capnia buying Essentialis with its own shares, not a purchase of Capnia",
+   "notItsPrice": "what investors paid for new shares",
+   "paid": "cash",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1484565/000119312516803934/d282262d8k.htm",
+     "says": "Merger Sub will merge with and into Essentialis with Essentialis surviving the Merger as a wholly owned subsidiary of Capnia"
+    }
+   ]
+  },
+  "0001104659-15-043728": {
+   "name": "Community Financial Shares",
+   "acquirer": "Wintrust Financial Corporation",
+   "perShare": 1.42,
+   "announced": {
+    "equity": 42.375
+   },
+   "valueAs": "announced",
+   "paid": "cash and stock",
+   "notItsPrice": "the cash half of it",
+   "note": "The sum for the common stock and the three classes of preferred, which convert into it just before.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1123735/000114420415013389/v403303_8k.htm",
+     "says": "is intended to total $42,375,000"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1123735/000110465915043728/a15-10515_5defm14a.htm",
+     "says": "calculated the per share merger consideration to be $1.42 per share"
+    }
+   ]
+  },
+  "0001571049-17-004905": {
+   "name": "Eastern Virginia Bankshares",
+   "acquirer": "Southern National Bancorp of Virginia, Inc.",
+   "perShare": 9.72,
+   "perShareDate": "2016-12-12",
+   "announced": {
+    "equity": 178.3
+   },
+   "valueAs": "announced",
+   "note": "The value counts the convertible preferred, which was exchanged at the same ratio as the common.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1047170/000157104916020619/t1603065_ex99-1.htm",
+     "says": "the transaction is valued at approximately $178.3 million, or $9.72 per share of Eastern Virginia common and preferred stock"
+    }
+   ]
+  },
+  "0001140361-25-002799": {
+   "name": "NeueHealth",
+   "acquirer": "New Enterprise Associates",
+   "announced": {
+    "enterprise": 1300
+   },
+   "evAs": "announced",
+   "partial": "the common stock alone; the convertible preferred, most of it the buyer's own, is not in it",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1671284/000110465924131382/tm2431820d1_ex99-1.htm",
+     "says": "at an enterprise value of approximately $1.3 billion"
+    }
+   ]
+  },
+  "0001144204-18-065906": {
+   "name": "Avenue Therapeutics",
+   "acquirer": "InvaGen Pharmaceuticals Inc.",
+   "perShare": 13.92,
+   "announced": {
+    "headline": 180
+   },
+   "noEv": "the buyer first pays the company $35 million for new shares, which is not in its last balance sheet",
+   "note": "A purchase in two steps: $35 million for new shares, a third of the company, then up to $180 million for the rest. The value is of the shares already in issue.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1644963/000114420418059979/tv507211_ex99-1.htm",
+     "says": "for up to $180 million in the aggregate"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1644963/000114420418059979/tv507211_ex99-1.htm",
+     "says": "is expected to represent approximately $13.92 per share"
+    }
+   ]
+  },
+  "0001140361-22-038857": {
+   "name": "Grindrod Shipping",
+   "acquirer": "Taylor Maritime Investments Limited",
+   "perShare": 26.0,
+   "shares": 18.997,
+   "announced": {
+    "headline": 506
+   },
+   "paid": "cash",
+   "notItsPrice": "the buyer's part of it: the company itself paid the other $5.00 as a special dividend",
+   "note": "$26.00 a share in all: $21.00 from the buyer and a $5.00 special dividend paid by the company.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1725293/000119312522261070/d361132d6k.htm",
+     "says": "providing for an aggregate transaction value of US$26.00 per share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1725293/000119312522261070/d361132dex992.htm",
+     "says": "at approximately US$506 million on a fully diluted basis"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1725293/000119312522263394/d367136dex991.htm",
+     "says": "computed based on a total of 18,996,673 Shares"
+    }
+   ]
+  },
+  "0000950123-11-066255": {
+   "name": "Sterling Chemicals",
+   "acquirer": "Eastman Chemical Company",
+   "perShare": 2.5,
+   "announced": {
+    "equity": 100
+   },
+   "valueAs": "announced",
+   "note": "$2.50 for each common share, and what is left of the $100 million to the preferred.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1014669/000095012311060792/h83091exv99w1.htm",
+     "says": "will acquire all of the outstanding equity of Sterling Chemicals for $100 million in cash"
+    }
+   ]
+  },
+  "0001193125-17-203053": {
+   "name": "Reynolds American",
+   "acquirer": "British American Tobacco p.l.c.",
+   "announced": {
+    "headline": 49400
+   },
+   "note": "BAT already held 42.2%. The $49.4 billion is for the other 57.8%; the values here are of the whole company.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1275283/000095015717000090/form425.htm",
+     "says": "approximately $49.4 billion for the 57.8% of Reynolds not already owned by BAT"
+    }
+   ]
+  },
+  "0001140361-25-045607": {
+   "name": "Kenvue",
+   "acquirer": "Kimberly-Clark Corporation",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1944048/000114036125045607/ny20060344x1_defm14a.htm",
+     "says": "Kimberly-Clark Corporation (which we refer to as “K-C”) and Kenvue Inc."
+    }
+   ]
+  },
+  "0001193125-14-420375": {
+   "name": "Covidien",
+   "acquirer": "Medtronic, Inc.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1385187/000119312514237010/d741817d8k.htm",
+     "says": "by and among Covidien, Medtronic, Inc., a Minnesota corporation"
+    }
+   ]
+  },
+  "0001047469-10-007817": {
+   "name": "AmeriCredit",
+   "acquirer": "General Motors Holdings LLC",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/804269/000104746910007817/a2200015zdefm14a.htm",
+     "says": "AmeriCredit to be acquired by General Motors Holdings LLC"
+    }
+   ]
+  },
+  "0001193125-15-053038": {
+   "name": "Baker Hughes (2014)",
+   "acquirer": "Halliburton Company",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/808362/000095010314008068/dp51161_ex9901.htm",
+     "says": "Halliburton will acquire all the outstanding shares of Baker Hughes"
+    }
+   ]
   }
  }
 }

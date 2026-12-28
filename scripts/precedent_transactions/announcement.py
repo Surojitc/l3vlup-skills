@@ -30,7 +30,10 @@ FORMS = ("8-K", "8-K/A", "425", "DEFA14A", "SC TO-C", "6-K")
 #: days before and after the agreement within which they are looked for
 DAYS = (-3, 7)
 
-_SUM = re.compile(r"(?:US\s?)?\$\s?(\d{1,3}(?:,\d{3})+|\d{1,4})(\.\d{1,3})?\s?(billion|million|bn|mm|MM|B|M)\b")
+#: a US dollar sign: never the one in C$, A$ or HK$, whose sums were taken for US dollars
+USD = r"(?<![A-Z])(?<!Cdn)(?<!\bHK\s)(?:USD?\s?)?\$"
+
+_SUM = re.compile(USD + r"\s?(\d{1,3}(?:,\d{3})+|\d{1,4})(\.\d{1,3})?\s?(billion|million|bn|mm|MM|B|M)\b")
 _NEAR = r"[^$.;:•]{0,70}"
 _EQUITY = r"(?:equity\s+(?:value|purchase\s+price|consideration|valuation)|(?:common\s+)?equity(?=\s+at\b)|common\s+(?:equity|stock|shares)\s+at\b|market\s+value)"
 _ENTERPRISE = r"(?:enterprise\s+value|enterprise\s+at\b|total\s+enterprise\s+valu\w+|firm\s+value)"
@@ -39,8 +42,8 @@ _HEADLINE = r"(?:valued\s+at|transaction\s+valued?|total\s+(?:transaction\s+)?(?
 _OTHER = re.compile(r"combined\s+(?:\w+\s+)?(?:company|enterprise|equity|organi[sz]ation|entity|business|market|portfolio)|upon\s+(?:merger|closing|completion)|expects?\s+to\s+have|pro\s*-?forma|creat(?:e|es|ing)\s+(?:a|an|the|one|~|approximately|\$)|\bcreates\b|post-?(?:closing|merger)|new\s+company|largest\b|\bhad\s+(?:a|an)\b|will\s+have\s+(?:a|an)\b|synerg|credit\s+facilit|bridge|term\s+loan|commitment|senior\s+notes|termination\s+fee|break-?up|revenue|EBITDA\s+of|assets\s+of|deposits|repurchase|dividend|annual|in\s+\d{4},?\s+(?:the\s+company|we)\s+(?:acquired|sold)|contingent\s+value|milestone|earn-?out|up\s+to\s*(?:approximately\s*)?$|excess\s+of|(?:cash|stock)\s+(?:portion|component|consideration)", re.I)
 _WITH_DEBT = re.compile(r"includ\w+\b(?:[^.;]|\.\d){0,90}\b(?:debt|indebtedness|notes|borrowings|liabilities)|inclusive\s+of[^.$]{0,60}(?:debt|indebtedness)|(?:plus|and)\s+(?:the\s+)?assum\w+[^.$]{0,40}(?:debt|indebtedness)", re.I)
 _LESS_DEBT = re.compile(r"exclud\w+\b[^.$]{0,50}\b(?:debt|indebtedness)|(?:before|not\s+including|net\s+of)\s+[^.$]{0,30}(?:debt|indebtedness)|plus\s+(?:the\s+assumption\s+of\s+|approximately\s+|net\s+)*(?:\$\s?[\d.,]+\s?\w+\s+(?:of|in)\s+)?(?:net\s+)?(?:debt|indebtedness)|plus\s+(?:net\s+)?debt|net\s+of\s+(?:the\s+)?(?:\w+\s+){0,2}cash", re.I)
-_DEBT = re.compile(r"(?:assum\w+|includ\w+|plus|refinanc\w+)[^.$]{0,60}(?:US\s?)?\$\s?([\d.,]+)\s?(billion|million|bn|mm)\s+(?:of|in)\s+(?:[\w’'-]+\s+){0,4}?(?:net\s+)?(?:debt|indebtedness)|(?:net\s+)?(?:debt|indebtedness)\s+of\s+(?:approximately\s+|about\s+)?(?:US\s?)?\$\s?([\d.,]+)\s?(billion|million|bn|mm)", re.I)
-_EACH = re.compile(r"(?:US\s?)?\$\s?(\d{1,4}(?:,\d{3})*\.\d{2,4}|\d{1,4})(?![\d,.]*\d)(?!\s*(?:billion|million|bn|mm|B\b|M\b))\s*(?:in\s+(?:total\s+)?(?:value|consideration)\s+)?(?:per|for\s+each|a)\s+(?:[A-Z][\w.&’'-]*\s+){0,4}(?:(?:Class\s+A|common|ordinary|outstanding|diluted|fully)\s+){0,3}(?:share|unit|ADS|American)", re.I)
+_DEBT = re.compile(r"(?:assum\w+|includ\w+|plus|refinanc\w+)[^.$]{0,60}" + USD + r"\s?([\d.,]+)\s?(billion|million|bn|mm)\s+(?:of|in)\s+(?:[\w’'-]+\s+){0,4}?(?:net\s+)?(?:debt|indebtedness)|(?:net\s+)?(?:debt|indebtedness)\s+of\s+(?:approximately\s+|about\s+)?" + USD + r"\s?([\d.,]+)\s?(billion|million|bn|mm)", re.I)
+_EACH = re.compile(USD + r"\s?(\d{1,4}(?:,\d{3})*\.\d{2,4}|\d{1,4})(?![\d,.]*\d)(?!\s*(?:billion|million|bn|mm|B\b|M\b))\s*(?:in\s+(?:total\s+)?(?:value|consideration)\s+)?(?:per|for\s+each|a)\s+(?:[A-Z][\w.&’'-]*\s+){0,4}(?:(?:Class\s+A|common|ordinary|outstanding|diluted|fully)\s+){0,3}(?:share|unit|ADS|American)", re.I)
 _WHOLE = re.compile(r"value\s+of|valued\s+at|(?:total|aggregate|current|combined)\s+(?:\w+\s+)?(?:value|consideration)|implied\s+(?:\w+\s+)?(?:value|price|purchase|consideration|total)|implies\s+a|represent(?:s|ing)\s+(?:a\s+)?(?:total\s+)?(?:value|consideration|price|purchase)|values?\s+(?:\w+\s+){0,4}at|valuing|equivalent\s+to|worth|purchase\s+price\s+of|consideration\s+(?:valued|of|equal)|price\s+of|or\s+(?:a\s+total\s+of\s+)?(?:approximately\s+)?$|total\s+of", re.I)
 _BOTH = re.compile(r"cash|stock|shares|closing\s+price|exchange", re.I)
 
@@ -187,8 +190,8 @@ def settle(row: dict) -> dict | None:
     read = row.get("verified") or {}
     if read.get("announced"):
         return {**read["announced"], "wholeStands": read["announced"].get("enterprise") or (read["announced"].get("headline") if read["announced"].get("headlineIncludesDebt") else None), "stands": True, "because": "read individually in the filings", "sources": read["sources"]}
-    a = {k: v for k, v in (row.get("announcement") or {}).items() if isinstance(v, dict)}
-    if not a:
+    a = {k: v for k, v in (row.get("announcement") or {}).items() if isinstance(v, dict) and k != "held"}
+    if not a or row["announcement"].get("held"):
         return None
     say = lambda k: (a.get(k) or {}).get("value")  # noqa: E731
     equity, enterprise, headline, debt, each = (say(k) for k in ("equity", "enterprise", "headline", "debt", "perShare"))

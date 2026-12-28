@@ -517,7 +517,7 @@ def finalize(row: dict) -> dict:
     # price must be per share: an offer quoted only per ADS, with no ratio to
     # turn it into a price per share, gives no equity value at all.
     each, what = _valued_at(row)
-    whole = announced_value.get("equity") if announced_value and announced_value.get("stands") else None
+    whole = announced_value.get("equity") if announced_value and announced_value.get("stands") and (read or not row.get("offerCurrency")) else None
     if read.get("valueAs") == "announced":
         each, whole, what = None, (read.get("announced") or {}).get("equity"), "the entry gives no equity value announced"
     # The enterprise value as the companies announced it, where an individual reading found the row's own parts do not make it.
@@ -941,9 +941,10 @@ def _own_flags(row: dict) -> int:
     flags only an ok row), so ranking readings by their stored flags made
     the duplicate the cleaner one on the next write, and two readings filed
     the same day swapped places on every run (Satsuma, AlerisLife, Juno and
-    seven more, on main as on this branch).
+    seven more, on main as on this branch). A deal that stands with no price a
+    share is weighed the same way (Spectrum Brands' two proxies of one day).
     """
-    if row.get("status") != "ok" or row.get("offerPrice") is None:
+    if row.get("status") != "ok":
         return len(row.get("flags") or [])
     return len(finalize(copy.deepcopy(row)).get("flags") or [])
 

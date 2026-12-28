@@ -59,17 +59,55 @@ _WHOSE = re.compile(r"\bshares?\s+of\s+((?:[A-Z][\w&’'.-]*\s+){1,5}?)(?:(?:Cla
 _ANYONE = {"the", "company", "our", "class", "common", "seller", "target", "corp", "inc", "holdings", "group", "capital", "bank", "financial", "trust", "of", "and", "united", "american", "first", "national"}
 
 
+#: what a name may carry that says nothing of whose it is: its legal form, and the words round it in the sentence
+_FORM = re.compile(r"(?:the|of|and|&|each|all|such|new|old|former|legacy|outstanding|issued|unrestricted|voting|non-?voting|class|series|[a-z]|inc|corp(?:oration)?|co(?:mpany)?|ltd|limited|plc|llc|lp|l\.p|n\.?v|s\.?a|holdings?|group|bancorp\w*|bancshares|bankshares|financial|bank)\.?", re.I)
+
+
 def _letters(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
-def _anothers(sentence: str, target: str | None) -> bool:
+#: places two banks of one state share, which say nothing of which it is
+_PLACES = {"Virginia", "Carolina", "Georgia", "Florida", "Tennessee", "Kentucky", "Pennsylvania", "Jersey", "York", "England", "Ohio", "Michigan", "Indiana", "Illinois", "Wisconsin", "Texas", "California", "Washington", "Oregon", "Maryland", "Louisiana", "Alabama", "Mississippi", "Missouri", "North", "South", "East", "West", "Northern", "Southern", "Eastern", "Western"}
+
+
+def _initials(word: str, whole: str) -> bool:
+    """Whether a short word in capitals is made of the name's letters, taken in order and from its first."""
+    if not (word.isupper() and 2 <= len(word) <= 5):
+        return False
+    at = 0
+    for n, c in enumerate(_letters(word)):
+        at = whole.find(c, at) + 1
+        if not at or not n and at != 1:
+            return False
+    return True
+
+
+def _defined_as_another(word: str, whole: str, texts) -> bool:
+    """Whether the document gives a short name to a company other than the target: Virginia Community Bankshares, Inc. ("VCB"). One it never defines says nothing."""
+    given = []
+    for t in texts:
+        for m in re.finditer(r"[(“\"]" + re.escape(word) + r"[)”\"]", t):
+            before = re.search(r"([^()]{4,90})\([^()]{0,60}$", t[max(0, m.start() - 150):m.end() - 1])
+            if before:
+                given.append(before.group(1))
+    named = [[w for w in re.findall(r"[A-Z][A-Za-z]{2,}", g) if w.lower() not in _ANYONE and w not in _PLACES and not _FORM.fullmatch(w)] for g in given]
+    named = [n for n in named if n]
+    return bool(named) and not any(_letters(w) in whole for n in named for w in n)
+
+
+def _anothers(sentence: str, target: str | None, texts: list[str] | tuple = ()) -> bool:
     """
     Whether the shares paid for are some other company's. A proxy describes
     deals its filer has done or its subsidiary is doing: $3.11 was paid for
     Southern Community's shares in Capital Bank's filing, and $15.00 for
-    Pivotal's in VMware's. An abbreviation is given the benefit of the
-    doubt: nothing here says whose it is.
+    Pivotal's in VMware's. A name that shares a word with the target's and
+    adds one of its own is another company (Carolina Trust, bought earlier by
+    Carolina Financial). An abbreviation is the target's where its letters run
+    through the target's name in order, as BHI's do through Baker Hughes Inc,
+    and otherwise has the benefit of the doubt (WMB is Williams) unless the
+    document gives it to another company, as it gives VCB to Virginia
+    Community Bankshares in Bay Banks of Virginia's sale.
     """
     if not target:
         return False
@@ -78,12 +116,15 @@ def _anothers(sentence: str, target: str | None) -> bool:
     if not said:
         return False
     for name in said:
-        words = [w for w in re.findall(r"[A-Za-z0-9&’'-]+", name)]
+        words = [re.sub(r"[’']s?$", "", w) for w in re.findall(r"[A-Za-z0-9&’'-]+", name)]
         if all(w.lower() in _ANYONE for w in words) and any(w.lower() in ("company", "seller", "target", "our") for w in words):
             return False
-        if any(_letters(w) and _letters(w) in whole and w.lower() not in _ANYONE and len(_letters(w)) > 2 for w in words):
+        # Every word the name carries has to be the target's: in its name, its initials, or a legal form.
+        if any(_letters(w) and w.lower() not in _ANYONE and (len(_letters(w)) > 2 and _letters(w) in whole or _initials(w, whole)) for w in words) and all(
+            _letters(w) in whole or _initials(w, whole) or w in _PLACES or _FORM.fullmatch(w) for w in words
+        ):
             return False
-        if len(words) == 1 and words[0].isupper() and len(words[0]) <= 5:
+        if len(words) == 1 and words[0].isupper() and len(words[0]) <= 5 and not _defined_as_another(words[0], whole, texts):
             return False
     return True
 
@@ -150,12 +191,12 @@ def whole_price(texts: list[str], offer: float | None, target: str | None = None
     if not offer:
         return None
     rx, seen, first = _money(offer), Counter(), {}
-    for t in texts:
-        flat = re.sub(r"\s+", " ", t)
+    flats = [re.sub(r"\s+", " ", t) for t in texts]
+    for flat in flats:
         for m in rx.finditer(flat):
             before, after = _sentence(flat, m.start(), m.end())
             kind = _reads(before, after)
-            if kind and not _anothers(before + after, target):
+            if kind and not _anothers(before + after, target, flats):
                 seen[kind] += 1
                 first.setdefault(kind, (before[-320:] + m.group(0) + after[:320]).strip())
     if not seen:
