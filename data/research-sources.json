@@ -2180,41 +2180,6 @@
       "method": "substack"
     },
     {
-      "id": "mostly-metrics",
-      "name": "Mostly Metrics (CJ Gustafson)",
-      "kind": "independent",
-      "type": "essay",
-      "home": "https://www.mostlymetrics.com/",
-      "feed": "https://cjgustafson.substack.com/api/v1/archive?sort=new&limit=25",
-      "hosts": [
-        "cjgustafson.substack.com",
-        "mostlymetrics.com"
-      ],
-      "audiences": [
-        "investing",
-        "careers"
-      ],
-      "assetClasses": [],
-      "sectors": [
-        "technology"
-      ],
-      "regions": [
-        "us"
-      ],
-      "seats": [
-        "corporate-strategy",
-        "equity-research"
-      ],
-      "atlas": [
-        "accounting",
-        "software",
-        "growth"
-      ],
-      "basis": "The publication's own archive endpoint, which its archive page reads and which marks each post's audience. Only posts open to everyone are kept, and of those only the title, link and date; the item links to the publisher's page.",
-      "checkedOn": "2026-12-26",
-      "method": "substack"
-    },
-    {
       "id": "saastr",
       "name": "SaaStr (Jason Lemkin)",
       "kind": "independent",
