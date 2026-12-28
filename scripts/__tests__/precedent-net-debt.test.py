@@ -131,6 +131,7 @@ line = lambda label, tag: face.kind_of(face.Line(label, tag, 1.0, None))  # noqa
 eq("a note in brackets does not say what the line is: KapStone's $1,462m", line("Long-term debt (Includes $317,846 at September 30, 2017, associated with the receivables credit facility)", "us-gaap:LongTermNotesAndLoans"), "debt")
 eq("a second lien loan is borrowed: Neff's $458m", line("Second lien loan, net of debt issue costs and original issue discount", "us-gaap:JuniorSubordinatedNotes"), "debt")
 eq("notes owed partly to a related party are notes: Gelesis", line("Convertible promissory notes held at fair value, including due to related party of $17,100", "x:ConvertiblePromissoryNoteHeldAtFairValueIncludingDueToRelatedPartyCurrent"), "debt")
+eq("Front Yard borrows on its houses under repurchase and loan agreements", line("Repurchase and loan agreements", "aamc:SecuredDebtRepurchaseAgreementsAndLoanAgreements"), "debt")
 eq("receivables are still not debt", line("Payable to customers (including receivables collected)", "x:PayableToCustomers"), "other")
 
 print(f"\n{passed} passed, {failed} failed")

@@ -212,6 +212,8 @@ def kind_of(ln: Line) -> str:
         return "mixed"  # an IFRS filer's whole heading: borrowings, leases and derivatives together (SAP, Unilever, Korea Electric)
     if re.search(r"^(?:commercial paper|short-?term (?:debt|borrowings?)) and .{0,40}repurchase", label, re.I):
         return "debt"  # Apple's name for its short-term funding in 2020
+    if re.search(r"^repurchase and loan agreements\b|^loan and repurchase agreements\b", label, re.I):
+        return "debt"  # how Front Yard Residential borrowed on its houses: $1,621m, and all it owed
     if re.search(r"\breceivables? (?:securiti[sz]ation|facility|financing)|\bnotes? payable\b.{0,20}net (?:of )?(?:debt|discount)", label, re.I):
         return "debt"
     if re.search(r"^other long-?term obligations?\b", label, re.I) and not DEBT_TAG.search(ln.tag):
