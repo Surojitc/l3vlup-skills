@@ -243,6 +243,9 @@ def _at_signing(row: dict) -> tuple[float | None, str | None, dict | None]:
     signed = date.fromisoformat(row["announced"][:10]) if row.get("announced") else None
     away = lambda d: abs((date.fromisoformat(d) - signed).days)  # noqa: E731
     t = row.get("statedTotal") or {}
+    if t.get("buyerPrice") and t["buyerPrice"] in (((row.get("announcement") or {}).get("perShare") or {}).get("value"), (row.get("impliedValue") or {}).get("value")):
+        # The price taken for the buyer's is what the companies say the whole package is worth: Oclaro's $9.99.
+        t = {}
     before = row.get("unaffectedPriceStated")
     # Well below what the shares traded at, a total is some other company's or some other deal's.
     if t.get("value") and not (before and t["value"] < 0.8 * before):
@@ -434,7 +437,10 @@ def finalize(row: dict) -> dict:
     # target's own merely starts with (Hilltop Holdings Inc. bought SWS, since
     # renamed Hilltop Securities Holdings LLC).
     acquirer_is_filer = bool(acq) and parse.same_registrant(acq, target_name) and parse._is_or_under_target(acq, target_name)
-    if acq and (parse.is_clause(acq) or acquirer_is_filer) and row.get("status") in ("ok", "duplicate"):
+    if (row.get("verified") or {}).get("acquirer"):
+        # Named individually from the filing. A filer that has since taken its buyer's name, or shares most of it (Carter Validus REIT and REIT II), is still two companies.
+        acquirer_is_filer = False
+    elif acq and (parse.is_clause(acq) or acquirer_is_filer) and row.get("status") in ("ok", "duplicate"):
         row["acquirer"] = None
     if row.get("status") != "ok" or offer is None and not (row.get("verified") or {}).get("notItsPrice") and not row.get("offerWithdrawn"):
         row["flags"] = flags
@@ -513,10 +519,10 @@ def finalize(row: dict) -> dict:
     each, what = _valued_at(row)
     whole = announced_value.get("equity") if announced_value and announced_value.get("stands") else None
     if read.get("valueAs") == "announced":
-        each, whole = None, read["announced"]["equity"]
+        each, whole, what = None, (read.get("announced") or {}).get("equity"), "the entry gives no equity value announced"
     # The enterprise value as the companies announced it, where an individual reading found the row's own parts do not make it.
     given = (announced_value or {}).get("wholeStands")
-    if read.get("evAs") == "announced":
+    if read.get("evAs") == "announced" and given is not None:
         row["ev"], row["evBasis"] = round(given, 1), "the enterprise value the deal was announced at, read individually in the filings"
     if read.get("classes") or (each is None and whole and not read.get("unvalued") and (read or row.get("id") not in HELD and not row.get("pairUnsettled"))):
         # No price a share, or more than one, and a sum for the whole that
@@ -556,6 +562,8 @@ def finalize(row: dict) -> dict:
             pass
         elif row.get("netDebt") is None and given and not str(row.get("netDebtWhy") or "").startswith(TRADES):
             row["ev"], row["evBasis"] = round(given, 1), "the enterprise value the deal was announced at: no net debt was read at the announcement"
+        elif read.get("noEv"):
+            flag(f"no enterprise value: {read['noEv']}", "multiples")
         elif row.get("netDebt") is None:
             flag(f"no enterprise value: {row.get('netDebtWhy') or 'no balance sheet at announcement'}", "multiples")
         else:
@@ -595,11 +603,18 @@ def finalize(row: dict) -> dict:
     # true and is not the price of the company: Sculptor's $300m beside the
     # $639m its buyer announced.
     basis = row.get("sharesBasis") or {}
-    if eq and not read and row.get("evBasis") is None and (
+    counted = read.get("classes") or read.get("shares") or read.get("valueAs") == "announced"
+    if eq and not counted and not read.get("partial") and row.get("evBasis") is None and (
         any(c.get("why", "").startswith("cancelled for no consideration") for c in basis.get("excluded") or [])
-        or not basis.get("classes") and re.search(r"\bClass A\b", basis.get("phrase") or "") and basis.get("tag") == "stated in the transaction statement"
+        or not basis.get("classes") and re.search(r"\bClass A\b", basis.get("phrase") or "") and not re.search(r"\bClass [B-Z]\b", basis.get("phrase") or "") and basis.get("tag") == "stated in the transaction statement"
     ):
         flag("the equity value counts the Class A shares alone: units or shares of another class are not in it, so EV and the multiples may understate the company", "multiples")
+    if eq and read.get("partial"):
+        flags.append(f"the equity value counts {read['partial']}")
+        if read.get("evAs") != "announced":
+            doubt.add("multiples")
+    if row.get("evLtmEbitda") is not None and read.get("ebitdaAfter"):
+        flag(f"LTM EBITDA is after {read['ebitdaAfter']}: EV / EBITDA is not a multiple of earnings", "ebitda")
     # An enterprise value at or below nil is a company whose net cash is worth
     # more than the price: a bank's deposits read as net cash, a biotech
     # bought for its cash. It is a true reading of the filing, but no multiple
@@ -670,12 +685,17 @@ def _keep_borne_out(row: dict) -> None:
     of equity" was an issue of shares. The reading and its passage stay on
     `announcement`; a figure read individually in the filings is printed as it is.
     """
+    row.pop("announcedDiffers", None)
     said = row.get("announcedValue")
     if not said or said.get("because") == "read individually in the filings":
         return
     own = {"equity": [row.get("equityValue")], "enterprise": [row.get("ev")], "headline": [row.get("equityValue"), row.get("ev")]}
     for k, values in own.items():
         if k in said and not any(v and v > 0 and 0.75 <= said[k] / v <= 1.35 for v in values):
+            if any(values):
+                # Not printed: of the 173 in December 2026 most are another thing's figure (Dominion's $420bn is the two
+                # companies together, SailPoint's $190bn what its buyer manages). Kept for `precedent-verified.py --review`.
+                row.setdefault("announcedDiffers", {})[k] = said[k]
             del said[k]
     if "headline" not in said:
         said.pop("headlineIncludesDebt", None)
@@ -1077,6 +1097,9 @@ def dedupe(rows: dict[str, dict]) -> dict[str, dict]:
         for what, fields, probe in _BORROW:
             if primary.get(probe) not in (None, [], ""):
                 continue
+            if "target" in (primary.get("beforeVerified") or {}):
+                # The filer is not the company bought (Coca-Cola Enterprises kept Europe): its accounts were taken off this row, and another reading of the same filer has no others to lend.
+                break
             candidates = [r for r in sorted(group, key=lambda r: r.get("filed") or "", reverse=True) if r is not primary and r.get(probe) not in (None, [], "")]
             if what == "premiums":
                 # A premium belongs to the offer it was stated for: a reading
@@ -1154,6 +1177,8 @@ METHOD = {
     "statedTotal": "the value of a package with shares where the filing prints it and cash + exchange ratio x the buyer's printed share price reproduces it to the cent: the day, the buyer's price assumed, and the passage. Only a reader version where none was found, which is not to say the filing gives none",
     "impliedValue": "what the filing says the whole package was worth on the last trading day before the deal, in a sentence or in a price table whose rows prove one exchange ratio; used where offerImplied and statedTotal give nothing, and not where a stated premium contradicts a table",
     "announcement": "what the target's own releases of the days around the deal (8-K, 425, 6-K and their exhibits) said it was worth, by label: equity, enterprise, headline (the figure put on the deal, with whether debt is said to be inside it), debt and perShare, each with its passage and document. As read, and by itself it values nothing",
+    "announcedDiffers": "a figure read under one of those labels that is unlike anything on the row, so not printed: most are another thing's (the two companies together, what the buyer manages). For whoever reviews the row",
+    "verifiedLeft": "what the last write left in each field an individual reading corrected, by which a fresh reading is told from an old correction",
     "announcedValue": "the same three figures kept apart, and whether the rest of the row bears them out (stands, because). An equity value that stands values a deal whose package the proxy does not; an enterprise value that stands is used where no net debt was read (evBasis). One that does not stand is used nowhere, and is printed only where it is within a quarter or so of the row's own value; every reading, printed or not, is on announcement",
     "verified": "figures read individually in the filings, by an AI agent and not a person, where no rule could settle them (data/precedent-verified.curated.json), each beside the words and the document that give it; scripts/precedent-verified.py checks the words. What the reader had is kept in beforeVerified",
     "counterpartOf": "a buyer's own proxy, or one step of a purchase, for a deal whose target has its own row: the row that carries the value. pairUnsettled: both companies' filings are on file and which was bought has not been settled, so neither is valued",
@@ -1187,6 +1212,8 @@ def write(rows: dict[str, dict]) -> dict:
         report = guard.protect(_baseline, rows)
         guard.check(_baseline, rows, report)
     ordered = sorted((finalize(r) for r in rows.values()), key=lambda r: (r.get("announced") or "", r["id"]), reverse=True)
+    for r in ordered:
+        verified.seal(r)
     counts = {
         "transactions": len(ordered),
         "deals": sum(1 for r in ordered if r.get("status") != "duplicate"),

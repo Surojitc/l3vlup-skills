@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from precedent_transactions import announcement, database, guard, implied, split, verified  # noqa: E402
+from precedent_transactions import announcement, database, filings, guard, implied, split, verified  # noqa: E402
 
 passed = failed = 0
 
@@ -49,7 +49,7 @@ def row(**k):
 table = verified.table()
 eq("the curated file has entries", len(table) > 100, True)
 eq("every entry quotes at least one SEC document", [i for i, e in table.items() if not e.get("sources") or any(not s["url"].startswith("https://www.sec.gov/Archives/edgar/data/") or len(s["says"]) < 5 for s in e["sources"])], [])
-known = {"name", "role", "counterpart", "target", "acquirer", "agreed", "perShare", "perShareDate", "perShareLocal", "shares", "classes", "announced", "valueAs", "evAs", "unvalued", "currency", "notItsPrice", "cashPart", "paid", "within", "note", "sources"}
+known = {"name", "role", "counterpart", "target", "acquirer", "agreed", "perShare", "perShareDate", "perShareLocal", "shares", "classes", "announced", "valueAs", "evAs", "unvalued", "currency", "notItsPrice", "cashPart", "paid", "within", "noEv", "partial", "ebitdaAfter", "note", "sources"}
 eq("no entry carries a field nothing reads", sorted({k for e in table.values() for k in e} - known), [])
 
 
@@ -214,9 +214,61 @@ eq("two deals of one day at one price are two deals", database.both_sides({"c": 
 
 # ── the guard lets an individual correction through, and says so ────────────────
 prev = {"a": row(id="a", sharesOut=130.0)}
-cur = {"a": row(id="a", sharesOut=None, verified={"shares": 20.2})}
+cur = {"a": row(id="a", sharesOut=None, verified={"shares": 20.2}, beforeVerified={"sharesOut": 130.0})}
 guard.protect(prev, cur)
 eq("a count withdrawn by an individual reading stays withdrawn, with the cause", (cur["a"]["sharesOut"], "precedent-verified" in cur["a"]["revisions"][-1]["cause"]), (None, True))
+prev, cur = {"a": row(id="a", verified={"note": "one"})}, {"a": row(id="a", netDebt=None, verified={"note": "two"})}
+guard.protect(prev, cur)
+eq("a reworded note excuses nothing else lost from the row", cur["a"]["netDebt"], 200.0)
+
+# ── an entry put on, taken off and put on again ───────────────────────────────
+verified._table = {"test-1": {"name": "T", "agreed": "2016-10-20", "sources": [{"url": "u", "says": "s"}]}}
+r = row(); verified.apply(r); verified.seal(r)
+eq("the agreement's day is corrected, and what was read is kept", (r["announced"], r["beforeVerified"]["announced"]), ("2016-10-20", "2016-10-22"))
+r["announced"] = "2016-10-21"; verified.undo(r)
+eq("a day read again since is not put back to the older reading", r["announced"], "2016-10-21")
+r = row(); verified.apply(r); verified.seal(r); verified.undo(r)
+eq("and one not read again is", (r["announced"], "beforeVerified" in r, "verifiedLeft" in r), ("2016-10-22", False, False))
+
+# ── what an entry can say about the value ─────────────────────────────────────
+src = [{"url": "u", "says": "s"}]
+v = lambda e, **k: (setattr(verified, "_table", {"test-1": {"name": "T", "sources": src, **e}}), (r := row(**k)), verified.apply(r), database.finalize(r))[1]  # noqa: E731
+r = v({"perShare": 50.0, "noEv": "its notes are not in the net debt read"})
+eq("an enterprise value whose debt is known to be partial is withheld, and the equity value stands", (r["equityValue"], r.get("ev"), any("no enterprise value: its notes" in f for f in r["flags"])), (5000.0, None, True))
+r = v({"perShare": 50.0, "partial": "the listed shares alone"})
+eq("an equity value of some of the owners says so, and its multiples are in doubt", ("the equity value counts the listed shares alone" in r["flags"], "multiples" in r["doubt"]), (True, True))
+r = v({"notItsPrice": "for twenty shares", "perShare": 0.1884, "paid": "cash"}, offerPrice=3.767)
+eq("a price per depositary share gives way to the price a share", (r["offerPrice"], r["equityValue"]), (0.1884, 18.8))
+r = v({"notItsPrice": "what staff paid", "paid": "stock", "unvalued": "the buyer has never traded"})
+eq("with nothing to put in its place the deal stands unvalued", (r["status"], r.get("offerPrice"), r.get("equityValue")), ("ok", None, None))
+r = v({"perShare": 50.0}, sharesBasis={"tag": "stated in the transaction statement", "phrase": "100,000,000 shares of Class A common stock outstanding"})
+eq("a price read individually does not silence the note that Class A alone is counted", any("Class A shares alone" in f for f in r["flags"]), True)
+r = v({"acquirer": "Target Corp II, Inc."}, acquirer="Target Corp II, Inc.")
+eq("a buyer named individually stands though its name extends the target's", (r["acquirer"], any("acquirer-side" in f for f in r["flags"])), ("Target Corp II, Inc.", False))
+verified._table = None
+
+# ── what the announcement's figures are figures of ────────────────────────────
+say = lambda value, excerpt, **k: {"value": value, "times": 1, "excerpt": excerpt, "document": "u", **k}  # noqa: E731
+r = row(offerPrice=0.1884, sharesOut=757.685, unaffectedPriceStated=2.99, premium1Day=0.26, announcement={"perShare": say(3.767, "the right to receive US$0.1884 per Share or US$3.767 per ADS, in cash")})
+eq("a price per depositary share is never multiplied by a count of shares", (announcement.settle(copy.deepcopy(r)) or {}).get("perShare"), None)
+eq("and is divided where the ratio is known", (announcement.settle({**copy.deepcopy(r), "adsRatio": 20, "unaffectedPriceStated": 0.1495}) or {}).get("perShare"), 0.1883)
+r = row(offerPrice=1.05, sharesOut=76.211, announcement={"equity": say(80.0, "shareholders will receive a total of $80 million in cash (subject to possible adjustment) and will own 49.9% of the combined company")})
+eq("cash that adds up to the cash announced is not the whole package", (announcement.settle(r) or {}).get("stands"), False)
+r = row(offerPrice=5.6, sharesOut=169.433, statedTotal={"value": 6.24, "date": "2016-10-21", "cash": 5.6, "ratio": 0.0636, "buyerPrice": 9.99}, announcement={"perShare": say(9.99, "values the company at $9.99 per share"), "equity": say(1800.0, "or approximately $1.8 billion in equity value")})
+database.finalize(r)
+eq("the package's own value is not taken for the buyer's share price", r["equityValue"], 1692.6)
+r = row(consideration="cash", announcement={"enterprise": say(420000.0, "an enterprise value of $420 billion"), "equity": say(5400.0, "an equity value of $5.4 billion")})
+database.finalize(r)
+eq("an announced figure unlike the row's is kept for review and not printed", (r["announcedDiffers"], "enterprise" in (r.get("announcedValue") or {})), ({"enterprise": 420000.0}, False))
+
+# ── only the SEC is read ──────────────────────────────────────────────────────
+for url in ("https://example.com/a.htm", "http://www.sec.gov/a.htm", "https://sec.gov.example.com/a.htm", "file:///etc/hosts"):
+    try:
+        filings._get(url)
+        got = "read"
+    except ValueError:
+        got = "refused"
+    eq(f"{url} is not read", got, "refused")
 
 # ── the published file ───────────────────────────────────────────────────────
 rows = {r["id"]: r for r in json.loads((ROOT / "data" / "precedent-transactions.auto.json").read_text())["transactions"]}

@@ -35,14 +35,26 @@ def of(row: dict) -> dict | None:
 
 
 def undo(row: dict) -> None:
-    """Take an earlier write's correction back off, so each write decides again from what was read."""
-    was = row.pop("beforeVerified", None)
+    """
+    Take an earlier write's correction back off, so each write decides again
+    from what was read. A field that is no longer what that write left has been
+    read again since, and the fresh reading stands.
+    """
+    was, left = row.pop("beforeVerified", None), row.pop("verifiedLeft", None)
     row.pop("verified", None)
     for k, v in (was or {}).items():
+        if left is not None and row.get(k) != left.get(k):
+            continue
         if v is None:
             row.pop(k, None)
         else:
             row[k] = v
+
+
+def seal(row: dict) -> None:
+    """Record what this write leaves in each corrected field, for `undo` to tell a fresh reading by."""
+    if row.get("beforeVerified"):
+        row["verifiedLeft"] = {k: copy.deepcopy(row.get(k)) for k in row["beforeVerified"]}
 
 
 def apply(row: dict) -> None:
@@ -114,6 +126,6 @@ def apply(row: dict) -> None:
             put("offerUnresolved", e["unvalued"])
         for k in ("premium1Day", "premium30DayVwap", "premium52WeekHigh", "unaffectedPriceStated", "unaffectedDate"):
             put(k, None)
-    row["verified"] = {k: e[k] for k in ("acquirer", "perShare", "perShareDate", "perShareLocal", "shares", "classes", "announced", "valueAs", "evAs", "unvalued", "currency", "notItsPrice", "cashPart", "paid", "agreed", "within", "note", "sources") if e.get(k)}
+    row["verified"] = {k: e[k] for k in ("acquirer", "perShare", "perShareDate", "perShareLocal", "shares", "classes", "announced", "valueAs", "evAs", "unvalued", "currency", "notItsPrice", "cashPart", "paid", "agreed", "within", "noEv", "partial", "ebitdaAfter", "note", "sources") if e.get(k)}
     if was:
         row["beforeVerified"] = was

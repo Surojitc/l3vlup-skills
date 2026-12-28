@@ -142,9 +142,20 @@ def _by_target_rule(prev: dict, cur: dict) -> str:
     return f" under {TARGET_READER} {prev.get(TARGET_READER) or 1} to {cur.get(TARGET_READER)}" if _advanced(prev, cur, TARGET_READER) else ""
 
 
-def _cause(prev: dict, cur: dict, reader: str | None) -> str | None:
+def _corrected(prev: dict, cur: dict, field: str | None) -> bool:
+    """
+    Whether an individual reading accounts for this field. An entry answers
+    only for the fields it sets, or set before and now gives back: a reworded
+    note on Time Warner's entry must not excuse its net debt going missing.
+    """
+    if (cur.get("verified") or {}) == (prev.get("verified") or {}):
+        return False
+    return field is None or field in (cur.get("beforeVerified") or {}) or field in (prev.get("beforeVerified") or {})
+
+
+def _cause(prev: dict, cur: dict, reader: str | None, field: str | None = None) -> str | None:
     """Why a sourced field may have changed on purpose, or None."""
-    if (cur.get("verified") or {}) != (prev.get("verified") or {}) or (cur.get("counterpartOf") and not prev.get("counterpartOf")):
+    if _corrected(prev, cur, field) or (cur.get("counterpartOf") and not prev.get("counterpartOf")):
         return "read individually in the filings (data/precedent-verified.curated.json)"
     if _advanced(prev, cur, reader):
         return f"{reader} {prev.get(reader) or 1} to {cur.get(reader)}"
@@ -186,7 +197,7 @@ def protect(baseline: dict[str, dict], rows: dict[str, dict]) -> dict:
             continue
         redated = None
         if prev.get("announced") and prev.get("announced") != cur.get("announced"):
-            why = _cause(prev, cur, DATE_READER)
+            why = _cause(prev, cur, DATE_READER, "announced")
             if why is None:
                 for k in DATE_FIELDS + AT_DATE:
                     if k in prev:
@@ -214,7 +225,7 @@ def protect(baseline: dict[str, dict], rows: dict[str, dict]) -> dict:
             before, after = prev.get(field), cur.get(field)
             if before == after:
                 continue
-            cause = _cause(prev, cur, reader) or (redated if reader == "financialsReader" else None)
+            cause = _cause(prev, cur, reader, field) or (redated if reader == "financialsReader" else None)
             if _empty(after) and not _empty(before) and cause is None:
                 cur[field] = copy.deepcopy(before)
                 report["keptPrior"].append({"id": rid, "field": field, "value": before})

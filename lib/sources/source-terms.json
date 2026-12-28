@@ -128,7 +128,7 @@
     "successfactors": {
       "endpoint": "{host}/{site}/search/?q={term}&startrow={n}",
       "permitted": true,
-      "basis": "The employer's own SuccessFactors career site, server-rendered. robots.txt on careers.ey.com and careers.fitch.group disallows the apply, talent-community, email and /services/ paths and not the search (read 27 November 2026).",
+      "basis": "The employer's own SuccessFactors career site, server-rendered. robots.txt on careers.ey.com and careers.fitch.group (paused, see notRead) disallows the apply, talent-community, email and /services/ paths and not the search (read 27 November 2026).",
       "attribution": "Link each role to the employer's own posting.",
       "limitations": "Search is fuzzy; the early-career filter decides. 25 a page; a firm is held to 40 pages a run, half a second apart."
     },
@@ -177,6 +177,10 @@
     }
   },
   "notRead": {
+    "fitch.group": "PAUSED 28 December 2026 (Fitch Ratings' board on careers.fitch.group). The website terms cover every site Fitch maintains and bar input into any system that employs automated algorithms. Not read without permission. https://www.fitch.group/terms-of-use",
+    "kbra.com": "PAUSED 28 December 2026, with the Greenhouse board KBRA uses. The website terms bar robots, scraping and database storage without written consent. Not read without permission. https://www.kbra.com/legal/terms-of-use/website",
+    "wellington.com": "PAUSED 28 December 2026, with the Workday board Wellington Management uses. The website terms bar scraping and republishing without written consent. Not read without permission. https://www.wellington.com/en/legal/terms-of-use",
+    "cornerstone.com": "PAUSED 28 December 2026, with the Workday board Cornerstone Research uses. The website terms bar robots, spiders and scraping for any purpose. Not read without permission. https://www.cornerstone.com/conditions-terms-of-use/",
     "getro": "Venture portfolio boards (jobs.accel.com, vistaequitypartners.getro.com). Getro's terms cover 'any job board operated by Getro' and prohibit crawling or scraping. Not read without written permission from the fund or Getro.",
     "consider": "Venture talent boards (jobs.sequoiacap.com, jobs.lsvp.com, careers.balderton.com). Consider's terms section 1.4(l) prohibit automated access without written permission, although robots.txt allows all. Not read without written permission.",
     "linkedin": "Never read.",

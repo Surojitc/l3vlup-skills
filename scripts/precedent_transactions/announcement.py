@@ -159,6 +159,22 @@ def _near(a: float | None, b: float | None, lo: float, hi: float) -> bool:
     return bool(a and b and b > 0 and lo <= a / b <= hi)
 
 
+#: a figure given for each depositary share: 'US$0.1884 per Share or US$3.767 per ADS'
+_PER_ADS = re.compile(r"^\s*(?:in\s+\w+\s+)?(?:per|for\s+each|an?)\s+(?:[A-Z][\w.&’'-]*\s+){0,4}(?:ADS|American)", re.I)
+#: a sum paid in cash and nothing beside it: 'a total of $80 million in cash (subject to possible adjustment)'
+_CASH_ALONE = re.compile(r"^\s*(?:\w+\s+)?in\s+(?:aggregate\s+)?cash\b(?!\s*(?:and|plus|&)\b)", re.I)
+
+
+def _follows(reading: dict, words: re.Pattern) -> bool:
+    """Whether `words` come straight after the figure in the passage it was read from."""
+    v = reading.get("value")
+    for m in re.finditer(r"\$\s?(\d[\d,]*(?:\.\d+)?)\s?(?:(billion|million|bn|mm)\b)?", reading.get("excerpt") or "", re.I):
+        n = float(m.group(1).replace(",", "")) * (1000 if (m.group(2) or "").lower() in ("billion", "bn") else 1)
+        if v is not None and abs(n - v) < 0.0051 and words.search(reading["excerpt"][m.end():]):
+            return True
+    return False
+
+
 def settle(row: dict) -> dict | None:
     """
     What the row says the deal was announced at: {"equity", "enterprise",
@@ -178,6 +194,9 @@ def settle(row: dict) -> dict | None:
     equity, enterprise, headline, debt, each = (say(k) for k in ("equity", "enterprise", "headline", "debt", "perShare"))
     with_debt = (a.get("headline") or {}).get("includesDebt")
     shares, owed = row.get("sharesOut") or row.get("statedShares"), row.get("netDebt")
+    if each and _follows(a["perShare"], _PER_ADS):
+        # Taomee's $3.767 is for twenty shares: a price per ADS is never set against a count of shares.
+        each = round(each / row["adsRatio"], 4) if row.get("adsRatio") else None
     before, premium, offer = row.get("unaffectedPriceStated"), row.get("premium1Day"), row.get("offerPrice") or 0
     whole = enterprise or (headline if with_debt else None)
     paid = equity or (headline if headline and with_debt is None or with_debt is False else None) or (round(headline - debt, 1) if headline and with_debt and debt else None) or (round(enterprise - debt, 1) if enterprise and debt else None)
@@ -191,7 +210,9 @@ def settle(row: dict) -> dict | None:
             stands, because = True, "the proxy's own premium is measured to it"
         elif shares and owed is not None and _near(whole, each * shares + owed, 0.92, 1.12):
             stands, because = True, "the price, the share count and the net debt filed make the enterprise value announced"
-    if not stands and shares and offer and _near(paid, offer * shares, *((0.97, 1.08) if mixed else (0.95, 1.15))):
+    # The cash alone times the count is the sum announced as cash (Endo's $80m, beside 49.9% of the combined company): no value of the whole.
+    cash_alone = mixed and any(_follows(a[k], _CASH_ALONE) for k in ("equity", "headline") if a.get(k))
+    if not stands and not cash_alone and shares and offer and _near(paid, offer * shares, *((0.97, 1.08) if mixed else (0.95, 1.15))):
         # On a package with shares in it this says more: the price read is the whole of it, not the cash alone.
         whole_offer = mixed
         stands, because = True, "the offer, over the share count on the cover, makes the sum announced"

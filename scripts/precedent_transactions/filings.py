@@ -30,6 +30,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
@@ -99,8 +100,11 @@ _last = 0.0
 
 
 def _get(url: str, accept: str = "application/json", cap: int = 15_000_000) -> bytes:
-    """One polite request: a contact in the user agent and a short gap."""
+    """One polite request to the SEC: a contact in the user agent and a short gap. Nowhere else is read, whatever a link in the data says."""
     global _last
+    host = urllib.parse.urlsplit(url)
+    if host.scheme != "https" or not (host.hostname == "sec.gov" or (host.hostname or "").endswith(".sec.gov")):
+        raise ValueError(f"not an SEC address: {url[:120]}")
     wait = _last + 0.15 - time.time()
     if wait > 0:
         time.sleep(wait)
