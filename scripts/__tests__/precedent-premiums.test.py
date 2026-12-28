@@ -152,7 +152,7 @@ eq("Advanced Disposal: re-dated, so its financials are due to be read at the new
 # The gap and the flag on their own.
 row = database.finalize({"id": "g", "status": "ok", "source": "DEFM14A", "target": {"name": "G"}, "offerPrice": 20.0, "consideration": "cash", "premium1Day": 0.25, "unaffectedDate": "2024-01-02", "announced": "2024-04-05", "announcedBasis": "merger agreement", "filed": "2024-05-01", "acquirerBasis": "x", "acquirer": None})
 eq("gap: 5 April 2024 - 2 January 2024 = 94 days, over 90, so flagged", (row["unaffectedGapDays"], any(f.startswith("long-unaffected-window") for f in row["flags"])), (94, True))
-row = database.finalize({"id": "h", "status": "ok", "source": "DEFM14A", "target": {"name": "H"}, "offerPrice": 20.0, "consideration": "cash", "premium1Day": 0.25, "unaffectedDate": "2024-01-06", "announced": "2024-04-05", "announcedBasis": "merger agreement", "filed": "2024-05-01", "acquirerBasis": "x", "acquirer": None})
+row = database.finalize({"id": "h", "status": "ok", "source": "DEFM14A", "target": {"name": "H"}, "sharesOut": 10.0, "netDebt": 5.0, "offerPrice": 20.0, "consideration": "cash", "premium1Day": 0.25, "unaffectedDate": "2024-01-06", "announced": "2024-04-05", "announcedBasis": "merger agreement", "filed": "2024-05-01", "acquirerBasis": "x", "acquirer": None})
 eq("gap: 90 days exactly is not flagged, and nothing is put in doubt", (row["unaffectedGapDays"], row["flags"], row["doubt"]), (90, [], []))
 
 # The premium to the last close before the announcement, kept as its own basis.

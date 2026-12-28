@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T14:33:44Z",
+ "generatedAt": "2026-12-28T14:38:04Z",
  "startedFrom": {
   "dataset": "file on disk"
  },
@@ -40,10 +40,10 @@
   "duplicates": 343,
   "withOffer": 3063,
   "withMultiples": 1152,
-  "withRevenueMultiple": 1598,
+  "withRevenueMultiple": 1600,
   "withPremium": 2488,
-  "flagged": 1649,
-  "noOffer": 955,
+  "flagged": 1651,
+  "noOffer": 953,
   "noConsideration": 264,
   "rejected": 232,
   "errors": 0,
@@ -11176,7 +11176,7 @@
    "dealId": "0001997350:2026-08-13",
    "revisions": [
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Altamont Capital Partners",
      "to": "Thoma Bravo",
@@ -18665,14 +18665,14 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.95,
      "to": 1.71,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 0.95,
      "to": null,
@@ -32798,7 +32798,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Modiv Operating Partnership, LP",
      "to": "Global Net Lease, Inc.",
@@ -34840,7 +34840,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Rome Wildlife, Inc.",
      "to": "The Real Brokerage Inc.",
@@ -41944,7 +41944,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Nsa Op, LP",
      "to": "Public Storage",
@@ -42953,21 +42953,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.3,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 0.3,
      "to": null,
@@ -47535,21 +47535,21 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "New PubCo",
      "to": "Xtend AI Robotics",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 2.875,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -48714,7 +48714,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Gapco Aiv Holdings, L.P.",
      "to": "General Atlantic",
@@ -54001,14 +54001,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 21.6725,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 21.6725,
      "to": null,
@@ -61926,21 +61926,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Hanmi Pharmaceutical Co. LTD.",
      "to": "Hanmi Pharmaceutical Co., Ltd.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 2.41,
      "to": 1.7111,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 2.41,
      "to": null,
@@ -64102,7 +64102,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "SSL Sparti LLC",
      "to": "Sonida Senior Living, Inc.",
@@ -67052,7 +67052,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Distribution Agreement",
      "to": "Novartis AG",
@@ -69869,7 +69869,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Rayonier Inc.",
@@ -74741,7 +74741,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Bending Spoons US Inc.",
      "to": "Bending Spoons",
@@ -83962,42 +83962,42 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Bo Yu LTD",
      "to": "Bo Yu Limited (Ping An Insurance)",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 2.068,
      "to": 0.2635,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 2.068,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "adsRatio",
      "from": 30.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPerAds",
      "from": 62.04,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "unaffectedPriceStated",
      "from": 1.2,
      "to": null,
@@ -84381,21 +84381,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Plan of Merger",
      "to": "AngloGold Ashanti plc",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.7,
      "to": 1.2315,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 1.7,
      "to": null,
@@ -87418,28 +87418,28 @@
      "cause": "offerReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.7749,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 0.7749,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "adsRatio",
      "from": 4.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPerAds",
      "from": 3.0996,
      "to": null,
@@ -90098,7 +90098,7 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Zeo Energy",
      "to": "Zeo Energy Corp.",
@@ -90756,14 +90756,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.68,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 0.68,
      "to": null,
@@ -91339,14 +91339,14 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 30.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 30.0,
      "to": null,
@@ -93669,7 +93669,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "2025, Inc.",
      "to": "3G Capital",
@@ -95400,7 +95400,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "JD Sunflower Investment LTD",
      "to": "JD Sunflower Investment Limited",
@@ -98294,21 +98294,21 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "DP World Logistics US Holdings, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 35.855,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 35.855,
      "to": null,
@@ -100239,28 +100239,28 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 5.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "premium1Day",
      "from": 0.57,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "unaffectedDate",
      "from": "2025-02-05",
      "to": null,
@@ -103646,7 +103646,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "CNB Bank",
      "to": "CNB Financial Corporation",
@@ -109608,7 +109608,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "EXT Subsidiary Inc.",
      "to": "Omnicom Group Inc.",
@@ -110072,21 +110072,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Accord BioPharma, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 4.89,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 4.89,
      "to": null,
@@ -111518,35 +111518,35 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.168,
      "to": 13.03,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 13.03,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "adsRatio",
      "from": 10.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPerAds",
      "from": 130.3,
      "to": null,
@@ -127592,7 +127592,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Skydance Media, LLC",
@@ -137918,7 +137918,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "CoStar Group, Inc.",
@@ -141290,7 +141290,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Advent International Gpe X Limited Partnership",
      "to": "Advent International",
@@ -142046,7 +142046,7 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Bespin Subsidiary, LLC, Inc., Inc.",
      "to": "AbbVie Inc.",
@@ -145667,7 +145667,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "CORE Industrial Partners",
@@ -146952,28 +146952,28 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Telix Pharmaceuticals Limited ACN 616 620 369",
      "to": "Telix Pharmaceuticals Limited",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 9.3659,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 9.3659,
      "to": null,
@@ -149327,7 +149327,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Aventis Inc.",
      "to": "Sanofi",
@@ -150592,21 +150592,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "FirstSun Capital Bancorp",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 32.5,
      "to": 14.75,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -163438,7 +163438,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "PGH Merger Inc.",
      "to": "Prosperity Life Group",
@@ -167005,7 +167005,7 @@
      "cause": "re-dated 2024-04-26 to 2023-09-12 (announcedReader 1 to 2)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Smurfit Kappa Group plc",
@@ -167832,14 +167832,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 2.81,
      "to": 0.64,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -172156,7 +172156,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Revolution Medicines",
      "to": "Revolution Medicines, Inc.",
@@ -174223,7 +174223,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Sculptor Capital Advisors LP",
      "to": "Rithm Capital Corp.",
@@ -176034,7 +176034,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Brookfield Reinsurance Ltd.",
@@ -177917,7 +177917,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": -3.1,
      "to": 56.3,
@@ -179779,7 +179779,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Ellington Financial Management LLC",
      "to": "Ellington Financial Inc.",
@@ -180864,7 +180864,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Global Net Lease, Inc.",
@@ -187380,7 +187380,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Endeavor Group Holdings, Inc.",
@@ -192793,7 +192793,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "MergerSub 1",
      "to": "Gold Flora, LLC",
@@ -194524,35 +194524,35 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Abp Acquisition 2 LLC",
      "to": "ABP Acquisition LLC",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.98,
      "to": 1.31,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 1.98,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "premium1Day",
      "from": null,
      "to": 0.617,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "unaffectedDate",
      "from": null,
      "to": "2023-02-02",
@@ -197451,7 +197451,7 @@
     "https://www.sec.gov/Archives/edgar/data/1615055/000114036123006176/ny20006468x3_defm14a.htm"
    ],
    "readErrors": [],
-   "status": "no-offer",
+   "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1615055/000114036123006176/ny20006468x3_defm14a.htm",
    "sharesOut": 39.576,
    "ltmRevenue": 18.9,
@@ -197471,7 +197471,9 @@
     "10-Q for 3Q to 2022-09-30",
     "10-K for FY2021"
    ],
-   "flags": [],
+   "flags": [
+    "consideration includes stock: its value moves with the buyer's shares"
+   ],
    "acquirerReader": 3,
    "spacEvidence": {
     "trustAccount": 0,
@@ -197690,7 +197692,13 @@
    "premiumTie": "untied: the premium is measured to 2022-11-11 and the whole offer is valued on 2022-12-21; a package with stock is worth what the acquirer's shares are worth on the day, so the premium is the filing's own statement, not checked against the offer",
    "dealId": "0001615055:2022-12-21",
    "unaffectedGapDays": 40,
-   "doubt": []
+   "equityValue": 57.8,
+   "equityValueBasis": "$1.46 a share, the whole package as the filing values it on 2022-12-21, x 39.576m shares (dei:EntityCommonStockSharesOutstanding)",
+   "ev": 50.7,
+   "evLtmRev": 2.68,
+   "doubt": [
+    "multiples"
+   ]
   },
   {
    "id": "0001193125-22-308822",
@@ -199609,7 +199617,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "BDT & MSD Holdings, L.P.",
      "to": "BDT Capital Partners, LLC",
@@ -203868,35 +203876,35 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Canopy USA, LLC",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 1.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "premium30DayVwap",
      "from": 0.172,
      "to": null,
@@ -207366,28 +207374,28 @@
      "cause": "offerReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 81.66,
      "to": 4.0597,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 81.66,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "adsRatio",
      "from": 12.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPerAds",
      "from": 979.92,
      "to": null,
@@ -208987,49 +208995,49 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "TALOS ENERGY INC.",
      "to": "EnVen Energy Corporation",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "EnVen Energy Corporation",
      "to": "Talos Energy Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 82.541,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 1606.5,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbitda",
      "from": 1107.5,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbit",
      "from": 710.2,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": 680.0,
      "to": null,
@@ -209344,14 +209352,14 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 9.99,
      "to": null,
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -210915,28 +210923,28 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "46117 Yukon Inc.",
      "to": "Rio Tinto plc",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 43.0,
      "to": 31.3255,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 43.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "unaffectedPriceStated",
      "from": 25.68,
      "to": null,
@@ -211395,7 +211403,7 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "CVS Pharmacy, Inc.",
      "to": "CVS Health Corporation",
@@ -219731,7 +219739,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "ProFrac LLC",
      "to": "ProFrac Holding Corp.",
@@ -222242,7 +222250,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Hoegh LNG GP LLC",
      "to": "H\u00f6egh LNG Holdings Ltd.",
@@ -223010,7 +223018,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Innoviva, Inc.",
@@ -224443,21 +224451,21 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Chicken Soup for the Soul Entertainment Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 10.0,
      "to": 0.69,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -224516,6 +224524,7 @@
     "shares": 46.455,
     "notItsPrice": "the price of shares sold when it listed",
     "paid": "stock",
+    "note": "The count is both classes, 13,685,098 and 32,770,000 shares; each Class B share comes with a unit and is paid as a Class A share.",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1820201/000110465922080265/tm2220942-1_defm14a.htm",
@@ -231581,21 +231590,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 5.94,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 5.94,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "premium30DayVwap",
      "from": 0.48,
      "to": null,
@@ -233509,7 +233518,7 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Healthcare Realty Trust Incorporated",
@@ -238446,49 +238455,49 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "Sema4 Holdings Corp.",
      "to": "GeneDx, LLC",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Merger Subs",
      "to": "Sema4 Holdings Corp.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 4.04,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "cash and stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 4.04,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 241.261,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": -450.3,
      "to": null,
@@ -238952,7 +238961,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Zebra MS I, Inc.",
      "to": "Take-Two Interactive Software, Inc.",
@@ -245165,7 +245174,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "announced",
      "from": "2020-11-24",
      "to": "2021-11-08",
@@ -249457,7 +249466,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Emerson Electric Co.",
@@ -251379,14 +251388,14 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 4.1,
      "to": 3.2847,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 4.1,
      "to": null,
@@ -253554,28 +253563,28 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 39.0,
      "to": 41.5,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 39.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "premium1Day",
      "from": 0.143,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "unaffectedDate",
      "from": "2021-07-01",
      "to": null,
@@ -254529,7 +254538,7 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Meritas Group, Inc.",
      "to": "Nordic Capital",
@@ -257226,7 +257235,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "VICI Properties Inc.",
@@ -257837,7 +257846,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Montage Resources Corporation",
@@ -258535,7 +258544,7 @@
    "dealId": "0001585219:2021-07-26",
    "revisions": [
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Independence Realty Operating Partnership, LP",
      "to": "Independence Realty Trust, Inc.",
@@ -260936,14 +260945,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 21.5,
      "to": null,
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -267009,7 +267018,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "11172239 Canada Inc.",
@@ -268119,7 +268128,7 @@
     "https://www.sec.gov/Archives/edgar/data/1263762/000110465921096862/tm2120903-6_defm14a.htm"
    ],
    "readErrors": [],
-   "status": "no-offer",
+   "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1263762/000110465921096862/tm2120903-6_defm14a.htm",
    "statedShares": 28.469,
    "statedSharesBasis": "28,468,856 shares of First Bancorp common stock outstanding",
@@ -268138,7 +268147,9 @@
    "formsUsed": [
     "10-K for FY2020"
    ],
-   "flags": [],
+   "flags": [
+    "consideration includes stock: its value moves with the buyer's shares"
+   ],
    "acquirerReader": 3,
    "spacEvidence": {
     "trustAccount": 0,
@@ -268229,7 +268240,13 @@
     }
    ],
    "dealId": "0001263762:2021-06-01",
-   "doubt": []
+   "equityValue": 319.2,
+   "equityValueBasis": "$18.53 a share, the whole package as the filing values it on 2021-06-01, x 17.227m shares (dei:EntityCommonStockSharesOutstanding)",
+   "ev": 169.9,
+   "evLtmRev": 48.54,
+   "doubt": [
+    "multiples"
+   ]
   },
   {
    "id": "0001104659-21-074583",
@@ -272551,7 +272568,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Realty Income",
      "to": "Realty Income Corporation",
@@ -277724,7 +277741,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Greenlane Holdings, Inc.",
@@ -283994,14 +284011,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 25.5,
      "to": null,
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -286574,7 +286591,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Jazz Pharmaceuticals plc",
@@ -287177,7 +287194,7 @@
      "cause": "targetReader 1 to 2"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.963,
      "to": null,
@@ -288249,14 +288266,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.963,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 1.963,
      "to": null,
@@ -292501,14 +292518,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.9,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -296365,7 +296382,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Lake Holdings, LP",
      "to": "Vista Equity Partners",
@@ -299169,7 +299186,7 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": -84.4,
      "to": 1536.5,
@@ -303010,21 +303027,21 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Ccit II",
      "to": "Griffin Capital Essential Asset REIT, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 25.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -304359,7 +304376,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Pioneer Natural Resources Company",
@@ -309144,7 +309161,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Resource Real Estate Opportunity REIT II, Inc.",
@@ -309324,7 +309341,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "RRE Opportunity OP II, LP",
      "to": "Resource Real Estate Opportunity REIT II, Inc.",
@@ -313585,7 +313602,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Third Point Re",
      "to": "Third Point Reinsurance Ltd.",
@@ -321540,7 +321557,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Brookfield Renewable Partners L.P.",
@@ -323101,14 +323118,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 48.77,
      "to": null,
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -331030,7 +331047,7 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Prairie Eci Acquiror LP",
      "to": "Blackstone Infrastructure Partners",
@@ -333159,14 +333176,14 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.2,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 1.2,
      "to": null,
@@ -338265,7 +338282,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Cwi 1",
      "to": "Carey Watermark Investors 2 Incorporated",
@@ -339804,21 +339821,21 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.75,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 1.75,
      "to": null,
@@ -340613,28 +340630,28 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "NNN Reit",
      "to": "RW Holdings NNN REIT, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 10.0,
      "to": 10.16,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 10.0,
      "to": null,
@@ -343564,7 +343581,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "VMware, Inc.",
@@ -343793,21 +343810,21 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Pembina Pipeline Corporation",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 15.0,
      "to": 11.34,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 15.0,
      "to": null,
@@ -345085,7 +345102,7 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Crescent Capital BDC",
      "to": "Crescent Capital BDC, Inc.",
@@ -346924,7 +346941,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Steadfast Apartment REIT, Inc.",
@@ -353099,42 +353116,42 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "announced",
      "from": "2019-08-15",
      "to": "2019-06-24",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 677.767,
      "to": 672.71,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 8637.0,
      "to": 8534.0,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbitda",
      "from": 1926.0,
      "to": 1966.0,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbit",
      "from": 841.0,
      "to": 854.0,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": 7320.0,
      "to": 7458.0,
@@ -364775,7 +364792,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Carter Validus Mission Critical REIT II, Inc.",
@@ -369329,14 +369346,14 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.5,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 1.5,
      "to": null,
@@ -369526,49 +369543,49 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "ID SYSTEMS INC",
      "to": "Pointer Telocation Ltd.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "PowerFleet, Inc.",
      "to": "I.D. Systems, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 18.12,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 46.3,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbitda",
      "from": -2.5,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbit",
      "from": -4.1,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": -11.7,
      "to": null,
@@ -369880,7 +369897,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Oaktree Capital Group LLC",
      "to": "Brookfield Asset Management Inc.",
@@ -370831,14 +370848,14 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 8.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 8.0,
      "to": null,
@@ -375219,21 +375236,21 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 13.07,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 13.07,
      "to": null,
@@ -376220,21 +376237,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.39,
      "to": null,
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": null,
      "to": 27.22,
@@ -381414,7 +381431,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "ConversionPoint Technologies Inc.",
      "to": "ConversionPoint Technologies, Inc.",
@@ -384731,7 +384748,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "EnLink Midstream Manager, LLC",
      "to": "EnLink Midstream, LLC",
@@ -400356,21 +400373,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 21.64,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 21.64,
      "to": null,
@@ -400558,7 +400575,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Phillips Edison & Company, Inc.",
@@ -400769,7 +400786,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Tidewater Inc.",
@@ -409346,28 +409363,28 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 7.25,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 7.25,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "adsRatio",
      "from": 2.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPerAds",
      "from": 14.5,
      "to": null,
@@ -418610,7 +418627,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Cigna Corporation",
@@ -421677,7 +421694,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Rite Aid",
      "to": "Albertsons Companies, Inc.",
@@ -423787,28 +423804,28 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Maple Parent Holdings Corp.",
      "to": "Keurig Green Mountain, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 92.0,
      "to": 103.75,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "cash and stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 92.0,
      "to": null,
@@ -424331,14 +424348,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "WestRock Company",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": 79.1,
      "to": 1540.7,
@@ -425590,7 +425607,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Idera Pharmaceuticals, Inc.",
@@ -425882,7 +425899,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "BioCryst Pharmaceuticals, Inc.",
@@ -426324,7 +426341,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Starfire Holding Corporation",
@@ -428062,21 +428079,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Celularity Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 3.6,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 3.6,
      "to": null,
@@ -434432,14 +434449,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 3.1,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 3.1,
      "to": null,
@@ -434843,14 +434860,14 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.4125,
      "to": null,
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -437723,28 +437740,28 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Amneal Holdings, LLC",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 18.25,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 18.25,
      "to": null,
@@ -443539,7 +443556,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "CenterState Bank Corporation",
@@ -447091,7 +447108,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": 219.6,
      "to": 677.0,
@@ -447316,7 +447333,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": 219.6,
      "to": 677.0,
@@ -447506,35 +447523,35 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Oaktree Capital Management, L.P.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 6.13,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 6.13,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "premium1Day",
      "from": 0.2,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "unaffectedDate",
      "from": "2017-04-28",
      "to": null,
@@ -449215,14 +449232,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 25.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 25.0,
      "to": null,
@@ -455660,21 +455677,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "MVP I",
      "to": "MVP REIT II, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 9.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -455889,28 +455906,28 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Bendon Limited",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 4.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 4.0,
      "to": null,
@@ -457907,21 +457924,21 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Brookfield Property Partners L.P.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 32.5,
      "to": 23.6484,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 32.5,
      "to": null,
@@ -461747,14 +461764,14 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 4.13,
      "to": null,
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -463949,7 +463966,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Century Communities, Inc.",
@@ -464808,49 +464825,49 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "KNIGHT TRANSPORTATION INC",
      "to": "Swift Transportation Company",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Swift Transportation Company",
      "to": "Knight Transportation, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 80.324,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 1118.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbitda",
      "from": 264.6,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbit",
      "from": 148.5,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": 10.0,
      "to": null,
@@ -469257,7 +469274,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Associates Ltd.",
      "to": "MacDonald, Dettwiler and Associates Ltd.",
@@ -470772,7 +470789,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "SB Foundation Holdings LP",
      "to": "SoftBank Group Corp.",
@@ -471552,21 +471569,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Cardinal Health 414, LLC",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.66,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 0.66,
      "to": null,
@@ -474541,21 +474558,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 9.1375,
      "to": null,
      "cause": "offerReader 7 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
      "cause": "offerReader 7 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": null,
      "to": 7.0,
@@ -482063,35 +482080,35 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Advanced Semiconductor Engineering, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 51.2,
      "to": 1.6116,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 51.2,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "adsRatio",
      "from": 5.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPerAds",
      "from": 256.0,
      "to": null,
@@ -482443,14 +482460,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 18.0,
      "to": null,
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -486168,7 +486185,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "EPR Properties and Ski Resort Holdings LLC",
@@ -488993,7 +489010,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Time Warner",
      "to": "AT&T Inc.",
@@ -498271,14 +498288,14 @@
      "cause": "offerReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 6.65,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 6.65,
      "to": null,
@@ -502893,7 +502910,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": -65.3,
      "to": -104.8,
@@ -511987,14 +512004,14 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.12,
      "to": 0.8576,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 1.12,
      "to": null,
@@ -514748,70 +514765,70 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "COMPUTER SCIENCES CORP",
      "to": "Hewlett Packard Enterprise, Enterprise Services business",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Computer Sciences Corporation",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 2.83,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 2.83,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 138.067,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 11265.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbitda",
      "from": 1835.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbit",
      "from": 1012.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": 839.0,
      "to": null,
@@ -517138,7 +517155,7 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Memorial Resource Development Corp.",
      "to": "Range Resources Corporation",
@@ -517711,7 +517728,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "SBEEG Holdings, LLC",
@@ -522499,7 +522516,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Apple Hospitality REIT, Inc.",
@@ -523531,21 +523548,21 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 12.5,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 12.5,
      "to": null,
@@ -536446,7 +536463,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Shire Pharmaceuticals International",
      "to": "Shire plc",
@@ -537454,21 +537471,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 2.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 2.0,
      "to": null,
@@ -551502,49 +551519,49 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "announced",
      "from": "2016-05-16",
      "to": "2015-10-12",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Dell Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 1953.197,
      "to": 1924.726,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 24566.0,
      "to": 24691.0,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbitda",
      "from": 4792.0,
      "to": 5480.0,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbit",
      "from": 2872.0,
      "to": 3577.0,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": -3399.0,
      "to": -322.0,
@@ -569555,56 +569572,56 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "POZEN INC /NC",
      "to": "Tribute Pharmaceuticals Canada Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Pozen Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 7.2,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 7.2,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 32.372,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 16.5,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": -43.9,
      "to": null,
@@ -569812,49 +569829,49 @@
    "dealId": "0001059790:2015-06-08",
    "revisions": [
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "POZEN INC /NC",
      "to": "Tribute Pharmaceuticals Canada Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Pozen Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 7.2,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 32.372,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 16.5,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": -43.9,
      "to": null,
@@ -573658,14 +573675,14 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 1.0,
      "to": null,
@@ -578828,7 +578845,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Lre GP, LLC",
      "to": "Vanguard Natural Resources, LLC",
@@ -581925,28 +581942,28 @@
      "cause": "offerReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "H.J. Heinz Holding Corporation",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 72.5,
      "to": 16.5,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "cash and stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 72.5,
      "to": null,
@@ -589225,21 +589242,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Vapor Corp.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.1,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -589540,21 +589557,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Majesco",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.82,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -590842,7 +590859,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Renaissancere Holdings LTD.",
      "to": "RenaissanceRe Holdings Ltd.",
@@ -591778,7 +591795,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "QLT Holding Corp.",
      "to": "Endo International plc",
@@ -592972,21 +592989,21 @@
      "cause": "offerReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "MetLife, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 4979.56,
      "to": 8.3215,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 4979.56,
      "to": null,
@@ -598631,21 +598648,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.5,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 0.5,
      "to": null,
@@ -605762,56 +605779,56 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "Burger King Worldwide, Inc.",
      "to": "Tim Hortons Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Tim Hortons Inc.",
      "to": "Burger King Worldwide, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 65.5,
      "to": 85.66,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 352.281,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 1042.4,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbitda",
      "from": 634.8,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbit",
      "from": 569.4,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": 2049.4,
      "to": null,
@@ -608053,7 +608070,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Plan of Merger",
      "to": "Kinder Morgan, Inc.",
@@ -608465,7 +608482,7 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Plan of Merger",
      "to": "Kinder Morgan, Inc.",
@@ -608848,7 +608865,7 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Plan of Merger",
      "to": "Kinder Morgan, Inc.",
@@ -609358,7 +609375,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "NRF Healthcare Subsidiary, LLC",
      "to": "NorthStar Realty Finance Corp.",
@@ -611526,7 +611543,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Zebra Holdco, Inc.",
      "to": "Zillow, Inc.",
@@ -619700,14 +619717,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 5.0,
      "to": null,
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -620238,21 +620255,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.05,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 0.05,
      "to": null,
@@ -623099,14 +623116,14 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 48.1,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 48.1,
      "to": null,
@@ -637410,21 +637427,21 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Petroandina Resources Corporation N.V.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 3.15,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 3.15,
      "to": null,
@@ -638059,7 +638076,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "KKR Fund Holdings L.P.",
@@ -667618,7 +667635,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Crestwood Gas Services GP LLC",
      "to": "Inergy Midstream, L.P.",
@@ -673905,7 +673922,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "LaunchEquity Acquisition Partners",
@@ -695254,7 +695271,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Armada Oil, Inc.",
@@ -701521,21 +701538,21 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "ITOCHU Corporation",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 33.5,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 33.5,
      "to": null,
@@ -708146,14 +708163,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.05,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 0.05,
      "to": null,
@@ -709103,42 +709120,42 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "UNIVERSAL LOGISTICS HOLDINGS, INC.",
      "to": "LINC Logistics Company",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 15.499,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 718.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbitda",
      "from": 37.7,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbit",
      "from": 25.9,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": -17.8,
      "to": null,
@@ -710554,21 +710571,21 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 1.25,
      "to": null,
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": null,
      "to": 0.87,
@@ -712440,7 +712457,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Green Dynasty Holdings Limited",
@@ -715917,7 +715934,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Polaris Acquisition Corp.",
      "to": "Verizon Communications Inc.",
@@ -721749,7 +721766,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "The Edelman Financial Group Inc.",
@@ -724124,70 +724141,70 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "Johnson Controls International plc",
      "to": "Tyco Flow Control",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Pentair, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 13.15,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 13.15,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 460.965,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 17184.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbitda",
      "from": 3213.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmEbit",
      "from": 1885.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": 3161.0,
      "to": null,
@@ -728072,35 +728089,35 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "W. P. Carey Inc.",
      "to": "Corporate Property Associates 15 Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Corporate Property Associates 15 Incorporated",
      "to": "W. P. Carey & Co. LLC",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 39.717,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "ltmRevenue",
      "from": 357.7,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": 551.4,
      "to": null,
@@ -731224,14 +731241,14 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.946,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 0.946,
      "to": null,
@@ -740925,7 +740942,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Sirius Holdings Merger Corporation",
      "to": "Kinder Morgan, Inc.",
@@ -743743,28 +743760,28 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "Enovis CORP",
      "to": "Charter International plc",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Colfax Corporation",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 43.571,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "netDebt",
      "from": 16.3,
      "to": null,
@@ -744051,7 +744068,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "MX Holdings One, LLC",
@@ -750950,7 +750967,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Express Scripts, Inc.",
@@ -751626,7 +751643,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Ecolab Inc.",
@@ -759151,28 +759168,28 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Acadia Healthcare Company, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 6.46,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 6.46,
      "to": null,
@@ -766591,7 +766608,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Level 3 Communications, Inc.",
@@ -770866,14 +770883,14 @@
      "cause": "offerReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 33.33,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 33.33,
      "to": null,
@@ -771924,7 +771941,7 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Cumulus Media Inc.",
@@ -774530,7 +774547,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Deutsche B\u00f6rse AG",
@@ -778007,7 +778024,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Rock-tenn Company",
      "to": "Rock-Tenn Company",
@@ -778310,7 +778327,7 @@
    "dealId": "0001410703:2011-01-20",
    "revisions": [
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "People\u2019s United Financial, Inc.",
      "to": "People's United Financial, Inc.",
@@ -778716,7 +778733,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Ray Holding Corporation",
@@ -779312,6 +779329,7 @@
    },
    "verified": {
     "shares": 33.748,
+    "note": "The count is both classes, bought at one price.",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1072341/000119312511013035/dsc13e3.htm",
@@ -780729,21 +780747,21 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 2.28,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 2.28,
      "to": null,
@@ -781665,14 +781683,14 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 2.6,
      "to": 2.64,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 2.6,
      "to": null,
@@ -782912,7 +782930,7 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Corporate Property Associates 16 - Global Incorporated",
@@ -787946,7 +787964,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Family Dog, LLC",
@@ -797040,7 +797058,7 @@
      "cause": "offerReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Bayside Capital Partners LLC",
@@ -801792,7 +801810,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "First Niagara Financial Group, Inc.",
@@ -804279,7 +804297,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Fenist, LLC",
@@ -820527,21 +820545,21 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 150.0,
      "to": null,
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
      "cause": "offerReader 6 to 8"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": null,
      "to": 11.2,
@@ -824732,35 +824750,35 @@
      "cause": "offerReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Hutchison Whampoa Limited",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 2.2,
      "to": 0.2835,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 2.2,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "adsRatio",
      "from": 15.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPerAds",
      "from": 33.0,
      "to": null,
@@ -826774,7 +826792,7 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "The Coca-Cola Company",
@@ -829252,42 +829270,42 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.75,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerImplied",
      "from": 0.75,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "premium1Day",
      "from": 0.086,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "unaffectedPriceStated",
      "from": 29.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "unaffectedDate",
      "from": "2010-02-08",
      "to": null,
@@ -829544,35 +829562,35 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.75,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "premium1Day",
      "from": 0.086,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "unaffectedPriceStated",
      "from": 29.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "unaffectedDate",
      "from": "2010-02-08",
      "to": null,
@@ -829741,14 +829759,14 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 0.75,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "consideration",
      "from": "cash and stock",
      "to": "stock",
@@ -833052,7 +833070,7 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "Alta Mesa Holdings, LP",
@@ -833658,7 +833676,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "72 Mobile Holdings, LLC.",
@@ -834434,7 +834452,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": "Siddur Holdings, Ltd.",
      "to": "Apollo Global Management",
@@ -835456,28 +835474,28 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "target.name",
      "from": "ASIAINFO-LINKAGE, INC",
      "to": "Linkage Technologies International Holdings Limited",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "AsiaInfo Holdings, Inc.",
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "offerPrice",
      "from": 13.0,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "sharesOut",
      "from": 47.292,
      "to": null,
@@ -835836,7 +835854,7 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T14:33:41Z",
+     "run": "2026-12-28T14:37:59Z",
      "field": "acquirer",
      "from": null,
      "to": "A. Schulman, Inc.",

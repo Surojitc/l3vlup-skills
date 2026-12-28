@@ -227,7 +227,8 @@ eq("every entry that sets a price aside says what the holders are paid with", [i
 eq("and none of those deals still shows the figure set aside", [i for i in wrong if (rows[i].get("beforeVerified") or {}).get("offerPrice") == rows[i].get("offerPrice")], [])
 eq("Kraft is not valued on Heinz's price", (rows["0001193125-15-210645"]["offerPrice"], rows["0001193125-15-210645"].get("equityValue")), (16.5, None))
 eq("Hutchison Telecom's HK$2.20 is about 28 US cents", rows["0001104659-10-014145"]["offerPrice"], round(2.2 / 7.7593, 4))
-eq("and so is every other price in other money: none is left at the figure its filing prints in that money", [i for i, e in table.items() if e.get("currency") and rows[i]["offerPrice"] == e["perShareLocal"]["value"]], [])
+eq("and so is every other price in other money: none is left at the figure its filing prints in that money", [i for i, e in table.items() if e.get("perShareLocal") and rows[i]["offerPrice"] == e["perShareLocal"]["value"]], [])
+eq("and where no rate is stated the price keeps its currency and the deal has no dollar value", [i for i, e in table.items() if e.get("currency") and not e.get("perShareLocal") and not (rows[i].get("offerCurrency") == e["currency"] and rows[i].get("equityValue") is None)], [])
 eq("no entry's value is outside what the companies announced by more than a fifth", [(i, rows[i]["equityValue"], table[i]["announced"]["equity"]) for i in table if (table[i].get("announced") or {}).get("equity") and rows[i].get("equityValue") and not 0.8 <= rows[i]["equityValue"] / table[i]["announced"]["equity"] <= 1.25 and not table[i].get("note")], [])
 
 print(f"\n{passed} passed, {failed} failed")

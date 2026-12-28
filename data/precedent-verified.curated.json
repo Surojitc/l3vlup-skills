@@ -4715,6 +4715,7 @@
    "shares": 46.455,
    "notItsPrice": "the price of shares sold when it listed",
    "paid": "stock",
+   "note": "The count is both classes, 13,685,098 and 32,770,000 shares; each Class B share comes with a unit and is paid as a Class A share.",
    "sources": [
     {
      "url": "https://www.sec.gov/Archives/edgar/data/1820201/000110465922080265/tm2220942-1_defm14a.htm",
@@ -4941,6 +4942,7 @@
   "0001193125-11-013035": {
    "name": "Playboy Enterprises",
    "shares": 33.748,
+   "note": "The count is both classes, bought at one price.",
    "sources": [
     {
      "url": "https://www.sec.gov/Archives/edgar/data/1072341/000119312511013035/dsc13e3.htm",
