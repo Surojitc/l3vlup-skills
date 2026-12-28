@@ -331,6 +331,8 @@ def _proxy_value(row: dict, each: float | None) -> tuple[float | None, str]:
             return None, f"the filing values the package only on {day}, {off} days from the agreement"
         made = f" ({f'${sums['cash']:g} + ' if sums['cash'] else ''}{sums['ratio']:g} of the buyer's share at ${sums['buyerPrice']:,.2f})" if sums else ""
         return value, "the whole package as the filing values it" + (f" on {day}" if day else "") + made
+    if each is None and row.get("offerWithdrawn"):
+        return None, "no price a share is stated where the holders are paid"
     if each is None:
         return None, "the offer is quoted per ADS and the filing states no ADS ratio"
     before, premium = row.get("unaffectedPriceStated"), row.get("premium1Day")
@@ -434,7 +436,7 @@ def finalize(row: dict) -> dict:
     acquirer_is_filer = bool(acq) and parse.same_registrant(acq, target_name) and parse._is_or_under_target(acq, target_name)
     if acq and (parse.is_clause(acq) or acquirer_is_filer) and row.get("status") in ("ok", "duplicate"):
         row["acquirer"] = None
-    if row.get("status") != "ok" or offer is None and not (row.get("verified") or {}).get("notItsPrice"):
+    if row.get("status") != "ok" or offer is None and not (row.get("verified") or {}).get("notItsPrice") and not row.get("offerWithdrawn"):
         row["flags"] = flags
         row["doubt"] = sorted(doubt)
         return row
@@ -529,7 +531,9 @@ def finalize(row: dict) -> dict:
     elif shares and offer is not None and _price_per_share(row) is None and row.get("offerImplied") is None:
         flag("the offer is quoted per ADS and the filing states no ADS ratio: no price per share to value the shares with", "multiples")
     elif (shares or read.get("unvalued")) and each is None:
-        flag(f"no equity value: {what}", "multiples")
+        flag(f"no equity value: {what or 'no price a share is stated where the holders are paid'}", "multiples")
+    elif each is not None and not shares and not whose:
+        flag("no equity value: no share count at announcement has been read from its filings", "multiples")
     if shares and each is not None and row.get("equityValue") is None:
         # Classes bought at prices of their own: equity value is each class's
         # count times its own price (sharesBasis.classPrices, each with the

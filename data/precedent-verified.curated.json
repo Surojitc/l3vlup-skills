@@ -291,6 +291,7 @@
    "perShare": 85.66,
    "perShareDate": "2014-08-25",
    "shares": 132.576,
+   "currency": "CAD",
    "perShareLocal": {
     "currency": "CAD",
     "value": 94.05,
@@ -4283,6 +4284,700 @@
     }
    ],
    "paid": "stock"
+  },
+  "0001104659-21-154306": {
+   "name": "Metromile",
+   "acquirer": "Lemonade, Inc.",
+   "agreed": "2021-11-08",
+   "perShare": 3.66,
+   "perShareDate": "2021-11-05",
+   "note": "The date is the Lemonade agreement's; the row had the earlier merger that listed Metromile.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1819035/000110465921154306/tm2136500-1_defm14a.htm",
+     "says": "the implied value of the merger consideration to Metromile stockholders was $3.66 per share of Metromile common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1819035/000110465921154306/tm2136500-1_defm14a.htm",
+     "says": "there were a total of 128,221,885 shares of Metromile common stock outstanding"
+    }
+   ]
+  },
+  "0001104659-21-016724": {
+   "name": "Anworth Mortgage",
+   "perShare": 2.94,
+   "perShareDate": "2020-12-04",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1047884/000110465921016724/tm215109-1_defm14a.htm",
+     "says": "the per share merger consideration (valued at $2.94 on such date)"
+    }
+   ]
+  },
+  "0001193125-22-295523": {
+   "name": "Oaktree Strategic Income II",
+   "perShare": 18.25,
+   "perShareDate": "2022-09-13",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1744179/000119312522295523/d429432ddefm14a.htm",
+     "says": "KBW calculated an implied transaction value for the proposed Mergers of $18.25 per outstanding share of OSI2 common stock"
+    }
+   ]
+  },
+  "0001193125-20-237294": {
+   "name": "Garrison Capital",
+   "perShare": 3.96,
+   "perShareDate": "2020-06-23",
+   "note": "The cash is the special dividend and the adviser's top-up; the rest is Portman Ridge shares.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1509892/000119312520237294/d14782ddefm14a.htm",
+     "says": "as compared to the implied transaction value for the proposed transaction of $3.96 per outstanding share of GARS Common Stock"
+    }
+   ]
+  },
+  "0001140361-20-026471": {
+   "name": "MVC Capital",
+   "perShare": 8.14,
+   "perShareDate": "2020-08-07",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1099941/000114036120026471/nt10014584x10_defm14a.htm",
+     "says": "JMP utilized an implied value of the Merger Consideration of $8.14 per outstanding share of MVC Common Stock"
+    }
+   ]
+  },
+  "0001047469-18-004164": {
+   "name": "Idera Pharmaceuticals",
+   "perShare": 2.24,
+   "perShareDate": "2018-01-19",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/861838/000104746918004164/a2235897zdefm14a.htm",
+     "says": "Goldman Sachs calculated an implied value of $2.24 for the 0.20 shares of Holdco common stock reflecting the Idera exchange ratio"
+    }
+   ]
+  },
+  "0001104659-22-016042": {
+   "name": "Guaranty Federal Bancshares",
+   "perShare": 34.03,
+   "perShareDate": "2021-11-08",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1046203/000110465922016042/tm225307-1_defm14a.htm",
+     "says": "November 8, 2021 $ 59.39 $ 24.03 $ 27.93 $ 6.10 $ 34.03"
+    }
+   ]
+  },
+  "0001387131-19-006037": {
+   "name": "ATRM Holdings",
+   "perShare": 0.3,
+   "perShareDate": "2019-07-03",
+   "note": "Common stock only. Its preferred shares were exchanged for the buyer's preferred at $25 a share.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/908598/000138713119006037/atrm-defm14a_090619.htm",
+     "says": "the Merger Consideration had an implied value of $0.30 per share of ATRM Common Stock"
+    }
+   ]
+  },
+  "0001193125-21-207026": {
+   "name": "Chiasma",
+   "perShare": 5.13,
+   "perShareDate": "2021-05-04",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1339469/000119312521207026/d157032ddefm14a.htm",
+     "says": "the implied value of the merger consideration to Chiasma stockholders was approximately $5.13 per share of Chiasma common stock"
+    }
+   ]
+  },
+  "0001193125-25-162759": {
+   "name": "Star Equity Holdings",
+   "perShare": 2.25,
+   "perShareDate": "2025-05-20",
+   "note": "Common stock only.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/707388/000119312525162759/d71154ddefm14a.htm",
+     "says": "the exchange ratio represented approximately $2.25 in value for each share of Star Common Stock"
+    }
+   ]
+  },
+  "0001140361-25-023211": {
+   "name": "Piedmont Lithium",
+   "perShare": 13.03,
+   "perShareDate": "2024-11-18",
+   "shares": 21.944,
+   "note": "The count is after the shares Piedmont sold alongside the agreement.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1728205/000114036125023211/ny20038857x7_defm14a.htm",
+     "says": "the implied value of the merger consideration to Piedmont stockholders was approximately $13.03 per share of Piedmont common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1728205/000114036125023211/ny20038857x7_defm14a.htm",
+     "says": "Piedmont had 21,943,521 shares of common stock outstanding"
+    }
+   ],
+   "notItsPrice": "what a CHESS interest is worth in Australian dollars",
+   "paid": "stock"
+  },
+  "0001193125-22-301091": {
+   "name": "Velodyne Lidar",
+   "perShare": 0.96,
+   "perShareDate": "2022-11-04",
+   "note": "$0.89 a share plus the 7.85% premium the filing gives.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1745317/000119312522301091/d435502ddefm14a.htm",
+     "says": "which reflected an approximate premium of 7.85%, based on the closing stock price of Velodyne common stock of $0.89 on November 4, 2022"
+    }
+   ]
+  },
+  "0001104659-23-113886": {
+   "name": "Arlington Asset Investment",
+   "acquirer": "Ellington Financial Inc.",
+   "perShare": 4.77,
+   "perShareDate": "2023-05-26",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1209028/000110465923113886/tm2329675-1_defm14.htm",
+     "says": "the implied per share merger consideration (valued at $4.77 on such date) represented a premium of approximately 73.4%"
+    }
+   ]
+  },
+  "0001193125-25-049000": {
+   "name": "ESSA Bancorp",
+   "acquirer": "CNB Financial Corporation",
+   "perShare": 20.61,
+   "perShareDate": "2025-01-08",
+   "shares": 10.155,
+   "note": "The count read by the program was of shares issued, treasury stock included.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1382230/000119312525049000/d895315ddefm14a.htm",
+     "says": "January 8, 2025 $ 24.11 $ 18.63 $ 20.61"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1382230/000119312525049000/d895315ddefm14a.htm",
+     "says": "there were 10,154,664 shares of ESSA common stock outstanding"
+    }
+   ]
+  },
+  "0001193125-25-331070": {
+   "name": "PotlatchDeltic",
+   "acquirer": "Rayonier Inc.",
+   "perShare": 44.11,
+   "perShareDate": "2025-10-10",
+   "note": "1.7339 Rayonier shares at the $25.44 they closed at. A special dividend later moved part of it into cash and left the whole unchanged.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1338749/000119312525237922/d82626d425.htm",
+     "says": "PotlatchDeltic shareholders will receive 1.7339x shares in Rayonier for every 1 share in PotlatchDeltic"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1338749/000119312525331070/d34255ddefm14a.htm",
+     "says": "Closing Trading Price of Rayonier Common Stock on October 10, 2025 $25.25—$28.00 $ 25.44"
+    }
+   ]
+  },
+  "0001193125-20-315943": {
+   "name": "Cole Office & Industrial REIT II",
+   "acquirer": "Griffin Capital Essential Asset REIT, Inc.",
+   "announced": {
+    "equity": 831.6,
+    "headline": 1200,
+    "headlineIncludesDebt": true
+   },
+   "valueAs": "announced",
+   "note": "Neither company's shares traded. The equity is the buyer's shares at its own latest estimate of their worth, as its pro forma accounts give it.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1572758/000119312520283903/d58975dex991.htm",
+     "says": "whereby GCEAR would acquire CCIT II for approximately $1.2 billion in a stock-for-stock transaction"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1572758/000119312520315943/d52958ddefm14a.htm",
+     "says": "Common Stock issued as consideration $ 831,609"
+    }
+   ],
+   "notItsPrice": "what the buyer's preferred shares are redeemed at",
+   "paid": "stock"
+  },
+  "0000950123-11-024271": {
+   "name": "Corporate Property Associates 14",
+   "acquirer": "Corporate Property Associates 16 - Global Incorporated",
+   "perShare": 11.5,
+   "shares": 87.007,
+   "note": "The shares did not trade. The value is the companies' own, a special dividend included.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1041326/000095012310113314/y88432e8vk.htm",
+     "says": "will receive total consideration valued at $11.50 per share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1041326/000095012311024271/y88813fdefm14a.htm",
+     "says": "Stanger used outstanding shares of common stock of 87,007,260"
+    }
+   ]
+  },
+  "0001193125-10-056947": {
+   "name": "Linkage Technologies",
+   "target": {
+    "name": "Linkage Technologies International Holdings Limited",
+    "cik": null
+   },
+   "acquirer": "AsiaInfo Holdings, Inc.",
+   "note": "Read from AsiaInfo's own proxy, for its holders' vote on buying Linkage.",
+   "announced": {
+    "equity": 734
+   },
+   "valueAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1100969/000119312510056947/ddefm14a.htm",
+     "says": "The estimated aggregate market value of the Consideration was approximately $734 million as of December 4, 2009"
+    }
+   ],
+   "notItsPrice": "the range Linkage's own planned share offering was to be priced in",
+   "paid": "cash and stock"
+  },
+  "0001628280-22-008073": {
+   "name": "GeneDx",
+   "target": {
+    "name": "GeneDx, LLC",
+    "cik": null
+   },
+   "acquirer": "Sema4 Holdings Corp.",
+   "note": "Read from Sema4's own proxy. Up to $150m more depends on revenue and is not in this figure.",
+   "announced": {
+    "equity": 473
+   },
+   "valueAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1818331/000181833122000010/sema4-genedxpressreleasefi.htm",
+     "says": "Based on the closing stock price of Sema4 as of January 14, 2022, the total upfront consideration represents approximately $473 million"
+    }
+   ],
+   "notItsPrice": "the price of its own shares the filing counts Sema4's payment at",
+   "paid": "cash and stock"
+  },
+  "0001552781-24-000348": {
+   "name": "HomeStreet",
+   "acquirer": "FirstSun Capital Bancorp",
+   "perShare": 14.75,
+   "perShareDate": "2024-01-12",
+   "note": "As first agreed. The terms were cut in April 2024 and the merger was later called off.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1518715/000151871524000029/dynamis-425draft01162024fi.htm",
+     "says": "which represents a value of $14.75 per share"
+    }
+   ],
+   "notItsPrice": "the price FirstSun sold its own shares at",
+   "paid": "stock"
+  },
+  "0001193125-11-089092": {
+   "name": "Danvers Bancorp",
+   "acquirer": "People's United Financial, Inc.",
+   "announced": {
+    "equity": 493
+   },
+   "valueAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1378946/000119312511011601/dex991.htm",
+     "says": "in a 55% stock and 45% cash transaction valued at approximately $493 million"
+    }
+   ]
+  },
+  "0001140361-19-019855": {
+   "name": "OHA Investment",
+   "acquirer": "Portman Ridge Finance Corporation",
+   "perShare": 1.46,
+   "perShareDate": "2019-07-30",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1297704/000121390019014394/f8k073119ex99-1_ohainvest.htm",
+     "says": "currently values OHAI shares at approximately $1.46 per share"
+    }
+   ]
+  },
+  "0001103969-13-000003": {
+   "name": "MIPS Technologies",
+   "acquirer": "Imagination Technologies Group plc",
+   "perShare": 7.94,
+   "shares": 54.482,
+   "note": "Two deals at once: Imagination bought the company and a group led by Bridge Crossing bought most of its patents. The figure is what holders were paid for both.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1059786/000110396913000003/defproxy2012.htm",
+     "says": "you will be entitled to receive a total of approximately $7.94 per share for each share of MIPS Technologies common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1059786/000110396913000003/defproxy2012.htm",
+     "says": "54,481,704 shares of Common Stock"
+    }
+   ]
+  },
+  "0001104659-26-089222": {
+   "name": "Perfect Corp.",
+   "shares": 101.849,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1899830/000110465926082398/tm2619936d1_ex99-2.htm",
+     "says": "101,848,671 Shares, consisting of (i) 85,059,953 Class A Ordinary Shares and 16,788,718 Class B Ordinary Shares, are issued and outstanding"
+    }
+   ]
+  },
+  "0001104659-25-035683": {
+   "name": "Dada Nexus",
+   "acquirer": "JD Sunflower Investment Limited",
+   "perShare": 0.5,
+   "shares": 1032.985,
+   "note": "$2.00 for each ADS of four shares. JD.com already held most of the company; the value is of the whole.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1793862/000110465925030258/tm2510916d1_ex99-2.htm",
+     "says": "1,032,984,610 Ordinary Shares are issued and outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1793862/000110465925030258/tm2510916d1_ex99-1.htm",
+     "says": "the right to receive US$0.5 in cash per Share"
+    }
+   ]
+  },
+  "0001104659-22-078374": {
+   "name": "Hoegh LNG Partners",
+   "acquirer": "Höegh LNG Holdings Ltd.",
+   "announced": {
+    "headline": 167.6
+   },
+   "note": "What was paid for the units the public held. The parent already owned the rest, and no value of the whole was announced.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1603016/000110465922064466/tm2216705d1_ex99-1.htm",
+     "says": "at a price of $9.25 per common unit for a total purchase price of approximately $167.6 million"
+    }
+   ]
+  },
+  "0001104659-25-006774": {
+   "name": "Coherus BioSciences",
+   "acquirer": "Accord BioPharma, Inc.",
+   "notItsPrice": "what a share was worth in another deal",
+   "unvalued": "its Udenyca business was sold for $483.4m; the company was not bought",
+   "announced": {
+    "headline": 483.4
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1512762/000110465925006774/tm2429853-9_defm14a.htm",
+     "says": "Purchaser has agreed to pay (or, with respect to the portion allocated to physical assets including product inventory, cause a designated affiliate to pay) the Company $483.4 million in cash"
+    }
+   ],
+   "paid": "cash"
+  },
+  "0001047469-19-006301": {
+   "name": "Kinder Morgan Canada",
+   "acquirer": "Pembina Pipeline Corporation",
+   "currency": "CAD",
+   "perShare": 11.34,
+   "perShareLocal": {
+    "currency": "CAD",
+    "value": 15.12,
+    "date": "2019-08-20"
+   },
+   "shares": 116.299,
+   "note": "C$15.12 at 0.7501, the rate at which the filing turns the US$1,546m paid for the Cochin pipeline into C$2,061m. The 70% Kinder Morgan held is in the count.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1714973/000110465919046708/a19-17437_1ex99d1.htm",
+     "says": "the total consideration to be received by KML common shareholders is valued at $15.12 per KML share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1714973/000104746919006301/a2239782zdefm14a.htm",
+     "says": "cash consideration of $2,061 million, calculated based on the U.S. dollar exchange rate at August 20, 2019"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1714973/000104746919006301/a2239782zdefm14a.htm",
+     "says": "an aggregate of 116,298,813 Voting Shares were issued and outstanding"
+    }
+   ]
+  },
+  "0001104659-22-080265": {
+   "name": "Redbox Entertainment",
+   "acquirer": "Chicken Soup for the Soul Entertainment Inc.",
+   "perShare": 0.69,
+   "perShareDate": "2022-05-10",
+   "shares": 46.455,
+   "notItsPrice": "the price of shares sold when it listed",
+   "paid": "stock",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1820201/000110465922080265/tm2220942-1_defm14a.htm",
+     "says": "Implied Value for each Redbox Share as of May 10, 2022 $ 0.69"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1820201/000110465922080265/tm2220942-1_defm14a.htm",
+     "says": "there were 13,685,098 shares of Redbox Class A Common Stock and 32,770,000 shares of Redbox Class B Common Stock issued and outstanding"
+    }
+   ]
+  },
+  "0001144204-17-006649": {
+   "name": "Navidea Biopharmaceuticals",
+   "unvalued": "its Lymphoseek business was sold for $80m and later payments; the company was not bought",
+   "notItsPrice": "the exercise price of a warrant",
+   "acquirer": "Cardinal Health 414, LLC",
+   "announced": {
+    "headline": 80
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/810509/000114420417006649/v458707_defm14a.htm",
+     "says": "the $80 million at closing of the Asset Sale"
+    }
+   ],
+   "paid": "cash"
+  },
+  "0001104659-25-032228": {
+   "name": "ACELYRIN",
+   "unvalued": "paid at 0.4274 of an Alumis share, and the filing gives no value for it near the agreement",
+   "notItsPrice": "the price of preferred shares Alumis sold",
+   "acquirer": "Alumis Inc.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1847367/000110465925010170/tm254989d2_425.htm",
+     "says": "converted into the right to receive 0.4274 shares of Alumis Common Stock"
+    }
+   ],
+   "paid": "stock"
+  },
+  "0001140361-21-004371": {
+   "name": "Helix Technologies",
+   "unvalued": "paid at 0.05 of a share of the new Forian, which had no market price",
+   "notItsPrice": "the price of units it sold in 2018",
+   "acquirer": "Forian Inc.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1611277/000121390021000091/ea132645-8k_helixtech.htm",
+     "says": "will be converted into the right to receive 0.05 validly issued, fully paid and non-assessable share of Parent Common Stock"
+    }
+   ],
+   "paid": "stock"
+  },
+  "0001193125-26-344765": {
+   "name": "JFB Construction Holdings",
+   "unvalued": "a merger that leaves JFB's holders with about 30% of the new company, with no value a share given",
+   "notItsPrice": "a price in the terms of its preferred shares",
+   "acquirer": "Xtend AI Robotics",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/2024306/000149315226006956/ex99-1.htm",
+     "says": "JFB shareholders would own approximately 30.0% of XTEND AI Robotics"
+    }
+   ],
+   "paid": "stock"
+  },
+  "0001567619-17-001725": {
+   "name": "MVP REIT",
+   "unvalued": "paid at 0.365 of an MVP REIT II share; neither company's shares traded, and no value was announced",
+   "notItsPrice": "the price its own shares were first sold at",
+   "acquirer": "MVP REIT II, Inc.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1546609/000156761917001725/s001831x1_defm14a.htm",
+     "says": "consideration of 0.365 shares of MVP II common stock per share of MVP I common stock"
+    }
+   ],
+   "paid": "stock"
+  },
+  "0001571049-15-004159": {
+   "name": "Cover-All Technologies",
+   "unvalued": "an all-share merger that left Cover-All's holders with 16.5% of the combined company, with no value given",
+   "notItsPrice": "what it paid for its own shares in 2008",
+   "acquirer": "Majesco",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/737300/000157104915004159/t1501149-defm14a.htm",
+     "says": "are expected to own approximately 16.5% of the outstanding common stock of the combined company"
+    }
+   ],
+   "paid": "stock"
+  },
+  "0001571049-15-000315": {
+   "name": "Vaporin",
+   "unvalued": "an all-share merger that left Vaporin's holders with 45% of the combined company, with no value given",
+   "notItsPrice": "the price of shares it sold",
+   "acquirer": "Vapor Corp.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1504937/000157104915000315/t1500104-x2_def14a.htm",
+     "says": "shares of Vapor common stock representing 45% of the issued and outstanding common stock"
+    }
+   ],
+   "paid": "stock"
+  },
+  "0001193125-16-774362": {
+   "name": "Siliconware Precision Industries",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1111759/000119312516774362/d275094dsc13e3.htm",
+     "says": "NT$31.77 = U.S.$1.00"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1111759/000119312516774362/d275094dsc13e3.htm",
+     "says": "3,116,361,139 shares (including share represented by the American depositary shares) subject to the transaction"
+    }
+   ],
+   "currency": "TWD",
+   "perShare": 1.6116,
+   "perShareLocal": {
+    "currency": "TWD",
+    "value": 51.2,
+    "date": "2016-11-10"
+   },
+   "note": "NT$51.2 at the NT$31.77 to the US dollar the filing states. ASE already held a third of the shares; the value is of the whole company.",
+   "acquirer": "Advanced Semiconductor Engineering, Inc.",
+   "shares": 3116.361
+  },
+  "0001193125-15-192169": {
+   "name": "AFP Provida",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/931588/000119312515192169/d924916dsc13e3.htm",
+     "says": "of Ch$598.40 per US$1.00 as published by the Chilean Central Bank on May 15, 2015"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/931588/000119312515192169/d924916dsc13e3.htm",
+     "says": "there were 331,316,623 outstanding Common Shares"
+    }
+   ],
+   "currency": "CLP",
+   "perShare": 8.3215,
+   "perShareLocal": {
+    "currency": "CLP",
+    "value": 4979.56,
+    "date": "2015-05-15"
+   },
+   "note": "4,979.56 pesos at the 598.40 to the US dollar the filing states. MetLife already held about 93%; the value is of the whole company.",
+   "acquirer": "MetLife, Inc.",
+   "shares": 331.317
+  },
+  "0001193125-17-162814": {
+   "name": "Brookfield Canada Office Properties",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1537063/000119312517162814/d392320dsc13e3.htm",
+     "says": "C$1.3743 to US$1.00 as reported by the Bank of Canada on May 4, 2017"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1537063/000114420417024975/v466267_ex99-1.htm",
+     "says": "26,432,723 67,088,022"
+    }
+   ],
+   "currency": "CAD",
+   "perShare": 23.6484,
+   "perShareLocal": {
+    "currency": "CAD",
+    "value": 32.5,
+    "date": "2017-05-04"
+   },
+   "note": "C$32.50 at the C$1.3743 to the US dollar the filing states. The count is of its trust units and the partnership units that convert into them; Brookfield already held most of both.",
+   "acquirer": "Brookfield Property Partners L.P.",
+   "shares": 93.521
+  },
+  "0001193125-13-435489": {
+   "name": "Net Serviços de Comunicação",
+   "currency": "BRL",
+   "unvalued": "an offer in Brazilian reais for its preferred shares only",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1024446/000119312513435489/d622312dsctota.htm",
+     "says": "at a purchase price of R$29.02 in cash per Preferred Share"
+    }
+   ]
+  },
+  "0001193125-10-200783": {
+   "name": "Net Serviços de Comunicação",
+   "currency": "BRL",
+   "unvalued": "an offer in Brazilian reais for its preferred shares only",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1024446/000119312510200783/dsctot.htm",
+     "says": "at a purchase price of R$23.00 in cash per Preferred Share"
+    }
+   ]
+  },
+  "0001193125-13-243368": {
+   "name": "Sprott Resource Lending",
+   "currency": "CAD",
+   "unvalued": "C$1.65 a share, about C$243m in all, and the filing gives no rate to the US dollar",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/832342/000106299313002457/exhibit99-1.htm",
+     "says": "implying an offer of C$1.65 per share based on Sprott’s closing price on the Toronto Stock Exchange"
+    }
+   ]
+  },
+  "0001140361-21-024519": {
+   "name": "EXFO",
+   "acquirer": "11172239 Canada Inc.",
+   "shares": 57.469,
+   "note": "The count is worked out: 3,672,474 shares are 14.22% of the subordinate class, and 31,643,000 multiple voting shares stand beside them. The founder already held 61%.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1116284/000111628421000017/form6k_20210607.htm",
+     "says": "controls, directly or indirectly, the Excluded Shares and 31,643,000 multiple voting shares of the Corporation (the “ Multiple Voting Shares ”), representing 14.22%"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1116284/000111628421000017/form6k_20210607.htm",
+     "says": "except for 3,672,474 Subordinate Voting Shares already controlled"
+    }
+   ]
+  },
+  "0001193125-11-013035": {
+   "name": "Playboy Enterprises",
+   "shares": 33.748,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1072341/000119312511013035/dsc13e3.htm",
+     "says": "4,864,102 shares of Class A Common Stock outstanding and 28,883,657 shares of Class B Common Stock outstanding"
+    }
+   ]
+  },
+  "0001188112-11-000416": {
+   "name": "Answers Corporation",
+   "acquirer": "AFCV Holdings, LLC",
+   "perShare": 10.5,
+   "note": "The $127m buys the common and both classes of preferred shares.",
+   "announced": {
+    "equity": 127
+   },
+   "valueAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1283073/000114036111006037/ex99_1.htm",
+     "says": "for a total cash consideration of approximately $127 million"
+    }
+   ]
+  },
+  "0001193125-23-253555": {
+   "name": "Acer Therapeutics",
+   "acquirer": "Zevra Therapeutics, Inc.",
+   "perShare": 0.64,
+   "perShareDate": "2023-08-30",
+   "paid": "stock",
+   "notItsPrice": "the price of shares it sold on the market",
+   "note": "The value of the Zevra shares alone. A contingent value right of up to $76m comes on top and is not counted.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1069308/000119312523253555/d540258ddefm14a.htm",
+     "says": "August 30, 2023 $ 5.30 $ 0.61 $ 0.64"
+    }
+   ]
   }
  }
 }

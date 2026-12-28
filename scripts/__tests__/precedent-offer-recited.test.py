@@ -97,6 +97,33 @@ for says, value in (
 eq("the target's own name in 'acquire X for' stays the target's", why("Parent agreed to acquire Keurig for $92.00 per share in cash.", 92.0, "Keurig Green Mountain, Inc."), None)
 eq("and a premium over its own shares", why(KEURIG + "a per share purchase price of $92.00, representing a premium of approximately 77.9% over Keurig's closing stock price.", 92.0, "Keurig Green Mountain, Inc."), None)
 
+# ── a wrong price is withdrawn and the deal is kept ──────────────────────────
+
+NRU = "Determined by multiplying (i) 18,751,701 shares of common stock, par value $0.01 per share, of Natural Resources USA Corporation, which constitutes the maximum number of outstanding shares of common stock of Natural Resources USA Corporation estimated to be acquired by the filing persons for $0.57 per share in cash, without interest (which estimated number of shares of common stock assumes the exercise of all outstanding stock options with an exercise price below it)."
+eq("the fee table's sum of what the buyer pays is its price, options and all", why(NRU, 0.57), None)
+
+PLACED = "On January 6, 2017, ETE entered into a common unit purchase agreement with certain institutional investors to sell 32,222,225 of its common units in a private placement transaction at a purchase price of $18.00 per common unit."
+SHARES = (" If the Merger is completed, each outstanding EQM common unit not owned by ETRN or its subsidiaries will be converted into the right to receive, subject to adjustment as described in the Merger Agreement and any applicable withholding tax, 2.44 (the \u201cExchange Ratio\u201d) shares of ETRN common stock (such consideration, the \u201cMerger Consideration\u201d)."
+          " The equivalent market value of EQM common units has been determined by multiplying the closing price of ETRN common stock on those dates by the Exchange Ratio. ETRN Shares EQM Common Units Equivalent Market Value per EQM Common Unit February 26, 2020 $ 8.68 $ 21.51 $ 21.18 Because the Exchange Ratio is fixed the value will fluctuate.")
+
+
+def reread(text: str = PLACED, **extra) -> dict:
+    row = {"id": "t", "status": "ok", "announced": "2020-02-27", "filed": "2020-05-01", "target": {"name": "EQM Midstream Partners"}, "consideration": "cash and stock", "offerPrice": 18.0, "offerBasis": "purchase price of $18.00", "sharesOut": 200.457, **extra}
+    return filings.resolve_offer(row, ["https://www.sec.gov/x"], [text], reread=True)
+
+
+TOTAL = {"value": 21.18, "date": "2020-02-26", "cash": 0.0, "ratio": 2.44, "buyerPrice": 8.68}
+r = reread(PLACED + 4 * SHARES, statedTotal=dict(TOTAL))
+eq("the price units were sold at is withdrawn, and a deal its filing values in the buyer's shares stands", (r["status"], r["offerPrice"], (r.get("statedTotal") or {}).get("value")), ("ok", None, 21.18))
+f = database.finalize(dict(r))
+eq("valued on that and nothing else", (f["offerPrice"], round(f.get("equityValue") or 0)), (None, round(21.18 * 200.457)))
+eq("a value the announcement puts on it keeps it too", reread(announcement={"equity": {"value": 4245.7}})["status"], "ok")
+eq("with no value from anywhere there is no price and no deal to show", reread()["status"], "no-offer")
+eq("nor on a total in shares the filing no longer reads as paying", reread(statedTotal=dict(TOTAL))["status"], "no-offer")
+eq("a total that counted the refused cash goes with it", reread(statedTotal={**TOTAL, "cash": 18.0})["status"], "no-offer")
+f = database.finalize({"id": "t", "status": "ok", "announced": "2020-01-10", "filed": "2020-02-01", "target": {"name": "A"}, "consideration": "cash", "offerPrice": 10.0})
+eq("a priced deal with no share count says that is why it has no value", [x for x in f["flags"] if x.startswith("no equity value")], ["no equity value: no share count at announcement has been read from its filings"])
+
 # ── which rows are read again ────────────────────────────────────────────────
 
 row = {"offerReader": 7, "offerPrice": 2000.0, "status": "ok", "target": {"name": "A"}}

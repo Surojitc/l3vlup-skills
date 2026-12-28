@@ -270,6 +270,11 @@ _HISTORY = re.compile(
     r"|\b(?:was|were)\s+(?:then\s+)?entitled\s+to\s+receive\b|\bacquired\b[^.;]{0,120}\bdid\s+not\s+already\s+own\b"
     r"|\b(?:In|On|During|Since|Effective)\s+(?:[A-Z][a-z]+\s+)?(?:\d{1,2},\s+)?(?:19|20)\d\d,?\s[^.;]{0,160}?\b(?:acquired|purchased|sold|issued|redeemed|repurchased|completed|granted)\b",
 )
+#: the fee table's own sum of what the buyer pays, which counts the options in
+#: (Natural Resources USA: '18,751,701 shares ... estimated to be acquired by
+#: the filing persons for $0.57 per share in cash')
+_TO_BE_ACQUIRED = re.compile(r"\bto\s+be\s+acquired\s+by\s+the\s+filing\s+persons?\b", re.I)
+
 #: shares or warrants sold, issued or exercised at a price each: '1,153,200
 #: Class 1 warrants to purchase shares ... at a purchase price of $21.6725'
 #: (Bakkt), 'CSC purchased 24,636,553 shares of common stock of Xchanging for a
@@ -319,7 +324,7 @@ def offer_refusal(text: str, start: int, end: int) -> str | None:
         return "what was paid in an earlier transaction the filing recites, not this deal's price"
     if _HISTORY.search(sentence) and not _PAYS_NOW.search(sentence):
         return "what was paid in an earlier transaction the filing recites, not this deal's price"
-    if _COUNTED_SALE.search(sentence) and not _PAYS_NOW.search(sentence):
+    if _COUNTED_SALE.search(sentence) and not _PAYS_NOW.search(sentence) and not _TO_BE_ACQUIRED.search(sentence):
         return "the price of shares or warrants sold, issued or exercised, not a buyer's price for the company"
     return None
 

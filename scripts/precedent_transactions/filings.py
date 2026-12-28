@@ -505,6 +505,11 @@ def _where(urls: list[str], flat: list[str], excerpt: str | None) -> str | None:
     return None
 
 
+def valued_whole(row: dict, stock: bool) -> bool:
+    """Whether something other than the price a share puts a value on the deal: the proxy's own value of the package, which needs the shares it is made of to have been read, or the announcement."""
+    return bool(stock and (row.get("statedTotal") or {}).get("value") or any((row.get("announcement") or {}).get(k) for k in ("perShare", "equity", "enterprise", "headline")) or (row.get("impliedValue") or {}).get("value"))
+
+
 def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool = False) -> dict:
     """
     The whole offer onto the row, every part with its passage, its document
@@ -538,20 +543,28 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
     # correction that finds no stock puts the cash back.
     if reread and row.get("consideration") == "cash and stock" and not any(parse.mixed_consideration(t) for t in texts):
         row["consideration"] = "cash"
+    total = row.get("statedTotal")
     for k in OFFER_FIELDS:
         row.pop(k, None)
     row["offerReader"] = OFFER_READER
+    # A total the filing works from the buyer's shares alone (2.44 Equitrans
+    # shares at $8.68) never rested on the cash figure now refused.
+    if refused and total and not total.get("cash"):
+        row["statedTotal"] = total
     if refused:
         was = row.get("offerPrice")
         row["offerPrice"], row["offerBasis"] = None, None
         row["offerWithdrawn"] = f"no per-share price is stated where the holders are paid; the ${was:,.4g} read before is {refused['reason']}: {refused['excerpt'][:300]}"
-        if row.get("status") == "ok":
-            row["status"] = "no-offer"
     agreed = row.get("announced") if row.get("announcedBasis") in AGREEMENT_BASES else None
     # With no cash price the deal is read as one paid in stock: the value its
     # filing states for the acquirer's shares, or the ratio times the close it
     # states, and nothing where it states neither (parse.read_stock_offer).
     o = parse.read_offer(texts, row.get("offerPrice"), row.get("offerBasis"), agreed, row.get("announcedOriginal"), (row.get("target") or {}).get("name"))
+    # The price was wrong, not the deal. Where the filing or the announcement
+    # puts a value on the whole of it (Energy Transfer Partners, $21.3bn), the
+    # row stands on that with no price a share.
+    if refused and row.get("status") == "ok" and o["implied"] is None and not valued_whole(row, o["stock"] or row.get("consideration") in ("cash and stock", "stock")):
+        row["status"] = "no-offer"
     if row.get("offerPrice") is None and not o["stock"]:
         if row.get("offerWithdrawn"):
             row["offerUnresolved"] = row["offerWithdrawn"]
