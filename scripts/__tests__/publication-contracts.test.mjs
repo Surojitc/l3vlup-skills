@@ -241,6 +241,34 @@ refuses(
     fileProblems(trackerSpec, board(fresh, { 'Software Engineering': 330, Other: 300, 'Investment Banking': 10 }), board(weekOld, { 'Software Engineering': 330, Other: 300, 'Investment Banking': 141 }), now),
     'Investment Banking collapsed from 141 to 10',
   );
+  // 28 December 2026: 17 of Equity Research's 29 roles were at a bank whose
+  // board was paused that morning, and the whole collection was refused.
+  {
+    const at = (firm, vertical, n) => Array.from({ length: n }, (_, i) => ({ ...role(vertical, `${firm}-${i}`), firm }));
+    const feed = (stamp, ...rows) => ({ generatedAt: stamp, opportunities: [...at('Rest', 'Software Engineering', 330), ...rows.flat()] });
+    const before = feed('2026-09-19T12:00:00Z', at('Paused Bank', 'Equity Research', 17), at('Other Bank', 'Equity Research', 12), at('Other Bank', 'Quant', 40));
+    const healthy = feed(fresh, at('Other Bank', 'Equity Research', 13), at('Other Bank', 'Quant', 40));
+    const paused = new Map([['Paused Bank', '2026-09-20']]);
+    refuses('29 to 13 with nothing paused is a collapse', fileProblems(trackerSpec, healthy, before, now), 'Equity Research collapsed from 29 to 13');
+    const verdict = fileProblems(trackerSpec, healthy, before, now, { paused });
+    eq('and is not one when the roles that left are a paused firm’s', verdict.problems, []);
+    eq('the table still shows what really moved', verdict.stats.movement.find((g) => g.name === 'Equity Research'), { name: 'Equity Research', from: 29, to: 13, delta: -16 });
+    refuses('a pause excuses no other firm’s fall', fileProblems(trackerSpec, feed(fresh, at('Other Bank', 'Equity Research', 13), at('Other Bank', 'Quant', 5)), before, now, { paused }), 'Quant collapsed from 40 to 5');
+    refuses('nor the size of the whole feed', fileProblems(trackerSpec, { generatedAt: fresh, opportunities: at('Rest', 'Software Engineering', 210) }, before, now, { paused }), 'past its 60% floor');
+
+    // Through the producer's own contract: the pause is read from main.
+    const run = (mainRegistry, runRegistry) => contractProblems('tracker', {
+      staged: ['data/opportunities.auto.json'],
+      read: (p) => (p === 'data/opportunities.auto.json' ? healthy : p === 'lib/sources/ats-registry.json' ? runRegistry : undefined),
+      readPrev: (p) => (p === 'data/opportunities.auto.json' ? before : p === 'lib/sources/ats-registry.json' ? mainRegistry : null),
+    }, now).problems.filter((p) => p.includes('collapsed'));
+    const row = { firm: 'Paused Bank', parked: true, paused: '2026-09-20' };
+    eq('a pause on main is honoured', run({ firms: [row] }, null), []);
+    eq('one the run brought itself is not', run({ firms: [] }, { firms: [row] }).length, 1);
+    eq('nor is a board parked for another reason', run({ firms: [{ ...row, paused: undefined }] }, null).length, 1);
+    eq('nor a firm still read from another board', run({ firms: [row, { firm: 'Paused Bank' }] }, null).length, 1);
+    eq('no registry on main excuses nothing', run(null, null).length, 1);
+  }
   eq('the news map is the only file that does', Object.values(CONTRACTS).flatMap((c) => c.files).filter((f) => f.groups?.freshBaselineOnly).map((f) => f.path), ['data/newsflow.auto.json']);
 }
 
