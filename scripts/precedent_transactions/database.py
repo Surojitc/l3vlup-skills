@@ -359,16 +359,19 @@ def finalize(row: dict) -> dict:
         else:
             row["equityValue"] = round(each * shares, 1)
             row["equityValueBasis"] = f"${each:,.8g} a share x {shares:,.3f}m shares ({tag})"
-        row["ev"] = round(row["equityValue"] + (row.get("netDebt") or 0.0), 1)
+        # No net debt, no enterprise value: until December 2026 the equity
+        # value stood in for it, which is a debt of nil nobody had read.
         if row.get("netDebt") is None:
-            flag("no balance sheet at announcement: EV = equity value", "multiples")
+            flag(f"no enterprise value: {row.get('netDebtWhy') or 'no balance sheet at announcement'}", "multiples")
+        else:
+            row["ev"] = round(row["equityValue"] + row["netDebt"], 1)
         rev, ebitda = row.get("ltmRevenue"), row.get("ltmEbitda")
         # No multiple is drawn from a non-positive enterprise value, as none is
         # drawn on a non-positive revenue, EBIT or EBITDA: the ratio values
         # nothing, and a reader averaging the column would take -19.74x
         # (Singular Genomics) for a price. EV itself stands, and the flag
         # below says why the multiples are missing.
-        valued = row["ev"] > 0
+        valued = (row.get("ev") or 0) > 0
         if valued and rev and rev > 0:
             row["evLtmRev"] = round(row["ev"] / rev, 2)
         if valued and row.get("ltmEbit") and row["ltmEbit"] > 0:
@@ -421,7 +424,8 @@ def finalize(row: dict) -> dict:
         when = f" (EBITDA to {ee}, revenue to {re_}: the periods differ)" if apart else ""
         flag(f"LTM EBITDA of {row['ltmEbitda']:,.1f} exceeds LTM revenue of {row['ltmRevenue']:,.1f}{when}: the revenue read is a part of the total, or operating income includes gains", "multiples")
     # The debt read for net debt, against what else the company facts tag at
-    # the same balance sheet date (filings._debt_check). Where a larger debt
+    # the same balance sheet date: on rows read before version 7 only, whose
+    # debt was not proved on the printed balance sheet. Where a larger debt
     # liability goes unread, or the current debt may be counted twice, by
     # more than a tenth of the value, the EV is not known well enough to
     # divide: the row says so and its multiples are in doubt. netDebt is left
@@ -498,9 +502,10 @@ def _same_price(a: dict, b: dict) -> bool:
 #: and a multiple never mixes one reading's share count with another's LTM
 _BORROW = (
     ("premiums", ("premium1Day", "premium30DayVwap", "premium52WeekHigh", "premiumBasis", "unaffectedPriceStated", "unaffectedDate", "unaffectedPriceBasis", "premiumStatements"), "premium1Day"),
-    ("financials", ("sharesOut", "sharesBasis", "ltmRevenue", "ltmEbitda", "ltmEbit", "netDebt", "ltmPeriodEnd", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "formsUsed"), "ltmRevenue"),
+    ("financials", ("sharesOut", "sharesBasis", "ltmRevenue", "ltmEbitda", "ltmEbit", "netDebt", "ltmPeriodEnd", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "netDebtProof", "formsUsed"), "ltmRevenue"),
     ("deck", ("buyers", "advisers", "dealValue"), "dealValue"),
 )
+_NET_DEBT = ("netDebt", "netDebtBasis", "netDebtProof")
 
 
 def _day(row: dict) -> date | None:
@@ -792,7 +797,10 @@ def dedupe(rows: dict[str, dict]) -> dict[str, dict]:
                 candidates = [r for r in candidates if po is None or r.get("offerPrice") is None or abs(r["offerPrice"] - po) <= 0.005 * po]
             donor = next(iter(candidates), None)
             if donor:
-                for f in fields:
+                # A net debt is lent only where the lender's was proved, and
+                # never to a row whose own reading gave the reason it has none.
+                lent = [f for f in fields if f not in _NET_DEBT or (donor.get("netDebtProof") and not primary.get("netDebtWhy"))]
+                for f in lent:
                     if donor.get(f) not in (None, [], "") and primary.get(f) in (None, [], ""):
                         primary[f] = donor[f]
                         filled[f] = donor["id"]
@@ -858,8 +866,8 @@ METHOD = {
     "announcedBasis": "merger agreement (the agreement's date as stated), amended merger agreement (a revised deal: the latest amendment or restatement, where the filings state that it revised the agreed price to the row's offer; announcedOriginal the first agreement's date, which also dates the deal's dealId) or filing date (no agreement date stated)",
     "unaffectedPrice": "the closing price the filing states for the unaffected date (unaffectedPriceMethod 'stated', unaffectedDate the date); for an all-cash deal whose filing states only the percentage, offer / (1 + premium1Day) ('computed from the offer and the stated premium'); none for a deal paid partly in stock. vwap30 and high52 are offer / (1 + premium), all-cash deals only",
     "financials": "USD millions; sharesOut from the transaction statement when the company facts carry no count at announcement: the count of shares (common, ordinary or Class A) or common units it states as outstanding, never of ADSs, the most often stated; a count of shares issuable under or underlying options, awards, RSUs, warrants, convertibles or plans, reserved, held in treasury, authorized, a holding stated as a percentage of the outstanding, a count of preferred stock, or a count of another company's shares (one whose words name an issuer other than the target) is passed over, and where the statement gives no other there is no count and no equity value; a count is the target's when its words name the target by its name, the name its own filing's cover gives (a former name), a ticker or a short name the documents define for it, and a count that names the target beats one that names no one; where the documents state the count of each of the target's share classes, the count is the sum of the classes the filing shows receive the merger consideration (sharesBasis.classes names them and sharesBasis.terms quotes the clause), a class it shows has no economic interest, is cancelled for no consideration or is paid a nominal sum for its votes is left out and named with the reason (sharesBasis.excluded), a class exchanged into the paid class before the merger counts with it, where the filing prices each class reliably each is counted at its own price (sharesBasis.classPrices, with the passage), and a class whose terms it does not show leaves no count and no equity value (statedSharesClasses.why); LTM to the last fiscal period end on or before announcement, from what was filed on or before it (no later 10-Q, 10-K or restatement; a figure first filed after is left out and filedAfterAnnouncement names it) (fiscal year + YTD - prior YTD, the prior YTD on the fiscal year's basis: from the annual filing's own quarters where it tags them; else, for a year a later filing restates, as filed with the year; else as the current filing restates it), EBITDA = operating income + D&A, net debt = debt - cash and short-term investments at the same balance sheet; sharesOut = cover-page shares (dei) at the last cover date on or before announcement, millions; a tagged count of ten billion or more that is 1,000 times the count the transaction statement states in full is read in thousands (sharesBasis.scaled). Revenue is the filed total: a larger Revenues figure for the same period replaces a part of it (a REIT's contract revenue beside its rent). A figure under $1m keeps thousands, so 0.0 means the filing says zero. companyFactsMissing is the day EDGAR last answered that it has no company facts for the target; such a row keeps what it has and is asked again after 183 days",
-    "values": "equityValue = offerPrice x sharesOut, both per share (equityValueBasis says so): sharesOut is a count of shares, never of ADSs, and an offer quoted only per ADS with no ratio stated gives no equity value; where sharesBasis.classPrices prices the classes apart, equityValue is the sum of each class's count times its own price (a class priced at the offer at the offer per share); ev = equityValue + netDebt, and no multiple is drawn where it is nil or negative (flagged, multiples in doubt); dealValue = the aggregate value from the filing-fee table, kept as a cross-check; evLtmEbit = ev / ltmEbit, LTM operating income to ltmEbitEnd, kept whether or not EBITDA could be built",
-    "periods": "each multiple has one period: EV at the deal against LTM revenue to ltmRevenueEnd (revenueTag the concept read), or against LTM EBITDA to ltmEbitdaEnd, whose operating income and D&A end within a week of each other: the latest twelve months both are filed for, which can be the fiscal year where the filer stopped tagging one of them in its next 10-Q. An EBITDA above the revenue is flagged, multiples in doubt. Revenue and D&A fall back to a utility's or a goods company's own concepts only where none of the usual ones is current. netDebtCheck is what the company facts tag at the balance sheet date against the debt read: a larger debt liability not read ('larger'), or LongTermDebt read beside a current concept with no non-current one ('doubled'); netDebt is not changed, and where the difference exceeds a tenth of EV the row is flagged, multiples in doubt. ltmImpairment is the impairment the filing tags inside the EBITDA's twelve months; at 10% of EBITDA or more the row is flagged and doubt includes 'ebitda'",
+    "values": "equityValue = offerPrice x sharesOut, both per share (equityValueBasis says so): sharesOut is a count of shares, never of ADSs, and an offer quoted only per ADS with no ratio stated gives no equity value; where sharesBasis.classPrices prices the classes apart, equityValue is the sum of each class's count times its own price (a class priced at the offer at the offer per share); ev = equityValue + netDebt, and there is none where netDebt is withheld (netDebtWhy says why), never the equity value in its place; no multiple is drawn where it is nil or negative (flagged, multiples in doubt); dealValue = the aggregate value from the filing-fee table, kept as a cross-check; evLtmEbit = ev / ltmEbit, LTM operating income to ltmEbitEnd, kept whether or not EBITDA could be built",
+    "periods": "each multiple has one period: EV at the deal against LTM revenue to ltmRevenueEnd (revenueTag the concept read), or against LTM EBITDA to ltmEbitdaEnd, whose operating income and D&A end within a week of each other: the latest twelve months both are filed for, which can be the fiscal year where the filer stopped tagging one of them in its next 10-Q. An EBITDA above the revenue is flagged, multiples in doubt. Revenue and D&A fall back to a utility's or a goods company's own concepts only where none of the usual ones is current. netDebt is the borrowing on the balance sheet the target printed, less cash and short-term investments, where its liabilities add up line by line; else from tags that give both sides of the debt; else none, with netDebtWhy the reason, as for a bank, an insurer or a lender (netDebtBasis lists the lines, netDebtProof says which reading). Lease liabilities, preferred stock and minority interests are not in it. On rows read before version 7, netDebtCheck is what the company facts tag at the balance sheet date against the debt read: a larger debt liability not read ('larger'), or LongTermDebt read beside a current concept with no non-current one ('doubled'); netDebt is not changed, and where the difference exceeds a tenth of EV the row is flagged, multiples in doubt. ltmImpairment is the impairment the filing tags inside the EBITDA's twelve months; at 10% of EBITDA or more the row is flagged and doubt includes 'ebitda'",
     "revisions": "every change a run made to a sourced figure or the acquirer (offer, consideration, deal value, premiums and the unaffected price, shares, LTM revenue, EBITDA and EBIT, net debt): run, field, from, to and cause (a reader version moving forward, a target re-identified, a reclassification, or read again), newest 20 kept. A re-read that fails, or that loses a figure without one of those causes, keeps the prior reading (readErrors says so); a run that would withdraw a figure from more than 5% of the rows carrying it is refused (scripts/precedent_transactions/guard.py)",
     "startedFrom": "the dataset this run started from, which is the precedent guard's baseline: 'published main' (the commit, and the precedent file's generatedAt and sha256), or 'seed' for a review run started from another branch's copy of this file and the merger index (its ref and commit, the seed file's generatedAt and sha256, and the main it replaced). A seeded run's kept figures and revisions are relative to the seed, not to main, and a seeded run is never published on the scheduled branch (scripts/precedent-seed.mjs). 'file on disk' is a run outside the workflow",
     "flags": "rows whose figures fail a sanity check (stock in the consideration, equity value far from the fee-table value, a premium above 150%, multiples out of range) are kept but flagged, and select() leaves them out",

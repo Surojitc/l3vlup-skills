@@ -28,12 +28,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts" / "__tests__"))
+
+import precedent_pages  # noqa: E402
 
 from precedent_transactions import database, filings  # noqa: E402
 
 FIX = json.loads((ROOT / "scripts" / "__tests__" / "fixtures" / "precedent-concepts.json").read_text())
 BY = {f["cik"].zfill(10): f for f in FIX}
-filings.fetch_json = lambda url: BY[url.split("CIK")[1].split(".json")[0]]["companyfacts"]  # no network
+filings.fetch_json = lambda url: precedent_pages.with_balances(BY[url.split("CIK")[1].split(".json")[0]]["companyfacts"], url.split("CIK")[1].split(".json")[0])  # no network
+filings.fetch = precedent_pages.fetch
 
 passed = failed = 0
 
@@ -102,11 +106,13 @@ eq("Mead Johnson: no operating income tagged in the window, so no EBITDA is made
 # November 2016): operating income $300.296m + D&A $132.566m = $432.9m; revenue
 # $2,349.6m from the regulated and unregulated concept. The earlier readings
 # took the December quarter, filed after the deal was public.
-# $88.25 x 51.187m = $4,517.3m; + $1,438.7m = EV $5,956.0m.
+# $88.25 x 51.187m = $4,517.3m; + long-term debt $1,444.3m + commercial paper
+# $331.4m - cash $5.6m = $1,770.1m: EV $6,287.4m. Until December 2026 the
+# commercial paper was missed, and the EV read $5,956.0m.
 w = row("WGL")
 eq("WGL: revenue $2,349.6m from the regulated and unregulated concept, to September 2016", (w["ltmRevenue"], w["ltmRevenueEnd"]), (2349.6, "2016-09-30"))
 eq("WGL: EBITDA $432.9m, both pieces for the fiscal year to 30 September 2016", (w["ltmEbitda"], w["ltmEbitdaEnd"]), (432.9, "2016-09-30"))
-eq("WGL: EV $5,956.0m / $2,349.6m = 2.53x; / $432.9m = 13.76x", (w["ev"], w["evLtmRev"], w["evLtmEbitda"]), (5956.0, 2.53, 13.76))
+eq("WGL: EV $6,287.4m / $2,349.6m = 2.68x; / $432.9m = 14.52x", (w["ev"], w["evLtmRev"], w["evLtmEbitda"]), (6287.4, 2.68, 14.52))
 
 # The fallback is a fallback: a company that tags its total under a usual
 # concept is never read from a part of it.
@@ -136,7 +142,7 @@ eq("a quarter ending 29 February: LTM revenue $1,000m + $260m - $200m = $1,060m"
 stored = {"id": "s", "status": "ok", "offerPrice": 10.0, "announced": "2024-03-01", "target": {"cik": "0000000099"},
           "ltmEbitda": 55.0, "ebitdaBasis": "operating income to 2023-09-30 + D&A to 2023-12-31", "sharesOut": 12.0, "statedShares": 12.0, "statedSharesBasis": "12,000,000 shares outstanding on the record date"}
 original = filings.financials_at
-filings.financials_at = lambda cik, asof: {"ltmRevenue": 1000.0, "revenueTag": "us-gaap:Revenues", "ltmRevenueEnd": "2023-12-31", "sharesOut": None, "forms": ["10-K"]}
+filings.financials_at = lambda cik, asof, sic=None: {"ltmRevenue": 1000.0, "revenueTag": "us-gaap:Revenues", "ltmRevenueEnd": "2023-12-31", "sharesOut": None, "forms": ["10-K"]}
 again = filings.reread_financials(dict(stored))
 filings.financials_at = original
 eq("re-read: the revenue is the new reader's", (again["ltmRevenue"], again["revenueTag"]), (1000.0, "us-gaap:Revenues"))

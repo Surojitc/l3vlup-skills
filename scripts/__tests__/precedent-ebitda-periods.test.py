@@ -51,12 +51,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts" / "__tests__"))
+
+import precedent_pages  # noqa: E402
 
 from precedent_transactions import database, filings, guard  # noqa: E402
 
 FIX = {f["key"]: f for f in json.loads((ROOT / "scripts" / "__tests__" / "fixtures" / "precedent-ebitda-periods.json").read_text())}
 BY = {f["cik"].zfill(10): f for f in FIX.values()}
-filings.fetch_json = lambda url: BY[url.split("CIK")[1].split(".json")[0]]["companyfacts"]  # no network
+filings.fetch_json = lambda url: precedent_pages.with_balances(BY[url.split("CIK")[1].split(".json")[0]]["companyfacts"], url.split("CIK")[1].split(".json")[0])  # no network
+filings.fetch = precedent_pages.fetch
 
 passed = failed = 0
 
@@ -192,20 +196,21 @@ cf = {"entityName": "Part Inc", "facts": {"us-gaap": {
 f = made_up(cf, "2024-06-01")
 eq("a part with a later twelve months never replaces the total: Revenues' $100m for 2023", (f["ltmRevenue"], f["ltmRevenueEnd"], f["revenueTag"]), (100.0, "2023-12-31", "us-gaap:Revenues"))
 
-# The doubled branch of the debt check. LongTermDebt of $50m, which by its
-# definition holds current maturities, read beside LongTermDebtCurrent of $10m
-# at the same balance sheet, with no non-current concept tagged: net debt is
-# read as $60m less cash, and the $10m may be counted twice.
+# LongTermDebt of $50m, which by its definition holds current maturities, beside
+# LongTermDebtCurrent of $10m, with no non-current concept and no balance sheet
+# to read: which of the two is the whole cannot be told, so there is no net debt.
 def bs(v, end="2023-12-31"):
     return {"units": {"USD": [{"end": end, "val": v * 1e6, "form": "10-K", "filed": "2024-02-01", "accn": "k"}]}}
 cf = facts(OperatingIncomeLoss=10.0)
-cf["facts"]["us-gaap"].update(LongTermDebt=bs(50.0), LongTermDebtCurrent=bs(10.0), CashAndCashEquivalentsAtCarryingValue=bs(5.0))
+cf["facts"]["us-gaap"].update(Assets=bs(100.0), LongTermDebt=bs(50.0), LongTermDebtCurrent=bs(10.0), CashAndCashEquivalentsAtCarryingValue=bs(5.0))
 f = made_up(cf)
-eq("doubled: net debt as read, $50m + $10m - $5m = $55m", f["netDebt"], 55.0)
-eq("doubled: the current piece LongTermDebt may already hold is recorded", f["netDebtCheck"], {"kind": "doubled", "tag": "LongTermDebtCurrent", "value": 10.0, "read": 60.0, "end": "2023-12-31"})
+eq("one side of the debt tagged and no page: withheld, with the reason", (f["netDebt"], f["netDebtWhy"]), (None, "the balance sheet at 2023-12-31 could not be read and the tags do not give the whole of the debt"))
 cf["facts"]["us-gaap"]["LongTermDebtNoncurrent"] = bs(40.0)
 f = made_up(cf)
-eq("with the non-current concept tagged, LongTermDebtNoncurrent is read and nothing is doubled", (f["netDebt"], f["netDebtCheck"]), (45.0, None))
+eq("both sides tagged: $40m + $10m - $5m = $45m", (f["netDebt"], f["netDebtProof"]), (45.0, "tags for both sides of the debt"))
+cf["facts"]["us-gaap"]["SeniorNotes"] = bs(90.0)
+f = made_up(cf)
+eq("a larger debt tagged beside them: withheld", (f["netDebt"], f["netDebtWhy"]), (None, "SeniorNotes of 90.0 is tagged at 2023-12-31 beside the 50.0 of debt the other tags give"))
 
 # EBITDA above revenue on different twelve months says so.
 r = database.finalize({"id": "y", "status": "ok", "offerPrice": 10.0, "consideration": "cash", "sharesOut": 10.0, "netDebt": 50.0, "target": {"name": "Y Inc", "cik": "1"}, "filed": "2024-02-01", "announced": "2024-01-01", "acquirerBasis": "x",
@@ -285,27 +290,8 @@ eq("Steel Connect: a restatement filed after the announcement is not read: $533.
 f = fin("SANARA")
 eq("Sanara: $7.305m + $2.647m - $0.826m = $9.1m to March 2026", (f["ltmEbit"], f["ltmEbitEnd"]), (9.1, "2026-03-31"))
 
-# ── the debt read for net debt, against what else the facts tag ─────────────
-
-# New Senior: net debt was read from a LongTermDebt of $116.7m (a footnote
-# figure, at 31 December 2020) less cash of $24.7m at 31 March 2021, $92.0m.
-# The check is made at the date of the debt read: the 10-K for 2020
-# (0001610114-21-000011) tags NotesPayable of $1,486,164 thousand at 31
-# December 2020, its mortgage notes.
-f = fin("NEW SENIOR")
-eq("New Senior: net debt as read is unchanged, $92.0m", f["netDebt"], 92.0)
-eq("New Senior: the larger debt tagged at the date of the debt read is recorded", f["netDebtCheck"], {"kind": "larger", "tag": "NotesPayable", "value": 1486.2, "read": 116.7, "end": "2020-12-31"})
-n = database.finalize({**copy.deepcopy(FIX["NEW SENIOR"]["stored"]), **{k: f.get(k) for k in filings.FINANCIAL_FIELDS}})
-# EV $9.10 x 83.82m = $762.8m + $92.0m = $854.8m; the gap, $1,486.2m - $116.7m
-# = $1,369.5m, is 160% of it.
-eq("New Senior: its EV is flagged as uncertain, multiples in doubt", (any(x.startswith("net debt may be partial: NotesPayable of 1,486.2") for x in n["flags"]), "multiples" in n["doubt"], n["ev"]), (True, True, 854.8))
-
-# Farmer Brothers at 31 December 2025: no debt read at the date (net debt is
-# cash alone, -$4.2m), beside LongTermLineOfCredit of $21.3m.
-f = fin("FARMER BROTHERS")
-eq("Farmer Brothers: the revolver tagged at the date is recorded", (f["netDebt"], f["netDebtCheck"]["tag"], f["netDebtCheck"]["value"], f["netDebtCheck"]["read"]), (-4.2, "LongTermLineOfCredit", 21.3, 0.0))
-eq("Ortho, L3, Sanara: no debt tagged at the date beyond what is read", [fin(k)["netDebtCheck"] for k in ("ORTHO", "L3", "SANARA")], [None, None, None])
-eq("Steel Connect: no debt tagged at January 2022 beyond what is read", fin("STEEL CONNECT")["netDebtCheck"], None)
+# ── the check on rows whose debt an earlier reader took from tags alone ──────
+# (what replaced it is in precedent-net-debt.test.py)
 
 def chk(**kw) -> dict:
     row = {"id": "x", "status": "ok", "offerPrice": 10.0, "consideration": "cash", "sharesOut": 10.0, "netDebt": 50.0, "target": {"name": "X Inc", "cik": "1"}, "filed": "2024-02-01", "announced": "2024-01-01", "acquirerBasis": "x"}
@@ -323,7 +309,7 @@ eq("current debt of $16m that may be counted twice, over a tenth: flagged", any(
 
 stored = {k: copy.deepcopy(FIX[k]["stored"]) for k in FIX}
 eq("every fixture row was read at version 5", {k: r["financialsReader"] for k, r in stored.items()}, {k: 5 for k in stored})
-eq("every one is due at version 6, and asks for its company facts", {k for k, r in stored.items() if filings.needs_financials_reread(r) and filings._facts_due(r)}, set(stored))
+eq("every one is due at version 7, and asks for its company facts", {k for k, r in stored.items() if filings.needs_financials_reread(r) and filings._facts_due(r)}, set(stored))
 eq("none has a document read again for its share count (read at 5)", {k for k, r in stored.items() if filings._shares_due(r)}, set())
 eq("a fresh 404 marker still waits its six months, and the row is stamped", filings._facts_due({**stored["ORTHO"], "companyFactsMissing": "2099-01-01"}), False)
 

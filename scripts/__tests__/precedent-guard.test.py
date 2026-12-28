@@ -213,6 +213,28 @@ loss = guard.losses(b, c)["ltmRevenue"]
 eq("the report counts all 117 as lost, and says 117 of them were named", (loss["lost"], loss["namedFiledAfterAnnouncement"]), (117, 117))
 eq("86 of 1,921 (4.5%), the final measurement, is written, named or not", (refused(*late_revenue(1921, 86, named=True)), refused(*late_revenue(1921, 86, named=False))), (False, False))
 
+
+
+def debts_withheld(n: int, trade: int, unread: int):
+    """n rows with a net debt; read again at a financials bump, `trade` are banks and `unread` had a page that could not be read."""
+    base, cur = {}, {}
+    for i in range(n):
+        rid = f"0000000000-26-{i:06d}"
+        r = {**copy.deepcopy(BASE[JNPR]), "id": rid, "financialsReader": 6, "netDebt": 100.0}
+        r["target"] = {**r["target"], "cik": f"{9000000 + i:010d}", "name": f"TARGET {i}"}
+        base[rid] = r
+        c = {**copy.deepcopy(r), "financialsReader": 7}
+        if i < trade + unread:
+            c.update(netDebt=None, netDebtWhy="a bank: its deposits and borrowings fund its loans" if i < trade else "the balance sheet at 2010-06-30 could not be read and the tags do not give the whole of the debt")
+        cur[rid] = c
+    return base, cur
+
+
+# What a company is does not depend on a reading, so a bank without a net debt
+# is not a loss. A page that could not be read is.
+eq("300 of 2,000 net debts withheld as banks', 80 as unread (4%): written", refused(*debts_withheld(2000, 300, 80)), False)
+eq("300 withheld as banks', 120 as unread (6%): refused", refused(*debts_withheld(2000, 300, 120)), True)
+
 # ── through database.write: a refused write leaves the file as it was ──────
 tmp = Path(tempfile.mkdtemp()) / "precedent-transactions.auto.json"
 database.OUT = tmp

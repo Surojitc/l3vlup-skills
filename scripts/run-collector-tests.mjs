@@ -109,6 +109,7 @@ export const SUITES = [
   'collector-tests',
   'precedent-transactions',
   'precedent-seed',
+  'precedent-net-debt',
   // A Python suite: a name with no .test.mjs beside it runs as .test.py.
   'funds-explorer',
   'revalidate-13f',

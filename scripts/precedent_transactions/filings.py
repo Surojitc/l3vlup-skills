@@ -34,7 +34,7 @@ import urllib.request
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 
-from . import parse
+from . import balance, parse
 
 UA = os.environ.get("SEC_USER_AGENT", "L3VLUP open skills contact@l3vlup.com")
 ARCHIVES = "https://www.sec.gov/Archives/edgar"
@@ -271,15 +271,17 @@ def read_documents(row: dict, docs: list[dict], *, cap: int | None = None, on_te
         row["status"] = "no-offer"
         return row
     try:
-        fin = financials_at(cik, row["announced"])
+        fin = financials_at(cik, row["announced"], (row.get("target") or {}).get("sic"))
     except Exception as e:  # noqa: BLE001
-        fin = {}
+        fin, asked = {}, "404" in str(e)  # nothing there is an answer; a request that failed is asked again
         row["readErrors"].append(f"company facts: {str(e)[:60]}")
+    else:
+        asked = True
     for k in FINANCIAL_FIELDS:
         if k in fin:
             row[k] = fin[k]
     row["formsUsed"] = fin.get("forms", [])
-    row["financialsReader"] = FINANCIALS_READER
+    row["financialsReader"] = FINANCIALS_READER if asked else SHARES_READER
     # A filer that stopped tagging its share count still states it in the
     # transaction statement; that is the count at announcement, near enough.
     _stated_fallback(row)
@@ -1132,6 +1134,17 @@ class Filings:
             return out
         return []
 
+    def at(self, tag: str, end: str) -> dict | None:
+        """What a periodic filing of the day tagged at one balance sheet date, as first filed."""
+        rows = [r for r in self.observations(tag, "USD") if r["end"] == end and not r.get("start") and r.get("form") in PERIODIC]
+        return min(rows, key=lambda r: r.get("filed") or "9999", default=None)
+
+    def sheet_date(self, floor: str) -> str | None:
+        """The latest balance sheet filed by the day, no older than `floor`."""
+        ends = [r["end"] for t in ("Assets", "LiabilitiesAndStockholdersEquity") for r in self.observations(t, "USD") if r.get("form") in PERIODIC]
+        end = max(ends, default="")
+        return end if end >= floor else None
+
     @staticmethod
     def _days(r: dict) -> float | None:
         if not r.get("start"):
@@ -1603,65 +1616,6 @@ def scale_by_stated(row: dict) -> None:
     row["sharesOut"] = round(shares / 1000, 3)
 
 
-#: Debt liabilities a filer may tag at the balance sheet date beside, or
-#: instead of, the concepts the net debt is read from. Each is a debt the
-#: company owes at its carrying amount, so none can exceed its total debt,
-#: but which of them is the total and which a part differs from filer to
-#: filer (NotesPayable is New Senior's whole $1,485m of mortgage debt beside a
-#: $116.7m LongTermDebt footnote figure; elsewhere it is one note among many).
-#: They are checked, never added (_debt_check). Asset concepts named like debt
-#: (MortgageLoansOnRealEstate), a facility's capacity and an instrument's face
-#: amount are not on the list.
-DEBT_CHECK = [
-    "DebtLongtermAndShorttermCombinedAmount", "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities", "LongTermDebt",
-    "LongTermDebtNoncurrent", "LongTermDebtCurrent", "DebtCurrent", "ShortTermBorrowings", "CommercialPaper",
-    "NotesPayable", "NotesPayableCurrent", "NotesAndLoansPayable", "LoansPayable", "LongTermNotesPayable", "SecuredDebt", "UnsecuredDebt",
-    "SecuredLongTermDebt", "UnsecuredLongTermDebt", "SeniorNotes", "SeniorLongTermNotes", "ConvertibleNotesPayable", "ConvertibleNotesPayableCurrent",
-    "LongTermLineOfCredit", "LineOfCredit", "OtherLongTermDebt", "OtherLongTermDebtNoncurrent",
-]
-#: current concepts that LongTermDebt, which includes current maturities, may already hold
-_CURRENT_DEBT = ("LongTermDebtCurrent", "DebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent")
-
-
-def _debt_check(fl: "Filings", debt: dict[str, "Fact"], end: str) -> dict | None:
-    """
-    What the company facts say against the debt read for net debt, at the
-    same balance sheet date, in $m; None where nothing does. Two findings,
-    neither of which changes netDebt, because neither has one right answer
-    across filers (database.finalize flags the row where it is material):
-
-      larger    a debt liability tagged at the date and not read is larger
-                than all the debt read: the debt read is a part (New Senior,
-                June 2021: NotesPayable $1,485.0m against LongTermDebt $116.7m)
-      doubled   LongTermDebt, which by its definition includes current
-                maturities, was read as the long-term debt beside a current
-                concept, with no non-current concept tagged at the date: the
-                current debt may be counted twice (LAVA Therapeutics tags $4.9m
-                as both), or LongTermDebt may be the non-current line only
-                (Kenvue), and the facts cannot say which
-    """
-    used = {v.tag.split(":")[1] for v in debt.values()}
-    read = sum(v.value for v in debt.values())
-
-    def at(tag: str) -> float | None:
-        obs = [r for r in fl.observations(tag, "USD") if r["end"] == end and not r.get("start") and r.get("form") in PERIODIC]
-        return float(min(obs, key=lambda r: r.get("filed") or "9999")["val"]) if obs else None
-
-    found = [(v, t) for t in DEBT_CHECK if t not in used for v in [at(t)] if v is not None]
-    if found:
-        value, tag = max(found)
-        if value > 1.25 * read + 10e6:
-            return {"kind": "larger", "tag": tag, "value": round(value / 1e6, 1), "read": round(read / 1e6, 1), "end": end}
-    cur = [k for k in used if k in _CURRENT_DEBT]
-    if "LongTermDebt" in used and cur and at("LongTermDebtNoncurrent") is None:
-        part = next(v for v in debt.values() if v.tag.split(":")[1] == cur[0])
-        whole = next(v for v in debt.values() if v.tag.split(":")[1] == "LongTermDebt")
-        # A LongTermDebt smaller than the current piece cannot hold it (Steel
-        # Connect: $10.5m beside $361.0m current): nothing is counted twice.
-        if 0 < part.value <= whole.value:
-            return {"kind": "doubled", "tag": cur[0], "value": round(part.value / 1e6, 1), "read": round(read / 1e6, 1), "end": end}
-    return None
-
 
 def _millions(value: float) -> float:
     """
@@ -1677,7 +1631,7 @@ def _millions(value: float) -> float:
 POINT_IN_TIME = ("ltmRevenue", "ltmEbitda", "ltmEbit", "netDebt", "sharesOut")
 
 
-def financials_at(cik: str, asof: str) -> dict:
+def financials_at(cik: str, asof: str, sic: str | None = None) -> dict:
     """
     LTM revenue and EBITDA to the last period end on or before `asof`, the
     balance sheet at that date and the cover-page shares, in $mm and mm shares,
@@ -1690,17 +1644,17 @@ def financials_at(cik: str, asof: str) -> dict:
     first 10-K came after it).
     """
     fl = Filings(cik, asof=asof)
-    out = _financials(fl, asof)
+    out = _financials(fl, asof, sic)
     gaps = [k for k in POINT_IN_TIME if out.get(k) is None]
     if gaps:
         later = object.__new__(Filings)
         later.cik, later.asof, later.known, later.facts, later.name, later._cache = fl.cik, asof, None, fl.facts, fl.name, {}
-        after = _financials(later, asof)
+        after = _financials(later, asof, sic)
         out["filedAfterAnnouncement"] = [k for k in gaps if after.get(k) is not None] or None
     return out
 
 
-def _financials(fl: "Filings", asof: str) -> dict:
+def _financials(fl: "Filings", asof: str, sic: str | None = None) -> dict:
     """financials_at on a Filings view."""
     out: dict = {"forms": []}
     rev = fl.ltm("revenue")
@@ -1737,21 +1691,14 @@ def _financials(fl: "Filings", asof: str) -> dict:
     if ebit and ebit.end >= floor:
         out["ltmEbit"] = _millions(ebit.value)
         out["ltmEbitEnd"] = ebit.end
-    parts = {k: fl.instant(k) for k in ("shortTermDebt", "longTermDebt", "cash", "shortTermInvestments")}
-    parts = {k: v for k, v in parts.items() if v}
-    if parts:
-        newest = max(v.end for v in parts.values())
-        cutoff = (date.fromisoformat(newest) - timedelta(days=100)).isoformat()
-        parts = {k: v for k, v in parts.items() if v.end >= cutoff}
-        if newest >= floor:
-            nd = sum(v.value for k, v in parts.items() if k in ("shortTermDebt", "longTermDebt")) - sum(v.value for k, v in parts.items() if k in ("cash", "shortTermInvestments"))
-            out["netDebt"] = round(nd / 1e6, 1)
-            out["balanceSheetDate"] = newest
-            out["netDebtBasis"] = " + ".join(k for k in ("shortTermDebt", "longTermDebt") if k in parts) + " - " + " - ".join(k for k in ("cash", "shortTermInvestments") if k in parts)
-            # Checked at the date of the debt read, which can be up to 100 days
-            # before the newest part (cash); with no debt read, at the newest.
-            debt = {k: v for k, v in parts.items() if k in ("shortTermDebt", "longTermDebt")}
-            out["netDebtCheck"] = _debt_check(fl, debt, max((v.end for v in debt.values()), default=newest))
+    # Debt and cash at one balance sheet, proved on the page the filing prints
+    # or withheld with the reason (balance.py): a tag that is not on a list is
+    # never a company that owes nothing.
+    end = fl.sheet_date(floor)
+    if end:
+        got = balance.net_debt(fl, fetch, end, sic)
+        out["balanceSheetDate"] = end
+        out["netDebt"], out["netDebtBasis"], out["netDebtProof"], out["netDebtWhy"] = got.get("netDebt"), got.get("basis"), got.get("proof"), got.get("why")
     shares, meta = _shares_at(fl, asof, floor)
     if shares and meta:
         out["sharesOut"] = round(shares, 3)
@@ -1764,7 +1711,7 @@ def _financials(fl: "Filings", asof: str) -> dict:
 
 
 #: what financials_at puts on a row
-FINANCIAL_FIELDS = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitEnd", "netDebt", "ltmPeriodEnd", "ltmRevenueEnd", "ltmEbitdaEnd", "revenueTag", "ltmImpairment", "impairmentTag", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "sharesBasis", "netDebtCheck", "filedAfterAnnouncement")
+FINANCIAL_FIELDS = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitEnd", "netDebt", "ltmPeriodEnd", "ltmRevenueEnd", "ltmEbitdaEnd", "revenueTag", "ltmImpairment", "impairmentTag", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "sharesBasis", "netDebtProof", "netDebtWhy", "filedAfterAnnouncement")
 
 #: The reading a row's financials were made with. 3: the concept list (a
 #: priced row read before it has its company facts read again, one request:
@@ -1797,11 +1744,14 @@ FINANCIAL_FIELDS = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitE
 #: About 2,620 requests on the file of 7 November, inside one monthly run: the
 #: run of 7 November made 2,342 within the pass's 30 minutes. A row read at
 #: SHARES_READER or later has no document fetched again for its share count.
-FINANCIALS_READER = 6
+#: 7: net debt is proved on the balance sheet the filing prints, or withheld
+#: with the reason (balance.py). Up to two requests more a row, so it is spread
+#: over two or three monthly runs, recent filings first.
+FINANCIALS_READER = 7
 #: the version at which the company-facts reading last changed: a row read at
 #: it or later is not asked for its company facts again when only the share
 #: count's reading moves on
-FACTS_CONCEPTS = 6
+FACTS_CONCEPTS = 7
 #: the version at which the stated share count's reading last changed: a row
 #: read at it or later has its documents read again only when that moves
 SHARES_READER = 5
@@ -1955,7 +1905,7 @@ def reread_financials(row: dict, *, cap: int | None = None) -> dict:
         _stated_fallback(row)
         return row
     try:
-        fin = financials_at(row["target"]["cik"], row["announced"])
+        fin = financials_at(row["target"]["cik"], row["announced"], row["target"].get("sic"))
     except Exception as e:  # noqa: BLE001
         # EDGAR has no company facts for the target: keep the financials the
         # row has, record when it was asked, and ask again only after
@@ -1977,7 +1927,14 @@ def reread_financials(row: dict, *, cap: int | None = None) -> dict:
     # is withdrawn, not left standing beside the corrected revenue.
     for k in FINANCIAL_FIELDS:
         row[k] = fin.get(k)
+    row.pop("netDebtCheck", None)  # what an earlier reader said of its own debt
     row["formsUsed"] = fin.get("forms", [])
+    # What is here now is this row's own reading, not another filing's, though
+    # the two may agree: dedupe() would otherwise give an equal figure back.
+    borrowed = {f: d for f, d in (row.get("filledFrom") or {}).items() if f != "formsUsed" and f not in FINANCIAL_FIELDS}
+    row.pop("filledFrom", None)
+    if borrowed:
+        row["filledFrom"] = borrowed
     row["financialsReader"] = FINANCIALS_READER
     # The share count the transaction statement gives stands where the
     # company facts carry none, as on a first reading.
