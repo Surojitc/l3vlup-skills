@@ -170,7 +170,7 @@ def settle(row: dict) -> dict | None:
     """
     read = row.get("verified") or {}
     if read.get("announced"):
-        return {**read["announced"], "wholeStands": read["announced"].get("enterprise") or (read["announced"].get("headline") if read["announced"].get("headlineIncludesDebt") else None), "stands": True, "because": "read by a person", "sources": read["sources"]}
+        return {**read["announced"], "wholeStands": read["announced"].get("enterprise") or (read["announced"].get("headline") if read["announced"].get("headlineIncludesDebt") else None), "stands": True, "because": "read individually in the filings", "sources": read["sources"]}
     a = {k: v for k, v in (row.get("announcement") or {}).items() if isinstance(v, dict)}
     if not a:
         return None

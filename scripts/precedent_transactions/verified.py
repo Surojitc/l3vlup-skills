@@ -1,5 +1,5 @@
 """
-Facts about a deal that a person read and quoted, and how they reach its row.
+Facts about a deal read individually in its filings, by an AI agent, and quoted, and how they reach its row.
 
 Some deals cannot be valued from their proxy by any rule: Dell paid for EMC
 partly in a share that tracked VMware and had never traded; Kinder Morgan

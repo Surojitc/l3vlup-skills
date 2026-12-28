@@ -76,7 +76,7 @@ r = row(acquirer="Parent")
 verified.apply(r)
 once = copy.deepcopy(r)
 database.finalize(r)
-eq("the whole price a person read values the deal: $107.50 x 100m", r["equityValue"], 10750.0)
+eq("the whole price read individually values the deal: $107.50 x 100m", r["equityValue"], 10750.0)
 eq("the enterprise value adds the net debt on file", r["ev"], 10950.0)
 eq("what the companies announced is kept beside it, debt said to be inside", (r["announcedValue"]["headline"], r["announcedValue"]["headlineIncludesDebt"]), (11000, True))
 verified.apply(once)
@@ -178,11 +178,11 @@ eq("and neither is valued until someone says which was bought", (a.get("equityVa
 c, d = row(id="c", target={"name": "Midcoast Energy Partners, L.P.", "cik": "3"}, acquirer="Mep GP"), row(id="d", target={"name": "STONEGATE MORTGAGE CORP", "cik": "4"}, acquirer="Home Point Financial Corporation")
 eq("two deals of one day at one price are two deals", database.both_sides({"c": c, "d": d}), 0)
 
-# ── the guard lets a person's correction through, and says so ────────────────
+# ── the guard lets an individual correction through, and says so ────────────────
 prev = {"a": row(id="a", sharesOut=130.0)}
 cur = {"a": row(id="a", sharesOut=None, verified={"shares": 20.2})}
 guard.protect(prev, cur)
-eq("a count withdrawn by a person's reading stays withdrawn, with the cause", (cur["a"]["sharesOut"], "precedent-verified" in cur["a"]["revisions"][-1]["cause"]), (None, True))
+eq("a count withdrawn by an individual reading stays withdrawn, with the cause", (cur["a"]["sharesOut"], "precedent-verified" in cur["a"]["revisions"][-1]["cause"]), (None, True))
 
 # ── the published file ───────────────────────────────────────────────────────
 rows = {r["id"]: r for r in json.loads((ROOT / "data" / "precedent-transactions.auto.json").read_text())["transactions"]}

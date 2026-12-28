@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T10:30:53Z",
+ "generatedAt": "2026-12-28T13:28:07Z",
  "startedFrom": {
   "dataset": "file on disk"
  },
@@ -18,7 +18,7 @@
   "impliedValue": "what the filing says the whole package was worth on the last trading day before the deal, in a sentence or in a price table whose rows prove one exchange ratio; used where offerImplied and statedTotal give nothing, and not where a stated premium contradicts a table",
   "announcement": "what the target's own releases of the days around the deal (8-K, 425, 6-K and their exhibits) said it was worth, by label: equity, enterprise, headline (the figure put on the deal, with whether debt is said to be inside it), debt and perShare, each with its passage and document. As read, and by itself it values nothing",
   "announcedValue": "the same three figures kept apart, and whether the rest of the row bears them out (stands, because). An equity value that stands values a deal whose package the proxy does not; an enterprise value that stands is used where no net debt was read (evBasis). One that does not stand is used nowhere, and is printed only where it is within a quarter or so of the row's own value; every reading, printed or not, is on announcement",
-  "verified": "figures a person read in the filings where no reader could settle them (data/precedent-verified.curated.json), each beside the words and the document that give it; scripts/precedent-verified.py checks the words. What the reader had is kept in beforeVerified",
+  "verified": "figures read individually in the filings, by an AI agent and not a person, where no rule could settle them (data/precedent-verified.curated.json), each beside the words and the document that give it; scripts/precedent-verified.py checks the words. What the reader had is kept in beforeVerified",
   "counterpartOf": "a buyer's own proxy, or one step of a purchase, for a deal whose target has its own row: the row that carries the value. pairUnsettled: both companies' filings are on file and which was bought has not been settled, so neither is valued",
   "reverseSplit": "shares combined between the cover the count comes from and the deal, with the ratio, the day and the passage; the count after it is used",
   "wholePrice": "for a package with shares that the filing does not value: what its wording says offerPrice is, with the passage. cash (all the holders are paid), choice (all in cash, in place of the shares), value (the filing's value for the whole package), part (paid together with shares), or null where the wording settles nothing",
@@ -27,7 +27,7 @@
   "announcedBasis": "merger agreement (the agreement's date as stated), amended merger agreement (a revised deal: the latest amendment or restatement, where the filings state that it revised the agreed price to the row's offer; announcedOriginal the first agreement's date, which also dates the deal's dealId) or filing date (no agreement date stated)",
   "unaffectedPrice": "the closing price the filing states for the unaffected date (unaffectedPriceMethod 'stated', unaffectedDate the date); for an all-cash deal whose filing states only the percentage, offer / (1 + premium1Day) ('computed from the offer and the stated premium'); none for a deal paid partly in stock. vwap30 and high52 are offer / (1 + premium), all-cash deals only",
   "financials": "USD millions; sharesOut from the transaction statement when the company facts carry no count at announcement: the count of shares (common, ordinary or Class A) or common units it states as outstanding, never of ADSs, the most often stated; a count of shares issuable under or underlying options, awards, RSUs, warrants, convertibles or plans, reserved, held in treasury, authorized, a holding stated as a percentage of the outstanding, a count of preferred stock, or a count of another company's shares (one whose words name an issuer other than the target) is passed over, and where the statement gives no other there is no count and no equity value; a count is the target's when its words name the target by its name, the name its own filing's cover gives (a former name), a ticker or a short name the documents define for it, and a count that names the target beats one that names no one; where the documents state the count of each of the target's share classes, the count is the sum of the classes the filing shows receive the merger consideration (sharesBasis.classes names them and sharesBasis.terms quotes the clause), a class it shows has no economic interest, is cancelled for no consideration or is paid a nominal sum for its votes is left out and named with the reason (sharesBasis.excluded), a class exchanged into the paid class before the merger counts with it, where the filing prices each class reliably each is counted at its own price (sharesBasis.classPrices, with the passage), and a class whose terms it does not show leaves no count and no equity value (statedSharesClasses.why); LTM to the last fiscal period end on or before announcement, from what was filed on or before it (no later 10-Q, 10-K or restatement; a figure first filed after is left out and filedAfterAnnouncement names it) (fiscal year + YTD - prior YTD, the prior YTD on the fiscal year's basis: from the annual filing's own quarters where it tags them; else, for a year a later filing restates, as filed with the year; else as the current filing restates it), EBITDA = operating income + D&A, net debt = debt - cash and short-term investments at the same balance sheet; sharesOut = cover-page shares (dei) at the last cover date on or before announcement, millions; a tagged count of ten billion or more that is 1,000 times the count the transaction statement states in full is read in thousands (sharesBasis.scaled). Revenue is the filed total: a larger Revenues figure for the same period replaces a part of it (a REIT's contract revenue beside its rent). A figure under $1m keeps thousands, so 0.0 means the filing says zero. companyFactsMissing is the day EDGAR last answered that it has no company facts for the target; such a row keeps what it has and is asked again after 183 days",
-  "values": "equityValue = the whole price per share x sharesOut (equityValueBasis says what the price is): for an all-cash deal the offer; for one that includes shares, the value the filing gives the package nearest the agreement and within 14 days of it, or the price read where the filing's own words (wholePrice) or its own premium show it is all a holder is paid; and none, with the reason in flags, where the price is the cash part alone or may be, or where the row was read by a person and held: sharesOut is a count of shares, never of ADSs, and an offer quoted only per ADS with no ratio stated gives no equity value; where sharesBasis.classPrices prices the classes apart, equityValue is the sum of each class's count times its own price (a class priced at the offer at the offer per share); ev = equityValue + netDebt, and there is none where netDebt is withheld (netDebtWhy says why), never the equity value in its place; no multiple is drawn where it is nil or negative (flagged, multiples in doubt); dealValue = the aggregate value from the filing-fee table, kept as a cross-check; evLtmEbit = ev / ltmEbit, LTM operating income to ltmEbitEnd, kept whether or not EBITDA could be built",
+  "values": "equityValue = the whole price per share x sharesOut (equityValueBasis says what the price is): for an all-cash deal the offer; for one that includes shares, the value the filing gives the package nearest the agreement and within 14 days of it, or the price read where the filing's own words (wholePrice) or its own premium show it is all a holder is paid; and none, with the reason in flags, where the price is the cash part alone or may be, or where the row was read individually in the filings and held: sharesOut is a count of shares, never of ADSs, and an offer quoted only per ADS with no ratio stated gives no equity value; where sharesBasis.classPrices prices the classes apart, equityValue is the sum of each class's count times its own price (a class priced at the offer at the offer per share); ev = equityValue + netDebt, and there is none where netDebt is withheld (netDebtWhy says why), never the equity value in its place; no multiple is drawn where it is nil or negative (flagged, multiples in doubt); dealValue = the aggregate value from the filing-fee table, kept as a cross-check; evLtmEbit = ev / ltmEbit, LTM operating income to ltmEbitEnd, kept whether or not EBITDA could be built",
   "periods": "each multiple has one period: EV at the deal against LTM revenue to ltmRevenueEnd (revenueTag the concept read), or against LTM EBITDA to ltmEbitdaEnd, whose operating income and D&A end within a week of each other: the latest twelve months both are filed for, which can be the fiscal year where the filer stopped tagging one of them in its next 10-Q. An EBITDA above the revenue is flagged, multiples in doubt. Revenue and D&A fall back to a utility's or a goods company's own concepts only where none of the usual ones is current. netDebt is the borrowing on the balance sheet the target printed, less cash and short-term investments, where its liabilities add up line by line; else from tags that give both sides of the debt; else none, with netDebtWhy the reason, as for a bank, an insurer or a lender (netDebtBasis lists the lines, netDebtProof says which reading). Lease liabilities, preferred stock and minority interests are not in it. On rows read before version 7, netDebtCheck is what the company facts tag at the balance sheet date against the debt read: a larger debt liability not read ('larger'), or LongTermDebt read beside a current concept with no non-current one ('doubled'); netDebt is not changed, and where the difference exceeds a tenth of EV the row is flagged, multiples in doubt. ltmImpairment is the impairment the filing tags inside the EBITDA's twelve months; at 10% of EBITDA or more the row is flagged and doubt includes 'ebitda'",
   "revisions": "every change a run made to a sourced figure or the acquirer (offer, consideration, deal value, premiums and the unaffected price, shares, LTM revenue, EBITDA and EBIT, net debt): run, field, from, to and cause (a reader version moving forward, a target re-identified, a reclassification, or read again), newest 20 kept. A re-read that fails, or that loses a figure without one of those causes, keeps the prior reading (readErrors says so); a run that would withdraw a figure from more than 5% of the rows carrying it is refused (scripts/precedent_transactions/guard.py)",
   "startedFrom": "the dataset this run started from, which is the precedent guard's baseline: 'published main' (the commit, and the precedent file's generatedAt and sha256), or 'seed' for a review run started from another branch's copy of this file and the merger index (its ref and commit, the seed file's generatedAt and sha256, and the main it replaced). A seeded run's kept figures and revisions are relative to the seed, not to main, and a seeded run is never published on the scheduled branch (scripts/precedent-seed.mjs). 'file on disk' is a run outside the workflow",
@@ -11175,11 +11175,11 @@
    "dealId": "0001997350:2026-08-13",
    "revisions": [
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Altamont Capital Partners",
      "to": "Thoma Bravo",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "unaffectedGapDays": 1,
@@ -11190,7 +11190,7 @@
     "enterprise": 4000,
     "wholeStands": 4000,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1997350/000119312526347925/d286225dex992.htm",
@@ -11203,7 +11203,7 @@
     ]
    },
    "ev": 4000,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 4401.5,
    "equityValueBasis": "$20.25 a share x 126.442m Class A shares + $20.25 a share x 90.917m Class B shares",
    "evLtmRev": 3.49,
@@ -19877,7 +19877,7 @@
     "enterprise": 2900,
     "wholeStands": 2900,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1739566/000119312526309592/d157266dex991.htm",
@@ -19886,7 +19886,7 @@
     ]
    },
    "ev": 2900,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 2051.5,
    "equityValueBasis": "$14.25 a share x 88.613m Class A shares + $14.25 a share x 55.349m Class V, paired with partnership units shares",
    "evLtmRev": 2.0,
@@ -41748,11 +41748,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Nsa Op, LP",
      "to": "Public Storage",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbitda": null,
@@ -41832,7 +41832,7 @@
     "enterprise": 10500,
     "wholeStands": 10500,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1618563/000110465926027959/tm268896d2_ex99-1.htm",
@@ -41841,9 +41841,9 @@
     ]
    },
    "ev": 10500,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 3214.0,
-   "equityValueBasis": "$41.68 a share, the whole package as the filings value it on 2026-03-13, read by a person, x 77.112m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$41.68 a share, the whole package as the filings value it on 2026-03-13, read individually in the filings, x 77.112m shares (dei:EntityCommonStockSharesOutstanding)",
    "evLtmRev": 13.95,
    "doubt": [
     "multiples"
@@ -51790,7 +51790,7 @@
     "equity": 1800,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1819974/000119312526021614/d20158d425.htm",
@@ -51799,7 +51799,7 @@
     ]
    },
    "equityValue": 1697.8,
-   "equityValueBasis": "$35 a share, the whole package as the filings value it on 2026-01-23, read by a person, x 48.508m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$35 a share, the whole package as the filings value it on 2026-01-23, read individually in the filings, x 48.508m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 1850.7,
    "evLtmRev": 5.34,
    "evLtmEbit": 231337.5,
@@ -63705,11 +63705,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "SSL Sparti LLC",
      "to": "Sonida Senior Living, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "filedAfterAnnouncement": null,
@@ -63762,7 +63762,7 @@
     "headline": 1800,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1496454/000119312525265833/d54580dex991.htm",
@@ -63771,7 +63771,7 @@
     ]
    },
    "equityValue": 1209.4,
-   "equityValueBasis": "$6.9 a share, the whole package as the filings value it, read by a person, x 175.274m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$6.9 a share, the whole package as the filings value it, read individually in the filings, x 175.274m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 1718.9,
    "evLtmRev": 4.54,
    "evLtmEbit": 52.73,
@@ -66655,11 +66655,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Distribution Agreement",
      "to": "Novartis AG",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": -521.8,
@@ -66734,7 +66734,7 @@
     "equity": 12000,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312525250696/d25008dex991.htm",
@@ -66747,7 +66747,7 @@
     ]
    },
    "equityValue": 11141.3,
-   "equityValueBasis": "$72 a share, the whole package as the filings value it, read by a person, x 154.740m shares (the count the filing prints)",
+   "equityValueBasis": "$72 a share, the whole package as the filings value it, read individually in the filings, x 154.740m shares (the count the filing prints)",
    "ev": 9958.2,
    "evLtmRev": 930.67,
    "doubt": [
@@ -74313,11 +74313,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Bending Spoons US Inc.",
      "to": "Bending Spoons",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "statedShares": 9.399,
@@ -74383,7 +74383,7 @@
     "equity": 1380,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1837686/000110465925101569/tm2527227-4_defm14a.htm",
@@ -89810,7 +89810,7 @@
     "equity": 8000,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1868778/000119312525126272/d104080dex991.htm",
@@ -89823,7 +89823,7 @@
     ]
    },
    "equityValue": 7586.2,
-   "equityValueBasis": "$25 a share, the whole package as the filings value it, read by a person, x 303.446m shares (the count the filing prints)",
+   "equityValueBasis": "$25 a share, the whole package as the filings value it, read individually in the filings, x 303.446m shares (the count the filing prints)",
    "ev": 8139.5,
    "evLtmRev": 4.92,
    "evLtmEbit": 51.61,
@@ -93003,11 +93003,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "2025, Inc.",
      "to": "3G Capital",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "offerComponents": [
@@ -108653,11 +108653,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "EXT Subsidiary Inc.",
      "to": "Omnicom Group Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 1242.1,
@@ -108706,7 +108706,7 @@
    "dealId": "0000051644:2024-12-08",
    "unaffectedGapDays": 4,
    "equityValue": 13258.7,
-   "equityValueBasis": "$35.58 a share, the whole package as the filings value it on 2024-12-06, read by a person, x 372.646m shares (the count the filing prints)",
+   "equityValueBasis": "$35.58 a share, the whole package as the filings value it on 2024-12-06, read individually in the filings, x 372.646m shares (the count the filing prints)",
    "ev": 14670.4,
    "evLtmRev": 1.35,
    "evLtmEbit": 11.81,
@@ -123678,7 +123678,7 @@
     "because": "the offer, over the share count on the cover, makes the sum announced"
    },
    "equityValue": 5147.4,
-   "equityValueBasis": "$338 a share, the whole package as the filings value it, read by a person, x 15.229m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$338 a share, the whole package as the filings value it, read individually in the filings, x 15.229m shares (dei:EntityCommonStockSharesOutstanding)",
    "dealValueRatio": 0.99,
    "doubt": [
     "multiples"
@@ -126494,11 +126494,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Skydance Media, LLC",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "statedShares": 40.703,
@@ -126600,7 +126600,7 @@
     "combinedEnterprise": 28000,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/813828/000119312525026059/d813356ddefm14c.htm",
@@ -127587,7 +127587,7 @@
     "enterprise": 2300,
     "wholeStands": 2300,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/924613/000119312524171479/d807487d425.htm",
@@ -127600,7 +127600,7 @@
     ]
    },
    "equityValue": 1567.9,
-   "equityValueBasis": "$6.65 a share, the whole package as the filings value it, read by a person, x 235.773m shares (the count the filing prints)",
+   "equityValueBasis": "$6.65 a share, the whole package as the filings value it, read individually in the filings, x 235.773m shares (the count the filing prints)",
    "ev": 2062.0,
    "evLtmRev": 1.35,
    "evLtmEbitda": 56.8,
@@ -136820,11 +136820,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "CoStar Group, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "spacEvidence": {
@@ -136974,7 +136974,7 @@
     "enterprise": 1600,
     "wholeStands": 1600,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1819394/000110465924049762/tm2411308d2_ex99-1.htm",
@@ -136983,7 +136983,7 @@
     ]
    },
    "equityValue": 1710.0,
-   "equityValueBasis": "$5.5 a share, the whole package as the filings value it on 2024-04-19, read by a person, x 310.907m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$5.5 a share, the whole package as the filings value it on 2024-04-19, read individually in the filings, x 310.907m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 1321.8,
    "evLtmRev": 8.38,
    "doubt": [
@@ -140190,11 +140190,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Advent International Gpe X Limited Partnership",
      "to": "Advent International",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "securitiesSought": {
@@ -140264,7 +140264,7 @@
     "enterprise": 6300,
     "wholeStands": 6300,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1765159/000095010324004743/dp209291_ex9901.htm",
@@ -140273,7 +140273,7 @@
     ]
    },
    "ev": 6300,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "doubt": []
   },
   {
@@ -140944,11 +140944,11 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Bespin Subsidiary, LLC, Inc., Inc.",
      "to": "AbbVie Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "spacEvidence": {
@@ -141069,7 +141069,7 @@
     "equity": 137.5,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1785345/000119312524075991/d779916dex991.htm",
@@ -141078,7 +141078,7 @@
     ]
    },
    "equityValue": 137.5,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "ev": 100.0,
    "doubt": [
     "premiums"
@@ -148124,11 +148124,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Aventis Inc.",
      "to": "Sanofi",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "spacEvidence": {
@@ -148266,7 +148266,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 2200,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1739614/000110465924005727/tm243849d1_ex99-1.htm",
@@ -148275,7 +148275,7 @@
     ]
    },
    "ev": 2200,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "evLtmRev": 5000.0,
    "doubt": [
     "multiples"
@@ -158922,7 +158922,7 @@
     "enterprise": 9300,
     "wholeStands": 9300,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/726728/000110465923112363/tm2329370d2_ex99-1.htm",
@@ -158935,7 +158935,7 @@
     ]
    },
    "equityValue": 5277.3,
-   "equityValueBasis": "$37.34 a share, the whole package as the filings value it on 2023-10-27, read by a person, x 141.331m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$37.34 a share, the whole package as the filings value it on 2023-10-27, read individually in the filings, x 141.331m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 8921.1,
    "evLtmRev": 11.99,
    "doubt": [
@@ -162191,11 +162191,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "PGH Merger Inc.",
      "to": "Prosperity Life Group",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "offerComponents": [
@@ -162273,7 +162273,7 @@
     "equity": 1900,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1635984/000121390023091383/defm14a1123_national.htm",
@@ -165758,11 +165758,11 @@
      "cause": "re-dated 2024-04-26 to 2023-09-12 (announcedReader 1 to 2)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Smurfit Kappa Group plc",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "spacEvidence": {
@@ -165855,7 +165855,7 @@
    },
    "dealId": "0001732845:2023-09-12",
    "equityValue": 11150.7,
-   "equityValueBasis": "$43.51 a share, the whole package as the filings value it on 2023-09-11, read by a person, x 256.279m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$43.51 a share, the whole package as the filings value it on 2023-09-11, read individually in the filings, x 256.279m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 19862.9,
    "evLtmRev": 0.96,
    "evLtmEbitda": 38.64,
@@ -170876,11 +170876,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Revolution Medicines",
      "to": "Revolution Medicines, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 2,
@@ -172943,11 +172943,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Sculptor Capital Advisors LP",
      "to": "Rithm Capital Corp.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 2,
@@ -173053,7 +173053,7 @@
     "headline": 639,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1403256/000119312523191866/d456371dex991.htm",
@@ -174754,11 +174754,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Brookfield Reinsurance Ltd.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "announcedReader": 2,
@@ -174892,7 +174892,7 @@
     "equity": 4300,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1039828/000095015723000748/ex99-1.htm",
@@ -174905,7 +174905,7 @@
     ]
    },
    "equityValue": 4286.8,
-   "equityValueBasis": "$55 a share, the whole package as the filings value it, read by a person, x 77.941m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$55 a share, the whole package as the filings value it, read individually in the filings, x 77.941m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
    ]
@@ -176637,7 +176637,7 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "netDebt",
      "from": -3.1,
      "to": 56.3,
@@ -179561,11 +179561,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Global Net Lease, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 3,
@@ -179667,7 +179667,7 @@
     "headline": 4000,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1568162/000110465923063817/tm2316659d1_ex99-2.htm",
@@ -179680,7 +179680,7 @@
     ]
    },
    "equityValue": 950.1,
-   "equityValueBasis": "$7.08 a share, the whole package as the filings value it, read by a person, x 134.191m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$7.08 a share, the whole package as the filings value it, read individually in the filings, x 134.191m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 3612.9,
    "evLtmRev": 7.77,
    "evLtmEbitda": 18.08,
@@ -185222,7 +185222,7 @@
     "enterprise": 13300,
     "wholeStands": 13300,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1406234/000110465923044306/tm2312494d2_425.htm",
@@ -185235,7 +185235,7 @@
     ]
    },
    "equityValue": 4790.9,
-   "equityValueBasis": "$85 a share, the whole package as the filings value it on 2023-04-11, read by a person, x 56.364m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$85 a share, the whole package as the filings value it on 2023-04-11, read individually in the filings, x 56.364m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 12782.5,
    "evLtmRev": 86.43,
    "evLtmEbit": 12.24,
@@ -186077,11 +186077,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Endeavor Group Holdings, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 3,
@@ -186191,7 +186191,7 @@
     "enterprise": 9300,
     "wholeStands": 9300,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1091907/000095014223000905/eh230345588_ex9901.htm",
@@ -186204,7 +186204,7 @@
     ]
    },
    "equityValue": 8811.8,
-   "equityValueBasis": "$106 a share, the whole package as the filings value it, read by a person, x 83.130m shares (stated in the transaction statement)",
+   "equityValueBasis": "$106 a share, the whole package as the filings value it, read individually in the filings, x 83.130m shares (stated in the transaction statement)",
    "ev": 8568.5,
    "evLtmRev": 6.63,
    "evLtmEbit": 30.26,
@@ -198187,11 +198187,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "BDT & MSD Holdings, L.P.",
      "to": "BDT Capital Partners, LLC",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "securitiesSought": {
@@ -198251,7 +198251,7 @@
     "enterprise": 3700,
     "wholeStands": 3700,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1857951/000095010322020910/dp185574_ex9901.htm",
@@ -198260,7 +198260,7 @@
     ]
    },
    "ev": 3700,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "evLtmRev": 2.09,
    "doubt": [
     "multiples"
@@ -209682,11 +209682,11 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "CVS Pharmacy, Inc.",
      "to": "CVS Health Corporation",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 2,
@@ -209846,7 +209846,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 8000,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1828182/000119312522254862/d397201ddefm14a.htm",
@@ -213137,7 +213137,7 @@
     "enterprise": 4000,
     "wholeStands": 4000,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1704596/000115752322000968/a52797179ex99_1.htm",
@@ -213146,7 +213146,7 @@
     ]
    },
    "ev": 4000,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "evLtmRev": 7.73,
    "evLtmEbit": 53.12,
    "evLtmEbitda": 25.27,
@@ -221215,7 +221215,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Innoviva, Inc.",
@@ -224296,7 +224296,7 @@
     "equity": 13100,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1627014/000119312522140596/d303452d425.htm",
@@ -224305,7 +224305,7 @@
     ]
    },
    "equityValue": 13199.1,
-   "equityValueBasis": "$85 a share, the whole package as the filings value it on 2022-05-02, read by a person, x 155.283m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$85 a share, the whole package as the filings value it on 2022-05-02, read individually in the filings, x 155.283m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 15517.1,
    "evLtmRev": 10.52,
    "evLtmEbit": 51.21,
@@ -231589,11 +231589,11 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Healthcare Realty Trust Incorporated",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 3,
@@ -231680,7 +231680,7 @@
    "dealId": "0000899749:2022-02-28",
    "unaffectedGapDays": 4,
    "equityValue": 8035.9,
-   "equityValueBasis": "$35.08 a share, the whole package as the filings value it, read by a person, x 229.074m shares (the count the filing prints)",
+   "equityValueBasis": "$35.08 a share, the whole package as the filings value it, read individually in the filings, x 229.074m shares (the count the filing prints)",
    "ev": 9824.1,
    "evLtmRev": 18.37,
    "doubt": [
@@ -236938,11 +236938,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Zebra MS I, Inc.",
      "to": "Take-Two Interactive Software, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 3,
@@ -237057,7 +237057,7 @@
    "dealId": "0001439404:2022-01-09",
    "unaffectedGapDays": 2,
    "equityValue": 11213.5,
-   "equityValueBasis": "$9.86 a share, the whole package as the filings value it, read by a person, x 1,137.276m shares (the count the filing prints)",
+   "equityValueBasis": "$9.86 a share, the whole package as the filings value it, read individually in the filings, x 1,137.276m shares (the count the filing prints)",
    "ev": 11203.9,
    "evLtmRev": 4.12,
    "evLtmEbit": 381.09,
@@ -243485,7 +243485,7 @@
     "enterprise": 14000,
     "wholeStands": 14000,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1783317/000119312521322434/d223016dex993.htm",
@@ -243494,9 +243494,9 @@
     ]
    },
    "ev": 14000,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 12000,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "evLtmRev": 4.55,
    "evLtmEbit": 51.09,
    "evLtmEbitda": 21.02,
@@ -247092,7 +247092,7 @@
    "unaffectedPrice": 40.37,
    "unaffectedPriceMethod": "stated",
    "equityValue": 5190.7,
-   "equityValueBasis": "$23.58 a share, the whole package as the filings value it on 2021-10-11, read by a person, x 220.133m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$23.58 a share, the whole package as the filings value it on 2021-10-11, read individually in the filings, x 220.133m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
    ]
@@ -252200,11 +252200,11 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Meritas Group, Inc.",
      "to": "Nordic Capital",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "securitiesSought": {
@@ -252276,7 +252276,7 @@
     "enterprise": 7300,
     "wholeStands": 7300,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1619954/000119312521275755/d218327dsc13e3.htm",
@@ -252289,7 +252289,7 @@
     ]
    },
    "ev": 7300,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 6200.7,
    "equityValueBasis": "$41.00 a share x 73.155m Class A shares + $41.00 a share x 78.081m Class B shares",
    "evLtmRev": 10.16,
@@ -253044,7 +253044,7 @@
     "headline": 2200,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1693853/000119312521243574/d204861dex991.htm",
@@ -254897,11 +254897,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "VICI Properties Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "financialsReader": 7,
@@ -254996,7 +254996,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 17200,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1656936/000170569621000136/vici-mgpacquisitionxpressr.htm",
@@ -255005,9 +255005,9 @@
     ]
    },
    "ev": 17200,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 11500,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "evLtmRev": 22.13,
    "doubt": [
     "multiples"
@@ -255508,7 +255508,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Montage Resources Corporation",
@@ -256206,15 +256206,15 @@
    "dealId": "0001585219:2021-07-26",
    "revisions": [
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Independence Realty Operating Partnership, LP",
      "to": "Independence Realty Trust, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "equityValue": 1996.3,
-   "equityValueBasis": "$18.1 a share, the whole package as the filings value it on 2021-07-23, read by a person, x 110.293m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$18.1 a share, the whole package as the filings value it on 2021-07-23, read individually in the filings, x 110.293m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 3969.2,
    "evLtmRev": 11.85,
    "doubt": [
@@ -270172,11 +270172,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Realty Income",
      "to": "Realty Income Corporation",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "filedAfterAnnouncement": null,
@@ -270228,7 +270228,7 @@
     "stands": false
    },
    "equityValue": 11075.9,
-   "equityValueBasis": "$48.36 a share, the whole package as the filings value it on 2021-04-28, read by a person, x 229.030m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$48.36 a share, the whole package as the filings value it on 2021-04-28, read individually in the filings, x 229.030m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 16465.4,
    "evLtmRev": 14.18,
    "doubt": [
@@ -284155,11 +284155,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Jazz Pharmaceuticals plc",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 3,
@@ -284397,7 +284397,7 @@
     "enterprise": 6700,
     "wholeStands": 6700,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1351288/000119312521026563/d10242dex991.htm",
@@ -284410,7 +284410,7 @@
     ]
    },
    "equityValue": 6860.0,
-   "equityValueBasis": "$18.3333 a share, the whole package as the filings value it on 2021-02-02, read by a person, x 374.181m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$18.3333 a share, the whole package as the filings value it on 2021-02-02, read individually in the filings, x 374.181m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 6379.7,
    "evLtmRev": 13.07,
    "doubt": [
@@ -293852,11 +293852,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Lake Holdings, LP",
      "to": "Vista Equity Partners",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 2,
@@ -293967,7 +293967,7 @@
     "headline": 3500,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1725579/000119312521021711/d20870ddefm14a.htm",
@@ -296815,7 +296815,7 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "netDebt",
      "from": -84.4,
      "to": 1536.5,
@@ -301905,11 +301905,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Pioneer Natural Resources Company",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 3,
@@ -302126,7 +302126,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 7600,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1038357/000119312520272954/d50138d425.htm",
@@ -302139,9 +302139,9 @@
     ]
    },
    "ev": 7600,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 4500,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "evLtmRev": 4.18,
    "doubt": [
     "multiples"
@@ -311909,7 +311909,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 18500,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1477449/000110465920090931/tm2026658d6_425.htm",
@@ -311922,7 +311922,7 @@
     ]
    },
    "equityValue": 15550.9,
-   "equityValueBasis": "$158.98 a share, the whole package as the filings value it on 2020-08-04, read by a person, x 97.817m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$158.98 a share, the whole package as the filings value it on 2020-08-04, read individually in the filings, x 97.817m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 15182.7,
    "evLtmRev": 73.35,
    "doubt": [
@@ -318963,11 +318963,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Brookfield Renewable Partners L.P.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 3,
@@ -319114,7 +319114,7 @@
    "unaffectedPrice": 15.6,
    "unaffectedPriceMethod": "stated",
    "equityValue": 3709.9,
-   "equityValueBasis": "$16.34 a share, the whole package as the filings value it on 2020-03-13, read by a person, x 227.044m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$16.34 a share, the whole package as the filings value it on 2020-03-13, read individually in the filings, x 227.044m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 9731.0,
    "evLtmRev": 10.27,
    "evLtmEbit": 73.44,
@@ -328441,11 +328441,11 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Prairie Eci Acquiror LP",
      "to": "Blackstone Infrastructure Partners",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "securitiesSought": {
@@ -340812,11 +340812,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "VMware, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": -148.2,
@@ -340902,7 +340902,7 @@
     "enterprise": 2700,
     "wholeStands": 2700,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1124610/000112461019000033/pressreleasefinancials.htm",
@@ -340915,9 +340915,9 @@
     ]
    },
    "ev": 2700,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 3110.6,
-   "equityValueBasis": "$11.71 a share, the whole package as the filings value it, read by a person, x 265.639m shares (us-gaap:CommonStockSharesOutstanding)",
+   "equityValueBasis": "$11.71 a share, the whole package as the filings value it, read individually in the filings, x 265.639m shares (us-gaap:CommonStockSharesOutstanding)",
    "evLtmRev": 3.93,
    "doubt": [
     "multiples"
@@ -350183,46 +350183,46 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "announced",
      "from": "2019-08-15",
      "to": "2019-06-24",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "sharesOut",
      "from": 677.767,
      "to": 672.71,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "ltmRevenue",
      "from": 8637.0,
      "to": 8534.0,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "ltmEbitda",
      "from": 1926.0,
      "to": 1966.0,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "ltmEbit",
      "from": 841.0,
      "to": 854.0,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "netDebt",
      "from": 7320.0,
      "to": 7458.0,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 854.0,
@@ -350296,7 +350296,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 17300,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/858339/000119312519179295/d740110dex991.htm",
@@ -350309,7 +350309,7 @@
     ]
    },
    "equityValue": 8577.1,
-   "equityValueBasis": "$12.75 a share, the whole package as the filings value it on 2019-05-23, read by a person, x 672.710m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$12.75 a share, the whole package as the filings value it on 2019-05-23, read individually in the filings, x 672.710m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 16035.1,
    "evLtmRev": 1.88,
    "evLtmEbit": 18.78,
@@ -361859,11 +361859,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Carter Validus Mission Critical REIT II, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "offerComponents": [
@@ -361929,7 +361929,7 @@
     "enterprise": 1200,
     "wholeStands": 1200,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1482974/000119312519103768/d725703dex993.htm",
@@ -361938,7 +361938,7 @@
     ]
    },
    "ev": 1200,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "evLtmRev": 21.28,
    "evLtmEbitda": 40.96,
    "doubt": [
@@ -366853,11 +366853,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Oaktree Capital Group LLC",
      "to": "Brookfield Asset Management Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "statedSharesClasses": {
@@ -381560,11 +381560,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "EnLink Midstream Manager, LLC",
      "to": "EnLink Midstream, LLC",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": 6680.5,
@@ -381622,7 +381622,7 @@
    "dealId": "0001179060:2018-10-21",
    "unaffectedGapDays": 2,
    "equityValue": 6467.4,
-   "equityValueBasis": "$18.46 a share, the whole package as the filings value it on 2018-10-19, read by a person, x 350.346m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$18.46 a share, the whole package as the filings value it on 2018-10-19, read individually in the filings, x 350.346m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 10420.5,
    "evLtmRev": 1.56,
    "evLtmEbit": 24.34,
@@ -411601,7 +411601,7 @@
     "headline": 14500,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1496048/000119312518204333/d552937ddefm14a.htm",
@@ -411610,7 +411610,7 @@
     ]
    },
    "equityValue": 21446.8,
-   "equityValueBasis": "$22.41 a share, the whole package as the filings value it on 2018-02-23, read by a person, x 957.017m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$22.41 a share, the whole package as the filings value it on 2018-02-23, read individually in the filings, x 957.017m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 34114.7,
    "evLtmRev": 14.65,
    "evLtmEbit": 40.7,
@@ -415287,11 +415287,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Cigna Corporation",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 5494.0,
@@ -415363,7 +415363,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 67000,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/701221/000095015918000060/ex99-1.htm",
@@ -418354,11 +418354,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Rite Aid",
      "to": "Albertsons Companies, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "netDebtProof": "the balance sheet as printed",
@@ -420956,18 +420956,18 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "WestRock Company",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "netDebt",
      "from": 79.1,
      "to": 1540.7,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": 3234.5,
@@ -421050,7 +421050,7 @@
     "debt": 1360,
     "wholeStands": 4900,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1325281/000095015718000156/ex99-1.htm",
@@ -421063,7 +421063,7 @@
     ]
    },
    "equityValue": 3424.4,
-   "equityValueBasis": "$35 a share, the whole package as the filings value it, read by a person, x 97.840m shares (the count the filing prints)",
+   "equityValueBasis": "$35 a share, the whole package as the filings value it, read individually in the filings, x 97.840m shares (the count the filing prints)",
    "ev": 4965.1,
    "evLtmRev": 1.54,
    "evLtmEbit": 31.31,
@@ -422215,7 +422215,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Idera Pharmaceuticals, Inc.",
@@ -422508,7 +422508,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "BioCryst Pharmaceuticals, Inc.",
@@ -422936,7 +422936,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Starfire Holding Corporation",
@@ -439999,11 +439999,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "CenterState Bank Corporation",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "netDebtProof": null,
@@ -440048,7 +440048,7 @@
    },
    "dealId": "0001498415:2017-08-12",
    "equityValue": 379.5,
-   "equityValueBasis": "$18.08 a share, the whole package as the filings value it on 2017-08-11, read by a person, x 20.992m shares (the count the filing prints)",
+   "equityValueBasis": "$18.08 a share, the whole package as the filings value it on 2017-08-11, read individually in the filings, x 20.992m shares (the count the filing prints)",
    "doubt": [
     "multiples"
    ]
@@ -442311,7 +442311,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 14600,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1430602/000119312517242461/d432284dex991.htm",
@@ -442324,7 +442324,7 @@
     ]
    },
    "equityValue": 11691.0,
-   "equityValueBasis": "$90 a share, the whole package as the filings value it on 2017-07-21, read by a person, x 129.900m shares (stated in the transaction statement)",
+   "equityValueBasis": "$90 a share, the whole package as the filings value it on 2017-07-21, read individually in the filings, x 129.900m shares (stated in the transaction statement)",
    "ev": 14636.9,
    "evLtmRev": 4.26,
    "evLtmEbit": 12.32,
@@ -443551,7 +443551,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "netDebt",
      "from": 219.6,
      "to": 677.0,
@@ -443776,7 +443776,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "netDebt",
      "from": 219.6,
      "to": 677.0,
@@ -455619,7 +455619,7 @@
     "equity": 2200,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/36966/000093041317001978/c88324_ex99-2.htm",
@@ -455628,7 +455628,7 @@
     ]
    },
    "equityValue": 2127.4,
-   "equityValueBasis": "$40.84 a share, the whole package as the filings value it on 2017-05-03, read by a person, x 52.090m shares (stated in the transaction statement)",
+   "equityValueBasis": "$40.84 a share, the whole package as the filings value it on 2017-05-03, read individually in the filings, x 52.090m shares (stated in the transaction statement)",
    "doubt": [
     "multiples"
    ]
@@ -460184,11 +460184,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Century Communities, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": null,
@@ -465412,11 +465412,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Associates Ltd.",
      "to": "MacDonald, Dettwiler and Associates Ltd.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 96.3,
@@ -465499,7 +465499,7 @@
     "enterprise": 3600,
     "wholeStands": 3600,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1208208/000110465917011406/a17-7147_1ex99d1.htm",
@@ -465512,7 +465512,7 @@
     ]
    },
    "equityValue": 2177.6,
-   "equityValueBasis": "$35 a share, the whole package as the filings value it, read by a person, x 62.217m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$35 a share, the whole package as the filings value it, read individually in the filings, x 62.217m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 3199.6,
    "evLtmRev": 4.48,
    "evLtmEbit": 33.23,
@@ -466927,11 +466927,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "SB Foundation Holdings LP",
      "to": "SoftBank Group Corp.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "statedSharesClasses": {
@@ -467007,7 +467007,7 @@
     "equity": 3300,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1380393/000119312517044130/d337035dex991.htm",
@@ -467016,7 +467016,7 @@
     ]
    },
    "equityValue": 3300,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "ev": 3132.1,
    "evLtmRev": 2.75,
    "doubt": []
@@ -484969,11 +484969,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Time Warner",
      "to": "AT&T Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 7062.0,
@@ -485073,7 +485073,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 108700,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1105705/000095015716002367/ex99-1.htm",
@@ -485086,7 +485086,7 @@
     ]
    },
    "equityValue": 83618.0,
-   "equityValueBasis": "$107.5 a share, the whole package as the filings value it on 2016-10-21, read by a person, x 777.842m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$107.5 a share, the whole package as the filings value it on 2016-10-21, read individually in the filings, x 777.842m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 105590.0,
    "evLtmRev": 3.78,
    "evLtmEbit": 14.95,
@@ -498800,7 +498800,7 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "netDebt",
      "from": -65.3,
      "to": -104.8,
@@ -505973,7 +505973,7 @@
    },
    "dealId": "0001578318:2016-06-15",
    "equityValue": 4771.7,
-   "equityValueBasis": "$25.5 a share, the whole package as the filings value it on 2016-06-07, read by a person, x 187.127m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$25.5 a share, the whole package as the filings value it on 2016-06-07, read individually in the filings, x 187.127m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 7559.3,
    "evLtmEbit": 20.46,
    "evLtmEbitda": 13.03,
@@ -509318,7 +509318,7 @@
     "enterprise": 12200,
     "wholeStands": 12200,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/54507/000119312516607113/d182016dex992.htm",
@@ -509331,7 +509331,7 @@
     ]
    },
    "equityValue": 8500.9,
-   "equityValueBasis": "$60 a share, the whole package as the filings value it, read by a person, x 141.681m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$60 a share, the whole package as the filings value it, read individually in the filings, x 141.681m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 11978.5,
    "evLtmRev": 4.91,
    "evLtmEbit": 18.8,
@@ -511527,7 +511527,7 @@
     "equity": 4000,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/817473/000110465916122506/a16-12006_2425.htm",
@@ -511536,7 +511536,7 @@
     ]
    },
    "equityValue": 4000,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "doubt": [
     "multiples"
    ]
@@ -512878,11 +512878,11 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Memorial Resource Development Corp.",
      "to": "Range Resources Corporation",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": -1.9,
@@ -512989,7 +512989,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 4400,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/315852/000119312516594690/d152955dex991.htm",
@@ -512998,7 +512998,7 @@
     ]
    },
    "ev": 4400,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 3250.2,
    "equityValueBasis": "$15.75 a share, the whole package as the filing values it on 2016-05-13, x 206.361m shares (dei:EntityCommonStockSharesOutstanding)",
    "evLtmRev": 6.34,
@@ -513447,7 +513447,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "SBEEG Holdings, LLC",
@@ -531067,7 +531067,7 @@
    },
    "dealId": "0000053669:2016-01-24",
    "equityValue": 22591.0,
-   "equityValueBasis": "$34.88 a share, the whole package as the filings value it on 2016-01-22, read by a person, x 647.677m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$34.88 a share, the whole package as the filings value it on 2016-01-22, read individually in the filings, x 647.677m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 28604.0,
    "evLtmRev": 0.77,
    "doubt": [
@@ -532093,11 +532093,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Shire Pharmaceuticals International",
      "to": "Shire plc",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbitda": null,
@@ -532173,7 +532173,7 @@
     "equity": 32000,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/936402/000104746916009625/a2227083zex-99_1.htm",
@@ -532182,7 +532182,7 @@
     ]
    },
    "equityValue": 30918.7,
-   "equityValueBasis": "$45.57 a share, the whole package as the filings value it on 2016-01-08, read by a person, x 678.488m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$45.57 a share, the whole package as the filings value it on 2016-01-08, read individually in the filings, x 678.488m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 34869.7,
    "doubt": [
     "multiples",
@@ -533816,7 +533816,7 @@
    "unaffectedPrice": 26.06,
    "unaffectedPriceMethod": "stated",
    "equityValue": 2419.2,
-   "equityValueBasis": "$26.06 a share, the whole package as the filings value it, read by a person, x 92.833m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$26.06 a share, the whole package as the filings value it, read individually in the filings, x 92.833m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 2658.3,
    "evLtmRev": 0.72,
    "evLtmEbit": 6.64,
@@ -547083,53 +547083,53 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "announced",
      "from": "2016-05-16",
      "to": "2015-10-12",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Dell Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "sharesOut",
      "from": 1953.197,
      "to": 1924.726,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "ltmRevenue",
      "from": 24566.0,
      "to": 24691.0,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "ltmEbitda",
      "from": 4792.0,
      "to": 5480.0,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "ltmEbit",
      "from": 2872.0,
      "to": 3577.0,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "netDebt",
      "from": -3399.0,
      "to": -322.0,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 3577.0,
@@ -547190,7 +547190,7 @@
     "headline": 67000,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/790070/000119312515342138/d54941d425.htm",
@@ -547199,7 +547199,7 @@
     ]
    },
    "equityValue": 63804.7,
-   "equityValueBasis": "$33.15 a share, the whole package as the filings value it on 2015-10-07, read by a person, x 1,924.726m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$33.15 a share, the whole package as the filings value it on 2015-10-07, read individually in the filings, x 1,924.726m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 63482.7,
    "evLtmRev": 2.57,
    "evLtmEbit": 17.75,
@@ -559638,7 +559638,7 @@
     "headline": 2200,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1607716/000119312516436189/d107981ddefm14a.htm",
@@ -559651,7 +559651,7 @@
     ]
    },
    "equityValue": 1747.8,
-   "equityValueBasis": "$16.5 a share, the whole package as the filings value it, read by a person, x 105.929m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$16.5 a share, the whole package as the filings value it, read individually in the filings, x 105.929m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 1676.1,
    "evLtmRev": 53.55,
    "doubt": [
@@ -560760,7 +560760,7 @@
     "debt": 4200,
     "wholeStands": 20000,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1166036/000110465915050747/a15-15564_1ex99d1.htm",
@@ -560777,9 +560777,9 @@
     ]
    },
    "ev": 20000,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 15735.9,
-   "equityValueBasis": "$78.64 a share, the whole package as the filings value it on 2015-07-10, read by a person, x 200.100m shares (the count the filing prints)",
+   "equityValueBasis": "$78.64 a share, the whole package as the filings value it on 2015-07-10, read individually in the filings, x 200.100m shares (the count the filing prints)",
    "evLtmRev": 9.39,
    "evLtmEbit": 55.9,
    "evLtmEbitda": 23.18,
@@ -562789,7 +562789,7 @@
    },
    "dealId": "0001470215:2015-06-29",
    "equityValue": 8689.2,
-   "equityValueBasis": "$125.13 a share, the whole package as the filings value it on 2015-06-29, read by a person, x 69.441m shares (the count the filing prints)",
+   "equityValueBasis": "$125.13 a share, the whole package as the filings value it on 2015-06-29, read individually in the filings, x 69.441m shares (the count the filing prints)",
    "ev": 8135.9,
    "evLtmRev": 2.32,
    "evLtmEbit": 13.96,
@@ -576557,7 +576557,7 @@
    "dealId": "0001165880:2015-03-31",
    "unaffectedGapDays": 111,
    "equityValue": 1755.2,
-   "equityValueBasis": "$40.24 a share, the whole package as the filings value it on 2015-03-30, read by a person, x 43.619m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$40.24 a share, the whole package as the filings value it on 2015-03-30, read individually in the filings, x 43.619m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples",
     "premiums"
@@ -586072,11 +586072,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Renaissancere Holdings LTD.",
      "to": "RenaissanceRe Holdings Ltd.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 168.0,
@@ -586158,7 +586158,7 @@
     "equity": 1900,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1171500/000119312514422412/d826390dex991.htm",
@@ -586171,7 +586171,7 @@
     ]
    },
    "equityValue": 1887.6,
-   "equityValueBasis": "$76 a share, the whole package as the filings value it, read by a person, x 24.837m shares (the count the filing prints)",
+   "equityValueBasis": "$76 a share, the whole package as the filings value it, read individually in the filings, x 24.837m shares (the count the filing prints)",
    "doubt": [
     "multiples"
    ]
@@ -587008,11 +587008,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "QLT Holding Corp.",
      "to": "Endo International plc",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": 407.0,
@@ -587075,7 +587075,7 @@
     "headline": 2600,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1182129/000110465914081923/a14-24775_1ex99d1.htm",
@@ -587084,7 +587084,7 @@
     ]
    },
    "equityValue": 1696.5,
-   "equityValueBasis": "$33.25 a share, the whole package as the filings value it, read by a person, x 51.022m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$33.25 a share, the whole package as the filings value it, read individually in the filings, x 51.022m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 2216.4,
    "evLtmRev": 5.45,
    "doubt": [
@@ -591340,7 +591340,7 @@
    "dealId": "0001137861:2014-10-27",
    "unaffectedGapDays": 3,
    "equityValue": 1250.1,
-   "equityValueBasis": "$24.32 a share, the whole package as the filings value it on 2014-10-24, read by a person, x 51.401m shares (the count the filing prints)",
+   "equityValueBasis": "$24.32 a share, the whole package as the filings value it on 2014-10-24, read individually in the filings, x 51.401m shares (the count the filing prints)",
    "ev": 1215.3,
    "evLtmRev": 4.52,
    "doubt": [
@@ -600927,53 +600927,53 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "target.name",
      "from": "Burger King Worldwide, Inc.",
      "to": "Tim Hortons Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Tim Hortons Inc.",
      "to": "Burger King Worldwide, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "sharesOut",
      "from": 352.281,
      "to": null,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "ltmRevenue",
      "from": 1042.4,
      "to": null,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "ltmEbitda",
      "from": 634.8,
      "to": null,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "ltmEbit",
      "from": 569.4,
      "to": null,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "netDebt",
      "from": 2049.4,
      "to": null,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbitEnd": "2014-06-30",
@@ -601061,7 +601061,7 @@
    "dealId": "0001547282:2014-08-26",
    "unaffectedGapDays": 4,
    "equityValue": 11356.5,
-   "equityValueBasis": "$85.66 a share, the whole package as the filings value it on 2014-08-25, read by a person, x 132.576m shares (the count the filing prints)",
+   "equityValueBasis": "$85.66 a share, the whole package as the filings value it on 2014-08-25, read individually in the filings, x 132.576m shares (the count the filing prints)",
    "doubt": [
     "multiples"
    ]
@@ -603184,11 +603184,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Plan of Merger",
      "to": "Kinder Morgan, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 880.0,
@@ -603272,7 +603272,7 @@
    "unaffectedPrice": 10.77,
    "unaffectedPriceMethod": "stated",
    "equityValue": 9043.9,
-   "equityValueBasis": "$38.79 a share, the whole package as the filings value it on 2014-08-08, read by a person, x 233.151m shares (the count the filing prints)",
+   "equityValueBasis": "$38.79 a share, the whole package as the filings value it on 2014-08-08, read individually in the filings, x 233.151m shares (the count the filing prints)",
    "ev": 13776.9,
    "evLtmRev": 9.22,
    "evLtmEbit": 15.66,
@@ -603596,11 +603596,11 @@
      "cause": "premiumReader 1 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Plan of Merger",
      "to": "Kinder Morgan, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "statedShares": 1028.23,
@@ -603664,7 +603664,7 @@
    "dealId": "0001135017:2014-08-09",
    "unaffectedGapDays": 24,
    "equityValue": 12023.4,
-   "equityValueBasis": "$89.75 a share, the whole package as the filings value it on 2014-08-08, read by a person, x 133.966m shares (the count the filing prints)",
+   "equityValueBasis": "$89.75 a share, the whole package as the filings value it on 2014-08-08, read individually in the filings, x 133.966m shares (the count the filing prints)",
    "ev": 12023.4,
    "doubt": [
     "multiples"
@@ -603979,11 +603979,11 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Plan of Merger",
      "to": "Kinder Morgan, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 3632.0,
@@ -604058,7 +604058,7 @@
    ],
    "unaffectedGapDays": 24,
    "equityValue": 29253.8,
-   "equityValueBasis": "$89.98 a share, the whole package as the filings value it on 2014-08-08, read by a person, x 325.114m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$89.98 a share, the whole package as the filings value it on 2014-08-08, read individually in the filings, x 325.114m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 51204.8,
    "evLtmRev": 3.64,
    "evLtmEbit": 14.1,
@@ -604489,11 +604489,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "NRF Healthcare Subsidiary, LLC",
      "to": "NorthStar Realty Finance Corp.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "spacEvidence": {
@@ -604555,7 +604555,7 @@
     "headline": 4000,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1455271/000119312514294738/d767307dex991.htm",
@@ -604564,7 +604564,7 @@
     ]
    },
    "equityValue": 3374.1,
-   "equityValueBasis": "$11.5 a share, the whole package as the filings value it, read by a person, x 293.399m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$11.5 a share, the whole package as the filings value it, read individually in the filings, x 293.399m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 3831.3,
    "evLtmRev": 20.25,
    "evLtmEbit": 87.08,
@@ -606657,11 +606657,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Zebra Holdco, Inc.",
      "to": "Zillow, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbitda": null,
@@ -606717,7 +606717,7 @@
    "dealId": "0001349454:2014-07-28",
    "unaffectedGapDays": 5,
    "equityValue": 2604.2,
-   "equityValueBasis": "$70.53 a share, the whole package as the filings value it on 2014-07-25, read by a person, x 36.924m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$70.53 a share, the whole package as the filings value it on 2014-07-25, read individually in the filings, x 36.924m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 2613.4,
    "evLtmRev": 15.0,
    "doubt": [
@@ -609019,7 +609019,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 6400,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/353944/000089882214000314/body.htm",
@@ -609032,7 +609032,7 @@
     ]
    },
    "equityValue": 4507.8,
-   "equityValueBasis": "$18.25 a share, the whole package as the filings value it, read by a person, x 247.000m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$18.25 a share, the whole package as the filings value it, read individually in the filings, x 247.000m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 6685.9,
    "evLtmRev": 2.95,
    "evLtmEbit": 15.84,
@@ -614648,7 +614648,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 67100,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1465112/000090951814000182/mm05-1914dtv_8ke991.htm",
@@ -614661,7 +614661,7 @@
     ]
    },
    "equityValue": 47863.3,
-   "equityValueBasis": "$95 a share, the whole package as the filings value it on 2014-05-16, read by a person, x 503.824m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$95 a share, the whole package as the filings value it on 2014-05-16, read individually in the filings, x 503.824m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 65647.3,
    "evLtmRev": 2.05,
    "evLtmEbit": 12.78,
@@ -618070,7 +618070,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 13350,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1136869/000119312514155811/d713847dex991.htm",
@@ -618083,7 +618083,7 @@
     ]
    },
    "equityValue": 7576,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "ev": 13195.3,
    "evLtmRev": 4.17,
    "evLtmEbit": 186.11,
@@ -622054,7 +622054,7 @@
     "enterprise": 2600,
     "wholeStands": 2600,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1575571/000110465914021747/a14-8704_1ex99d1.htm",
@@ -622067,9 +622067,9 @@
     ]
    },
    "ev": 2600,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 1600,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "evLtmRev": 3.99,
    "evLtmEbit": 28.92,
    "evLtmEbitda": 16.29,
@@ -628112,7 +628112,7 @@
     "enterprise": 2700,
     "wholeStands": 2700,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/97472/000119312514218922/d682927ddefm14a.htm",
@@ -628125,7 +628125,7 @@
     ]
    },
    "equityValue": 2059.4,
-   "equityValueBasis": "$71.95 a share, the whole package as the filings value it on 2014-01-27, read by a person, x 28.623m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$71.95 a share, the whole package as the filings value it on 2014-01-27, read individually in the filings, x 28.623m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 2636.3,
    "evLtmRev": 3.31,
    "evLtmEbit": 40.43,
@@ -633075,7 +633075,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "KKR Fund Holdings L.P.",
@@ -654585,7 +654585,7 @@
    },
    "dealId": "0001545208:2013-07-01",
    "equityValue": 2163.8,
-   "equityValueBasis": "$30.43 a share, the whole package as the filings value it on 2013-10-04, read by a person, x 71.107m shares (the count the filing prints)",
+   "equityValueBasis": "$30.43 a share, the whole package as the filings value it on 2013-10-04, read individually in the filings, x 71.107m shares (the count the filing prints)",
    "ev": 1096.7,
    "doubt": [
     "multiples"
@@ -662557,11 +662557,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Crestwood Gas Services GP LLC",
      "to": "Inergy Midstream, L.P.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 62.7,
@@ -662650,7 +662650,7 @@
    ],
    "unaffectedGapDays": 2,
    "equityValue": 1125.1,
-   "equityValueBasis": "$27.3 a share, the whole package as the filings value it on 2013-05-03, read by a person, x 41.214m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$27.3 a share, the whole package as the filings value it on 2013-05-03, read individually in the filings, x 41.214m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
    ]
@@ -667514,7 +667514,7 @@
    "dealId": "0001368007:2013-03-19",
    "unaffectedGapDays": 90,
    "equityValue": 8055.2,
-   "equityValueBasis": "$33.12 a share, the whole package as the filings value it on 2012-12-19, read by a person, x 243.214m shares (the count the filing prints)",
+   "equityValueBasis": "$33.12 a share, the whole package as the filings value it on 2012-12-19, read individually in the filings, x 243.214m shares (the count the filing prints)",
    "ev": 10184.2,
    "evLtmRev": 2.72,
    "evLtmEbit": 16.72,
@@ -668844,7 +668844,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "LaunchEquity Acquisition Partners",
@@ -676904,7 +676904,7 @@
     "enterprise": 23300,
     "wholeStands": 23300,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1270400/000110465913007705/a13-4438_9ex99d1.htm",
@@ -676917,9 +676917,9 @@
     ]
    },
    "ev": 23300,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 16000,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "doubt": [
     "multiples",
     "premiums"
@@ -686795,7 +686795,7 @@
     "equity": 3400,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/64279/000119312512491691/d449488d8k.htm",
@@ -686804,7 +686804,7 @@
     ]
    },
    "equityValue": 3400,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "ev": 3765.2,
    "evLtmRev": 9.08,
    "evLtmEbitda": 32.29,
@@ -707104,7 +707104,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Green Dynasty Holdings Limited",
@@ -710581,11 +710581,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Polaris Acquisition Corp.",
      "to": "Verizon Communications Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "offerComponents": [
@@ -710657,7 +710657,7 @@
     "equity": 612,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1410240/000119312512257196/d361276dex991.htm",
@@ -710674,7 +710674,7 @@
     ]
    },
    "equityValue": 612,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "ev": 702.5,
    "evLtmRev": 9.08,
    "doubt": [
@@ -716413,7 +716413,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "The Edelman Financial Group Inc.",
@@ -722629,39 +722629,39 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "target.name",
      "from": "W. P. Carey Inc.",
      "to": "Corporate Property Associates 15 Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Corporate Property Associates 15 Incorporated",
      "to": "W. P. Carey & Co. LLC",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "sharesOut",
      "from": 39.717,
      "to": null,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "ltmRevenue",
      "from": 357.7,
      "to": null,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "netDebt",
      "from": 551.4,
      "to": null,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "netDebtProof": "the balance sheet as printed",
@@ -722750,7 +722750,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 2600,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1025378/000119312512331824/d388740ddefm14a.htm",
@@ -722767,9 +722767,9 @@
     ]
    },
    "ev": 2600,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 1543.7,
-   "equityValueBasis": "$11.73 a share, the whole package as the filings value it on 2012-02-17, read by a person, x 131.599m shares (the count the filing prints)",
+   "equityValueBasis": "$11.73 a share, the whole package as the filings value it on 2012-02-17, read individually in the filings, x 131.599m shares (the count the filing prints)",
    "doubt": [
     "multiples"
    ]
@@ -735410,11 +735410,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Sirius Holdings Merger Corporation",
      "to": "Kinder Morgan, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 1735.0,
@@ -735490,7 +735490,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 38000,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1066107/000119312512032399/d252957ddefm14a.htm",
@@ -735503,7 +735503,7 @@
     ]
    },
    "equityValue": 20696.6,
-   "equityValueBasis": "$26.87 a share, the whole package as the filings value it on 2011-10-14, read by a person, x 770.248m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$26.87 a share, the whole package as the filings value it on 2011-10-14, read individually in the filings, x 770.248m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 34648.6,
    "evLtmRev": 7.84,
    "evLtmEbit": 19.97,
@@ -738228,32 +738228,32 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "target.name",
      "from": "Enovis CORP",
      "to": "Charter International plc",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Colfax Corporation",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "sharesOut",
      "from": 43.571,
      "to": null,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "netDebt",
      "from": 16.3,
      "to": null,
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "statedSharesBasis": "43,679,032 shares of our Common Stock were issued and outstanding",
@@ -738346,7 +738346,7 @@
     "equity": 2426,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1420800/000114420411070464/v242942_defm14a.htm",
@@ -738355,7 +738355,7 @@
     ]
    },
    "equityValue": 2426,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "doubt": [
     "multiples"
    ]
@@ -738536,7 +738536,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "MX Holdings One, LLC",
@@ -745407,11 +745407,11 @@
      "cause": "financialsReader 6 to 7"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Express Scripts, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 2535.7,
@@ -745465,7 +745465,7 @@
     "equity": 29100,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/885721/000095012311066984/c65523exv99w1.htm",
@@ -745474,7 +745474,7 @@
     ]
    },
    "equityValue": 28529.7,
-   "equityValueBasis": "$71.36 a share, the whole package as the filings value it on 2011-07-20, read by a person, x 399.799m shares (dei:EntityCommonStockSharesOutstanding)",
+   "equityValueBasis": "$71.36 a share, the whole package as the filings value it on 2011-07-20, read individually in the filings, x 399.799m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
    ]
@@ -746083,11 +746083,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Ecolab Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 701.5,
@@ -746142,7 +746142,7 @@
    "dealId": "0001298341:2011-07-19",
    "unaffectedGapDays": 0,
    "equityValue": 5381.6,
-   "equityValueBasis": "$38.8 a share, the whole package as the filings value it, read by a person, x 138.700m shares (the count the filing prints)",
+   "equityValueBasis": "$38.8 a share, the whole package as the filings value it, read individually in the filings, x 138.700m shares (the count the filing prints)",
    "ev": 8016.9,
    "evLtmRev": 1.84,
    "evLtmEbit": 11.43,
@@ -760975,11 +760975,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Level 3 Communications, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": null,
@@ -761076,7 +761076,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 3000,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/794323/000104746911003492/a2203380zex-99_1.htm",
@@ -761089,7 +761089,7 @@
     ]
    },
    "equityValue": 1820.2,
-   "equityValueBasis": "$23.04 a share, the whole package as the filings value it on 2011-04-08, read by a person, x 79.000m shares (the count the filing prints)",
+   "equityValueBasis": "$23.04 a share, the whole package as the filings value it on 2011-04-08, read individually in the filings, x 79.000m shares (the count the filing prints)",
    "ev": 3000,
    "evBasis": "the enterprise value the deal was announced at: no net debt was read at the announcement",
    "doubt": [
@@ -766268,11 +766268,11 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Cumulus Media Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "spacEvidence": {
@@ -766319,7 +766319,7 @@
     "enterprise": 2400,
     "wholeStands": 2400,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1058623/000095012311024203/g26436exv99w1.htm",
@@ -766328,7 +766328,7 @@
     ]
    },
    "ev": 2400,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "doubt": [
     "multiples"
    ]
@@ -768874,11 +768874,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Deutsche B\u00f6rse AG",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 741.0,
@@ -768933,7 +768933,7 @@
    "dealId": "0001368007:2011-02-15",
    "unaffectedGapDays": 7,
    "equityValue": 9665.7,
-   "equityValueBasis": "$36.92 a share, the whole package as the filings value it, read by a person, x 261.801m shares (the count the filing prints)",
+   "equityValueBasis": "$36.92 a share, the whole package as the filings value it, read individually in the filings, x 261.801m shares (the count the filing prints)",
    "ev": 11835.7,
    "evLtmRev": 2.62,
    "evLtmEbit": 15.97,
@@ -772172,7 +772172,7 @@
    },
    "dealId": "0001397533:2011-01-26",
    "equityValue": 263.8,
-   "equityValueBasis": "$13.04 a share, the whole package as the filings value it on 2011-01-25, read by a person, x 20.232m shares (the count the filing prints)",
+   "equityValueBasis": "$13.04 a share, the whole package as the filings value it on 2011-01-25, read individually in the filings, x 20.232m shares (the count the filing prints)",
    "doubt": [
     "multiples"
    ]
@@ -772318,11 +772318,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Rock-tenn Company",
      "to": "Rock-Tenn Company",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": null,
@@ -772413,7 +772413,7 @@
     "equity": 3500,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/94610/000119312511111342/ddefm14a.htm",
@@ -772430,7 +772430,7 @@
     ]
    },
    "equityValue": 3413.9,
-   "equityValueBasis": "$35 a share, the whole package as the filings value it on 2011-01-21, read by a person, x 97.540m shares (the count the filing prints)",
+   "equityValueBasis": "$35 a share, the whole package as the filings value it on 2011-01-21, read individually in the filings, x 97.540m shares (the count the filing prints)",
    "doubt": [
     "multiples"
    ]
@@ -772988,7 +772988,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Ray Holding Corporation",
@@ -782108,7 +782108,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Family Dog, LLC",
@@ -795891,11 +795891,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "First Niagara Financial Group, Inc.",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": null,
@@ -795971,7 +795971,7 @@
     "headline": 1500,
     "wholeStands": null,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/1264755/000095012310101667/g25131ddefm14a.htm",
@@ -795988,7 +795988,7 @@
     ]
    },
    "equityValue": 1480.5,
-   "equityValueBasis": "$14.09 a share, the whole package as the filings value it, read by a person, x 105.077m shares (the count the filing prints)",
+   "equityValueBasis": "$14.09 a share, the whole package as the filings value it, read individually in the filings, x 105.077m shares (the count the filing prints)",
    "doubt": [
     "multiples"
    ]
@@ -798378,7 +798378,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "Fenist, LLC",
@@ -811738,7 +811738,7 @@
    },
    "dealId": "0000319687:2010-05-02",
    "equityValue": 3187.8,
-   "equityValueBasis": "$22.68 a share, the whole package as the filings value it on 2010-04-30, read by a person, x 140.557m shares (the count the filing prints)",
+   "equityValueBasis": "$22.68 a share, the whole package as the filings value it on 2010-04-30, read individually in the filings, x 140.557m shares (the count the filing prints)",
    "doubt": [
     "multiples"
    ]
@@ -814166,7 +814166,7 @@
    "dealId": "0001022345:2010-04-14",
    "unaffectedGapDays": 1,
    "equityValue": 2706.6,
-   "equityValueBasis": "$26.22 a share, the whole package as the filings value it on 2010-04-14, read by a person, x 103.227m shares (the count the filing prints)",
+   "equityValueBasis": "$26.22 a share, the whole package as the filings value it on 2010-04-14, read individually in the filings, x 103.227m shares (the count the filing prints)",
    "doubt": [
     "multiples"
    ]
@@ -820698,11 +820698,11 @@
      "cause": "financialsReader 1 to 5"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "The Coca-Cola Company",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 1527.0,
@@ -820802,7 +820802,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 12300,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/804055/000095016210000081/coca425no3_030110.htm",
@@ -820815,7 +820815,7 @@
     ]
    },
    "equityValue": 3400,
-   "equityValueBasis": "the equity value the deal was announced at, read by a person",
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
    "ev": 11141.0,
    "evLtmRev": 0.51,
    "evLtmEbit": 7.3,
@@ -822640,7 +822640,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 12400,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/721083/000089882210000091/schlumbergerpressrelease-smi.htm",
@@ -822657,7 +822657,7 @@
     ]
    },
    "equityValue": 11386.7,
-   "equityValueBasis": "$45.84 a share, the whole package as the filings value it on 2010-02-18, read by a person, x 248.402m shares (the count the filing prints)",
+   "equityValueBasis": "$45.84 a share, the whole package as the filings value it on 2010-02-18, read individually in the filings, x 248.402m shares (the count the filing prints)",
    "ev": 13477.5,
    "doubt": [
     "multiples"
@@ -827486,7 +827486,7 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": null,
      "to": "72 Mobile Holdings, LLC.",
@@ -828262,11 +828262,11 @@
      "cause": "financialsReader 5 to 6"
     },
     {
-     "run": "2026-12-28T10:30:50Z",
+     "run": "2026-12-28T13:28:02Z",
      "field": "acquirer",
      "from": "Siddur Holdings, Ltd.",
      "to": "Apollo Global Management",
-     "cause": "read by a person (data/precedent-verified.curated.json)"
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "sharesOut": null,
@@ -828337,7 +828337,7 @@
     "headlineIncludesDebt": true,
     "wholeStands": 2400,
     "stands": true,
-    "because": "read by a person",
+    "because": "read individually in the filings",
     "sources": [
      {
       "url": "https://www.sec.gov/Archives/edgar/data/811532/000119312510027243/ddefm14a.htm",
@@ -828354,9 +828354,9 @@
     ]
    },
    "ev": 2400,
-   "evBasis": "the enterprise value the deal was announced at, read by a person",
+   "evBasis": "the enterprise value the deal was announced at, read individually in the filings",
    "equityValue": 635.6,
-   "equityValueBasis": "$11.5 a share, the whole package as the filings value it, read by a person, x 55.267m shares (the count the filing prints)",
+   "equityValueBasis": "$11.5 a share, the whole package as the filings value it, read individually in the filings, x 55.267m shares (the count the filing prints)",
    "doubt": []
   },
   {

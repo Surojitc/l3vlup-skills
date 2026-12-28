@@ -1,5 +1,5 @@
 {
- "about": "Deals whose value was read by a person, each figure with the filing it came from and the words that give it. USD millions, shares in millions. scripts/precedent-verified.py checks every passage against its filing.",
+ "about": "Deals whose value was read individually in the filings, by an AI agent and not a person, each figure with the filing it came from and the words that give it. USD millions, shares in millions. scripts/precedent-verified.py checks every passage against its filing.",
  "checked": "2026-12-28",
  "deals": {
   "0001193125-21-077321": {

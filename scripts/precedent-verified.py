@@ -9,7 +9,7 @@ nothing. Exits 1 where a passage is not found.
   python3 scripts/precedent-verified.py --review         no network: the valued deals whose own
                                                          announcement gives another figure, largest first
 
-The review list is where a person starts, not a list of errors. Many entries
+The review list is where a review starts, not a list of errors. Many entries
 are right as they stand: an announcement gives the cash portion, the price of
 the shares a parent did not hold, or a sum with a contingent payment in it. In
 December 2026 it is how American Capital (counted on its buyer's shares) and

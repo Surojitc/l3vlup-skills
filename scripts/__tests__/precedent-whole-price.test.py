@@ -94,7 +94,7 @@ d = deal(offerImplied=60.0, offerImpliedDate="2018-11-26")
 eq("a package valued only 38 days before the agreement has no value at signing", (value(d), why(d)), ((None, None), "no equity value: the filing values the package only on 2018-11-26, 38 days from the agreement"))
 eq("an all-cash deal is as it was", value(deal(consideration="cash")), (5000.0, 6000.0))
 held = next(iter(database.HELD))
-eq("a row a person found wrong has no value, and says why", why(deal(id=held, offerImplied=87.89)), f"no equity value: {database.HELD[held]}")
+eq("a row found wrong on reading has no value, and says why", why(deal(id=held, offerImplied=87.89)), f"no equity value: {database.HELD[held]}")
 
 # ── a total the filing prints and the terms reproduce ──────────────────────
 TERMS = "Each Allergan ordinary share will be converted into the right to receive $120.30 in cash and 0.8660 of a share of AbbVie common stock. "

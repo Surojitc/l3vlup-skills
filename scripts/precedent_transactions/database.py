@@ -204,7 +204,7 @@ def _price_per_share(row: dict) -> float | None:
     return None if per_ads else offer
 
 
-#: rows whose price or share count was read by a person and found not to value the deal, by row id
+#: rows whose price or share count was read individually in the filings and found not to value the deal, by row id
 HELD: dict[str, str] = {
     "0001193125-23-214556": "the filing counts 3.2m shares and the cover before it 31.0m, ten times as many",  # Liminal BioSciences
     "0001104659-25-041353": "the count read is of the Series B shares alone",  # Liberty TripAdvisor
@@ -280,7 +280,7 @@ def _valued_at(row: dict) -> tuple[float | None, str]:
         return None, read["unvalued"]
     if read.get("perShare") is not None:
         day = read.get("perShareDate")
-        return read["perShare"], "the whole package as the filings value it" + (f" on {day}" if day else "") + ", read by a person"
+        return read["perShare"], "the whole package as the filings value it" + (f" on {day}" if day else "") + ", read individually in the filings"
     if row.get("consideration") == "cash" and row.get("premium1Day") is None and _AWARD_PRICE.match(str(row.get("offerBasis") or "")):
         return None, "the only price read is the one the filing values share awards at, not an offer"
     held = HELD.get(row.get("id")) or ("both companies' filings are on file for this deal, and which was bought is not settled" if row.get("pairUnsettled") else None)
@@ -507,10 +507,10 @@ def finalize(row: dict) -> dict:
     whole = announced_value.get("equity") if announced_value and announced_value.get("stands") else None
     if read.get("valueAs") == "announced":
         each, whole = None, read["announced"]["equity"]
-    # The enterprise value as the companies announced it, where a person found the row's own parts do not make it.
+    # The enterprise value as the companies announced it, where an individual reading found the row's own parts do not make it.
     given = (announced_value or {}).get("wholeStands")
     if read.get("evAs") == "announced":
-        row["ev"], row["evBasis"] = round(given, 1), "the enterprise value the deal was announced at, read by a person"
+        row["ev"], row["evBasis"] = round(given, 1), "the enterprise value the deal was announced at, read individually in the filings"
     if read.get("classes") or (each is None and whole and not read.get("unvalued") and (read or row.get("id") not in HELD and not row.get("pairUnsettled"))):
         # No price a share, or more than one, and a sum for the whole that
         # stands on its own: each class at its price, or the equity value as
@@ -519,7 +519,7 @@ def finalize(row: dict) -> dict:
             whole = sum(c["count"] * c["price"] for c in read["classes"])
             what = " + ".join(f"${c['price']:,.2f} a share x {c['count']:,.3f}m {c['class']} shares" for c in read["classes"])
         else:
-            what = f"the equity value the deal was announced at{', read by a person' if read else ''}"
+            what = f"the equity value the deal was announced at{', read individually in the filings' if read else ''}"
         row["equityValue"], row["equityValueBasis"] = round(whole, 1), what
     elif shares and _price_per_share(row) is None and row.get("offerImplied") is None:
         flag("the offer is quoted per ADS and the filing states no ADS ratio: no price per share to value the shares with", "multiples")
@@ -659,10 +659,10 @@ def _keep_borne_out(row: dict) -> None:
     near. Read by its label alone, "enterprise value" took $420bn for a part of
     Dominion (the two companies together) and TerraForm Power's "$300 million
     of equity" was an issue of shares. The reading and its passage stay on
-    `announcement`; a figure a person read is printed as it is.
+    `announcement`; a figure read individually in the filings is printed as it is.
     """
     said = row.get("announcedValue")
-    if not said or said.get("because") == "read by a person":
+    if not said or said.get("because") == "read individually in the filings":
         return
     own = {"equity": [row.get("equityValue")], "enterprise": [row.get("ev")], "headline": [row.get("equityValue"), row.get("ev")]}
     for k, values in own.items():
@@ -981,7 +981,7 @@ def both_sides(rows: dict[str, dict]) -> int:
     sold for $14 billion. Two rows for one day at one price, of different
     companies where one names the other as its acquirer, are such a pair. Which
     is which the names do not settle (Avago's proxy was read as Broadcom buying
-    it), so neither is valued until a person has said (verified.py).
+    it), so neither is valued until the filings have been read one by one (verified.py).
     """
     by: dict[tuple, list[dict]] = {}
     for r in rows.values():
@@ -1146,7 +1146,7 @@ METHOD = {
     "impliedValue": "what the filing says the whole package was worth on the last trading day before the deal, in a sentence or in a price table whose rows prove one exchange ratio; used where offerImplied and statedTotal give nothing, and not where a stated premium contradicts a table",
     "announcement": "what the target's own releases of the days around the deal (8-K, 425, 6-K and their exhibits) said it was worth, by label: equity, enterprise, headline (the figure put on the deal, with whether debt is said to be inside it), debt and perShare, each with its passage and document. As read, and by itself it values nothing",
     "announcedValue": "the same three figures kept apart, and whether the rest of the row bears them out (stands, because). An equity value that stands values a deal whose package the proxy does not; an enterprise value that stands is used where no net debt was read (evBasis). One that does not stand is used nowhere, and is printed only where it is within a quarter or so of the row's own value; every reading, printed or not, is on announcement",
-    "verified": "figures a person read in the filings where no reader could settle them (data/precedent-verified.curated.json), each beside the words and the document that give it; scripts/precedent-verified.py checks the words. What the reader had is kept in beforeVerified",
+    "verified": "figures read individually in the filings, by an AI agent and not a person, where no rule could settle them (data/precedent-verified.curated.json), each beside the words and the document that give it; scripts/precedent-verified.py checks the words. What the reader had is kept in beforeVerified",
     "counterpartOf": "a buyer's own proxy, or one step of a purchase, for a deal whose target has its own row: the row that carries the value. pairUnsettled: both companies' filings are on file and which was bought has not been settled, so neither is valued",
     "reverseSplit": "shares combined between the cover the count comes from and the deal, with the ratio, the day and the passage; the count after it is used",
     "wholePrice": "for a package with shares that the filing does not value: what its wording says offerPrice is, with the passage. cash (all the holders are paid), choice (all in cash, in place of the shares), value (the filing's value for the whole package), part (paid together with shares), or null where the wording settles nothing",
@@ -1155,7 +1155,7 @@ METHOD = {
     "announcedBasis": "merger agreement (the agreement's date as stated), amended merger agreement (a revised deal: the latest amendment or restatement, where the filings state that it revised the agreed price to the row's offer; announcedOriginal the first agreement's date, which also dates the deal's dealId) or filing date (no agreement date stated)",
     "unaffectedPrice": "the closing price the filing states for the unaffected date (unaffectedPriceMethod 'stated', unaffectedDate the date); for an all-cash deal whose filing states only the percentage, offer / (1 + premium1Day) ('computed from the offer and the stated premium'); none for a deal paid partly in stock. vwap30 and high52 are offer / (1 + premium), all-cash deals only",
     "financials": "USD millions; sharesOut from the transaction statement when the company facts carry no count at announcement: the count of shares (common, ordinary or Class A) or common units it states as outstanding, never of ADSs, the most often stated; a count of shares issuable under or underlying options, awards, RSUs, warrants, convertibles or plans, reserved, held in treasury, authorized, a holding stated as a percentage of the outstanding, a count of preferred stock, or a count of another company's shares (one whose words name an issuer other than the target) is passed over, and where the statement gives no other there is no count and no equity value; a count is the target's when its words name the target by its name, the name its own filing's cover gives (a former name), a ticker or a short name the documents define for it, and a count that names the target beats one that names no one; where the documents state the count of each of the target's share classes, the count is the sum of the classes the filing shows receive the merger consideration (sharesBasis.classes names them and sharesBasis.terms quotes the clause), a class it shows has no economic interest, is cancelled for no consideration or is paid a nominal sum for its votes is left out and named with the reason (sharesBasis.excluded), a class exchanged into the paid class before the merger counts with it, where the filing prices each class reliably each is counted at its own price (sharesBasis.classPrices, with the passage), and a class whose terms it does not show leaves no count and no equity value (statedSharesClasses.why); LTM to the last fiscal period end on or before announcement, from what was filed on or before it (no later 10-Q, 10-K or restatement; a figure first filed after is left out and filedAfterAnnouncement names it) (fiscal year + YTD - prior YTD, the prior YTD on the fiscal year's basis: from the annual filing's own quarters where it tags them; else, for a year a later filing restates, as filed with the year; else as the current filing restates it), EBITDA = operating income + D&A, net debt = debt - cash and short-term investments at the same balance sheet; sharesOut = cover-page shares (dei) at the last cover date on or before announcement, millions; a tagged count of ten billion or more that is 1,000 times the count the transaction statement states in full is read in thousands (sharesBasis.scaled). Revenue is the filed total: a larger Revenues figure for the same period replaces a part of it (a REIT's contract revenue beside its rent). A figure under $1m keeps thousands, so 0.0 means the filing says zero. companyFactsMissing is the day EDGAR last answered that it has no company facts for the target; such a row keeps what it has and is asked again after 183 days",
-    "values": "equityValue = the whole price per share x sharesOut (equityValueBasis says what the price is): for an all-cash deal the offer; for one that includes shares, the value the filing gives the package nearest the agreement and within 14 days of it, or the price read where the filing's own words (wholePrice) or its own premium show it is all a holder is paid; and none, with the reason in flags, where the price is the cash part alone or may be, or where the row was read by a person and held: sharesOut is a count of shares, never of ADSs, and an offer quoted only per ADS with no ratio stated gives no equity value; where sharesBasis.classPrices prices the classes apart, equityValue is the sum of each class's count times its own price (a class priced at the offer at the offer per share); ev = equityValue + netDebt, and there is none where netDebt is withheld (netDebtWhy says why), never the equity value in its place; no multiple is drawn where it is nil or negative (flagged, multiples in doubt); dealValue = the aggregate value from the filing-fee table, kept as a cross-check; evLtmEbit = ev / ltmEbit, LTM operating income to ltmEbitEnd, kept whether or not EBITDA could be built",
+    "values": "equityValue = the whole price per share x sharesOut (equityValueBasis says what the price is): for an all-cash deal the offer; for one that includes shares, the value the filing gives the package nearest the agreement and within 14 days of it, or the price read where the filing's own words (wholePrice) or its own premium show it is all a holder is paid; and none, with the reason in flags, where the price is the cash part alone or may be, or where the row was read individually in the filings and held: sharesOut is a count of shares, never of ADSs, and an offer quoted only per ADS with no ratio stated gives no equity value; where sharesBasis.classPrices prices the classes apart, equityValue is the sum of each class's count times its own price (a class priced at the offer at the offer per share); ev = equityValue + netDebt, and there is none where netDebt is withheld (netDebtWhy says why), never the equity value in its place; no multiple is drawn where it is nil or negative (flagged, multiples in doubt); dealValue = the aggregate value from the filing-fee table, kept as a cross-check; evLtmEbit = ev / ltmEbit, LTM operating income to ltmEbitEnd, kept whether or not EBITDA could be built",
     "periods": "each multiple has one period: EV at the deal against LTM revenue to ltmRevenueEnd (revenueTag the concept read), or against LTM EBITDA to ltmEbitdaEnd, whose operating income and D&A end within a week of each other: the latest twelve months both are filed for, which can be the fiscal year where the filer stopped tagging one of them in its next 10-Q. An EBITDA above the revenue is flagged, multiples in doubt. Revenue and D&A fall back to a utility's or a goods company's own concepts only where none of the usual ones is current. netDebt is the borrowing on the balance sheet the target printed, less cash and short-term investments, where its liabilities add up line by line; else from tags that give both sides of the debt; else none, with netDebtWhy the reason, as for a bank, an insurer or a lender (netDebtBasis lists the lines, netDebtProof says which reading). Lease liabilities, preferred stock and minority interests are not in it. On rows read before version 7, netDebtCheck is what the company facts tag at the balance sheet date against the debt read: a larger debt liability not read ('larger'), or LongTermDebt read beside a current concept with no non-current one ('doubled'); netDebt is not changed, and where the difference exceeds a tenth of EV the row is flagged, multiples in doubt. ltmImpairment is the impairment the filing tags inside the EBITDA's twelve months; at 10% of EBITDA or more the row is flagged and doubt includes 'ebitda'",
     "revisions": "every change a run made to a sourced figure or the acquirer (offer, consideration, deal value, premiums and the unaffected price, shares, LTM revenue, EBITDA and EBIT, net debt): run, field, from, to and cause (a reader version moving forward, a target re-identified, a reclassification, or read again), newest 20 kept. A re-read that fails, or that loses a figure without one of those causes, keeps the prior reading (readErrors says so); a run that would withdraw a figure from more than 5% of the rows carrying it is refused (scripts/precedent_transactions/guard.py)",
     "startedFrom": "the dataset this run started from, which is the precedent guard's baseline: 'published main' (the commit, and the precedent file's generatedAt and sha256), or 'seed' for a review run started from another branch's copy of this file and the merger index (its ref and commit, the seed file's generatedAt and sha256, and the main it replaced). A seeded run's kept figures and revisions are relative to the seed, not to main, and a seeded run is never published on the scheduled branch (scripts/precedent-seed.mjs). 'file on disk' is a run outside the workflow",
