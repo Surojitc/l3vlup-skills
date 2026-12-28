@@ -154,7 +154,9 @@ eq("and one priced per share keeps it", database.finalize({"status": "ok", "offe
 # company's share exchange (#188), 6 the price read where the holders are
 # paid and 7 a tender offer's own words, placements and notes refused, so a
 # row read under 3 is read again too.
-eq("the offer reader is version 7", filings.OFFER_READER, 7)
+# 8 refuses another country's money, an earlier deal's price and a sale of the
+# company's own shares (precedent-offer-recited.test.py).
+eq("the offer reader is version 8", filings.OFFER_READER, 8)
 eq("a row read under version 3 is due a re-read", filings.needs_premium_reread({"premiumReader": filings.PREMIUM_READER, "announcedReader": filings.ANNOUNCED_READER, "offerReader": 3, "documentsRead": ["x"], "status": "ok"}), True)
 eq("a row read under version 2 is due a re-read", filings.needs_premium_reread({"premiumReader": filings.PREMIUM_READER, "announcedReader": filings.ANNOUNCED_READER, "offerReader": 2, "documentsRead": ["x"], "status": "ok"}), True)
 

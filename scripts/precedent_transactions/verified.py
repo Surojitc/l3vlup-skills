@@ -18,6 +18,8 @@ import json
 from pathlib import Path
 
 FILE = Path(__file__).resolve().parents[2] / "data" / "precedent-verified.curated.json"
+#: what a row says of its offer, which goes when the figure read turns out not to be this deal's
+OF_THE_PRICE = ("offerPrice", "offerBasis", "offerComponents", "offerImplied", "offerImpliedMethod", "offerImpliedDate", "offerImpliedBasis", "offerUnresolved", "offerPerAds", "adsRatio", "wholePrice")
 _table: dict[str, dict] | None = None
 
 
@@ -68,6 +70,9 @@ def apply(row: dict) -> None:
         # One purchase of some holders' shares on the way to a deal that has its own row.
         put("status", "no-consideration")
         put("counterpartOf", e.get("counterpart"))
+    if e.get("role") == "not a deal":
+        # The filer sold shares of its own, moved its listing or bought something: nobody bought it.
+        put("status", "no-consideration")
     if e.get("acquirer"):
         put("acquirer", e["acquirer"])
     if e.get("agreed"):
@@ -80,6 +85,35 @@ def apply(row: dict) -> None:
         # The accounts read are the filer's, which is not the company bought.
         for k in ("sharesOut", "statedShares", "netDebt", "ltmRevenue", "ltmEbitda", "ltmEbit"):
             put(k, None)
-    row["verified"] = {k: e[k] for k in ("acquirer", "perShare", "perShareDate", "perShareLocal", "shares", "classes", "announced", "valueAs", "evAs", "unvalued", "agreed", "within", "note", "sources") if e.get(k)}
+    if e.get("currency"):
+        # The price read is the right one, in another country's money. Where a
+        # filing says what that is in US dollars the row carries the dollars;
+        # the premium is a ratio and stands, and a price beside it in the other
+        # money does not.
+        if e.get("perShare") is None:
+            put("offerCurrency", e["currency"])
+        else:
+            for k in OF_THE_PRICE + ("offerCurrency", "unaffectedPriceStated"):
+                put(k, None)
+            put("offerPrice", e["perShare"])
+            put("offerBasis", e["sources"][-1]["says"])
+    if e.get("notItsPrice"):
+        # The figure read is not what this deal's holders are paid (Heinz's
+        # 2013 price, in Kraft's proxy), so nothing derived from it is either.
+        # What they are paid takes its place: the whole of it, or the cash part
+        # where the rest was not valued. With neither, the deal stands with no
+        # price a share rather than with a wrong one.
+        for k in OF_THE_PRICE:
+            put(k, None)
+        price = e.get("perShare") if e.get("perShare") is not None else e.get("cashPart")
+        if price is not None:
+            put("offerPrice", price)
+            put("offerBasis", e["sources"][0]["says"])
+        put("consideration", e["paid"])
+        if e.get("cashPart") is not None:
+            put("offerUnresolved", e["unvalued"])
+        for k in ("premium1Day", "premium30DayVwap", "premium52WeekHigh", "unaffectedPriceStated", "unaffectedDate"):
+            put(k, None)
+    row["verified"] = {k: e[k] for k in ("acquirer", "perShare", "perShareDate", "perShareLocal", "shares", "classes", "announced", "valueAs", "evAs", "unvalued", "currency", "notItsPrice", "cashPart", "paid", "agreed", "within", "note", "sources") if e.get(k)}
     if was:
         row["beforeVerified"] = was

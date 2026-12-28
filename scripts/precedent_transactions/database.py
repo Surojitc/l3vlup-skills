@@ -264,6 +264,9 @@ def _at_signing(row: dict) -> tuple[float | None, str | None, dict | None]:
 _AWARD_PRICE = re.compile(r"per\s+share\s+price\s+of\s+\$", re.I)
 
 
+CURRENCIES = {"HKD": "Hong Kong dollars", "CAD": "Canadian dollars", "AUD": "Australian dollars", "NZD": "New Zealand dollars", "TWD": "New Taiwan dollars", "SGD": "Singapore dollars", "BRL": "Brazilian reais", "MXN": "Mexican pesos", "CLP": "Chilean pesos", "ARS": "Argentine pesos"}
+
+
 def _valued_at(row: dict) -> tuple[float | None, str]:
     """
     The price per share a deal is valued at, and what it is; (None, why) where
@@ -284,6 +287,8 @@ def _valued_at(row: dict) -> tuple[float | None, str]:
     if row.get("consideration") == "cash" and row.get("premium1Day") is None and _AWARD_PRICE.match(str(row.get("offerBasis") or "")):
         return None, "the only price read is the one the filing values share awards at, not an offer"
     held = HELD.get(row.get("id")) or ("both companies' filings are on file for this deal, and which was bought is not settled" if row.get("pairUnsettled") else None)
+    if row.get("offerCurrency"):
+        return None, f"the price is in {CURRENCIES.get(row['offerCurrency'], row['offerCurrency'])}, and no US dollar figure for it has been read"
     # What the announcement puts on the whole, where the rest of the row bears it out.
     said = (row.get("announcedValue") or {}).get("perShare")
     if held:
@@ -429,7 +434,7 @@ def finalize(row: dict) -> dict:
     acquirer_is_filer = bool(acq) and parse.same_registrant(acq, target_name) and parse._is_or_under_target(acq, target_name)
     if acq and (parse.is_clause(acq) or acquirer_is_filer) and row.get("status") in ("ok", "duplicate"):
         row["acquirer"] = None
-    if row.get("status") != "ok" or offer is None:
+    if row.get("status") != "ok" or offer is None and not (row.get("verified") or {}).get("notItsPrice"):
         row["flags"] = flags
         row["doubt"] = sorted(doubt)
         return row
@@ -445,7 +450,7 @@ def finalize(row: dict) -> dict:
         row["announced"] = filed
         row["announcedBasis"] = "filing date"
         row["readErrors"] = (row.get("readErrors") or []) + [f"agreement date {announced} is not within a year of the filing"]
-    if offer > 2000:
+    if offer is not None and offer > 2000:
         flag(f"consideration of ${offer:,.2f} per share: not a per-share figure", "multiples")
         doubt.add("premiums")
     if acquirer_is_filer:
@@ -521,9 +526,9 @@ def finalize(row: dict) -> dict:
         else:
             what = f"the equity value the deal was announced at{', read individually in the filings' if read else ''}"
         row["equityValue"], row["equityValueBasis"] = round(whole, 1), what
-    elif shares and _price_per_share(row) is None and row.get("offerImplied") is None:
+    elif shares and offer is not None and _price_per_share(row) is None and row.get("offerImplied") is None:
         flag("the offer is quoted per ADS and the filing states no ADS ratio: no price per share to value the shares with", "multiples")
-    elif shares and each is None:
+    elif (shares or read.get("unvalued")) and each is None:
         flag(f"no equity value: {what}", "multiples")
     if shares and each is not None and row.get("equityValue") is None:
         # Classes bought at prices of their own: equity value is each class's
@@ -1122,7 +1127,7 @@ def line(row: dict) -> str:
     name = parse.pretty(row["target"]["name"])[:30]
     if row["status"] != "ok":
         return f"{name:<30} {row['announced']}  {row['status']}" + (f": {row.get('error', '')}" if row.get("error") else "")
-    offer = f"${row['offerPrice']:,.2f}"
+    offer = f"${row['offerPrice']:,.2f}" if row.get("offerPrice") is not None else "no price"
     mult = f"{row['evLtmEbitda']:.1f}x EBITDA" if row.get("evLtmEbitda") is not None else ("n.a. EBITDA" if row.get("ltmEbitda") is None else "neg. EBITDA")
     prem = f"{row['premium1Day']:.0%} premium" if row.get("premium1Day") is not None else "no premium stated"
     flag = "  [check]" if row.get("flags") else ""
@@ -1149,6 +1154,7 @@ METHOD = {
     "verified": "figures read individually in the filings, by an AI agent and not a person, where no rule could settle them (data/precedent-verified.curated.json), each beside the words and the document that give it; scripts/precedent-verified.py checks the words. What the reader had is kept in beforeVerified",
     "counterpartOf": "a buyer's own proxy, or one step of a purchase, for a deal whose target has its own row: the row that carries the value. pairUnsettled: both companies' filings are on file and which was bought has not been settled, so neither is valued",
     "reverseSplit": "shares combined between the cover the count comes from and the deal, with the ratio, the day and the passage; the count after it is used",
+    "offerCurrency": "the currency offerPrice is stated in, where it is not US dollars: CAD for Turquoise Hill's C$43.00. No equity value, enterprise value or multiple is drawn from such a price unless a filing gives it in US dollars",
     "wholePrice": "for a package with shares that the filing does not value: what its wording says offerPrice is, with the passage. cash (all the holders are paid), choice (all in cash, in place of the shares), value (the filing's value for the whole package), part (paid together with shares), or null where the wording settles nothing",
     "premiums": "as the filing states them for its own deal, to the unaffected close (the last trading day before the news, as the filing defines it), the 30-trading-day VWAP and the 52-week high; a financial adviser's analysis (an illustrative range, comparable deals), an earlier proposal and the terms of another instrument (a capped call's cap, a conversion, exercise or strike price) are never read as the deal's premium, nor, for an all-cash deal, a statement whose reference price plus its premium is not the final offer to within two points (another bid's), unless it names the agreed consideration; a proposal's statement (proposal true) is the deal's premium only where it names the agreed offer, is measured to the unaffected price, makes the agreed offer from its stated reference price (fitsOffer), names the proposal only as the day its reference ends (proposalReference), or whose only proposal word is the filing's preliminary proxy (proposalDocument), and a row with no other statement carries no premium (premiumReader 7). premiumStatements lists every statement kept with its document, premiumsSetAside the ones left out and why, premiumBasis the sentences chosen. A 30-day VWAP or 52-week-high premium measured to the same day as a kept unaffected statement is kept with sharesReference true, and fills only a basis the agreement window left empty; a premium is borrowed from another reading only where that reading states the same offer",
     "unaffectedGapDays": "days from unaffectedDate to announced; a row whose gap exceeds 90 days is flagged 'long-unaffected-window: ...' with its premiums in doubt, and keeps the filing's own unaffected price. premiumPreAnnouncement (and its date) is the premium the filing states to the last close before the announcement, where it states one",

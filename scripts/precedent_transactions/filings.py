@@ -472,13 +472,26 @@ _FLAGGED_PREMIUM_READER = 6
 #: (parse.mixed_consideration): Integer Holdings' $127.00 is all cash.
 #: Only the rows read under 6 that show what 7 reads differently are due
 #: again (offer_symptoms); every row read before 6 is due as it was.
-OFFER_READER = 7
+#: 8: four more figures are refused, found by reading all 1,838 cash proxies
+#: again in December 2026: what the holders of an earlier deal were paid
+#: (Kraft Foods stood at Heinz's $72.50 of 2013); shares or warrants the company sold, issued or exercised; shares
+#: "valued at" a figure; and the price of a dollar of something else (a tax
+#: credit). And a price in another country's dollars carries its currency
+#: (offerCurrency): Turquoise Hill's C$43.00 and Hutchison Telecom's HK$2.20
+#: were each counted as US dollars. 49 of the 1,838 read differently. Eleven of those are a price per
+#: ADS, which the row turns into a price per share; the rest were wrong, and
+#: each was then read individually (data/precedent-verified.curated.json). So
+#: the rows read under 7 have been through 8 already and are not due again.
+OFFER_READER = 8
+
+#: the reader whose rows were all read again under 8 before it shipped
+SWEPT_READER = 7
 
 #: the first offer reader that read the whole offer, against which premiums are tied (offer_ties)
 WHOLE_OFFER_READER = 6
 
 #: the fields the offer reader owns, cleared before each reading
-OFFER_FIELDS = ("offerComponents", "offerImplied", "offerImpliedMethod", "offerImpliedDate", "offerImpliedBasis", "adsRatio", "offerPerAds", "offerUnresolved", "offerWithdrawn")
+OFFER_FIELDS = ("offerComponents", "offerImplied", "offerImpliedMethod", "offerImpliedDate", "offerImpliedBasis", "adsRatio", "offerPerAds", "offerUnresolved", "offerWithdrawn", "offerCurrency")
 
 
 def _where(urls: list[str], flat: list[str], excerpt: str | None) -> str | None:
@@ -547,6 +560,9 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
         # The price read was the price per ADS: the row's price is per share.
         row["offerPrice"], row["offerBasis"] = o["perShare"]
     flat = [re.sub(r"\s+", " ", t) for t in texts]
+    money = parse.offer_currency(flat, row.get("offerPrice"))
+    if money:
+        row["offerCurrency"] = money
     row["offerComponents"] = [{**c, "document": _where(urls, flat, c.get("excerpt")), "reader": OFFER_READER} for c in o["components"]][:12]
     if o["allStock"]:
         # Paid in the acquirer's shares alone: no cash price was read, or the
@@ -1099,9 +1115,9 @@ def offer_symptoms(row: dict) -> list[str]:
 
 
 def offer_due(row: dict) -> bool:
-    """Whether a row's offer is read again: every row read before reader 6, and a row read under 6 with a symptom of what 7 corrects (offer_symptoms)."""
+    """Whether a row's offer is read again: every row read before reader 6, and a row read under 6 with a symptom of what 7 corrects (offer_symptoms). None read under 7 is: see OFFER_READER 8."""
     v = row.get("offerReader") or 1
-    if v >= OFFER_READER:
+    if v >= SWEPT_READER:
         return False
     if v < WHOLE_OFFER_READER:
         return True

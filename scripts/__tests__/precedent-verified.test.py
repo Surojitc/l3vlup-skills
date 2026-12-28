@@ -49,7 +49,7 @@ def row(**k):
 table = verified.table()
 eq("the curated file has entries", len(table) > 100, True)
 eq("every entry quotes at least one SEC document", [i for i, e in table.items() if not e.get("sources") or any(not s["url"].startswith("https://www.sec.gov/Archives/edgar/data/") or len(s["says"]) < 5 for s in e["sources"])], [])
-known = {"name", "role", "counterpart", "target", "acquirer", "agreed", "perShare", "perShareDate", "perShareLocal", "shares", "classes", "announced", "valueAs", "evAs", "unvalued", "within", "note", "sources"}
+known = {"name", "role", "counterpart", "target", "acquirer", "agreed", "perShare", "perShareDate", "perShareLocal", "shares", "classes", "announced", "valueAs", "evAs", "unvalued", "currency", "notItsPrice", "cashPart", "paid", "within", "note", "sources"}
 eq("no entry carries a field nothing reads", sorted({k for e in table.values() for k in e} - known), [])
 
 
@@ -168,6 +168,40 @@ r = row(consideration="cash", offerPrice=12.0, sharesOut=25.014, netDebt=105.9, 
 database.finalize(r)
 eq("Class B cancelled for nothing stands for partnership units bought beside it: kept, and out of the samples", (r["equityValue"], "multiples" in r["doubt"]), (300.2, True))
 
+# ── a figure read that is not this deal's price ──────────────────────────────
+Q = [{"url": "u", "says": "will receive $41.50 in cash"}]
+WRONG = {"consideration": "cash", "offerPrice": 72.5, "offerBasis": "$72.50 in cash", "premium1Day": 0.2, "unaffectedDate": "2013-02-13"}
+
+
+def corrected(**entry) -> dict:
+    verified._table = {"test-1": {"name": "T", "notItsPrice": "what an earlier deal paid", "paid": "cash", "sources": Q, **entry}}
+    r = row(**WRONG)
+    verified.apply(r)
+    return database.finalize(r)
+
+
+r = corrected(perShare=41.5)
+eq("the price paid takes its place, on the row and in the value", (r["offerPrice"], r["offerBasis"], r["equityValue"], r["ev"]), (41.5, "will receive $41.50 in cash", 4150.0, 4350.0))
+eq("and a premium chosen to fit the wrong price goes with it", (r.get("premium1Day"), r.get("unaffectedPrice")), (None, None))
+r = corrected(announced={"equity": 35.9}, valueAs="announced")
+eq("a deal announced only as a whole is valued on that, with no price a share", (r["status"], r.get("offerPrice"), r["equityValue"]), ("ok", None, 35.9))
+verified._table = {"test-1": {"name": "T", "currency": "CAD", "perShare": 31.3255, "perShareLocal": {"currency": "CAD", "value": 43.0, "date": "2022-09-27"}, "sources": Q}}
+r = row(consideration="cash", offerPrice=43.0, offerCurrency="CAD", offerImplied=43.0, premium1Day=0.67, unaffectedPriceStated=25.75)
+verified.apply(r)
+database.finalize(r)
+eq("a price in other money is carried in the US dollars a filing gives, and its premium stands", (r["offerPrice"], r.get("offerCurrency"), r.get("offerImplied"), r["equityValue"], r["premium1Day"], r["unaffectedPrice"]), (31.3255, None, None, 3132.6, 0.67, 18.76))
+r = corrected(unvalued="holders kept shares nobody priced", cashPart=16.5, paid="cash and stock")
+eq("the cash part is shown as a part: no value is drawn from it", (r["offerPrice"], r["offerUnresolved"], r.get("equityValue"), r.get("ev")), (16.5, "holders kept shares nobody priced", None, None))
+r = corrected(unvalued="paid in shares nobody priced", paid="stock")
+eq("with neither, the deal is kept without a price, and says why", (r["status"], r.get("offerPrice"), r.get("equityValue"), "no equity value: paid in shares nobody priced" in r["flags"]), ("ok", None, None, True))
+eq("the run log prints it", "no price" in database.line(r), True)
+r = corrected(role="not a deal", unvalued="the company sold shares of its own")
+eq("where nobody bought the company it is no deal, and the filing stays on file", (r["status"], r.get("equityValue")), ("no-consideration", None))
+verified._table = {}
+verified.apply(r)
+eq("and all of it comes off again with the entry", (r["status"], r["offerPrice"], r["consideration"], r["premium1Day"]), ("ok", 72.5, "cash", 0.2))
+verified._table = None
+
 # ── both companies' proxies ──────────────────────────────────────────────────
 a, b = row(id="a", target={"name": "Avago Technologies LTD", "cik": "1"}, acquirer="Broadcom Corporation"), row(id="b", target={"name": "BROADCOM CORP", "cik": "2"}, acquirer="Pavonia Limited")
 eq("two filings of one deal are seen", database.both_sides({"a": a, "b": b}), 1)
@@ -188,6 +222,12 @@ eq("a count withdrawn by an individual reading stays withdrawn, with the cause",
 rows = {r["id"]: r for r in json.loads((ROOT / "data" / "precedent-transactions.auto.json").read_text())["transactions"]}
 eq("every entry has its row", sorted(set(table) - set(rows)), [])
 eq("Time Warner is valued, at what was announced", 80000 <= (rows["0001193125-17-005295"].get("equityValue") or 0) <= 86000, True)
+wrong = {i: e for i, e in table.items() if e.get("notItsPrice")}
+eq("every entry that sets a price aside says what the holders are paid with", [i for i, e in wrong.items() if e.get("paid") not in ("cash", "stock", "cash and stock")], [])
+eq("and none of those deals still shows the figure set aside", [i for i in wrong if (rows[i].get("beforeVerified") or {}).get("offerPrice") == rows[i].get("offerPrice")], [])
+eq("Kraft is not valued on Heinz's price", (rows["0001193125-15-210645"]["offerPrice"], rows["0001193125-15-210645"].get("equityValue")), (16.5, None))
+eq("Hutchison Telecom's HK$2.20 is about 28 US cents", rows["0001104659-10-014145"]["offerPrice"], round(2.2 / 7.7593, 4))
+eq("and so is every other price in other money: none is left at the figure its filing prints in that money", [i for i, e in table.items() if e.get("currency") and rows[i]["offerPrice"] == e["perShareLocal"]["value"]], [])
 eq("no entry's value is outside what the companies announced by more than a fifth", [(i, rows[i]["equityValue"], table[i]["announced"]["equity"]) for i in table if (table[i].get("announced") or {}).get("equity") and rows[i].get("equityValue") and not 0.8 <= rows[i]["equityValue"] / table[i]["announced"]["equity"] <= 1.25 and not table[i].get("note")], [])
 
 print(f"\n{passed} passed, {failed} failed")
