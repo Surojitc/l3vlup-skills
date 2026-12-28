@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-28T16:01:40Z",
+ "generatedAt": "2026-12-28T16:52:01Z",
  "startedFrom": {
   "dataset": "file on disk",
-  "generatedAt": "2026-12-28T16:01:36Z",
-  "sha256": "35b0983bd5e46969d8daed597a70086bbc43523adc102b97542e9c377215d516"
+  "generatedAt": "2026-12-28T16:51:46Z",
+  "sha256": "e465d6cb9de5cb4e041db3ea6e4da8cb89041d922d9fdf130c217c337833fe68"
  },
  "method": {
   "source": "SEC EDGAR: Schedule 13E-3 transaction statements and the proxy statements attached to or filed with them (dealType take-private), and DEFM14A / DEFM14C definitive merger proxies found through the quarterly form index (dealType public merger); XBRL company facts for the target's financials",
@@ -46,7 +46,7 @@
   "withMultiples": 1151,
   "withRevenueMultiple": 1592,
   "withPremium": 2481,
-  "flagged": 1651,
+  "flagged": 1650,
   "noOffer": 953,
   "noConsideration": 268,
   "rejected": 232,
@@ -119558,13 +119558,6 @@
     },
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "dealValue",
-     "from": null,
-     "to": 163,
-     "cause": "read again"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "ltmRevenue",
      "from": 247.6,
      "to": 250.3,
@@ -155133,13 +155126,33 @@
     },
     "reader": 1
    },
+   "verified": {
+    "acquirer": "TFI International Inc.",
+    "announced": {
+     "enterprise": 1100
+    },
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1642453/000110465923128610/tm2333304d1_ex99-1.htm",
+      "says": "values Daseke at an enterprise value of approximately $1.1 billion"
+     }
+    ]
+   },
    "dealId": "0001642453:2023-12-22",
    "unaffectedGapDays": 1,
    "unaffectedPrice": 4.91,
    "unaffectedPriceMethod": "stated",
    "announcedValue": {
-    "enterprise": 1100.0,
-    "stands": false
+    "enterprise": 1100,
+    "wholeStands": 1100,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1642453/000110465923128610/tm2333304d1_ex99-1.htm",
+      "says": "values Daseke at an enterprise value of approximately $1.1 billion"
+     }
+    ]
    },
    "equityValue": 386.0,
    "equityValueBasis": "$8.3 a share, the cash the holders are paid, and nothing beside it, x 46.502m shares (dei:EntityCommonStockSharesOutstanding)",
@@ -158573,15 +158586,44 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "verified": {
+    "acquirer": "AbbVie Inc.",
+    "classes": [
+     {
+      "class": "Common shares",
+      "count": 267.662,
+      "price": 31.26
+     },
+     {
+      "class": "Series A Preferred Stock",
+      "count": 0.021853,
+      "price": 31260.0
+     }
+    ],
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/855654/000110465924000347/0001104659-24-000347.txt",
+      "says": "267,662,434 Common Shares were issued and outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/855654/000110465924000347/0001104659-24-000347.txt",
+      "says": "21,853 shares of Company Series A Preferred Stock were issued and outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/855654/000110465924000347/0001104659-24-000347.txt",
+      "says": "is convertible into 1,000 shares of the Company Common Stock"
+     }
+    ]
+   },
    "dealId": "0000855654:2023-11-30",
    "unaffectedGapDays": 1,
    "unaffectedPrice": 16.06,
    "unaffectedPriceMethod": "computed from the offer and the stated premium",
    "high52": 20.05,
-   "equityValue": 8323.4,
-   "equityValueBasis": "$31.26 a share x 266.264m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 7790.0,
-   "evLtmRev": 27.09,
+   "equityValue": 9050.2,
+   "equityValueBasis": "$31.26 a share x 267.662m Common shares shares + $31,260.00 a share x 0.022m Series A Preferred Stock shares",
+   "ev": 8516.8,
+   "evLtmRev": 29.61,
    "doubt": []
   },
   {
@@ -224028,109 +224070,11 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-02T05:14:20Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
      "to": "Innoviva, Inc.",
      "cause": "acquirerReader 2 to 3"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Innoviva, Inc.",
-     "cause": "read again"
     }
    ],
    "announcedReader": 2,
@@ -249808,14 +249752,31 @@
     "document": "https://www.sec.gov/Archives/edgar/data/1380846/000119312522017061/d272558ddefm14a.htm",
     "reader": 1
    },
+   "verified": {
+    "acquirer": "Raymond James Financial, Inc.",
+    "announced": {
+     "equity": 1100
+    },
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000521000096/rjftscinvestorpresentati.htm",
+      "says": "total consideration of approximately $1.1 billion in combination of cash and stock"
+     }
+    ]
+   },
    "dealId": "0001380846:2021-10-20",
    "unaffectedGapDays": 1,
    "announcedValue": {
-    "equity": 1100.0,
-    "headline": 1100.0,
-    "perShare": 30.0,
+    "equity": 1100,
+    "wholeStands": null,
     "stands": true,
-    "because": "the price, the share count on the cover and the sum announced agree"
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000521000096/rjftscinvestorpresentati.htm",
+      "says": "total consideration of approximately $1.1 billion in combination of cash and stock"
+     }
+    ]
    },
    "equityValue": 1041.7,
    "equityValueBasis": "$31.4175 a share, the whole package as the filing values it on 2021-10-20 ($6 + 0.25 of the buyer's share at $101.67), x 33.157m shares (dei:EntityCommonStockSharesOutstanding)",
@@ -259035,109 +258996,11 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-02T05:14:20Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
      "to": "Montage Resources Corporation",
      "cause": "acquirerReader 2 to 3"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Montage Resources Corporation",
-     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -310258,7 +310121,7 @@
    },
    "sector": "Technology",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Financial sponsor",
    "advisers": [],
    "dealValue": null,
    "filed": "2020-10-20",
@@ -310268,7 +310131,7 @@
    "offerPrice": 51.35,
    "offerBasis": "$51.35 in cash",
    "consideration": "cash",
-   "acquirer": "Austin HoldCo Inc.",
+   "acquirer": "Baring Private Equity Asia",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of September 9, 2020 (as it may be amended, supplemented or otherwise modified from time to time, referred to as the \u201cmerger agreement\u201d), by and among Austin HoldCo Inc., a Delaware corporation, referred to as \u201cParent\u201d, Austin BidCo Inc., a Delaware corporation and wholly owned subsidiary of Parent, referred to as the \u201cmerger subsidiary\u201d, and the Company, whi",
    "premium1Day": 0.27,
    "premium30DayVwap": null,
@@ -310347,6 +310210,13 @@
      "from": null,
      "to": 0.27,
      "cause": "premiumReader 1 to 6"
+    },
+    {
+     "run": "2026-12-28T16:45:16Z",
+     "field": "acquirer",
+     "from": "Austin HoldCo Inc.",
+     "to": "Baring Private Equity Asia",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "targetReader": 2,
@@ -310435,21 +310305,75 @@
     },
     "reader": 1
    },
+   "verified": {
+    "acquirer": "Baring Private Equity Asia",
+    "classes": [
+     {
+      "class": "Common stock",
+      "count": 30.31,
+      "price": 51.35
+     },
+     {
+      "class": "Series A preferred stock, as converted",
+      "count": 3.0,
+      "price": 51.35
+     }
+    ],
+    "announced": {
+     "headline": 2000
+    },
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1207074/000110465920116258/0001104659-20-116258.txt",
+      "says": "30,309,509 shares of Virtusa common stock"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1207074/000110465920116258/0001104659-20-116258.txt",
+      "says": "3,000,000 shares of Virtusa common stock were issuable upon conversion of the 108,000 shares of Virtusa Series A preferred stock"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1207074/000110465920103714/tm2030571d3_ex99-1.htm",
+      "says": "all-cash transaction valued at approximately $2.0 billion"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Austin HoldCo Inc."
+   },
    "dealId": "0001207074:2020-09-09",
    "unaffectedGapDays": 0,
    "unaffectedPrice": 40.43,
    "unaffectedPriceMethod": "computed from the offer and the stated premium",
    "announcedValue": {
-    "headline": 2000.0,
-    "stands": false
+    "headline": 2000,
+    "wholeStands": null,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1207074/000110465920116258/0001104659-20-116258.txt",
+      "says": "30,309,509 shares of Virtusa common stock"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1207074/000110465920116258/0001104659-20-116258.txt",
+      "says": "3,000,000 shares of Virtusa common stock were issuable upon conversion of the 108,000 shares of Virtusa Series A preferred stock"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1207074/000110465920103714/tm2030571d3_ex99-1.htm",
+      "says": "all-cash transaction valued at approximately $2.0 billion"
+     }
+    ]
    },
-   "equityValue": 1553.2,
-   "equityValueBasis": "$51.35 a share x 30.247m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 1700.3,
-   "evLtmRev": 1.31,
-   "evLtmEbit": 23.01,
-   "evLtmEbitda": 15.88,
-   "doubt": []
+   "equityValue": 1710.5,
+   "equityValueBasis": "$51.35 a share x 30.310m Common stock shares + $51.35 a share x 3.000m Series A preferred stock, as converted shares",
+   "ev": 1857.6,
+   "evLtmRev": 1.44,
+   "evLtmEbit": 25.14,
+   "evLtmEbitda": 17.34,
+   "doubt": [],
+   "verifiedLeft": {
+    "acquirer": "Baring Private Equity Asia"
+   }
   },
   {
    "id": "0001140361-20-024536",
@@ -350531,7 +350455,7 @@
    "offerPrice": 11.0,
    "offerBasis": "$11.00 in cash",
    "consideration": "cash",
-   "acquirer": "Vail Holdings, Inc.",
+   "acquirer": "Vail Resorts, Inc.",
    "acquirerBasis": "Agreement and Plan of Merger (as it may be amended from time to time, the \u201cMerger Agreement\u201d), dated as of July 20, 2019, by and among Vail Holdings, Inc., a Colorado corporation (\u201cParent\u201d), VRAD Holdings, Inc., a Missouri corporation and direct, wholly-owned subsidiary of Parent (\u201cMerger Sub\u201d), the Company, and, solely for the purposes stated in Section 9.14 of the Merger Agreement, Vail Resorts,",
    "premium1Day": 1.16,
    "premium30DayVwap": null,
@@ -350656,6 +350580,13 @@
      "from": 187.2,
      "to": 199.6,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:45:16Z",
+     "field": "acquirer",
+     "from": "Vail Holdings, Inc.",
+     "to": "Vail Resorts, Inc.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": 28.9,
@@ -350669,17 +350600,48 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "verified": {
+    "acquirer": "Vail Resorts, Inc.",
+    "classes": [
+     {
+      "class": "Common stock",
+      "count": 15.228,
+      "price": 11.0
+     },
+     {
+      "class": "Series A Preferred Stock",
+      "count": 0.04,
+      "price": 1748.81
+     }
+    ],
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1517401/000114420419040838/0001144204-19-040838.txt",
+      "says": "15,227,562 shares of common stock and 40,000 shares of Series A Preferred Stock were outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1517401/000114420419040838/0001144204-19-040838.txt",
+      "says": "$1,748.81"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Vail Holdings, Inc."
+   },
    "dealId": "0001517401:2019-07-20",
    "unaffectedGapDays": 1,
    "unaffectedPrice": 5.09,
    "unaffectedPriceMethod": "computed from the offer and the stated premium",
-   "equityValue": 166.8,
-   "equityValueBasis": "$11 a share x 15.166m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 366.4,
-   "evLtmRev": 1.99,
-   "evLtmEbit": 12.68,
-   "evLtmEbitda": 7.55,
-   "doubt": []
+   "equityValue": 237.5,
+   "equityValueBasis": "$11.00 a share x 15.228m Common stock shares + $1,748.81 a share x 0.040m Series A Preferred Stock shares",
+   "ev": 437.1,
+   "evLtmRev": 2.37,
+   "evLtmEbit": 15.12,
+   "evLtmEbitda": 9.01,
+   "doubt": [],
+   "verifiedLeft": {
+    "acquirer": "Vail Resorts, Inc."
+   }
   },
   {
    "id": "0001193125-19-231254",
@@ -427395,20 +427357,6 @@
    ],
    "revisions": [
     {
-     "run": "2026-12-02T05:14:20Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
@@ -427458,48 +427406,6 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-28T06:47:35Z",
      "field": "netDebt",
      "from": -138.6,
@@ -427508,27 +427414,6 @@
     },
     {
      "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "Idera Pharmaceuticals, Inc.",
@@ -427687,20 +427572,6 @@
    ],
    "revisions": [
     {
-     "run": "2026-12-02T05:14:20Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
@@ -427750,48 +427621,6 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-28T06:47:35Z",
      "field": "netDebt",
      "from": -63.9,
@@ -427800,27 +427629,6 @@
     },
     {
      "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "BioCryst Pharmaceuticals, Inc.",
@@ -428130,20 +427938,6 @@
    "revisions": [
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "offerImplied",
-     "from": null,
-     "to": 1.61,
-     "cause": "offerReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "unaffectedPriceStated",
-     "from": null,
-     "to": 0.95,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "unaffectedDate",
      "from": null,
      "to": "2017-09-19",
@@ -428157,25 +427951,11 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
      "to": "Starfire Holding Corporation",
      "cause": "acquirerReader 2 to 3"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
     },
     {
      "run": "2026-12-05T03:31:33Z",
@@ -428193,76 +427973,6 @@
     },
     {
      "run": "2026-12-05T04:58:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Starfire Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "Starfire Holding Corporation",
@@ -448914,15 +448624,40 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "verified": {
+    "acquirer": "BorgWarner Inc.",
+    "classes": [
+     {
+      "class": "Common stock",
+      "count": 5.693,
+      "price": 22.0
+     },
+     {
+      "class": "Series A preferred stock",
+      "count": 0.421084,
+      "price": 66.0
+     }
+    ],
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/825411/000119312517263649/0001193125-17-263649.txt",
+      "says": "5,693,408 shares of common stock and 421,084 shares of Series A preferred stock outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/825411/000119312517263649/0001193125-17-263649.txt",
+      "says": "right to receive $66.00 in cash"
+     }
+    ]
+   },
    "dealId": "0000825411:2017-07-14",
    "unaffectedGapDays": 0,
    "unaffectedPrice": 13.69,
    "unaffectedPriceMethod": "stated",
    "vwap30": 13.41,
-   "equityValue": 124.9,
-   "equityValueBasis": "$22 a share x 5.676m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 135.6,
-   "evLtmRev": 2.43,
+   "equityValue": 153.0,
+   "equityValueBasis": "$22.00 a share x 5.693m Common stock shares + $66.00 a share x 0.421m Series A preferred stock shares",
+   "ev": 163.7,
+   "evLtmRev": 2.94,
    "doubt": []
   },
   {
@@ -519901,20 +519636,6 @@
    "flags": [],
    "revisions": [
     {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T03:22:51Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "acquirerReader 2 to 3"
-    },
-    {
      "run": "2026-12-05T03:31:33Z",
      "field": "acquirer",
      "from": null,
@@ -519964,48 +519685,6 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-28T06:47:35Z",
      "field": "netDebt",
      "from": 595.4,
@@ -520014,27 +519693,6 @@
     },
     {
      "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "SBEEG Holdings, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "SBEEG Holdings, LLC",
@@ -640794,20 +640452,6 @@
    ],
    "revisions": [
     {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "unaffectedPriceStated",
-     "from": null,
-     "to": 9.45,
-     "cause": "read again"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "unaffectedDate",
-     "from": null,
-     "to": "2013-12-16",
-     "cause": "read again"
-    },
-    {
      "run": "2026-11-07T21:16:27Z",
      "field": "acquirer",
      "from": null,
@@ -640836,102 +640480,11 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
      "to": "KKR Fund Holdings L.P.",
      "cause": "acquirerReader 2 to 3"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -661253,7 +660806,7 @@
    "offerPrice": 4.08,
    "offerBasis": "$4.08 in cash",
    "consideration": "cash and stock",
-   "acquirer": "MB Financial",
+   "acquirer": "MB Financial, Inc.",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of July 14, 2013, by and between MB Financial and Taylor Capital Group, Inc., pursuant to which Taylor Capital will merge with and into MB Financial, and the approval of the issuance of MB Financial common stock to Taylor Capital stockholders in connection with the merger (which we refer to as the \"MB Financial merger proposal\"); \u2022 a proposal to adjourn the M",
    "premium1Day": 0.246,
    "premium30DayVwap": null,
@@ -661420,6 +660973,13 @@
      "from": 1000.7,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:45:16Z",
+     "field": "acquirer",
+     "from": "MB Financial",
+     "to": "MB Financial, Inc.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": null,
@@ -661463,15 +661023,45 @@
     },
     "reader": 1
    },
+   "verified": {
+    "acquirer": "MB Financial, Inc.",
+    "announced": {
+     "equity": 680
+    },
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1025536/000110465913054315/a13-16603_1ex99d1.htm",
+      "says": "resulting in an overall transaction value of approximately $680 million, inclusive of stock option, warrant and restricted stock cash-outs"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "MB Financial"
+   },
    "dealId": "0001025536:2013-07-14",
    "unaffectedGapDays": 2,
    "unaffectedPrice": 17.81,
    "unaffectedPriceMethod": "stated",
+   "announcedValue": {
+    "equity": 680,
+    "wholeStands": null,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1025536/000110465913054315/a13-16603_1ex99d1.htm",
+      "says": "resulting in an overall transaction value of approximately $680 million, inclusive of stock option, warrant and restricted stock cash-outs"
+     }
+    ]
+   },
    "equityValue": 645.8,
    "equityValueBasis": "$22.2 a share, the whole package as the filing values it on 2013-07-12, x 29.088m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "MB Financial, Inc."
+   }
   },
   {
    "id": "0001193125-13-368430",
@@ -676435,20 +676025,6 @@
    "flags": [],
    "revisions": [
     {
-     "run": "2026-12-02T05:14:20Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
@@ -676492,83 +676068,6 @@
     },
     {
      "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "LaunchEquity Acquisition Partners",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "LaunchEquity Acquisition Partners",
@@ -681888,21 +681387,76 @@
     },
     "reader": 1
    },
+   "verified": {
+    "acquirer": "Total System Services, Inc.",
+    "classes": [
+     {
+      "class": "Common stock",
+      "count": 69.468,
+      "price": 16.0
+     },
+     {
+      "class": "Series A Convertible Preferred Stock",
+      "count": 0.7,
+      "price": 160.0
+     }
+    ],
+    "announced": {
+     "enterprise": 1400
+    },
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1496623/000104746913004702/0001047469-13-004702.txt",
+      "says": "issued and outstanding 69,467,923 shares of Common Stock"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1496623/000104746913004702/0001047469-13-004702.txt",
+      "says": "700,000 shares of Series A Convertible Preferred Stock issued and outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1496623/000110465913011811/a13-5550_18k.htm",
+      "says": "equal to $160.00"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1496623/000110465913011882/a13-5604_1ex99d1.htm",
+      "says": "$1.4 billion enterprise value"
+     }
+    ]
+   },
    "dealId": "0001496623:2013-02-19",
    "unaffectedGapDays": 4,
    "unaffectedPrice": 12.7,
    "unaffectedPriceMethod": "computed from the offer and the stated premium",
    "announcedValue": {
-    "enterprise": 1400.0,
-    "headline": 1400.0,
-    "stands": false
+    "enterprise": 1400,
+    "wholeStands": 1400,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1496623/000104746913004702/0001047469-13-004702.txt",
+      "says": "issued and outstanding 69,467,923 shares of Common Stock"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1496623/000104746913004702/0001047469-13-004702.txt",
+      "says": "700,000 shares of Series A Convertible Preferred Stock issued and outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1496623/000110465913011811/a13-5550_18k.htm",
+      "says": "equal to $160.00"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1496623/000110465913011882/a13-5604_1ex99d1.htm",
+      "says": "$1.4 billion enterprise value"
+     }
+    ]
    },
-   "equityValue": 1116.0,
-   "equityValueBasis": "$16 a share x 69.751m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 1159.6,
-   "evLtmRev": 3.43,
-   "evLtmEbit": 35.03,
-   "evLtmEbitda": 24.57,
+   "equityValue": 1223.5,
+   "equityValueBasis": "$16.00 a share x 69.468m Common stock shares + $160.00 a share x 0.700m Series A Convertible Preferred Stock shares",
+   "ev": 1267.1,
+   "evLtmRev": 3.74,
+   "evLtmEbit": 38.28,
+   "evLtmEbitda": 26.85,
    "doubt": []
   },
   {
@@ -715318,28 +714872,7 @@
    "flags": [],
    "revisions": [
     {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "ltmEbitda",
-     "from": 60.4,
-     "to": null,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "ltmEbit",
-     "from": null,
-     "to": 46.6,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
      "run": "2026-12-02T05:14:20Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-02T05:14:40Z",
      "field": "acquirer",
      "from": null,
      "to": "Green Dynasty Holdings Limited",
@@ -715351,13 +714884,6 @@
      "from": null,
      "to": "Green Dynasty Holdings Limited",
      "cause": "acquirerReader 2 to 3"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
     },
     {
      "run": "2026-12-05T03:31:33Z",
@@ -715381,48 +714907,6 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-28T06:47:35Z",
      "field": "netDebt",
      "from": 0.7,
@@ -715431,27 +714915,6 @@
     },
     {
      "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "Green Dynasty Holdings Limited",
@@ -720487,7 +719950,7 @@
    },
    "sector": "Business Services",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2012-07-19",
@@ -720497,7 +719960,6 @@
    "offerPrice": 1.092,
    "offerBasis": "$1.092 per share in cash",
    "consideration": "cash",
-   "acquirer": null,
    "acquirerBasis": null,
    "premium1Day": 0.52,
    "premium30DayVwap": null,
@@ -720628,6 +720090,13 @@
      "from": null,
      "to": -6.8,
      "cause": "financialsReader 1 to 5"
+    },
+    {
+     "run": "2026-12-28T16:45:16Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "R.R. Donnelley & Sons Company",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbit": -6.8,
@@ -720648,15 +720117,60 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": "R.R. Donnelley & Sons Company",
+   "verified": {
+    "acquirer": "R.R. Donnelley & Sons Company",
+    "classes": [
+     {
+      "class": "Common stock",
+      "count": 34.981,
+      "price": 1.092
+     },
+     {
+      "class": "Series B Convertible Preferred Stock",
+      "count": 0.12,
+      "price": 171.875
+     },
+     {
+      "class": "Series C Convertible Preferred Stock",
+      "count": 0.087016,
+      "price": 158.79
+     }
+    ],
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1080224/000119312512307614/0001193125-12-307614.txt",
+      "says": "34,981,390 shares of Common Stock outstanding and entitled to vote, 120,000 shares of Series B Stock"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1080224/000119312512307614/0001193125-12-307614.txt",
+      "says": "87,016 shares of Series C Stock outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1080224/000119312512307614/0001193125-12-307614.txt",
+      "says": "You will receive $171.875 per share in cash"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1080224/000119312512307614/0001193125-12-307614.txt",
+      "says": "$158.790 per share in cash"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": null
+   },
    "dealId": "0001080224:2012-05-21",
    "unaffectedGapDays": 0,
    "unaffectedPrice": 0.72,
    "unaffectedPriceMethod": "computed from the offer and the stated premium",
-   "equityValue": 38.3,
-   "equityValueBasis": "$1.092 a share x 35.111m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 36.5,
-   "evLtmRev": 1.16,
-   "doubt": []
+   "equityValue": 72.6,
+   "equityValueBasis": "$1.09 a share x 34.981m Common stock shares + $171.88 a share x 0.120m Series B Convertible Preferred Stock shares + $158.79 a share x 0.087m Series C Convertible Preferred Stock shares",
+   "ev": 70.8,
+   "evLtmRev": 2.25,
+   "doubt": [],
+   "verifiedLeft": {
+    "acquirer": "R.R. Donnelley & Sons Company"
+   }
   },
   {
    "id": "0001104659-12-045290",
@@ -724631,20 +724145,6 @@
    "revisions": [
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "unaffectedPriceStated",
-     "from": null,
-     "to": 6.36,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "unaffectedDate",
-     "from": null,
-     "to": "2012-04-12",
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "premiumPreAnnouncement",
      "from": null,
      "to": 0.392,
@@ -724658,25 +724158,11 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
      "to": "The Edelman Financial Group Inc.",
      "cause": "acquirerReader 2 to 3"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
     },
     {
      "run": "2026-12-05T03:31:33Z",
@@ -724694,76 +724180,6 @@
     },
     {
      "run": "2026-12-05T04:58:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
      "field": "acquirer",
      "from": null,
      "to": "The Edelman Financial Group Inc.",
@@ -747017,20 +746433,6 @@
    "revisions": [
     {
      "run": "2026-11-07T20:47:02Z",
-     "field": "premium1Day",
-     "from": null,
-     "to": 0.47,
-     "cause": "read again"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "unaffectedPriceStated",
-     "from": null,
-     "to": 16.96,
-     "cause": "read again"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
      "field": "unaffectedDate",
      "from": null,
      "to": "2011-06-10",
@@ -747058,102 +746460,11 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
      "to": "MX Holdings One, LLC",
      "cause": "acquirerReader 2 to 3"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "MX Holdings One, LLC",
-     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -766543,7 +765854,7 @@
    },
    "sector": "Real Estate",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2011-06-07",
@@ -766553,7 +765864,6 @@
    "offerPrice": 16.5,
    "offerBasis": "$16.50 in cash",
    "consideration": "cash and stock",
-   "acquirer": null,
    "acquirerBasis": null,
    "premium1Day": 0.31,
    "premium30DayVwap": null,
@@ -766583,7 +765893,6 @@
    "formsUsed": [],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: no balance sheet at announcement",
     "not filed by the announcement: LTM EBITDA, LTM EBIT first filed after the deal was public, so not used"
    ],
    "acquirerReader": 3,
@@ -766782,6 +766091,13 @@
      "from": -97.3,
      "to": null,
      "cause": "financialsReader 5 to 6"
+    },
+    {
+     "run": "2026-12-28T16:45:16Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "CoStar Group, Inc.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmRevenue": null,
@@ -766838,16 +766154,76 @@
     },
     "reader": 1
    },
+   "acquirer": "CoStar Group, Inc.",
+   "verified": {
+    "acquirer": "CoStar Group, Inc.",
+    "classes": [
+     {
+      "class": "Common stock",
+      "count": 33.208,
+      "price": 18.75
+     },
+     {
+      "class": "Series A Preferred Stock, as converted",
+      "count": 7.44,
+      "price": 18.75
+     }
+    ],
+    "announced": {
+     "equity": 860,
+     "enterprise": 762
+    },
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1353209/000095012311040329/f59031exv99w1.htm",
+      "says": "a total equity value of approximately $860 million and an enterprise value of $762 million"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1057352/000105735211000068/rule425.htm",
+      "says": "for approximately $18.75 per share"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1353209/000095012311057050/0000950123-11-057050.txt",
+      "says": "33,207,916 shares of LoopNet common stock outstanding and 50,000 shares of Series A Preferred Stock outstanding, convertible into 7,440,476 shares"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": null
+   },
    "dealId": "0001353209:2011-04-27",
    "unaffectedGapDays": 1,
-   "equityValue": 622.0,
-   "equityValueBasis": "$18.73 a share, the whole package as the filing values it on 2011-04-26, x 33.208m shares (stated in the transaction statement)",
-   "announcedDiffers": {
-    "equity": 860.0
+   "announcedValue": {
+    "equity": 860,
+    "enterprise": 762,
+    "wholeStands": 762,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1353209/000095012311040329/f59031exv99w1.htm",
+      "says": "a total equity value of approximately $860 million and an enterprise value of $762 million"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1057352/000105735211000068/rule425.htm",
+      "says": "for approximately $18.75 per share"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1353209/000095012311057050/0000950123-11-057050.txt",
+      "says": "33,207,916 shares of LoopNet common stock outstanding and 50,000 shares of Series A Preferred Stock outstanding, convertible into 7,440,476 shares"
+     }
+    ]
    },
+   "equityValue": 762.1,
+   "equityValueBasis": "$18.75 a share x 33.208m Common stock shares + $18.75 a share x 7.440m Series A Preferred Stock, as converted shares",
+   "ev": 762,
+   "evBasis": "the enterprise value the deal was announced at: no net debt was read at the announcement",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "CoStar Group, Inc."
+   }
   },
   {
    "id": "0001193125-11-250514",
@@ -781806,20 +781182,6 @@
    "revisions": [
     {
      "run": "2026-11-07T20:47:02Z",
-     "field": "premium1Day",
-     "from": null,
-     "to": 0.68,
-     "cause": "read again"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "unaffectedPriceStated",
-     "from": null,
-     "to": 1.04,
-     "cause": "read again"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
      "field": "unaffectedDate",
      "from": null,
      "to": "2010-09-17",
@@ -781847,102 +781209,11 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
      "to": "Ray Holding Corporation",
      "cause": "acquirerReader 2 to 3"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Ray Holding Corporation",
-     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -791064,20 +790335,6 @@
    "revisions": [
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "premium30DayVwap",
-     "from": 0.09,
-     "to": 0.229,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "unaffectedPriceStated",
-     "from": null,
-     "to": 1.65,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "unaffectedDate",
      "from": null,
      "to": "2010-07-21",
@@ -791105,102 +790362,11 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
      "to": "Family Dog, LLC",
      "cause": "acquirerReader 2 to 3"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -806805,7 +805971,7 @@
    "offerPrice": 4.25,
    "offerBasis": "$4.25 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Wellco Sub Company",
+   "acquirer": "Seawell Limited",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of August 12, 2010, by and among Seawell, Allis-Chalmers and Wellco Sub Company, a copy of which is attached as Annex A to this proxy statement/prospectus and is incorporated by reference herein, as amended by the Amendment Agreement, dated as of October 1, 2010, by and among Seawell, Allis-Chalmers and Wellco Sub Company, a copy of which is attached as Annex",
    "premium1Day": 0.836,
    "premium30DayVwap": null,
@@ -806826,8 +805992,7 @@
     "phrase": "73,722,347 shares of Allis-Chalmers common stock issued and outstanding"
    },
    "flags": [
-    "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: no balance sheet at announcement"
+    "consideration includes stock: its value moves with the buyer's shares"
    ],
    "acquirerReader": 3,
    "targetReader": 3,
@@ -807042,6 +806207,13 @@
      "from": null,
      "to": 0.836,
      "cause": "premiumReader 1 to 6"
+    },
+    {
+     "run": "2026-12-28T16:45:16Z",
+     "field": "acquirer",
+     "from": "Wellco Sub Company",
+     "to": "Seawell Limited",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "statedShares": 73.722,
@@ -807080,13 +806252,75 @@
    "announcement": {
     "reader": 1
    },
+   "verified": {
+    "acquirer": "Seawell Limited",
+    "classes": [
+     {
+      "class": "Common stock",
+      "count": 73.722,
+      "price": 4.25
+     },
+     {
+      "class": "Preferred stock, as converted",
+      "count": 14.202,
+      "price": 4.25
+     }
+    ],
+    "announced": {
+     "headline": 890,
+     "headlineIncludesDebt": true
+    },
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/3982/000119312511013704/0001193125-11-013704.txt",
+      "says": "73,722,347 shares of Allis-Chalmers common stock issued and outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/3982/000119312511013704/0001193125-11-013704.txt",
+      "says": "convertible into an aggregate of 14,202,146 shares of common stock"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/3982/000134100410001383/form425.htm",
+      "says": "valued at approximately USD 890 million (including assumed debt)"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Wellco Sub Company"
+   },
    "dealId": "0000003982:2010-08-12",
    "unaffectedGapDays": 2,
-   "equityValue": 313.3,
-   "equityValueBasis": "$4.25 a share, the cash a holder may choose in place of the shares, x 73.722m shares (stated in the transaction statement)",
+   "announcedValue": {
+    "headline": 890,
+    "headlineIncludesDebt": true,
+    "wholeStands": 890,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/3982/000119312511013704/0001193125-11-013704.txt",
+      "says": "73,722,347 shares of Allis-Chalmers common stock issued and outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/3982/000119312511013704/0001193125-11-013704.txt",
+      "says": "convertible into an aggregate of 14,202,146 shares of common stock"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/3982/000134100410001383/form425.htm",
+      "says": "valued at approximately USD 890 million (including assumed debt)"
+     }
+    ]
+   },
+   "equityValue": 373.7,
+   "equityValueBasis": "$4.25 a share x 73.722m Common stock shares + $4.25 a share x 14.202m Preferred stock, as converted shares",
+   "ev": 890,
+   "evBasis": "the enterprise value the deal was announced at: no net debt was read at the announcement",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "Seawell Limited"
+   }
   },
   {
    "id": "0000950123-10-083433",
@@ -807430,20 +806664,6 @@
    "revisions": [
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "premium52WeekHigh",
-     "from": null,
-     "to": 0.172,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "unaffectedPriceStated",
-     "from": null,
-     "to": 5.0,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "unaffectedDate",
      "from": null,
      "to": "2010-03-22",
@@ -807471,102 +806691,11 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
      "to": "Fenist, LLC",
      "cause": "acquirerReader 2 to 3"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -821275,7 +820404,7 @@
    },
    "sector": "Industrials",
    "buyers": [],
-   "buyerType": "Financial sponsor",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2010-05-26",
@@ -821285,7 +820414,7 @@
    "offerPrice": 5.7,
    "offerBasis": "$5.70 in cash",
    "consideration": "cash",
-   "acquirer": "Elevation Partners, L.P.",
+   "acquirer": "Hewlett-Packard Company",
    "acquirerBasis": "Agreement and Plan of Merger dated June 1, 2007, by and between the Company, Elevation Partners, L.P. and Passport Merger Corporation, with the exception of Sections 5.7, 9.5, 10.2, 10.3, 10.7, 10.9 and 10.11, which specified sections shall survive such termination and continue in full force and effect and A-84 Table of Contents (4) that certain Securities Purchase Agreement dated December 22, 200",
    "premium1Day": 0.23,
    "premium30DayVwap": null,
@@ -821307,9 +820436,7 @@
     "tag": "stated in the transaction statement",
     "phrase": "171,086,328 shares of Palm common stock outstanding"
    },
-   "flags": [
-    "no enterprise value: no balance sheet at announcement"
-   ],
+   "flags": [],
    "acquirerReader": 3,
    "targetReader": 2,
    "announcedReader": 2,
@@ -821445,6 +820572,13 @@
      "from": 0.325,
      "to": 171.086,
      "cause": "financialsReader 1 to 5"
+    },
+    {
+     "run": "2026-12-28T16:45:16Z",
+     "field": "acquirer",
+     "from": "Elevation Partners, L.P.",
+     "to": "Hewlett-Packard Company",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "statedShares": 171.086,
@@ -821474,15 +820608,94 @@
     },
     "reader": 1
    },
+   "verified": {
+    "acquirer": "Hewlett-Packard Company",
+    "classes": [
+     {
+      "class": "Common stock",
+      "count": 171.086,
+      "price": 5.7
+     },
+     {
+      "class": "Series B Preferred Stock",
+      "count": 0.325,
+      "price": 1010.0
+     },
+     {
+      "class": "Series C Preferred Stock",
+      "count": 0.051,
+      "price": 1753.85
+     }
+    ],
+    "announced": {
+     "enterprise": 1200
+    },
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+      "says": "171,086,328 shares of Palm common stock outstanding, 325,000 shares of Series B Preferred Stock outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+      "says": "51,000 shares of Series C Preferred Stock outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+      "says": "will receive $1,753.85 in cash"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+      "says": "will receive $1,010.00 in cash"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510096840/dex991.htm",
+      "says": "an enterprise value of approximately $1.2 billion"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Elevation Partners, L.P."
+   },
    "dealId": "0001100389:2010-04-28",
    "unaffectedGapDays": 1,
    "unaffectedPrice": 4.65,
    "unaffectedPriceMethod": "stated",
-   "equityValue": 975.2,
-   "equityValueBasis": "$5.7 a share x 171.086m shares (stated in the transaction statement)",
-   "doubt": [
-    "multiples"
-   ]
+   "announcedValue": {
+    "enterprise": 1200,
+    "wholeStands": 1200,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+      "says": "171,086,328 shares of Palm common stock outstanding, 325,000 shares of Series B Preferred Stock outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+      "says": "51,000 shares of Series C Preferred Stock outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+      "says": "will receive $1,753.85 in cash"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+      "says": "will receive $1,010.00 in cash"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510096840/dex991.htm",
+      "says": "an enterprise value of approximately $1.2 billion"
+     }
+    ]
+   },
+   "equityValue": 1392.9,
+   "equityValueBasis": "$5.70 a share x 171.086m Common stock shares + $1,010.00 a share x 0.325m Series B Preferred Stock shares + $1,753.85 a share x 0.051m Series C Preferred Stock shares",
+   "ev": 1200,
+   "evBasis": "the enterprise value the deal was announced at: no net debt was read at the announcement",
+   "doubt": [],
+   "verifiedLeft": {
+    "acquirer": "Hewlett-Packard Company"
+   }
   },
   {
    "id": "0001193125-10-096814",
@@ -837090,20 +836303,6 @@
    "revisions": [
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "offerImplied",
-     "from": null,
-     "to": 7.65,
-     "cause": "offerReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "premium52WeekHigh",
-     "from": null,
-     "to": 0.093,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "unaffectedPriceStated",
      "from": null,
      "to": 6.24,
@@ -837131,102 +836330,11 @@
      "cause": "read again"
     },
     {
-     "run": "2026-12-02T05:14:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
      "run": "2026-12-05T03:22:51Z",
      "field": "acquirer",
      "from": null,
      "to": "72 Mobile Holdings, LLC.",
      "cause": "acquirerReader 2 to 3"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:40Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T04:58:45Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:28Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-05T05:35:31Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:49Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-22T13:45:53Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T08:19:14Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T15:05:17Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:32Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-12-28T16:01:36Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "72 Mobile Holdings, LLC.",
-     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -838617,7 +837725,7 @@
    },
    "sector": "Technology",
    "buyers": [],
-   "buyerType": "Strategic",
+   "buyerType": "Financial sponsor",
    "advisers": [],
    "dealValue": null,
    "filed": "2010-02-08",
@@ -838627,7 +837735,7 @@
    "offerPrice": 8.5,
    "offerBasis": "$8.50 in cash",
    "consideration": "cash",
-   "acquirer": "Bavaria Holdings Inc.",
+   "acquirer": "Francisco Partners",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of December 7, 2009, by and among QuadraMed Corporation, Bavaria Holdings Inc. and Bavaria Merger Sub, Inc., as it may be amended from time to time (the \u201cMerger Agreement\u201d), and the approval of the merger contemplated thereby.",
    "premium1Day": 0.326,
    "premium30DayVwap": null,
@@ -838752,6 +837860,13 @@
      "from": null,
      "to": 8.5,
      "cause": "offerReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T16:45:16Z",
+     "field": "acquirer",
+     "from": "Bavaria Holdings Inc.",
+     "to": "Francisco Partners",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "statedShares": 8.308,
@@ -838784,15 +837899,46 @@
    "announcement": {
     "reader": 1
    },
+   "verified": {
+    "acquirer": "Francisco Partners",
+    "classes": [
+     {
+      "class": "Common stock",
+      "count": 8.306,
+      "price": 8.5
+     },
+     {
+      "class": "Series A Preferred Stock",
+      "count": 4.0,
+      "price": 13.7097
+     }
+    ],
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1018833/000119312510024517/0001193125-10-024517.txt",
+      "says": "4,000,000 shares of the Company\u2019s Series A Preferred Stock outstanding"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1018833/000119312509248910/dex991.htm",
+      "says": "for $13.7097 per share in cash"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Bavaria Holdings Inc."
+   },
    "dealId": "0001018833:2009-12-07",
    "unaffectedPrice": 6.41,
    "unaffectedPriceMethod": "computed from the offer and the stated premium",
    "high52": 7.94,
-   "equityValue": 70.6,
-   "equityValueBasis": "$8.5 a share x 8.308m shares (stated in the transaction statement)",
+   "equityValue": 125.4,
+   "equityValueBasis": "$8.50 a share x 8.306m Common stock shares + $13.71 a share x 4.000m Series A Preferred Stock shares",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "Francisco Partners"
+   }
   },
   {
    "id": "0001193125-10-006817",

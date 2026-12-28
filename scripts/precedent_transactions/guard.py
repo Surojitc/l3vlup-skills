@@ -176,6 +176,29 @@ def _revise(row: dict, field: str, before, after, cause: str) -> None:
     row["revisions"] = revs[-MAX_REVISIONS:]
 
 
+def settle(prev: dict | None, row: dict) -> None:
+    """
+    Drop what this run recorded and then undid. finalize() clears an acquirer
+    that is the filer itself after protect() has compared the rows, so the
+    same change, from nothing to a name that is not kept, was written down on
+    every run, and twenty of those push out every real one. Repeats already on
+    the row go too, the first kept.
+    """
+    revs = row.get("revisions")
+    if not revs:
+        return
+    seen, kept = set(), []
+    for r in revs:
+        if r.get("run") == RUN_AT and prev is not None and r.get("field") in SOURCED and prev.get(r["field"]) == row.get(r["field"]):
+            continue
+        key = (r.get("field"), str(r.get("from")), str(r.get("to")), r.get("cause"))
+        if r.get("cause") == "read again" and key in seen and kept and kept[-1].get("field") == r.get("field") and kept[-1].get("to") == r.get("to"):
+            continue
+        seen.add(key)
+        kept.append(r)
+    row["revisions"] = kept
+
+
 def protect(baseline: dict[str, dict], rows: dict[str, dict]) -> dict:
     """
     Put back what this run lost without a reason, record what it changed, and

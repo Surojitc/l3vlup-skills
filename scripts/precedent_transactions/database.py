@@ -1215,6 +1215,7 @@ def write(rows: dict[str, dict]) -> dict:
     ordered = sorted((finalize(r) for r in rows.values()), key=lambda r: (r.get("announced") or "", r["id"]), reverse=True)
     for r in ordered:
         verified.seal(r)
+        guard.settle(_baseline.get(r["id"]) if _baseline else None, r)
     counts = {
         "transactions": len(ordered),
         "deals": sum(1 for r in ordered if r.get("status") != "duplicate"),

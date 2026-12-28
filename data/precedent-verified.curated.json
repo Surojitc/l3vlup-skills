@@ -5482,6 +5482,376 @@
      "says": "Halliburton will acquire all the outstanding shares of Baker Hughes"
     }
    ]
+  },
+  "0001104659-24-000347": {
+   "name": "ImmunoGen",
+   "acquirer": "AbbVie Inc.",
+   "classes": [
+    {
+     "class": "Common shares",
+     "count": 267.662,
+     "price": 31.26
+    },
+    {
+     "class": "Series A Preferred Stock",
+     "count": 0.021853,
+     "price": 31260.0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/855654/000110465924000347/0001104659-24-000347.txt",
+     "says": "267,662,434 Common Shares were issued and outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/855654/000110465924000347/0001104659-24-000347.txt",
+     "says": "21,853 shares of Company Series A Preferred Stock were issued and outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/855654/000110465924000347/0001104659-24-000347.txt",
+     "says": "is convertible into 1,000 shares of the Company Common Stock"
+    }
+   ]
+  },
+  "0001047469-13-004702": {
+   "name": "NetSpend Holdings",
+   "acquirer": "Total System Services, Inc.",
+   "classes": [
+    {
+     "class": "Common stock",
+     "count": 69.468,
+     "price": 16.0
+    },
+    {
+     "class": "Series A Convertible Preferred Stock",
+     "count": 0.7,
+     "price": 160.0
+    }
+   ],
+   "announced": {
+    "enterprise": 1400
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1496623/000104746913004702/0001047469-13-004702.txt",
+     "says": "issued and outstanding 69,467,923 shares of Common Stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1496623/000104746913004702/0001047469-13-004702.txt",
+     "says": "700,000 shares of Series A Convertible Preferred Stock issued and outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1496623/000110465913011811/a13-5550_18k.htm",
+     "says": "equal to $160.00"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1496623/000110465913011882/a13-5604_1ex99d1.htm",
+     "says": "$1.4 billion enterprise value"
+    }
+   ]
+  },
+  "0001193125-10-129428": {
+   "name": "Palm",
+   "acquirer": "Hewlett-Packard Company",
+   "classes": [
+    {
+     "class": "Common stock",
+     "count": 171.086,
+     "price": 5.7
+    },
+    {
+     "class": "Series B Preferred Stock",
+     "count": 0.325,
+     "price": 1010.0
+    },
+    {
+     "class": "Series C Preferred Stock",
+     "count": 0.051,
+     "price": 1753.85
+    }
+   ],
+   "announced": {
+    "enterprise": 1200
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+     "says": "171,086,328 shares of Palm common stock outstanding, 325,000 shares of Series B Preferred Stock outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+     "says": "51,000 shares of Series C Preferred Stock outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+     "says": "will receive $1,753.85 in cash"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510129428/0001193125-10-129428.txt",
+     "says": "will receive $1,010.00 in cash"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1100389/000119312510096840/dex991.htm",
+     "says": "an enterprise value of approximately $1.2 billion"
+    }
+   ]
+  },
+  "0000950123-11-057050": {
+   "name": "LoopNet",
+   "acquirer": "CoStar Group, Inc.",
+   "announced": {
+    "equity": 860,
+    "enterprise": 762
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1353209/000095012311040329/f59031exv99w1.htm",
+     "says": "a total equity value of approximately $860 million and an enterprise value of $762 million"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1057352/000105735211000068/rule425.htm",
+     "says": "for approximately $18.75 per share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1353209/000095012311057050/0000950123-11-057050.txt",
+     "says": "33,207,916 shares of LoopNet common stock outstanding and 50,000 shares of Series A Preferred Stock outstanding, convertible into 7,440,476 shares"
+    }
+   ],
+   "classes": [
+    {
+     "class": "Common stock",
+     "count": 33.208,
+     "price": 18.75
+    },
+    {
+     "class": "Series A Preferred Stock, as converted",
+     "count": 7.44,
+     "price": 18.75
+    }
+   ]
+  },
+  "0001193125-11-013704": {
+   "name": "Allis-Chalmers Energy",
+   "acquirer": "Seawell Limited",
+   "classes": [
+    {
+     "class": "Common stock",
+     "count": 73.722,
+     "price": 4.25
+    },
+    {
+     "class": "Preferred stock, as converted",
+     "count": 14.202,
+     "price": 4.25
+    }
+   ],
+   "announced": {
+    "headline": 890,
+    "headlineIncludesDebt": true
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/3982/000119312511013704/0001193125-11-013704.txt",
+     "says": "73,722,347 shares of Allis-Chalmers common stock issued and outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/3982/000119312511013704/0001193125-11-013704.txt",
+     "says": "convertible into an aggregate of 14,202,146 shares of common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/3982/000134100410001383/form425.htm",
+     "says": "valued at approximately USD 890 million (including assumed debt)"
+    }
+   ]
+  },
+  "0001213900-24-014633": {
+   "name": "Daseke",
+   "acquirer": "TFI International Inc.",
+   "announced": {
+    "enterprise": 1100
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1642453/000110465923128610/tm2333304d1_ex99-1.htm",
+     "says": "values Daseke at an enterprise value of approximately $1.1 billion"
+    }
+   ]
+  },
+  "0001047469-14-000197": {
+   "name": "Taylor Capital Group",
+   "acquirer": "MB Financial, Inc.",
+   "announced": {
+    "equity": 680
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1025536/000110465913054315/a13-16603_1ex99d1.htm",
+     "says": "resulting in an overall transaction value of approximately $680 million, inclusive of stock option, warrant and restricted stock cash-outs"
+    }
+   ]
+  },
+  "0001193125-22-017061": {
+   "name": "TriState Capital Holdings",
+   "acquirer": "Raymond James Financial, Inc.",
+   "announced": {
+    "equity": 1100
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000521000096/rjftscinvestorpresentati.htm",
+     "says": "total consideration of approximately $1.1 billion in combination of cash and stock"
+    }
+   ]
+  },
+  "0001104659-20-116258": {
+   "name": "Virtusa",
+   "acquirer": "Baring Private Equity Asia",
+   "classes": [
+    {
+     "class": "Common stock",
+     "count": 30.31,
+     "price": 51.35
+    },
+    {
+     "class": "Series A preferred stock, as converted",
+     "count": 3.0,
+     "price": 51.35
+    }
+   ],
+   "announced": {
+    "headline": 2000
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1207074/000110465920116258/0001104659-20-116258.txt",
+     "says": "30,309,509 shares of Virtusa common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1207074/000110465920116258/0001104659-20-116258.txt",
+     "says": "3,000,000 shares of Virtusa common stock were issuable upon conversion of the 108,000 shares of Virtusa Series A preferred stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1207074/000110465920103714/tm2030571d3_ex99-1.htm",
+     "says": "all-cash transaction valued at approximately $2.0 billion"
+    }
+   ]
+  },
+  "0001193125-17-263649": {
+   "name": "Sevcon",
+   "acquirer": "BorgWarner Inc.",
+   "classes": [
+    {
+     "class": "Common stock",
+     "count": 5.693,
+     "price": 22.0
+    },
+    {
+     "class": "Series A preferred stock",
+     "count": 0.421084,
+     "price": 66.0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/825411/000119312517263649/0001193125-17-263649.txt",
+     "says": "5,693,408 shares of common stock and 421,084 shares of Series A preferred stock outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/825411/000119312517263649/0001193125-17-263649.txt",
+     "says": "right to receive $66.00 in cash"
+    }
+   ]
+  },
+  "0001193125-10-024517": {
+   "name": "QuadraMed",
+   "acquirer": "Francisco Partners",
+   "classes": [
+    {
+     "class": "Common stock",
+     "count": 8.306,
+     "price": 8.5
+    },
+    {
+     "class": "Series A Preferred Stock",
+     "count": 4.0,
+     "price": 13.7097
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1018833/000119312510024517/0001193125-10-024517.txt",
+     "says": "4,000,000 shares of the Company’s Series A Preferred Stock outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1018833/000119312509248910/dex991.htm",
+     "says": "for $13.7097 per share in cash"
+    }
+   ]
+  },
+  "0001193125-12-307614": {
+   "name": "EDGAR Online",
+   "acquirer": "R.R. Donnelley & Sons Company",
+   "classes": [
+    {
+     "class": "Common stock",
+     "count": 34.981,
+     "price": 1.092
+    },
+    {
+     "class": "Series B Convertible Preferred Stock",
+     "count": 0.12,
+     "price": 171.875
+    },
+    {
+     "class": "Series C Convertible Preferred Stock",
+     "count": 0.087016,
+     "price": 158.79
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1080224/000119312512307614/0001193125-12-307614.txt",
+     "says": "34,981,390 shares of Common Stock outstanding and entitled to vote, 120,000 shares of Series B Stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1080224/000119312512307614/0001193125-12-307614.txt",
+     "says": "87,016 shares of Series C Stock outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1080224/000119312512307614/0001193125-12-307614.txt",
+     "says": "You will receive $171.875 per share in cash"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1080224/000119312512307614/0001193125-12-307614.txt",
+     "says": "$158.790 per share in cash"
+    }
+   ]
+  },
+  "0001144204-19-040838": {
+   "name": "Peak Resorts",
+   "acquirer": "Vail Resorts, Inc.",
+   "classes": [
+    {
+     "class": "Common stock",
+     "count": 15.228,
+     "price": 11.0
+    },
+    {
+     "class": "Series A Preferred Stock",
+     "count": 0.04,
+     "price": 1748.81
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1517401/000114420419040838/0001144204-19-040838.txt",
+     "says": "15,227,562 shares of common stock and 40,000 shares of Series A Preferred Stock were outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1517401/000114420419040838/0001144204-19-040838.txt",
+     "says": "$1,748.81"
+    }
+   ]
   }
  }
 }
