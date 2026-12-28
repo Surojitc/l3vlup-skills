@@ -256,7 +256,7 @@ eq("a document that cannot be fetched leaves the row as it was, at its version, 
 eq("every row read is at the financials reader's version", {k: r["financialsReader"] for k, r in rows.items()}, {k: filings.FINANCIALS_READER for k in rows})
 eq("a row read at this version is not due again", any(filings.needs_financials_reread(r) for r in rows.values()), False)
 eq("a row read at version 3 is due", filings.needs_financials_reread({**FIX["VRNA"]["stored"], "financialsReader": 3}), True)
-eq("the stated share count's reading last moved at 5 (share classes); the company facts' reading at 6", (filings.SHARES_READER, filings.FACTS_CONCEPTS), (5, 6))
+eq("the stated share count's reading last moved at 5 (share classes); the company facts' reading at 7", (filings.SHARES_READER, filings.FACTS_CONCEPTS), (5, 7))
 eq("at version 6 a row read at 5 is asked for its company facts again", filings._facts_due({**rows["VRNA"], "financialsReader": 5}), True)
 eq("but one with a fresh 404 marker is not, and is stamped (SKY-MOBI)", filings._facts_due({**rows["MOBI"], "financialsReader": 5}), False)
 eq("and a row read at 5 has no document read again for its stated count", filings._shares_due({**FIX["TEDU"]["stored"], "financialsReader": 5}), False)

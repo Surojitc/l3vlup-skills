@@ -61,6 +61,8 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .balance import TRADES
+
 #: the most a single field may lose, as a share of the rows that carried it, in one run
 MAX_FIELD_LOSS = 0.05
 #: and the fewest rows a field must lose before the share is judged at all
@@ -101,7 +103,7 @@ SOURCED: dict[str, str | None] = {
 DATE_FIELDS = ("announced", "announcedBasis", "announcedOriginal")
 DATE_READER = "announcedReader"
 #: what is read at the announcement date, put back with the date
-AT_DATE = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitEnd", "netDebt", "ltmPeriodEnd", "ltmRevenueEnd", "ltmEbitdaEnd", "revenueTag", "ltmImpairment", "impairmentTag", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "netDebtCheck", "filedAfterAnnouncement", "sharesBasis", "formsUsed", "financialsReader", "companyFactsMissing")
+AT_DATE = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitEnd", "netDebt", "ltmPeriodEnd", "ltmRevenueEnd", "ltmEbitdaEnd", "revenueTag", "ltmImpairment", "impairmentTag", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "netDebtCheck", "netDebtProof", "netDebtWhy", "filedAfterAnnouncement", "sharesBasis", "formsUsed", "financialsReader", "companyFactsMissing")
 
 #: statuses a row can be moved to on purpose by a classification, after which its figures no longer count
 SET_ASIDE = ("rejected", "duplicate", "no-consideration")
@@ -228,6 +230,12 @@ def losses(baseline: dict[str, dict], rows: dict[str, dict]) -> dict[str, dict]:
     for field in SOURCED:
         carried = [rid for rid, r in baseline.items() if not _empty(r.get(field)) and r.get("status") not in SET_ASIDE]
         lost = [rid for rid in carried if rid in rows and _empty(rows[rid].get(field)) and rows[rid].get("status") not in SET_ASIDE]
+        # A net debt is not lost where the row says the target is a bank, an
+        # insurer or a lender: that turns on what the company is, by its
+        # industry code and the page, and no failed reading can cause it. The
+        # rows withheld because a page could not be read still count.
+        if field == "netDebt":
+            lost = [rid for rid in lost if not str(rows[rid].get("netDebtWhy") or "").startswith(TRADES)]
         # Of those, how many the reader withdrew as first filed after the
         # announcement (filings.financials_at names them in
         # filedAfterAnnouncement). For whoever reads the report only: they

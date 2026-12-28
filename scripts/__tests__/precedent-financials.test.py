@@ -34,12 +34,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts" / "__tests__"))
+
+import precedent_pages  # noqa: E402
 
 from precedent_transactions import database, filings  # noqa: E402
 
 FIX = {f["key"]: f for f in json.loads((ROOT / "scripts" / "__tests__" / "fixtures" / "precedent-financials.json").read_text())}
 BY = {f["cik"].zfill(10): f for f in FIX.values()}
-filings.fetch_json = lambda url: BY[url.split("CIK")[1].split(".json")[0]]["companyfacts"]  # no network
+filings.fetch_json = lambda url: precedent_pages.with_balances(BY[url.split("CIK")[1].split(".json")[0]]["companyfacts"], url.split("CIK")[1].split(".json")[0])  # no network
+filings.fetch = precedent_pages.fetch
 
 passed = failed = 0
 
