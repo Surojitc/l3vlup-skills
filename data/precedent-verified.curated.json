@@ -240,7 +240,8 @@
      "url": "https://www.sec.gov/Archives/edgar/data/888228/000110465914059087/a14-18781_1ex99d1.htm",
      "says": "Approximately $70 billion total transaction value"
     }
-   ]
+   ],
+   "noEv": "the i-units held through Kinder Morgan Management are not in the equity value, so the two do not make the whole partnership"
   },
   "0001047469-14-008476": {
    "name": "Kinder Morgan Management",
@@ -406,12 +407,10 @@
    "name": "Coca-Cola Enterprises (North America)",
    "acquirer": "The Coca-Cola Company",
    "announced": {
-    "equity": 3400,
     "headline": 12300,
     "headlineIncludesDebt": true
    },
-   "valueAs": "announced",
-   "note": "Coca-Cola took the North American business for its 34% of the company and $8.88 billion of its debt. The $10.00 and a share of the new European company were what the other holders kept.",
+   "note": "The $12.3 billion is the consideration for the North American business, debt included. The accounts filed cover Europe as well, so no multiple is drawn.",
    "sources": [
     {
      "url": "https://www.sec.gov/Archives/edgar/data/804055/000095016210000081/coca425no3_030110.htm",
@@ -421,7 +420,16 @@
      "url": "https://www.sec.gov/Archives/edgar/data/804055/000095016210000081/coca425no3_030110.htm",
      "says": "34% equity ownership in CCE, valued at $3.4 billion"
     }
-   ]
+   ],
+   "target": {
+    "name": "Coca-Cola Enterprises (North American business)",
+    "cik": "0000804055"
+   },
+   "evAs": "announced",
+   "unvalued": "Coca-Cola paid with its own 34% of the company and took on $8.88 billion of debt: the $3.4 billion is what that existing stake was worth, not a price paid to holders",
+   "notItsPrice": "what the other holders received beside a share of the new European company",
+   "cashPart": 10.0,
+   "paid": "cash and stock"
   },
   "0001193125-23-182844": {
    "name": "Triton International",
@@ -796,7 +804,8 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1783317/000119312521322434/d223016dex993.htm",
      "says": "valued at approximately $12 billion on an equity value basis, and over $14 billion on an enterprise value basis"
     }
-   ]
+   ],
+   "note": "The enterprise value was announced as \"over\" $14 billion."
   },
   "0001193125-26-031920": {
    "name": "Avidity Biosciences",
@@ -816,7 +825,8 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312526031920/d94337ddefm14a.htm",
      "says": "there were 154,740,172 shares of Company Common Stock outstanding"
     }
-   ]
+   ],
+   "noEv": "the cash on its last balance sheet is from before the shares it sold ahead of the deal"
   },
   "0001193125-23-217535": {
    "name": "World Wrestling Entertainment",
@@ -847,7 +857,8 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1732845/000095014223002367/eh230398928_ex9901.htm",
      "says": "Total consideration to WestRock stockholders equivalent to $43.51 per WestRock Share"
     }
-   ]
+   ],
+   "ebitdaAfter": "a goodwill impairment of $1,893m"
   },
   "0001104659-23-127321": {
    "name": "Spirit Realty Capital",
@@ -960,8 +971,14 @@
     {
      "url": "https://www.sec.gov/Archives/edgar/data/1389030/000119312513358289/d545065ddefm14a.htm",
      "says": "is valued at $27.30 per Crestwood common unit based on Inergy Midstream’s closing price as of May 3, 2013"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1389030/000119312513358289/d545065ddefm14a.htm",
+     "says": "there were 53,766,924 Crestwood common units and 6,341,707 Class D units outstanding"
     }
-   ]
+   ],
+   "shares": 60.109,
+   "note": "The count is the common and Class D units together. Crestwood Holdings, with about 43% of them, took units alone, without the $1.03 in cash."
   },
   "0001047469-18-007553": {
    "name": "EnLink Midstream Partners",
@@ -1339,7 +1356,9 @@
      "url": "https://www.sec.gov/Archives/edgar/data/721083/000119312510162744/ddefm14a.htm",
      "says": "there were (i) 248,401,593 outstanding shares of Smith Common Stock"
     }
-   ]
+   ],
+   "evAs": "announced",
+   "note": "The $12.4 billion includes net debt of $1.2 billion. The last balance sheet filed before the deal is from before Smith sold shares in November 2009."
   },
   "0001193125-14-415642": {
    "name": "Trulia",
@@ -1431,7 +1450,13 @@
      "url": "https://www.sec.gov/Archives/edgar/data/899749/000119312522171930/d364305ddefm14a.htm",
      "says": "there were 229,073,594 shares of Company Common Stock outstanding"
     }
-   ]
+   ],
+   "target": {
+    "name": "Healthcare Trust of America, Inc.",
+    "cik": "0001360604"
+   },
+   "noEv": "the accounts filed with this statement are Healthcare Realty's, the buyer's",
+   "note": "Healthcare Realty's holders voted on this statement, and its accounts are Healthcare Realty's, so none of them is set against the price paid for Healthcare Trust of America."
   },
   "0001193125-11-076698": {
    "name": "Abington Bancorp",
@@ -1776,7 +1801,8 @@
      "url": "https://www.sec.gov/Archives/edgar/data/778946/000119312512235168/d271451ddefm14a.htm",
      "says": "31,494,527 shares of Bluegreen’s Common Stock were outstanding"
     }
-   ]
+   ],
+   "noEv": "the balance sheet's receivable-backed notes, credit lines and debentures, over $700m at September 2011, are not in the net debt read"
   },
   "0001193125-26-362085": {
    "name": "Utz Brands",
@@ -1839,7 +1865,8 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1618563/000110465926027959/tm268896d2_ex99-1.htm",
      "says": "in an all-stock transaction valued at an enterprise value of approximately $10.5 billion"
     }
-   ]
+   ],
+   "partial": "the listed shares alone; the partnership units, exchanged in the same deal, are not in it"
   },
   "0001104659-26-120740": {
    "name": "Accelerant Holdings",
@@ -1869,7 +1896,8 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1997350/000119312526347925/d286225dex992.htm",
      "says": "Accelerant Class A and Class B stockholders will receive $20.25 per share"
     }
-   ]
+   ],
+   "note": "The enterprise value was announced as \"more than\" $4 billion."
   },
   "0001104659-22-006944": {
    "name": "FTS International",
@@ -2117,7 +2145,8 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1403256/000119312523191866/d456371dex991.htm",
      "says": "in a transaction valued at approximately $639 million"
     }
-   ]
+   ],
+   "partial": "the Class A shares alone; the operating partnership units, bought in the same deal, are not in it"
   },
   "0001193125-25-017296": {
    "name": "Interpublic Group",
@@ -2262,8 +2291,13 @@
     {
      "url": "https://www.sec.gov/Archives/edgar/data/1368007/000119312513188006/d529975ddefm14a.htm",
      "says": "there were 243,213,604 shares of NYSE Euronext common stock outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1368007/000119312513188006/d529975ddefm14a.htm",
+     "says": "refer to the Agreement and Plan of Merger, dated as of December 20, 2012, as amended and restated"
     }
-   ]
+   ],
+   "agreed": "2012-12-20"
   },
   "0001193125-11-137410": {
    "name": "NYSE Euronext",
@@ -2489,7 +2523,8 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1545208/000114420413065634/v362146_defm14a.htm",
      "says": "there were 71,106,749 shares of ARCT IV common stock outstanding"
     }
-   ]
+   ],
+   "noEv": "its balance sheet before the deal is mostly cash it had raised and not yet spent on property"
   },
   "0001193125-16-436189": {
    "name": "Vivint Solar",
@@ -2531,6 +2566,81 @@
     {
      "url": "https://www.sec.gov/Archives/edgar/data/1165880/000119312515200274/d921509ddefm14a.htm",
      "says": "resulting in an aggregate value of the total consideration of $40.24 per Montpelier common share"
+    }
+   ]
+  },
+  "0001193125-24-283241": {
+   "name": "Spirit AeroSystems",
+   "acquirer": "The Boeing Company",
+   "perShare": 37.25,
+   "announced": {
+    "equity": 4700,
+    "enterprise": 8300
+   },
+   "paid": "stock",
+   "notItsPrice": "an illustration of the exchange ratio's collar",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1364885/000110465924076498/tm2418602d2_ex99-1.htm",
+     "says": "will acquire Spirit for $37.25 per share in Boeing common stock (subject to the collar described below)"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1364885/000110465924076498/tm2418602d2_ex99-1.htm",
+     "says": "an equity value of approximately $4.7 billion and an enterprise value of approximately $8.3 billion"
+    }
+   ]
+  },
+  "0001493152-26-048594": {
+   "name": "Impact BioMedical",
+   "paid": "stock",
+   "notItsPrice": "the price shares were issued to its staff at",
+   "unvalued": "each share becomes one share of a new company that has never traded, and no value a share was announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1834105/000149315226048594/formdefm14a.htm",
+     "says": "each issued and outstanding Impact Share will be converted into the right to receive one PubCo Common Share"
+    }
+   ]
+  },
+  "0001047469-16-009557": {
+   "name": "Taomee Holdings",
+   "perShare": 0.1884,
+   "paid": "cash",
+   "notItsPrice": "for twenty shares, the price of one depositary share",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1507051/000104746916009557/a2226988zex-99_a1.htm",
+     "says": "US$0.1884 per Share or US$3.767 per ADS, in each case, in cash"
+    }
+   ]
+  },
+  "0001140361-20-005466": {
+   "name": "Anixter International",
+   "acquirer": "WESCO International, Inc.",
+   "agreed": "2020-01-10",
+   "perShare": 100.0,
+   "perShareDate": "2020-01-10",
+   "paid": "cash and stock",
+   "notItsPrice": "the first bidder's: Clayton, Dubilier & Rice had agreed to pay $81 in cash in October 2019",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/52795/000114036120005466/nt10009589x1_defm14a.htm",
+     "says": "the implied value of the per share merger consideration was: (i) $100.00, on January 10, 2020"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/52795/000114036120005466/nt10009589x1_defm14a.htm",
+     "says": "On January 10, 2020, Anixter entered into an Agreement and Plan of Merger"
+    }
+   ]
+  },
+  "0001193125-13-243368": {
+   "name": "Sprott Resource Lending",
+   "currency": "CAD",
+   "unvalued": "C$1.65 a share, about C$243m in all, and the filing gives no rate to the US dollar",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/832342/000106299313002457/exhibit99-1.htm",
+     "says": "implying an offer of C$1.65 per share based on Sprott’s closing price on the Toronto Stock Exchange"
     }
    ]
   }
