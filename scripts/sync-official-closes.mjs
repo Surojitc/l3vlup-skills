@@ -14,7 +14,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MARKETS, fold, latestFile, listedSymbols, marketCloses, onExchange, parseFails, restore, shards, tickerRows, trim } from '../lib/official-closes.mjs';
+import { MARKETS, fold, heldWhole, latestFile, listedSymbols, marketCloses, onExchange, parseFails, restore, shards, tickerRows, trim, withMarkets } from '../lib/official-closes.mjs';
 import { unzipFirst } from '../lib/unzip-first.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,7 +43,7 @@ async function main() {
   const offline = listAfter('--files');
   const latestPath = join(OUT, 'official-closes.auto.json');
   const dir = join(OUT, 'official-closes');
-  const held = !argv.includes('--rebuild') && existsSync(latestPath) ? JSON.parse(readFileSync(latestPath, 'utf8')) : null;
+  const held = !argv.includes('--rebuild') && existsSync(latestPath) ? heldWhole(JSON.parse(readFileSync(latestPath, 'utf8'))) : null;
   const periods = new Set(held?.periods ?? []);
 
   let files = offline.length ? offline.map((f) => ({ period: /(\d{6}[ab])/.exec(f)?.[1] ?? f, path: f })) : await listed();
@@ -54,7 +54,7 @@ async function main() {
   if (!files.length) { console.log(`nothing newer than ${newest}; nothing written`); return; }
 
   const list = listAfter('--symbols')[0];
-  const tickers = tickerRows(list ? JSON.parse(readFileSync(list, 'utf8')) : await (await get('https://www.sec.gov/files/company_tickers_exchange.json')).json());
+  const tickers = withMarkets(tickerRows(list ? JSON.parse(readFileSync(list, 'utf8')) : await (await get('https://www.sec.gov/files/company_tickers_exchange.json')).json()));
   const names = listedSymbols(tickers);
   const exchange = onExchange(tickers);
   if (names.size < 3000) throw new Error(`only ${names.size} listed symbols: the SEC ticker file looks wrong`);
@@ -80,8 +80,11 @@ async function main() {
     asOf,
     source: { name: 'SEC fails-to-deliver data', url: INDEX, note: 'Closing prices as published beside each record. The SEC does not guarantee their accuracy. Not adjusted for splits or dividends.' },
   };
+  const markets = marketCloses(held?.markets, market, asOf);
+  const without = MARKETS.filter((m) => !markets[m].length);
+  if (without.length) throw new Error(`no closes for ${without.join(', ')}: a beta against them would be refused`);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(latestPath, JSON.stringify(latestFile(store, { ...meta, periods: [...periods].sort().slice(-FILES) }, marketCloses(held?.markets, market, asOf), exchange)));
+  writeFileSync(latestPath, JSON.stringify(latestFile(store, { ...meta, periods: [...periods].sort().slice(-FILES) }, markets, exchange)));
   for (const [letter, sh] of Object.entries(shards(store, meta))) writeFileSync(join(dir, `${letter}.auto.json`), JSON.stringify(sh));
   console.log(`${Object.keys(store).length.toLocaleString()} symbols, latest close ${asOf}`);
 }

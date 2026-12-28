@@ -1,7 +1,7 @@
 // The SEC's closing prices: which session a row belongs to, what is refused,
 // and that reading file by file gives what one pass gives.
 //   node scripts/__tests__/official-closes.test.mjs
-import { BREAK_RATIO, exchangeHolidays, fold, isSession, latestFile, listedSymbols, marketCloses, onExchange, parseFails, previousSession, restore, shards, tickerRows, trim } from '../../lib/official-closes.mjs';
+import { BREAK_RATIO, exchangeHolidays, fold, isSession, latestFile, heldWhole, listedSymbols, marketCloses, onExchange, parseFails, previousSession, restore, shards, tickerRows, trim, withMarkets } from '../../lib/official-closes.mjs';
 
 let failed = 0;
 const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) failed += 1; console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : `\n  got  ${JSON.stringify(got)}\n  want ${JSON.stringify(want)}`}`); };
@@ -58,5 +58,11 @@ const kinds = latestFile(fold({}, [['X', '2026-10-05', 10], ['OTCX', '2026-10-05
 eq('an over-the-counter price is marked, and so is an unknown venue', [kinds.symbols.X[4], kinds.symbols.OTCX[4], kinds.symbols.NONE[4]], [0, 1, 1]);
 eq('the file says each kind is not a current quote', Object.values(kinds.priceKinds).every((t) => /Not a current quote/.test(t)), true);
 eq('and that the session is worked out', /before the settlement date/.test(kinds.dateBasis), true);
+
+// The first full collection, on 27 December 2026, held SPY and no other fund: the SEC's file does not list them.
+const whole = withMarkets([{ ticker: 'SPY', exchange: 'NYSE' }, { ticker: 'X', exchange: 'NYSE' }]);
+eq('a fund the ticker file leaves out is still read, once each, as listed', [whole.map((r) => r.ticker), onExchange(whole).has('EWJ'), listedSymbols(whole).get('VGK')], [['SPY', 'X', 'VGK', 'EWU', 'EWJ', 'ACWI'], true, 'VGK']);
+const five = Object.fromEntries(['SPY', 'VGK', 'EWU', 'EWJ', 'ACWI'].map((m) => [m, [['2026-10-05', 1]]]));
+eq('held files are added to only when every fund is in them', [heldWhole({ markets: five }) !== null, heldWhole({ markets: { ...five, EWJ: [] } }), heldWhole({}), heldWhole(null)], [true, null, null, null]);
 
 if (failed) { console.error(`${failed} failed`); process.exit(1); }
