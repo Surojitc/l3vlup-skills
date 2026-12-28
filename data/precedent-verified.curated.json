@@ -7374,6 +7374,108 @@
      "says": "277,927,910, the number of outstanding common shares of Brookfield Office Properties Inc. not owned by Brookfield Property Partners"
     }
    ]
+  },
+  "0001193125-23-214556": {
+   "name": "Liminal BioSciences",
+   "acquirer": "Structured Alpha LP",
+   "perShare": 8.5,
+   "shares": 3.249534,
+   "paid": "cash",
+   "note": "The buyer already owned about 61%. The price is applied to every share. The share count is after a consolidation of ten shares into one.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1351172/000119312523214556/0001193125-23-214556.txt",
+     "says": "in exchange for US$8.50 per Share, payable in cash"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1351172/000119312523214556/0001193125-23-214556.txt",
+     "says": "there were 3,249,534 Shares issued and outstanding"
+    }
+   ]
+  },
+  "0001213900-24-007071": {
+   "name": "FaZe Holdings",
+   "acquirer": "GameSquare Holdings, Inc.",
+   "perShare": 0.2108,
+   "perShareDate": "2023-10-19",
+   "shares": 77.391928,
+   "note": "0.13091 GameSquare shares, at their price on the day the deal was signed.",
+   "paid": "stock",
+   "notItsPrice": "a price that is not what its holders were paid",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1839360/000121390024007071/0001213900-24-007071.txt",
+     "says": "$.2108 per share of FaZe Common Stock, calculated based on the exchange ratio of 0.13091"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1839360/000121390024007071/0001213900-24-007071.txt",
+     "says": "there were 77,391,928 shares of FaZe Common Stock outstanding"
+    }
+   ]
+  },
+  "0001213900-24-031955": {
+   "name": "Verde Bio Holdings",
+   "acquirer": "SensaSure Technologies Inc.",
+   "announced": {
+    "equity": 10.0
+   },
+   "paid": "stock",
+   "note": "The value the merger agreement puts on the shares Verde's holders received.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1490054/000121390024031955/0001213900-24-031955.txt",
+     "says": "having an aggregate value of $10.0 million"
+    }
+   ]
+  },
+  "0001193125-24-236786": {
+   "name": "Peak Bio",
+   "acquirer": "Akari Therapeutics, Plc",
+   "announced": {
+    "equity": 22.6
+   },
+   "paid": "stock",
+   "note": "The value Peak Bio's adviser used on the day the deal was signed, for its shares and the notes that turned into shares. The number of Akari shares was set later.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1834645/000119312524236786/0001193125-24-236786.txt",
+     "says": "would be equal to $22.6 million as of the date of the Merger Agreement"
+    }
+   ]
+  },
+  "0001193125-25-125501": {
+   "name": "Kineta",
+   "unvalued": "Kineta's holders were to receive about $9 million in cash and up to 3.5 million TuHURA shares, less what Kineta owed at closing, which the announcement does not give",
+   "paid": "cash and stock",
+   "notItsPrice": "the value placed on a TuHURA share",
+   "acquirer": "TuHURA Biosciences, Inc.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1445283/000095017024135612/kant-ex99_1.htm",
+     "says": "will be a base cash amount of $9,005,000"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1445283/000095017024135612/kant-ex99_1.htm",
+     "says": "up to approximately 3,476,568 shares of TuHURA common stock"
+    }
+   ]
+  },
+  "0001047469-17-003169": {
+   "name": "PHH",
+   "unvalued": "PHH sold its mortgage servicing rights and its stake in a home loans business; nobody bought the company",
+   "paid": "cash",
+   "notItsPrice": "a figure that is not the price",
+   "role": "not a deal",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/77776/000104746917003169/0001047469-17-003169.txt",
+     "says": "the MSR Portfolio had a book value of $579 million"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/77776/000104746917003169/0001047469-17-003169.txt",
+     "says": "The net proceeds from the Home Loans Asset Sale will be distributed to PHH and Realogy"
+    }
+   ]
   }
  }
 }

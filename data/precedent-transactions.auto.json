@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-28T17:39:59Z",
+ "generatedAt": "2026-12-28T18:04:46Z",
  "startedFrom": {
   "dataset": "file on disk",
-  "generatedAt": "2026-12-28T17:39:49Z",
-  "sha256": "0f7e4e29cbbe2822201e6c8a89322661560b9b5ce5c73796f8ad3a821eb1dfe1"
+  "generatedAt": "2026-12-28T18:04:37Z",
+  "sha256": "900bffd7c6308c738ffa51c026cf653d95f79152199f7b1b17a3cfaab8474875"
  },
  "method": {
   "source": "SEC EDGAR: Schedule 13E-3 transaction statements and the proxy statements attached to or filed with them (dealType take-private), and DEFM14A / DEFM14C definitive merger proxies found through the quarterly form index (dealType public merger); XBRL company facts for the target's financials",
@@ -42,13 +42,13 @@
   "transactions": 4486,
   "deals": 4144,
   "duplicates": 342,
-  "withOffer": 3002,
+  "withOffer": 3000,
   "withMultiples": 1155,
-  "withRevenueMultiple": 1597,
-  "withPremium": 2468,
-  "flagged": 1632,
+  "withRevenueMultiple": 1598,
+  "withPremium": 2467,
+  "flagged": 1630,
   "noOffer": 953,
-  "noConsideration": 279,
+  "noConsideration": 280,
   "rejected": 232,
   "errors": 0,
   "takePrivates": 815,
@@ -109068,10 +109068,8 @@
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1445283/000119312525125501/0001193125-25-125501-index.htm",
    "announced": "2024-12-11",
    "announcedBasis": "merger agreement",
-   "offerPrice": 1.0,
-   "offerBasis": "$1.00 in cash",
    "consideration": "cash and stock",
-   "acquirer": "Kayak Mergeco, Inc.",
+   "acquirer": "TuHURA Biosciences, Inc.",
    "acquirerBasis": "Agreement and Plan of Merger, dated as of April 2, 2024 (the \u201cMerger Agreement\u201d), by and among Kintara, Kayak Mergeco, Inc., a Delaware corporation and direct wholly owned subsidiary of Kintara (\u201cMerger Sub\u201d), and TuHURA Biosciences, Inc., a Delaware corporation (\u201cTuHURA\u201d), pursuant to which, Merger Sub merged with and into TuHURA, with TuHURA surviving as a direct wholly owned subsidiary of Kinta",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -109083,40 +109081,22 @@
    "readErrors": [],
    "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1445283/000119312525125501/d57922ddefm14a.htm",
-   "statedShares": 43.68,
-   "statedSharesBasis": "43,680,397 shares of TuHURA Common Stock issued and outstanding",
-   "sharesOut": 12.263,
-   "ltmEbitda": -15.3,
-   "netDebt": -1.3,
-   "ltmPeriodEnd": "2024-09-30",
-   "balanceSheetDate": "2024-09-30",
-   "ebitdaBasis": "FY2023 + 3Q to 2024-09-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Notes payable, current portion 0.6 - Cash",
-   "sharesBasis": {
-    "tag": "dei:EntityCommonStockSharesOutstanding",
-    "end": "2024-11-04",
-    "form": "10-Q",
-    "accession": "0000950170-24-122237"
-   },
-   "formsUsed": [
-    "10-Q for 3Q to 2024-09-30",
-    "10-K for FY2023"
-   ],
-   "flags": [
-    "consideration includes stock: its value moves with the buyer's shares",
-    "no equity value: the package includes shares, and the filing does not show that the price read is the whole of it"
-   ],
-   "acquirerReader": 3,
-   "spacEvidence": {
-    "trustAccount": 0,
-    "initialBusinessCombination": 0,
-    "blankCheck": 0,
-    "specialPurpose": 0
-   },
-   "spacRule": 2,
-   "targetReader": 3,
    "announcedReader": 2,
-   "offerReader": 7,
+   "statedShares": 13.54,
+   "statedSharesBasis": "13,540,355 shares of Kineta Common Stock issued and outstanding",
+   "reverseSplit": {
+    "ratio": 35.0,
+    "date": "2024-10-18",
+    "excerpt": "owned subsidiary. In connection with the completion of the Kintara Merger, effective at 12:01 a.m. Eastern Time on October 18, 2024, TuHURA effected a 1-for-35 reverse stock split of its common stock. Effective at 12:03 a.m. Eastern Time on October 18, 2024, TuHURA completed the merger, and effective at 12:04 a.m. Eastern Time on October 18, 2024, TuHURA changed its name from Kintara Therapeutics, Inc. to \u201cTuHURA Biosciences, Inc.\u201d TuH",
+    "reader": 1
+   },
+   "offerReader": 8,
+   "statedTotal": {
+    "reader": 1
+   },
+   "impliedValue": {
+    "reader": 1
+   },
    "unaffectedPriceStated": null,
    "unaffectedPricePer": null,
    "unaffectedDate": null,
@@ -109137,69 +109117,109 @@
     }
    ],
    "premiumReader": 7,
+   "sharesOut": 12.263,
    "ltmRevenue": 0.0,
+   "ltmEbitda": -15.3,
    "ltmEbit": -15.3,
    "ltmEbitEnd": "2024-09-30",
+   "netDebt": -1.3,
+   "ltmPeriodEnd": "2024-09-30",
    "ltmRevenueEnd": "2024-09-30",
    "ltmEbitdaEnd": "2024-09-30",
    "revenueTag": "us-gaap:Revenues",
-   "ltmImpairment": null,
-   "impairmentTag": null,
-   "financialsReader": 7,
-   "revisions": [
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "ltmEbit",
-     "from": null,
-     "to": -15.3,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "ltmRevenue",
-     "from": null,
-     "to": 0.0,
-     "cause": "financialsReader 5 to 6"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "netDebt",
-     "from": -2.0,
-     "to": -1.3,
-     "cause": "financialsReader 6 to 7"
-    }
-   ],
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 1.0,
-     "per": "share",
-     "excerpt": "$1.00 in cash",
-     "document": "https://www.sec.gov/Archives/edgar/data/1445283/000119312525125501/d57922ddefm14a.htm",
-     "reader": 7
-    }
-   ],
-   "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it",
-   "filedAfterAnnouncement": null,
+   "balanceSheetDate": "2024-09-30",
+   "ebitdaBasis": "FY2023 + 3Q to 2024-09-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
+   "netDebtBasis": "Notes payable, current portion 0.6 - Cash",
+   "sharesBasis": {
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "end": "2024-11-04",
+    "form": "10-Q",
+    "accession": "0000950170-24-122237"
+   },
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
-   "wholePrice": {
-    "reads": null,
-    "reader": 1
+   "formsUsed": [
+    "10-Q for 3Q to 2024-09-30",
+    "10-K for FY2023"
+   ],
+   "financialsReader": 7,
+   "spacEvidence": {
+    "trustAccount": 0,
+    "initialBusinessCombination": 0,
+    "blankCheck": 0,
+    "specialPurpose": 0
    },
-   "statedTotal": {
-    "reader": 1
+   "spacRule": 2,
+   "targetReader": 3,
+   "acquirerReader": 3,
+   "flags": [
+    "consideration includes stock: its value moves with the buyer's shares",
+    "no equity value: Kineta's holders were to receive about $9 million in cash and up to 3.5 million TuHURA shares, less what Kineta owed at closing, which the announcement does not give"
+   ],
+   "revisions": [
+    {
+     "run": "2026-12-28T18:03:45Z",
+     "field": "acquirer",
+     "from": "Kayak Mergeco, Inc.",
+     "to": "TuHURA Biosciences, Inc.",
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T18:03:45Z",
+     "field": "offerPrice",
+     "from": 1.0,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    }
+   ],
+   "verified": {
+    "acquirer": "TuHURA Biosciences, Inc.",
+    "unvalued": "Kineta's holders were to receive about $9 million in cash and up to 3.5 million TuHURA shares, less what Kineta owed at closing, which the announcement does not give",
+    "notItsPrice": "the value placed on a TuHURA share",
+    "paid": "cash and stock",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1445283/000095017024135612/kant-ex99_1.htm",
+      "says": "will be a base cash amount of $9,005,000"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1445283/000095017024135612/kant-ex99_1.htm",
+      "says": "up to approximately 3,476,568 shares of TuHURA common stock"
+     }
+    ]
    },
-   "announcement": {
-    "reader": 1
-   },
-   "impliedValue": {
-    "reader": 1
+   "beforeVerified": {
+    "acquirer": "Kayak Mergeco, Inc.",
+    "offerPrice": 1.0,
+    "offerBasis": "$1.00 in cash",
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 1.0,
+      "per": "share",
+      "excerpt": "$1.00 in cash",
+      "document": "https://www.sec.gov/Archives/edgar/data/1445283/000119312525125501/d57922ddefm14a.htm",
+      "reader": 8
+     }
+    ],
+    "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it",
+    "wholePrice": {
+     "reads": null,
+     "reader": 1
+    }
    },
    "dealId": "0001445283:2024-12-11",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "TuHURA Biosciences, Inc.",
+    "offerPrice": null,
+    "offerBasis": null,
+    "offerComponents": null,
+    "offerUnresolved": null,
+    "wholePrice": null
+   }
   },
   {
    "id": "0001193125-25-037577",
@@ -144600,7 +144620,7 @@
    },
    "sector": "Healthcare",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2024-10-11",
@@ -144610,7 +144630,6 @@
    "offerPrice": 10.0,
    "offerBasis": "purchase price of $10.00",
    "consideration": "cash and stock",
-   "acquirer": null,
    "acquirerBasis": "Agreement and Plan of Merger (the \u201c Merger Agreement \u201d), dated as of March 4, 2024, as amended, by and among Akari, Peak Bio, Inc. (\u201c Peak Bio \u201d) and Pegasus Merger Sub, Inc. (\u201c Merger Sub \u201d) for a period expiring (unless previously renewed, varied or revoked by resolution of Akari) at the conclusion of Akari\u2019s annual general meeting in 2025, provided that Akari may make offers or agreements befor",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -144622,100 +144641,31 @@
    "readErrors": [],
    "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1834645/000119312524236786/d872579ddefm14a.htm",
+   "announcedReader": 2,
    "statedShares": 23.125,
    "statedSharesBasis": "23,124,888 shares of Peak Bio Common Stock outstanding",
-   "sharesOut": 21.904,
-   "ltmRevenue": 0.468,
-   "ltmEbitda": -16.6,
-   "netDebt": 3.1,
-   "ltmPeriodEnd": "2023-06-30",
-   "balanceSheetDate": "2023-06-30",
-   "ebitdaBasis": "FY2022 + 2Q to 2023-06-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + Depreciation)",
-   "netDebtBasis": "Convertible note payable 2.2 + Convertible note payable 1.1 - CashAndCashEquivalentsAtCarryingValue",
-   "sharesBasis": {
-    "tag": "dei:EntityCommonStockSharesOutstanding",
-    "end": "2023-08-18",
-    "form": "10-Q",
-    "accession": "0000950170-23-043484"
-   },
-   "formsUsed": [
-    "10-Q for 2Q to 2023-06-30",
-    "10-K for FY2022"
-   ],
-   "flags": [
-    "consideration includes stock: its value moves with the buyer's shares",
-    "no equity value: the package includes shares, and the filing does not show that the price read is the whole of it"
-   ],
-   "acquirerReader": 3,
-   "spacEvidence": {
-    "trustAccount": 0,
-    "initialBusinessCombination": 4,
-    "blankCheck": 0,
-    "specialPurpose": 0
-   },
-   "spacRule": 2,
-   "ltmEbit": -16.8,
-   "ltmEbitEnd": "2023-06-30",
-   "ltmRevenueEnd": "2023-06-30",
-   "ltmEbitdaEnd": "2023-06-30",
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
-   "ltmImpairment": null,
-   "impairmentTag": null,
-   "financialsReader": 7,
-   "revisions": [
+   "offerReader": 8,
+   "offerComponents": [
     {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "ltmRevenue",
-     "from": 0.4,
-     "to": 0.368,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "ltmEbit",
-     "from": null,
-     "to": -13.1,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "ltmRevenue",
-     "from": 0.368,
-     "to": 0.468,
-     "cause": "financialsReader 5 to 6"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "ltmEbitda",
-     "from": -12.9,
-     "to": -16.6,
-     "cause": "financialsReader 5 to 6"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "ltmEbit",
-     "from": -13.1,
-     "to": -16.8,
-     "cause": "financialsReader 5 to 6"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "netDebt",
-     "from": -0.4,
-     "to": -0.2,
-     "cause": "financialsReader 5 to 6"
-    },
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "netDebt",
-     "from": -0.2,
-     "to": 3.1,
-     "cause": "financialsReader 6 to 7"
+     "part": "cash",
+     "value": 10.0,
+     "per": "share",
+     "excerpt": "purchase price of $10.00",
+     "document": "https://www.sec.gov/Archives/edgar/data/1834645/000119312524236786/d872579ddefm14a.htm",
+     "reader": 8
     }
    ],
-   "targetReader": 3,
-   "announcedReader": 2,
-   "offerReader": 7,
+   "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it",
+   "wholePrice": {
+    "reads": null,
+    "reader": 1
+   },
+   "statedTotal": {
+    "reader": 1
+   },
+   "impliedValue": {
+    "reader": 1
+   },
    "unaffectedPriceStated": null,
    "unaffectedPricePer": null,
    "unaffectedDate": null,
@@ -144725,37 +144675,85 @@
    "premiumStatements": [],
    "premiumsSetAside": [],
    "premiumReader": 7,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 10.0,
-     "per": "share",
-     "excerpt": "purchase price of $10.00",
-     "document": "https://www.sec.gov/Archives/edgar/data/1834645/000119312524236786/d872579ddefm14a.htm",
-     "reader": 7
-    }
-   ],
-   "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it",
-   "filedAfterAnnouncement": null,
+   "sharesOut": 21.904,
+   "ltmRevenue": 0.468,
+   "ltmEbitda": -16.6,
+   "ltmEbit": -16.8,
+   "ltmEbitEnd": "2023-06-30",
+   "netDebt": 3.1,
+   "ltmPeriodEnd": "2023-06-30",
+   "ltmRevenueEnd": "2023-06-30",
+   "ltmEbitdaEnd": "2023-06-30",
+   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "balanceSheetDate": "2023-06-30",
+   "ebitdaBasis": "FY2022 + 2Q to 2023-06-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + Depreciation)",
+   "netDebtBasis": "Convertible note payable 2.2 + Convertible note payable 1.1 - CashAndCashEquivalentsAtCarryingValue",
+   "sharesBasis": {
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "end": "2023-08-18",
+    "form": "10-Q",
+    "accession": "0000950170-23-043484"
+   },
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
-   "wholePrice": {
-    "reads": null,
-    "reader": 1
+   "formsUsed": [
+    "10-Q for 2Q to 2023-06-30",
+    "10-K for FY2022"
+   ],
+   "financialsReader": 7,
+   "spacEvidence": {
+    "trustAccount": 0,
+    "initialBusinessCombination": 4,
+    "blankCheck": 0,
+    "specialPurpose": 0
    },
-   "statedTotal": {
-    "reader": 1
+   "spacRule": 2,
+   "targetReader": 3,
+   "acquirerReader": 3,
+   "flags": [
+    "consideration includes stock: its value moves with the buyer's shares"
+   ],
+   "acquirer": "Akari Therapeutics, Plc",
+   "verified": {
+    "acquirer": "Akari Therapeutics, Plc",
+    "announced": {
+     "equity": 22.6
+    },
+    "paid": "stock",
+    "note": "The value Peak Bio's adviser used on the day the deal was signed, for its shares and the notes that turned into shares. The number of Akari shares was set later.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1834645/000119312524236786/0001193125-24-236786.txt",
+      "says": "would be equal to $22.6 million as of the date of the Merger Agreement"
+     }
+    ]
    },
-   "announcement": {
-    "reader": 1
-   },
-   "impliedValue": {
-    "reader": 1
+   "beforeVerified": {
+    "acquirer": null
    },
    "dealId": "0001834645:2024-03-04",
+   "announcedValue": {
+    "equity": 22.6,
+    "wholeStands": null,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1834645/000119312524236786/0001193125-24-236786.txt",
+      "says": "would be equal to $22.6 million as of the date of the Merger Agreement"
+     }
+    ]
+   },
+   "equityValue": 22.6,
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
+   "ev": 25.7,
+   "evLtmRev": 54.91,
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "Akari Therapeutics, Plc"
+   }
   },
   {
    "id": "0001193125-24-063632",
@@ -157518,7 +157516,7 @@
    "offerPrice": 0.75,
    "offerBasis": "per share price of $0.75",
    "consideration": "cash",
-   "acquirer": "Formation Minerals, Inc.",
+   "acquirer": "SensaSure Technologies Inc.",
    "acquirerBasis": "agreement and plan of merger, as it may be amended from time to time (the \u201cMerger Agreement\u201d), entered into on December 11, 2023, by and among SSTC, Formation Minerals, Inc., a Nevada corporation and a direct, wholly -owned subsidiary of SSTC (\u201cMerger Sub\u201d), and Verde pursuant to which Merger Sub will merge with and into Verde, with Verde surviving as a direct, wholly owned subsidiary of SSTC, and",
    "premium1Day": null,
    "premium30DayVwap": null,
@@ -157530,96 +157528,24 @@
    "readErrors": [],
    "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1490054/000121390024031955/ea0203661-01.htm",
+   "announcedReader": 2,
    "statedShares": 2078.599,
    "statedSharesBasis": "2,078,599,390 shares of Verde Common Stock outstanding",
-   "sharesOut": 1755.077,
-   "ltmEbit": -1.3,
-   "netDebt": -0.2,
-   "balanceSheetDate": "2023-07-31",
-   "netDebtBasis": "no borrowing on the balance sheet - Cash",
-   "sharesBasis": {
-    "tag": "dei:EntityCommonStockSharesOutstanding",
-    "end": "2023-09-19",
-    "form": "10-Q",
-    "accession": "0001096906-23-001814"
-   },
-   "formsUsed": [],
-   "flags": [
-    "no equity value: the only price read is the one the filing values share awards at, not an offer"
-   ],
-   "acquirerReader": 3,
-   "ltmRevenue": null,
-   "ltmEbitda": -1.2,
-   "ltmEbitEnd": "2023-07-31",
-   "ltmPeriodEnd": "2023-07-31",
-   "ltmRevenueEnd": null,
-   "ltmEbitdaEnd": "2023-07-31",
-   "revenueTag": null,
-   "ltmImpairment": null,
-   "impairmentTag": null,
-   "ebitdaBasis": "FY2023 + Q3 2023 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + Depreciation)",
-   "financialsReader": 7,
-   "revisions": [
+   "offerReader": 8,
+   "offerComponents": [
     {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "ltmEbitda",
-     "from": null,
-     "to": -1.4,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "consideration",
-     "from": "cash and stock",
-     "to": "cash",
-     "cause": "offerReader 6 to 7"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "offerImplied",
-     "from": null,
-     "to": 0.75,
-     "cause": "offerReader 6 to 7"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "sharesOut",
-     "from": 1843.044,
-     "to": 1755.077,
-     "cause": "financialsReader 5 to 6"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "ltmEbitda",
-     "from": -1.4,
-     "to": -1.2,
-     "cause": "financialsReader 5 to 6"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "ltmEbit",
-     "from": -1.4,
-     "to": -1.3,
-     "cause": "financialsReader 5 to 6"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "netDebt",
-     "from": -0.0,
-     "to": -0.2,
-     "cause": "financialsReader 5 to 6"
+     "part": "cash",
+     "value": 0.75,
+     "per": "share",
+     "excerpt": "per share price of $0.75",
+     "document": "https://www.sec.gov/Archives/edgar/data/1490054/000121390024031955/ea0203661-01.htm",
+     "reader": 8
     }
    ],
-   "spacEvidence": {
-    "trustAccount": 0,
-    "initialBusinessCombination": 0,
-    "blankCheck": 10,
-    "specialPurpose": 0
-   },
-   "spacRule": 2,
-   "targetReader": 3,
-   "announcedReader": 2,
-   "offerReader": 7,
+   "offerImplied": 0.75,
+   "offerImpliedMethod": "cash",
+   "offerImpliedDate": null,
+   "offerImpliedBasis": "the per-share cash is the whole consideration",
    "unaffectedPriceStated": null,
    "unaffectedPricePer": null,
    "unaffectedDate": null,
@@ -157629,30 +157555,74 @@
    "premiumStatements": [],
    "premiumsSetAside": [],
    "premiumReader": 7,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 0.75,
-     "per": "share",
-     "excerpt": "per share price of $0.75",
-     "document": "https://www.sec.gov/Archives/edgar/data/1490054/000121390024031955/ea0203661-01.htm",
-     "reader": 7
-    }
-   ],
-   "offerImplied": 0.75,
-   "offerImpliedMethod": "cash",
-   "offerImpliedDate": null,
-   "offerImpliedBasis": "the per-share cash is the whole consideration",
-   "filedAfterAnnouncement": null,
+   "sharesOut": 1755.077,
+   "ltmEbitda": -1.2,
+   "ltmEbit": -1.3,
+   "ltmEbitEnd": "2023-07-31",
+   "netDebt": -0.2,
+   "ltmPeriodEnd": "2023-07-31",
+   "ltmEbitdaEnd": "2023-07-31",
+   "balanceSheetDate": "2023-07-31",
+   "ebitdaBasis": "FY2023 + Q3 2023 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + Depreciation)",
+   "netDebtBasis": "no borrowing on the balance sheet - Cash",
+   "sharesBasis": {
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "end": "2023-09-19",
+    "form": "10-Q",
+    "accession": "0001096906-23-001814"
+   },
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
-   "announcement": {
-    "reader": 1
+   "filedAfterAnnouncement": null,
+   "formsUsed": [],
+   "financialsReader": 7,
+   "spacEvidence": {
+    "trustAccount": 0,
+    "initialBusinessCombination": 0,
+    "blankCheck": 10,
+    "specialPurpose": 0
+   },
+   "spacRule": 2,
+   "targetReader": 3,
+   "acquirerReader": 3,
+   "flags": [],
+   "verified": {
+    "acquirer": "SensaSure Technologies Inc.",
+    "announced": {
+     "equity": 10.0
+    },
+    "paid": "stock",
+    "note": "The value the merger agreement puts on the shares Verde's holders received.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1490054/000121390024031955/0001213900-24-031955.txt",
+      "says": "having an aggregate value of $10.0 million"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Formation Minerals, Inc."
    },
    "dealId": "0001490054:2023-12-11",
-   "doubt": [
-    "multiples"
-   ]
+   "announcedValue": {
+    "equity": 10.0,
+    "wholeStands": null,
+    "stands": true,
+    "because": "read individually in the filings",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1490054/000121390024031955/0001213900-24-031955.txt",
+      "says": "having an aggregate value of $10.0 million"
+     }
+    ]
+   },
+   "equityValue": 10.0,
+   "equityValueBasis": "the equity value the deal was announced at, read individually in the filings",
+   "ev": 9.8,
+   "doubt": [],
+   "verifiedLeft": {
+    "acquirer": "SensaSure Technologies Inc."
+   }
   },
   {
    "id": "0001193125-24-032059",
@@ -162382,19 +162352,16 @@
    },
    "sector": "Consumer & Retail",
    "buyers": [],
-   "buyerType": "Unclassified",
+   "buyerType": "Strategic",
    "advisers": [],
    "dealValue": null,
    "filed": "2024-01-26",
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/1839360/000121390024007071/0001213900-24-007071-index.htm",
    "announced": "2023-10-19",
    "announcedBasis": "merger agreement",
-   "offerPrice": 10.0,
-   "offerBasis": "purchase price of $10.00",
-   "consideration": "cash and stock",
-   "acquirer": "B. Riley 150 Merger Corp.",
+   "consideration": "stock",
+   "acquirer": "GameSquare Holdings, Inc.",
    "acquirerBasis": "Agreement and Plan of Merger dated as of October 24, 2021 (as amended in December 2021 and March 2022), by and among B. Riley 150 Merger Corp. (\u201cB. Riley 150\u201d), a special purpose acquisition company, and BRPM Merger Sub, Inc., a directly wholly owned subsidiary of B. Riley 150 and FaZe Clan, Inc. (\u201cLegacy FaZe\u201d), the parties consummated the merger of BRPM Merger Sub, Inc. with and into Legacy FaZe",
-   "premium1Day": 0.15,
    "premium30DayVwap": null,
    "premium52WeekHigh": null,
    "premiumBasis": [
@@ -162409,29 +162376,16 @@
    "announcedReader": 2,
    "statedShares": 77.392,
    "statedSharesBasis": "77,391,928 shares of FaZe Common Stock outstanding",
-   "offerReader": 6,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 10.0,
-     "per": "share",
-     "excerpt": "purchase price of $10.00",
-     "document": "https://www.sec.gov/Archives/edgar/data/1839360/000121390024007071/defm14a0124_faze.htm",
-     "reader": 6
-    },
-    {
-     "part": "stock",
-     "exchangeRatio": 0.13091,
-     "excerpt": "leted, you will be entitled to receive for each share of common stock, par value $0.0001 per share of FaZe (which we refer to as the \u201c FaZe Common Stock \u201d) (i) 0.13091 (which we refer to as the \u201c exchange ratio \u201d) shares of common stock, no par value, of GameSquare (which we refe",
-     "document": "https://www.sec.gov/Archives/edgar/data/1839360/000121390024007071/defm14a0124_faze.htm",
-     "reader": 6
-    }
-   ],
-   "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it",
+   "offerReader": 8,
+   "statedTotal": {
+    "reader": 1
+   },
+   "impliedValue": {
+    "reader": 1
+   },
    "premiumTie": "untied: the offer is unresolved (the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it); the premium is the filing's own statement, not checked against the offer",
    "unaffectedPriceStated": null,
    "unaffectedPricePer": null,
-   "unaffectedDate": "2023-10-19",
    "unaffectedPriceBasis": null,
    "premiumPreAnnouncement": 0.15,
    "premiumPreAnnouncementDate": "2023-10-19",
@@ -162444,6 +162398,9 @@
      "date": "2023-10-19",
      "unaffected": true,
      "proposal": false,
+     "proposalReference": false,
+     "proposalDocument": false,
+     "fitsOffer": false,
      "namesOffer": true,
      "sharesReference": null,
      "excerpt": "n .\u201d This amount, based on the relative closing prices of FaZe Common Stock and GameSquare Common Stock, implies a premium of approximately 15% to the closing price of the FaZe Common Stock on October 19, 2023, which was the last full trading day before the public announcement of the Merger",
@@ -162457,6 +162414,9 @@
      "date": "2023-10-19",
      "unaffected": true,
      "proposal": false,
+     "proposalReference": false,
+     "proposalDocument": false,
+     "fitsOffer": false,
      "namesOffer": false,
      "sharesReference": null,
      "excerpt": "he last trading day prior to the public announcement of the Merger between GameSquare and FaZe, which represented an approximate premium of 15.17% based on the closing price per share of FaZe Common Stock of $0.183 on October 19, 2023)",
@@ -162464,7 +162424,7 @@
     }
    ],
    "premiumsSetAside": [],
-   "premiumReader": 6,
+   "premiumReader": 7,
    "sharesOut": 76.33,
    "ltmRevenue": 59.7,
    "ltmEbitda": -59.5,
@@ -162475,6 +162435,8 @@
    "ltmRevenueEnd": "2023-06-30",
    "ltmEbitdaEnd": "2023-06-30",
    "revenueTag": "us-gaap:Revenues",
+   "ltmImpairment": 1.1,
+   "impairmentTag": "us-gaap:AssetImpairmentCharges",
    "balanceSheetDate": "2023-06-30",
    "ebitdaBasis": "FY2022 + 2Q to 2023-06-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationAndAmortization)",
    "netDebtBasis": "no borrowing on the balance sheet - CashAndCashEquivalentsAtCarryingValue",
@@ -162484,6 +162446,8 @@
     "form": "10-Q",
     "accession": "0001213900-23-066999"
    },
+   "netDebtProof": "the balance sheet as printed",
+   "netDebtWhy": null,
    "formsUsed": [
     "10-Q for 2Q to 2023-06-30",
     "10-K for FY2022"
@@ -162500,82 +162464,77 @@
    "acquirerReader": 3,
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no equity value: the package includes shares, and the filing does not show that the price read is the whole of it"
+    "enterprise value of -4.9 is not positive: net cash exceeds the price, so no multiple is a valuation"
    ],
-   "revisions": [
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "unaffectedDate",
-     "from": null,
-     "to": "2023-10-19",
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "premiumPreAnnouncement",
-     "from": null,
-     "to": 0.15,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "ltmEbit",
-     "from": null,
-     "to": -55.7,
-     "cause": "financialsReader 1 to 5"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "ltmRevenue",
-     "from": 58.1,
-     "to": 59.7,
-     "cause": "financialsReader 5 to 6"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "ltmEbitda",
-     "from": -53.2,
-     "to": -59.5,
-     "cause": "financialsReader 5 to 6"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "ltmEbit",
-     "from": -55.7,
-     "to": -61.9,
-     "cause": "financialsReader 5 to 6"
-    },
-    {
-     "run": "2026-12-05T03:31:33Z",
-     "field": "netDebt",
-     "from": -17.2,
-     "to": -21.2,
-     "cause": "financialsReader 5 to 6"
-    }
-   ],
-   "ltmImpairment": 1.1,
-   "impairmentTag": "us-gaap:AssetImpairmentCharges",
-   "filedAfterAnnouncement": null,
-   "netDebtProof": "the balance sheet as printed",
-   "netDebtWhy": null,
-   "wholePrice": {
-    "reads": null,
-    "reader": 1
+   "offerPrice": 0.2108,
+   "offerBasis": "$.2108 per share of FaZe Common Stock, calculated based on the exchange ratio of 0.13091",
+   "verified": {
+    "acquirer": "GameSquare Holdings, Inc.",
+    "perShare": 0.2108,
+    "perShareDate": "2023-10-19",
+    "shares": 77.391928,
+    "notItsPrice": "a price that is not what its holders were paid",
+    "paid": "stock",
+    "note": "0.13091 GameSquare shares, at their price on the day the deal was signed.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1839360/000121390024007071/0001213900-24-007071.txt",
+      "says": "$.2108 per share of FaZe Common Stock, calculated based on the exchange ratio of 0.13091"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1839360/000121390024007071/0001213900-24-007071.txt",
+      "says": "there were 77,391,928 shares of FaZe Common Stock outstanding"
+     }
+    ]
    },
-   "statedTotal": {
-    "reader": 1
-   },
-   "announcement": {
-    "reader": 1
-   },
-   "impliedValue": {
-    "reader": 1
+   "beforeVerified": {
+    "acquirer": "B. Riley 150 Merger Corp.",
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 10.0,
+      "per": "share",
+      "excerpt": "purchase price of $10.00",
+      "document": "https://www.sec.gov/Archives/edgar/data/1839360/000121390024007071/defm14a0124_faze.htm",
+      "reader": 8
+     },
+     {
+      "part": "stock",
+      "exchangeRatio": 0.13091,
+      "excerpt": "leted, you will be entitled to receive for each share of common stock, par value $0.0001 per share of FaZe (which we refer to as the \u201c FaZe Common Stock \u201d) (i) 0.13091 (which we refer to as the \u201c exchange ratio \u201d) shares of common stock, no par value, of GameSquare (which we refe",
+      "document": "https://www.sec.gov/Archives/edgar/data/1839360/000121390024007071/defm14a0124_faze.htm",
+      "reader": 8
+     }
+    ],
+    "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it",
+    "wholePrice": {
+     "reads": null,
+     "reader": 1
+    },
+    "offerPrice": null,
+    "offerBasis": null,
+    "consideration": "cash and stock",
+    "premium1Day": 0.15,
+    "unaffectedDate": "2023-10-19"
    },
    "dealId": "0001839360:2023-10-19",
-   "unaffectedGapDays": 0,
+   "equityValue": 16.3,
+   "equityValueBasis": "$0.2108 a share, the whole package as the filings value it on 2023-10-19, read individually in the filings, x 77.392m shares (the count the filing prints)",
+   "ev": -4.9,
    "doubt": [
     "multiples"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "GameSquare Holdings, Inc.",
+    "offerComponents": null,
+    "offerUnresolved": null,
+    "wholePrice": null,
+    "offerPrice": 0.2108,
+    "offerBasis": "$.2108 per share of FaZe Common Stock, calculated based on the exchange ratio of 0.13091",
+    "consideration": "stock",
+    "premium1Day": null,
+    "unaffectedDate": null
+   }
   },
   {
    "id": "0001654954-23-013030",
@@ -176793,32 +176752,35 @@
    ],
    "documentsRead": [
     "https://www.sec.gov/Archives/edgar/data/1351172/000119312523214556/d492040dsc13e3.htm",
-    "https://www.sec.gov/Archives/edgar/data/1351172/000119312523214556/d492040dex99a2i.htm",
-    "https://www.sec.gov/Archives/edgar/data/1351172/000119312523214556/d492040dex99a2iv.htm"
+    "https://www.sec.gov/Archives/edgar/data/1351172/000119312523214556/d492040dex99a2i.htm"
    ],
    "readErrors": [],
    "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1351172/000119312523214556/d492040dsc13e3.htm",
+   "securitiesSought": {
+    "title": "Common Shares, no par value",
+    "kind": "common"
+   },
+   "securitiesReader": 1,
+   "announcedReader": 2,
    "statedShares": 3.25,
    "statedSharesBasis": "3,249,534 Shares issued and outstanding",
-   "sharesOut": 31.043,
-   "sharesBasis": {
-    "tag": "dei:EntityCommonStockSharesOutstanding",
-    "end": "2022-12-31",
-    "form": "20-F",
-    "accession": "0000950170-23-008141"
-   },
-   "formsUsed": [],
-   "acquirer": "Thomvest Asset Management LTD.",
-   "flags": [
-    "long-unaffected-window: the unaffected date is 99 days before the announcement",
-    "no equity value: the filing counts 3.2m shares and the cover before it 31.0m, ten times as many"
+   "offerReader": 8,
+   "offerComponents": [
+    {
+     "part": "cash",
+     "value": 8.5,
+     "per": "share",
+     "excerpt": "US$8.50 in cash",
+     "document": "https://www.sec.gov/Archives/edgar/data/1351172/000119312523214556/d492040dex99a2i.htm",
+     "reader": 8
+    }
    ],
-   "source": "SC 13E3",
-   "dealType": "take-private",
-   "acquirerReader": 3,
-   "announcedReader": 2,
-   "offerReader": 7,
+   "offerImplied": 8.5,
+   "offerImpliedMethod": "cash",
+   "offerImpliedDate": null,
+   "offerImpliedBasis": "the per-share cash is the whole consideration",
+   "premiumTie": "tied to the whole offer",
    "unaffectedPriceStated": 3.62,
    "unaffectedPricePer": "share",
    "unaffectedDate": "2023-04-04",
@@ -176886,89 +176848,58 @@
     }
    ],
    "premiumReader": 7,
-   "revisions": [
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "announced",
-     "from": "2023-08-17",
-     "to": "2023-07-12",
-     "cause": "announcedReader 1 to 2"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "offerImplied",
-     "from": null,
-     "to": 8.5,
-     "cause": "offerReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "premium1Day",
-     "from": 0.44,
-     "to": 1.35,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "unaffectedPriceStated",
-     "from": null,
-     "to": 3.62,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "unaffectedDate",
-     "from": null,
-     "to": "2023-04-04",
-     "cause": "premiumReader 1 to 6"
-    }
-   ],
-   "securitiesSought": {
-    "title": "Common Shares, no par value",
-    "kind": "common"
+   "sharesOut": 31.043,
+   "sharesBasis": {
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "end": "2022-12-31",
+    "form": "20-F",
+    "accession": "0000950170-23-008141"
    },
-   "securitiesReader": 1,
-   "ltmRevenue": null,
-   "ltmEbitda": null,
-   "ltmEbit": null,
-   "ltmEbitEnd": null,
-   "netDebt": null,
-   "ltmPeriodEnd": null,
-   "ltmRevenueEnd": null,
-   "ltmEbitdaEnd": null,
-   "revenueTag": null,
-   "ltmImpairment": null,
-   "impairmentTag": null,
-   "balanceSheetDate": null,
-   "ebitdaBasis": null,
-   "netDebtBasis": null,
-   "financialsReader": 7,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 8.5,
-     "per": "share",
-     "excerpt": "US$8.50 in cash",
-     "document": "https://www.sec.gov/Archives/edgar/data/1351172/000119312523214556/d492040dex99a2i.htm",
-     "reader": 7
-    }
-   ],
-   "offerImplied": 8.5,
-   "offerImpliedMethod": "cash",
-   "offerImpliedDate": null,
-   "offerImpliedBasis": "the per-share cash is the whole consideration",
-   "premiumTie": "tied to the whole offer",
    "filedAfterAnnouncement": null,
-   "netDebtProof": null,
-   "netDebtWhy": null,
+   "formsUsed": [],
+   "financialsReader": 7,
+   "acquirer": "Structured Alpha LP",
+   "acquirerReader": 3,
+   "source": "SC 13E3",
+   "dealType": "take-private",
+   "flags": [
+    "long-unaffected-window: the unaffected date is 99 days before the announcement",
+    "no enterprise value: no balance sheet at announcement"
+   ],
+   "verified": {
+    "acquirer": "Structured Alpha LP",
+    "perShare": 8.5,
+    "shares": 3.249534,
+    "paid": "cash",
+    "note": "The buyer already owned about 61%. The price is applied to every share. The share count is after a consolidation of ten shares into one.",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1351172/000119312523214556/0001193125-23-214556.txt",
+      "says": "in exchange for US$8.50 per Share, payable in cash"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/1351172/000119312523214556/0001193125-23-214556.txt",
+      "says": "there were 3,249,534 Shares issued and outstanding"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "acquirer": "Thomvest Asset Management LTD."
+   },
    "dealId": "0001351172:2023-07-12",
    "unaffectedGapDays": 99,
    "unaffectedPrice": 3.62,
    "unaffectedPriceMethod": "stated",
+   "equityValue": 27.6,
+   "equityValueBasis": "$8.5 a share, the whole package as the filings value it, read individually in the filings, x 3.250m shares (the count the filing prints)",
+   "dealValueRatio": 2.51,
    "doubt": [
     "multiples",
     "premiums"
-   ]
+   ],
+   "verifiedLeft": {
+    "acquirer": "Structured Alpha LP"
+   }
   },
   {
    "id": "0001104659-23-080232",
@@ -473809,8 +473740,6 @@
    "filingUrl": "https://www.sec.gov/Archives/edgar/data/77776/000104746917003169/0001047469-17-003169-index.htm",
    "announced": "2017-02-15",
    "announcedBasis": "merger agreement",
-   "offerPrice": 15.16,
-   "offerBasis": "per share price of $15.16",
    "consideration": "cash",
    "acquirer": null,
    "acquirerBasis": null,
@@ -473822,7 +473751,7 @@
     "https://www.sec.gov/Archives/edgar/data/77776/000104746917003169/a2232058zdefm14a.htm"
    ],
    "readErrors": [],
-   "status": "ok",
+   "status": "no-consideration",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/77776/000104746917003169/a2232058zdefm14a.htm",
    "statedShares": 53.612,
    "statedSharesBasis": "53,612,270 shares of our common stock issued and outstanding",
@@ -473842,26 +473771,11 @@
     "10-Q for 3Q to 2016-09-30",
     "10-K for FY2015"
    ],
-   "flags": [
-    "no equity value: the only price read is the one the filing values share awards at, not an offer"
-   ],
+   "flags": [],
    "acquirerReader": 3,
    "announcedReader": 2,
    "offerReader": 6,
-   "offerComponents": [
-    {
-     "part": "cash",
-     "value": 15.16,
-     "per": "share",
-     "excerpt": "per share price of $15.16",
-     "document": "https://www.sec.gov/Archives/edgar/data/77776/000104746917003169/a2232058zdefm14a.htm",
-     "reader": 6
-    }
-   ],
-   "offerImplied": 15.16,
-   "offerImpliedMethod": "cash",
    "offerImpliedDate": null,
-   "offerImpliedBasis": "the per-share cash is the whole consideration",
    "unaffectedPriceStated": null,
    "unaffectedPricePer": null,
    "unaffectedDate": null,
@@ -473928,6 +473842,20 @@
      "from": -996.0,
      "to": 336.0,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T18:03:45Z",
+     "field": "offerPrice",
+     "from": 15.16,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2026-12-28T18:03:45Z",
+     "field": "offerImplied",
+     "from": 15.16,
+     "to": null,
+     "cause": "read individually in the filings (data/precedent-verified.curated.json)"
     }
    ],
    "ltmEbitda": null,
@@ -473950,10 +473878,50 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "verified": {
+    "unvalued": "PHH sold its mortgage servicing rights and its stake in a home loans business; nobody bought the company",
+    "notItsPrice": "a figure that is not the price",
+    "paid": "cash",
+    "sources": [
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/77776/000104746917003169/0001047469-17-003169.txt",
+      "says": "the MSR Portfolio had a book value of $579 million"
+     },
+     {
+      "url": "https://www.sec.gov/Archives/edgar/data/77776/000104746917003169/0001047469-17-003169.txt",
+      "says": "The net proceeds from the Home Loans Asset Sale will be distributed to PHH and Realogy"
+     }
+    ]
+   },
+   "beforeVerified": {
+    "status": "ok",
+    "offerPrice": 15.16,
+    "offerBasis": "per share price of $15.16",
+    "offerComponents": [
+     {
+      "part": "cash",
+      "value": 15.16,
+      "per": "share",
+      "excerpt": "per share price of $15.16",
+      "document": "https://www.sec.gov/Archives/edgar/data/77776/000104746917003169/a2232058zdefm14a.htm",
+      "reader": 6
+     }
+    ],
+    "offerImplied": 15.16,
+    "offerImpliedMethod": "cash",
+    "offerImpliedBasis": "the per-share cash is the whole consideration"
+   },
    "dealId": "0000077776:2017-02-15",
-   "doubt": [
-    "multiples"
-   ]
+   "doubt": [],
+   "verifiedLeft": {
+    "status": "no-consideration",
+    "offerPrice": null,
+    "offerBasis": null,
+    "offerComponents": null,
+    "offerImplied": null,
+    "offerImpliedMethod": null,
+    "offerImpliedBasis": null
+   }
   },
   {
    "id": "0001193125-17-197197",
