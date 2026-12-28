@@ -574,6 +574,10 @@ def read_implied(row: dict, urls: list[str], texts: list[str]) -> dict:
     row["impliedValue"] = {"reader": implied.IMPLIED_READER}
     for u, t in zip(urls, texts):
         found = implied.read(t, row["announced"], row.get("offerPrice")) if row.get("announced") else None
+        # Shares alone, worth less than the cash the filing pays: they are paid beside it, or in place of it, and are not the whole.
+        cash = (row.get("wholePrice") or {}).get("reads") in ("part", "choice") or "in cash" in str(row.get("offerBasis") or "").lower()
+        if found and found.get("shares") and cash and (row.get("offerPrice") or 0) > found["value"]:
+            found = None
         if found:
             row["impliedValue"] = {**found, "document": u, "reader": implied.IMPLIED_READER}
             break

@@ -911,11 +911,28 @@
   },
   "0001193125-21-275755": {
    "name": "Inovalon",
+   "acquirer": "Nordic Capital",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 73.155,
+     "price": 41.0
+    },
+    {
+     "class": "Class B",
+     "count": 78.081,
+     "price": 41.0
+    }
+   ],
    "announced": {
     "enterprise": 7300
    },
    "evAs": "announced",
    "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1619954/000119312521275755/d218327dsc13e3.htm",
+     "says": "73,154,564 shares of Class A Common Stock multiplied by the Merger Consideration of $41.00 per share; (B) 78,081,076 shares of Class B Common Stock"
+    },
     {
      "url": "https://www.sec.gov/Archives/edgar/data/1619954/000161995421000116/ex-991x08192021.htm",
      "says": "in an all-cash transaction with an enterprise value of approximately $7.3 billion"
@@ -979,6 +996,7 @@
   },
   "0001193125-24-137492": {
    "name": "Nuvei",
+   "acquirer": "Advent International",
    "announced": {
     "enterprise": 6300
    },
@@ -986,7 +1004,7 @@
    "sources": [
     {
      "url": "https://www.sec.gov/Archives/edgar/data/1765159/000095010324004743/dp209291_ex9901.htm",
-     "says": "valuing Nuvei at an enterprise value of approximately US$6.3 billion"
+     "says": "via an all-cash transaction which values Nuvei at an enterprise value of approximately US$6.3 billion"
     }
    ]
   },
@@ -1153,16 +1171,25 @@
   "0001193125-10-027243": {
    "name": "Cedar Fair",
    "acquirer": "Apollo Global Management",
+   "perShare": 11.5,
+   "shares": 55.267,
    "announced": {
     "headline": 2400,
     "headlineIncludesDebt": true
    },
    "evAs": "announced",
-   "note": "The holders voted it down in 2010.",
    "sources": [
     {
+     "url": "https://www.sec.gov/Archives/edgar/data/811532/000119312510027243/ddefm14a.htm",
+     "says": "you will be entitled to receive $11.50 in cash"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/811532/000119312510027243/ddefm14a.htm",
+     "says": "there were 55,266,755 LP Units outstanding"
+    },
+    {
      "url": "https://www.sec.gov/Archives/edgar/data/811532/000090951809000913/mm12-1609_defa14pressrel.htm",
-     "says": "The transaction is valued at approximately $2.4 billion, including the refinancing of the Company’s outstanding indebtedness"
+     "says": "valued at approximately $2.4 billion, including the refinancing of the Company’s outstanding indebtedness"
     }
    ]
   },
@@ -1392,18 +1419,17 @@
   },
   "0001193125-22-171930": {
    "name": "Healthcare Trust of America",
-   "target": {
-    "name": "Healthcare Trust of America, Inc.",
-    "cik": "0001360604"
-   },
    "acquirer": "Healthcare Realty Trust Incorporated",
    "perShare": 35.08,
-   "perShareDate": "2022-02-24",
-   "note": "Read from Healthcare Realty's own filing. Healthcare Trust of America's holders took a $4.82 special dividend and kept their shares, which became the combined company's.",
+   "shares": 229.074,
    "sources": [
     {
-     "url": "https://www.sec.gov/Archives/edgar/data/899749/000119312522055690/d323322d425.htm",
-     "says": "HTA shareholders will realize an implied value of $35.08 per HTA share"
+     "url": "https://www.sec.gov/Archives/edgar/data/899749/000119312522171930/d364305ddefm14a.htm",
+     "says": "combined with the Special Distribution of $4.82 in cash per share, had an implied value per share of Company Common Stock of $35.08"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/899749/000119312522171930/d364305ddefm14a.htm",
+     "says": "there were 229,073,594 shares of Company Common Stock outstanding"
     }
    ]
   },
@@ -2090,6 +2116,422 @@
     {
      "url": "https://www.sec.gov/Archives/edgar/data/1403256/000119312523191866/d456371dex991.htm",
      "says": "in a transaction valued at approximately $639 million"
+    }
+   ]
+  },
+  "0001193125-25-017296": {
+   "name": "Interpublic Group",
+   "acquirer": "Omnicom Group Inc.",
+   "perShare": 35.58,
+   "perShareDate": "2024-12-06",
+   "shares": 372.646,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/51644/000119312525017296/d892584ddefm14a.htm",
+     "says": "upon completion of the merger was approximately $35.58"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/51644/000119312525017296/d892584ddefm14a.htm",
+     "says": "there were 372,645,940 shares of IPG common stock issued and outstanding"
+    }
+   ]
+  },
+  "0001104659-25-074187": {
+   "name": "Skechers",
+   "acquirer": "3G Capital",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 130.63,
+     "price": 63.0
+    },
+    {
+     "class": "Class B",
+     "count": 19.314,
+     "price": 63.0
+    }
+   ],
+   "note": "At the $63.00 a holder may take all in cash; the other choice is $57.00 and a unit of the new parent.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1065837/000110465925074187/tm2516935-12_defm14c.htm",
+     "says": "130,630,389 shares of Class A Common Stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1065837/000110465925074187/tm2516935-12_defm14c.htm",
+     "says": "19,313,651 sha"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1065837/000095014225001248/eh250623387_425.htm",
+     "says": "3G Capital has agreed to pay $63.00 per share in cash for all outstanding shares of Skechers"
+    }
+   ]
+  },
+  "0001193125-15-342713": {
+   "name": "Towers Watson",
+   "acquirer": "Willis Group Holdings plc",
+   "perShare": 125.13,
+   "perShareDate": "2015-06-29",
+   "shares": 69.441,
+   "note": "2.6490 Willis shares at $45.40, their close of 29 June 2015, and the $4.87 special dividend: $125.13.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1470215/000110465915048676/a15-14971_18k.htm",
+     "says": "the right to receive 2.6490 validly issued, fully paid and nonassessable ordinary shares of Willis"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1470215/000110465915048676/a15-14971_18k.htm",
+     "says": "special dividend in an amount equal to $4.87 per share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1470215/000119312515342713/d129572ddefm14a.htm",
+     "says": "the closing sale price per Willis ordinary share on the NYSE was $45.40"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1470215/000119312515342713/d129572ddefm14a.htm",
+     "says": "69,440,607 shares of Towers Watson common stock were outstanding"
+    }
+   ]
+  },
+  "0001144204-18-041383": {
+   "name": "KapStone",
+   "acquirer": "WestRock Company",
+   "perShare": 35.0,
+   "shares": 97.84,
+   "announced": {
+    "enterprise": 4900,
+    "debt": 1360
+   },
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1325281/000095015718000156/ex99-1.htm",
+     "says": "for $35.00 per share and will assume approximately $1.36 billion in net debt, for a total enterprise value of approximately $4.9 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1325281/000114420418041383/tv498833-defm14a.htm",
+     "says": "there were 97,840,381 shares of KapStone common stock outstanding"
+    }
+   ]
+  },
+  "0001193125-24-204422": {
+   "name": "Infinera",
+   "acquirer": "Nokia Corporation",
+   "perShare": 6.65,
+   "shares": 235.773,
+   "announced": {
+    "enterprise": 2300
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/924613/000119312524171479/d807487d425.htm",
+     "says": "in a transaction valuing the company at $6.65 per share or an enterprise value of US$ 2.3 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1138639/000119312524204422/d869482ddefm14a.htm",
+     "says": "there were 235,773,288 shares of Infinera Common Stock outstanding"
+    }
+   ]
+  },
+  "0001193125-22-098903": {
+   "name": "Zynga",
+   "acquirer": "Take-Two Interactive Software, Inc.",
+   "perShare": 9.86,
+   "shares": 1137.276,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1439404/000119312522098903/d420326ddefm14a.htm",
+     "says": "the implied value of the consideration payable to Zynga stockholders in the combination was approximately $9.86 per share of Zynga common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1439404/000119312522098903/d420326ddefm14a.htm",
+     "says": "there were 1,137,276,459 shares of Zynga common stock outstanding"
+    }
+   ]
+  },
+  "0001193125-13-188006": {
+   "name": "NYSE Euronext",
+   "acquirer": "IntercontinentalExchange, Inc.",
+   "perShare": 33.12,
+   "perShareDate": "2012-12-19",
+   "shares": 243.214,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1368007/000119312513188006/d529975ddefm14a.htm",
+     "says": "0.2581 shares of ICE Group common stock or $33.12 in cash"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1368007/000119312513188006/d529975ddefm14a.htm",
+     "says": "there were 243,213,604 shares of NYSE Euronext common stock outstanding"
+    }
+   ]
+  },
+  "0001193125-11-137410": {
+   "name": "NYSE Euronext",
+   "acquirer": "Deutsche Börse AG",
+   "perShare": 36.92,
+   "shares": 261.801,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1368007/000119312511137410/ddefm14a.htm",
+     "says": "the $36.92 implied value per share of NYSE Euronext shares"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1368007/000119312511137410/ddefm14a.htm",
+     "says": "there were 261,801,292 NYSE Euronext shares issued and outstanding"
+    }
+   ]
+  },
+  "0001047469-11-008796": {
+   "name": "Nalco",
+   "acquirer": "Ecolab Inc.",
+   "perShare": 38.8,
+   "shares": 138.7,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1298341/000104746911008796/a2205991zdefm14a.htm",
+     "says": "represented approximately $38.80 in value for each share of Nalco common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1298341/000104746911008796/a2205991zdefm14a.htm",
+     "says": "there were 138,700,498 shares of Nalco common stock outstanding"
+    }
+   ]
+  },
+  "0001193125-23-008976": {
+   "name": "Weber",
+   "acquirer": "BDT Capital Partners, LLC",
+   "announced": {
+    "enterprise": 3700
+   },
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1857951/000095010322020910/dp185574_ex9901.htm",
+     "says": "which implies a total enterprise value of $3.7 billion for Weber"
+    }
+   ]
+  },
+  "0001437749-14-013280": {
+   "name": "LIN Media",
+   "acquirer": "Media General, Inc.",
+   "announced": {
+    "equity": 1600,
+    "enterprise": 2600
+   },
+   "valueAs": "announced",
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1575571/000110465914021747/a14-8704_1ex99d1.htm",
+     "says": "will receive aggregate consideration valued at $1.6 billion in a combination of stock and cash, or approximately $27.82 per share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1575571/000110465914021747/a14-8704_1ex99d1.htm",
+     "says": "the transaction enterprise value is approximately $2.6 billion"
+    }
+   ]
+  },
+  "0001193125-16-599101": {
+   "name": "Northern Tier Energy",
+   "acquirer": "Western Refining, Inc.",
+   "perShare": 26.06,
+   "note": "At the $26.06 a holder may take all in cash. Western already held 38.3% of the units; the value is of all of them.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1533454/000119312516599101/d121281ddefm14a.htm",
+     "says": "will have an opportunity to make an election to receive $26.06 in cash"
+    }
+   ]
+  },
+  "0001104659-24-052918": {
+   "name": "Inhibrx",
+   "acquirer": "Sanofi",
+   "announced": {
+    "headline": 2200,
+    "headlineIncludesDebt": true
+   },
+   "evAs": "announced",
+   "note": "The enterprise value announced includes $5.00 a share paid only if a milestone is met, and leaves out the shares of the company spun off to holders.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1739614/000110465924005727/tm243849d1_ex99-1.htm",
+     "says": "implies an aggregate transaction value of approximately $2.2 billion"
+    }
+   ]
+  },
+  "0001193125-18-202616": {
+   "name": "Rite Aid",
+   "unvalued": "part of it was paid in Albertsons shares, which had no market price",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/84129/000119312518202616/d525849ddefm14a.htm",
+     "says": "there is no established public trading market for ACI common stock"
+    }
+   ],
+   "acquirer": "Albertsons Companies, Inc."
+  },
+  "0001104659-24-081952": {
+   "name": "Liberty Media (Liberty SiriusXM Group)",
+   "unvalued": "a tracking stock exchanged for shares of a new Sirius XM: a rearrangement of what its holders already owned, not a purchase",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1560385/000110465924081952/tm243546-9_defm14a.htm",
+     "says": "by means of a redemptive split-off"
+    }
+   ]
+  },
+  "0001047469-14-008477": {
+   "name": "El Paso Pipeline Partners",
+   "acquirer": "Kinder Morgan, Inc.",
+   "perShare": 38.79,
+   "perShareDate": "2014-08-08",
+   "shares": 233.151,
+   "note": "Kinder Morgan already held 40.1% of the units; the value is of all of them.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1410838/000110465914059106/a14-18784_1ex99d1.htm",
+     "says": "This results in a price of $38.79 per unit"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1410838/000104746914008477/a2221842zdefm14a.htm",
+     "says": "there were 233,151,329 EPB common units"
+    }
+   ]
+  },
+  "0001193125-19-177644": {
+   "name": "Oaktree Capital",
+   "acquirer": "Brookfield Asset Management Inc.",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 75.649,
+     "price": 49.0
+    },
+    {
+     "class": "Class B",
+     "count": 84.001,
+     "price": 49.0
+    }
+   ],
+   "note": "The whole of Oaktree at the $49.00 a holder may take in cash. Brookfield bought about 62% of it.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1403528/000119312519177644/d59366ddefm14a.htm",
+     "says": "there were 75,649,487 Oaktree class A units and 84,001,461 Oaktree class B units outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1403528/000119312519177644/d59366ddefm14a.htm",
+     "says": "$49.00 in cash per Oaktree class A unit and SellerCo unit"
+    }
+   ]
+  },
+  "0001193125-20-011134": {
+   "name": "Tallgrass Energy",
+   "acquirer": "Blackstone Infrastructure Partners",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 179.584,
+     "price": 22.45
+    },
+    {
+     "class": "Class B",
+     "count": 100.655,
+     "price": 22.45
+    }
+   ],
+   "note": "The whole of Tallgrass at the price paid for the 155.9 million Class A shares the buyers did not hold; they held 23.7 million more and the 100.7 million Class B shares.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1633651/000119312520011111/d874113dprem14a.htm",
+     "says": "155,931,302 Class A shares representing limited partner interests"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1633651/000119312520011111/d874113dprem14a.htm",
+     "says": "23,652,463 Class A shares and 100,655,121 Class B shares held of record and beneficially by the Sponsors"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1633651/000119312519315516/d850802dex991.htm",
+     "says": "for $22.45 in cash per Class A Share"
+    }
+   ]
+  },
+  "0001193125-15-182522": {
+   "name": "Wright Medical",
+   "acquirer": "Tornier N.V.",
+   "perShare": 24.32,
+   "perShareDate": "2014-10-24",
+   "shares": 51.401,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1137861/000119312515182522/d924162ddefm14a.htm",
+     "says": "there were 51,401,197 Wright shares outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1137861/000119312515182522/d924162ddefm14a.htm",
+     "says": "$ 31.86 $ 23.59 $ 24.32 $ 30.91"
+    }
+   ]
+  },
+  "0001144204-13-065634": {
+   "name": "American Realty Capital Trust IV",
+   "acquirer": "American Realty Capital Properties, Inc.",
+   "perShare": 30.43,
+   "perShareDate": "2013-10-04",
+   "shares": 71.107,
+   "note": "The value under the merger agreement as amended in October 2013.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1545208/000114420413065634/v362146_defm14a.htm",
+     "says": "assuming a value of $30.43 for the nominal consideration to ARCT IV stockholders in the merger"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1545208/000114420413065634/v362146_defm14a.htm",
+     "says": "there were 71,106,749 shares of ARCT IV common stock outstanding"
+    }
+   ]
+  },
+  "0001193125-16-436189": {
+   "name": "Vivint Solar",
+   "acquirer": "SunEdison, Inc.",
+   "perShare": 16.5,
+   "announced": {
+    "headline": 2200
+   },
+   "note": "The terms first agreed, in July 2015: cash, SunEdison shares and SunEdison convertible notes. The price was cut later and the deal was not completed.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1607716/000119312516436189/d107981ddefm14a.htm",
+     "says": "reduced the purchase price to $16.50 per share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1607716/000119312515257128/d40409dex991.htm",
+     "says": "for approximately $2.2 billion, payable in a combination of cash, shares of SunEdison common stock and SunEdison convertible notes"
+    }
+   ]
+  },
+  "0001193125-21-347930": {
+   "name": "Umpqua",
+   "acquirer": "Columbia Banking System, Inc.",
+   "perShare": 23.58,
+   "perShareDate": "2021-10-11",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1077771/000119312521347930/d49779ddefm14a.htm",
+     "says": "October 11, 2021 $ 39.57 $ 20.91 $ 23.58"
+    }
+   ]
+  },
+  "0001193125-15-200274": {
+   "name": "Montpelier Re",
+   "acquirer": "Endurance Specialty Holdings Ltd.",
+   "perShare": 40.24,
+   "perShareDate": "2015-03-30",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1165880/000119312515200274/d921509ddefm14a.htm",
+     "says": "resulting in an aggregate value of the total consideration of $40.24 per Montpelier common share"
     }
    ]
   }

@@ -36,7 +36,7 @@ _SAYS = re.compile(
     r"[^.$]{0,60}?" + _USD + r"(?P<tail>[^$]{0,120})",
     re.I,
 )
-_WORTH = re.compile(r"(?:implied|total|aggregate|market|per\s+share)\s+value\s+of\s+(?:the\s+)?(?:[\w.’'-]+\s+){0,6}?(?:consideration|exchange\s+ratio)\b[^.$]{0,90}?\b(?:was|is|were|of|equal(?:s|ed)?|to\s+be)\s+" + r"(?:approximately\s+)?" + _USD + r"(?P<tail>[^$]{0,120})", re.I)
+_WORTH = re.compile(r"(?:(?:implied|total|aggregate|market|per\s+share)\s+value|the\s+value)\s+of\s+(?:the\s+)?(?:[\w.’'-]+\s+){0,6}?(?:consideration|exchange\s+ratio)\b[^.$]{0,160}?\b(?:was|is|were|of|equal(?:s|ed)?|to\s+be)\s+" + r"(?:approximately\s+)?" + _USD + r"(?P<tail>[^$]{0,120})", re.I)
 #: what has to follow the figure: whose share it is the value of
 _EACH = re.compile(r"^\s*(?:\)|,|in\s+value|in\s+(?:[\w.&'’-]+\s+){1,6}(?:stock|shares|units|ADSs?)|of\s+value|in\s+cash\s+and\s+stock|to\s+be\s+received)?[^.;]{0,30}?\b(?:for\s+each|per|for\s+every|for\s+one)\b", re.I)
 _LAST = re.compile(r"(?:last|final|most\s+recent)\s+(?:full\s+)?trading\s+day\s+(?:before|prior\s+to|preceding|immediately)[^.]{0,60}(?:announce|execution|signing)", re.I)
@@ -69,7 +69,8 @@ def read(text: str, announced: str, offer: float | None, window: tuple[int, int]
     near = lambda d: window[0] <= (d - on).days <= window[1]  # noqa: E731
     found: list[dict] = []
     for m in sorted([*_SAYS.finditer(text), *_WORTH.finditer(text)], key=lambda m: m.start()):
-        if not _EACH.match(m["tail"]):
+        # "the value of the per share merger consideration ... was approximately $35.58" (Interpublic) has said whose already.
+        if not _EACH.match(m["tail"]) and not re.search(r"\bper\s+share\s+(?:merger\s+)?consideration\b[^$]*\b(?:was|is)\s+(?:approximately\s+)?(?:U\.?S\.?\s?)?\$\s?$", m.group(0)[:m.start("v") - m.start()], re.I):
             continue
         s = _sentence(text, m.start(), m.end("v"))
         if _RANGE.search(s) or re.search(r"(?:multiplying|closing\s+(?:sale\s+)?price\s+of|average\s+price\s+of)[^.$]{0,40}\$[^$]*$", s, re.I):
@@ -106,15 +107,16 @@ def read(text: str, announced: str, offer: float | None, window: tuple[int, int]
                 fits = []
                 for p in range(len(v)):
                     for q in range(len(v)):
-                        if p == q or q != len(v) - 1 or p != (2 if spread else 0) or abs(v[p] - v2[p]) / v[p] < 0.004 or v[q] < least or v[q] <= cash:
+                        if p == q or q != len(v) - 1 or p != (2 if spread else 0) or abs(v[p] - v2[p]) / v[p] < 0.004 or cash and v[q] < least or v[q] <= cash:
                             continue
                         a, b = (v[q] - cash) / v[p], (v2[q] - cash) / v2[p]
                         slack = (0.006 / min(v[q] - cash, v2[q] - cash) if v2[q] > cash else 1) + 0.0005
-                        if b > 0 and abs(a / b - 1) <= slack:
+                        if b > 0 and abs(a / b - 1) <= slack and v[q] >= 0.05:  # a value of a cent proves any ratio
                             fits.append((p, q))
                 if len(fits) == 1:
                     p, q = fits[0]
-                    found.append({"value": v[q], "date": d.isoformat(), "how": "table", "excerpt": f"{said} … {said2}"})
+                    # The same number of shares on both days with no cash in it: the package is shares alone, and a "cash" figure above it is not of it.
+                    found.append({"value": v[q], "date": d.isoformat(), "how": "table", **({"shares": round(v[q] / v[p], 4)} if not cash else {}), "excerpt": f"{said} … {said2}"})
     if not found:
         return None
     best = min(abs((date.fromisoformat(f["date"]) - on).days) if f["date"] else 1 for f in found)

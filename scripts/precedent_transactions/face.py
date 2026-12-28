@@ -151,7 +151,7 @@ def _printed(table: str, col: int) -> list[Line]:
 _DEBT_WORDS = (
     r"\bdebts?\b|\bborrowings?\b|\bindebtedness\b|\bcommercial paper\b|\bdebentures?\b|\b(?:term|bank|mortgage) loans?\b|\bloans? payable\b|\bcredit (?:facilit|agreement|line)|\blines? of credit\b|\brevolv"
     r"|\bnotes? (?:and (?:loans?|bonds?|debentures?|mortgages?|other borrowings?) )?payable\b|\b(?:senior|subordinated|convertible|exchangeable|secured|unsecured|promissory|medium-term|long-term|short-term|current|equipment) (?:\w+ ){0,3}notes?\b"
-    r"|\bbonds? payable\b|\bbonds\b|\bmortgages?\b|\bnotes, (?:net|less|current)|^notes?\b|\bbank overdrafts?\b|\bcurrent (?:portion|maturities|installments?) of (?:long-term|the long-term)|\bmaturities of long-term|\bfinancial liabilities, (?:current|non-?current)|^loans?\b|\bterm loan|\bcollateralized financing"
+    r"|\bbonds? payable\b|\bbonds\b|\bmortgages?\b|\bnotes, (?:net|less|current)|^notes?\b|\bbank overdrafts?\b|\b(?:first|second|junior)[- ]lien\b|\bcurrent (?:portion|maturities|installments?) of (?:long-term|the long-term)|\bmaturities of long-term|\bfinancial liabilities, (?:current|non-?current)|^loans?\b|\bterm loan|\bcollateralized financing"
     r"|\blong-?term obligations?\b(?!.*(?:benefit|closure))|^financial obligations?\b|\breceivables? (?:securiti[sz]ation|facility|financing)|\bsecuriti[sz]ation (?:facility|borrowing)"
     r"|\binterest[- ]bearing (?:loans|liabilities)|\bfinancing obligations?\b|\bsenior notes\b|\bnon-?recourse"
     # Ormat's project loans are lines called only "Full recourse"; Gemini owes "Related party loans"
@@ -185,7 +185,11 @@ def kind_of(ln: Line) -> str:
     """debt | debt+lease | mixed | lease | deposits | other, for one liability line."""
     # What a line is shown net of says nothing about what it is: "Notes payable,
     # net of current maturities and debt issuance costs" (Churchill Downs).
-    label = re.sub(r"\s*[,(]?\s*\b(?:net of|less|including)\b(?=.*(?:issuance|discount|premium|financing costs)).*$", "", ln.label, flags=re.I) or ln.label
+    # Nor does a note in brackets of what the line includes: KapStone's $1,462m
+    # is "Long-term debt (Includes $317,846 ... receivables credit facility)".
+    # Gelesis's notes are "including due to related party" in the same way.
+    bare = re.sub(r"\s*\((?:which )?includ(?:es|ing)\b[^()]*\)|,? including (?:amounts )?due to related part(?:y|ies)\b.*$", "", ln.label, flags=re.I) or ln.label
+    label = re.sub(r"\s*[,(]?\s*\b(?:net of|less|including)\b(?=.*(?:issuance|discount|premium|financing costs)).*$", "", bare, flags=re.I) or bare
     if re.search(r"\bwarehouse\b|\bfloor ?-?plan\b", label, re.I):
         return "other"  # repaid by the loan or the car it funds when that is sold, never the company's own capital
     if re.search(r"\bperformance bonds?\b|guaranty funds?|margin deposits", label, re.I):

@@ -120,6 +120,15 @@ v = implied.read("Based on the closing price of Parent common stock on October 2
 eq("the package's value on the last trading day before", (v or {}).get("value"), 107.5)
 eq("a banker's product of the buyer's own price is not it", implied.read("the implied value was determined by multiplying the closing sale price of $45.28 per share of Newell common stock on October 21, 2016 by 0.862", "2016-10-22", 21.0), None)
 
+v = implied.read("Based on the closing price of Omnicom common stock on December 6, 2024, the last trading day before the public announcement of the signing of the merger agreement, the value of the per share merger consideration payable to holders of IPG common stock upon completion of the merger was approximately $35.58, which is approximately $6.32 more than the closing price of IPG common stock on December 6, 2024.", "2024-12-08", 0.15)
+eq("Interpublic: the value of the per share merger consideration", (v or {}).get("value"), 35.58)
+UMPQ = "Columbia Common Stock Umpqua Common Stock Implied Value of One Share of Umpqua Common Stock October 11, 2021 $ 39.57 $ 20.91 $ 23.58 December 1, 2021 $ 32.27 $ 18.85 $ 19.23"
+v = implied.read(UMPQ, "2021-10-11", 24.05)
+eq("a table with one ratio on both days and no cash in it is the whole, whatever other price was read", (v["value"], v["shares"]), (23.58, 0.5959))
+from precedent_transactions import filings  # noqa: E402
+KBAL = "HNI Common Stock Kimball Common Stock Implied value of the stock consideration March 7, 2023 $ 29.96 $ 7.02 $ 3.90 April 25, 2023 $ 26.17 $ 12.20 $ 3.41"
+eq("but not where cash is paid beside it: Kimball's $9.00 and shares", filings.read_implied({"announced": "2023-03-07", "offerPrice": 9.0, "offerBasis": "$9.00 in cash", "wholePrice": {"reads": "part"}}, ["u"], [KBAL])["impliedValue"].get("value"), None)
+
 # ── whose shares, and which ──────────────────────────────────────────────────
 stated = {"tag": "stated in the transaction statement"}
 r = row(target={"name": "ABINGTON BANCORP, INC./PA"}, acquirer="Susquehanna Bancshares, Inc.", sharesBasis={**stated, "phrase": "129,973,108 shares of Susquehanna common stock outstanding"}, sharesOut=129.973, offerImplied=13.04, offerPrice=13.04)
