@@ -6,6 +6,7 @@
  * indistinguishable from the truth until someone notices a bank has vanished
  * from the tracker.
  */
+import { readFileSync } from 'node:fs';
 import {
   boardApiUrl,
   candidateTokens,
@@ -134,6 +135,22 @@ eq('a portfolio company does not match the VC',
 eq('  …nor does Flexport match a16z', tokenMatchesFirm('Andreessen Horowitz', 'flexport'), false);
 eq('  …nor Bitmovin match Atomico', tokenMatchesFirm('Atomico', 'bitmovin'), false);
 eq('missing arguments are not a match', tokenMatchesFirm('', 'x'), false);
+
+// --- employers whose board is paused --------------------------------------
+// The finder opens each firm's own careers page. A firm whose board we paused
+// until it gives permission must not be on its list (governance register, G6
+// and G7), under the registry's name for it or a near one. The L3VLUP site
+// keeps its own copy of the paused list, lib/paused-employers.ts: pause or
+// resume a firm in both.
+{
+  const read = (f) => JSON.parse(readFileSync(new URL(`../../lib/sources/${f}`, import.meta.url), 'utf8'));
+  const plain = (s) => s.toLowerCase().replace(/\b(usa|us)\b/g, '').replace(/[^a-z0-9]/g, '');
+  const paused = read('ats-registry.json').firms.filter((f) => f.parked && f.paused).map((f) => plain(f.firm));
+  const listed = (name) => { const n = plain(name); return paused.some((p) => n === p || (n.length > 4 && p.startsWith(n)) || (p.length > 4 && n.startsWith(p))); };
+  eq('there are paused boards to check against', paused.length > 0, true);
+  eq('the check knows JPMorganChase and Lazard by name', [listed('JPMorganChase'), listed('Lazard'), listed('Evercore')], [true, true, false]);
+  eq('no paused employer is on the finder\'s list', read('careers-seed.json').firms.map((f) => f.firm).filter(listed), []);
+}
 
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);
