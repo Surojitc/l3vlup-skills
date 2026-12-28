@@ -798,7 +798,10 @@
       "tier": "Consulting",
       "discoveredVia": "https://www.cornerstone.com/careers/",
       "discoveredAt": "2026-09-19",
-      "postingsAtDiscovery": 6
+      "postingsAtDiscovery": 6,
+      "parked": true,
+      "paused": "2026-12-28",
+      "parkedReason": "Paused pending the employer's permission. Cornerstone Research's website terms bar robots, spiders and any other scraping method for any purpose (https://www.cornerstone.com/conditions-terms-of-use/). They do not name this Workday board. Read 28 December 2026. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Guidehouse",
@@ -1145,7 +1148,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://www.wellington.com/en/careers",
       "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 123
+      "postingsAtDiscovery": 123,
+      "parked": true,
+      "paused": "2026-12-28",
+      "parkedReason": "Paused pending the employer's permission. Wellington's website terms bar scraping, mirroring and republishing its material without written consent (https://www.wellington.com/en/legal/terms-of-use). They do not name this Workday board. Read 28 December 2026. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Winton",
@@ -2507,7 +2513,10 @@
       "discoveredAt": "2026-11-27",
       "postingsAtDiscovery": 144,
       "collect": "complete",
-      "maxPages": 25
+      "maxPages": 25,
+      "parked": true,
+      "paused": "2026-12-28",
+      "parkedReason": "Paused pending the employer's permission. Fitch's website terms, which cover every site Fitch maintains, bar putting its information into any system that employs automated algorithms (https://www.fitch.group/terms-of-use). This board is on Fitch's own domain, careers.fitch.group. Read 28 December 2026. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Five Rings",
@@ -4298,7 +4307,10 @@
       "tier": "Research & Ratings",
       "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/krollbondratingagency/jobs",
       "discoveredAt": "2026-12-23",
-      "postingsAtDiscovery": 65
+      "postingsAtDiscovery": 65,
+      "parked": true,
+      "paused": "2026-12-28",
+      "parkedReason": "Paused pending the employer's permission. KBRA's website terms bar robots, scraping and storing its material in a database without written consent (https://www.kbra.com/legal/terms-of-use/website). They do not name this Greenhouse board, whose job board API is public. Read 28 December 2026. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Kin Insurance",
