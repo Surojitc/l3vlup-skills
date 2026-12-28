@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-28T06:47:42Z",
+ "generatedAt": "2026-12-28T17:36:21Z",
  "startedFrom": {
   "dataset": "file on disk",
-  "generatedAt": "2026-12-22T13:50:36Z",
-  "sha256": "1ca969d92df26fcd617655fe42d89226a7459b1355681362aa186535fc48e322"
+  "generatedAt": "2026-12-28T17:36:06Z",
+  "sha256": "1fefb28fb0753bca281dac5227e3aa6f46ab4172b5676c90885cc38e5b3b1044"
  },
  "method": {
   "source": "SEC EDGAR: Schedule 13E-3 transaction statements and the proxy statements attached to or filed with them (dealType take-private), and DEFM14A / DEFM14C definitive merger proxies found through the quarterly form index (dealType public merger); XBRL company facts for the target's financials",
@@ -28,20 +28,20 @@
   "flags": "rows whose figures fail a sanity check (stock in the consideration, equity value far from the fee-table value, a premium above 150%, multiples out of range) are kept but flagged, and select() leaves them out"
  },
  "counts": {
-  "transactions": 4486,
-  "deals": 4143,
+  "transactions": 4489,
+  "deals": 4146,
   "duplicates": 343,
-  "withOffer": 3131,
-  "withMultiples": 1187,
-  "withRevenueMultiple": 1661,
-  "withPremium": 2492,
-  "flagged": 1607,
+  "withOffer": 3133,
+  "withMultiples": 1189,
+  "withRevenueMultiple": 1663,
+  "withPremium": 2494,
+  "flagged": 1608,
   "noOffer": 955,
-  "noConsideration": 225,
+  "noConsideration": 226,
   "rejected": 232,
   "errors": 0,
   "takePrivates": 815,
-  "publicMergers": 3652,
+  "publicMergers": 3655,
   "reverseMergers": 19
  },
  "transactions": [
@@ -80,6 +80,147 @@
    "error": "blank-check shell",
    "acquirerReader": 3,
    "flags": [],
+   "doubt": []
+  },
+  {
+   "id": "0001104659-26-140173",
+   "source": "PREM14A",
+   "dealType": "public merger",
+   "target": {
+    "name": "LINDBLAD EXPEDITIONS HOLDINGS, INC.",
+    "cik": "0001512499",
+    "sic": "4700",
+    "sicDescription": "Transportation Services",
+    "state": "DE"
+   },
+   "sector": "Industrials",
+   "buyers": [],
+   "buyerType": "Unclassified",
+   "advisers": [],
+   "dealValue": null,
+   "filed": "2026-12-22",
+   "filingUrl": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/0001104659-26-140173-index.htm",
+   "announced": "2026-11-29",
+   "announcedBasis": "merger agreement",
+   "offerPrice": 41.0,
+   "offerBasis": "$41.00 in cash",
+   "consideration": "cash",
+   "acquirer": "Latitude Parent, LLC",
+   "acquirerBasis": "Agreement and Plan of Merger, dated November 29, 2026 (as it may be amended from time to time, the \u201c Merger Agreement \u201d), by and among the Company, Latitude Parent, LLC, a Delaware limited liability company (\u201c Parent \u201d), Latitude Merger Sub, Inc., a Delaware corporation and a wholly owned subsidiary of Parent (\u201c Merger Sub \u201d), and solely for the limited purposes set forth in the Merger Agreement, ",
+   "premium1Day": 0.26,
+   "premium30DayVwap": null,
+   "premium52WeekHigh": null,
+   "premiumBasis": [
+    "The $41.00 per share in cash payable in the Merger represents a premium of approximately 26% over the closing price of Lindblad common stock on November 27, 2026, which was the last trading day prior to the public announcement of the execution of the Merger Agreement"
+   ],
+   "documentsRead": [
+    "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm"
+   ],
+   "readErrors": [],
+   "status": "ok",
+   "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm",
+   "announcedReader": 2,
+   "statedShares": 65.662,
+   "statedSharesBasis": "65,662,286 shares of Lindblad common stock outstanding",
+   "offerReader": 7,
+   "offerComponents": [
+    {
+     "part": "cash",
+     "value": 41.0,
+     "per": "share",
+     "excerpt": "$41.00 in cash",
+     "document": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm",
+     "reader": 7
+    }
+   ],
+   "offerImplied": 41.0,
+   "offerImpliedMethod": "cash",
+   "offerImpliedDate": null,
+   "offerImpliedBasis": "the per-share cash is the whole consideration",
+   "premiumTie": "tied to the whole offer",
+   "unaffectedPriceStated": null,
+   "unaffectedPricePer": null,
+   "unaffectedDate": "2026-11-27",
+   "unaffectedPriceBasis": null,
+   "premiumPreAnnouncement": 0.26,
+   "premiumPreAnnouncementDate": "2026-11-27",
+   "premiumStatements": [
+    {
+     "basis": "close",
+     "window": null,
+     "premium": 0.26,
+     "price": null,
+     "date": "2026-11-27",
+     "unaffected": true,
+     "proposal": false,
+     "proposalReference": false,
+     "proposalDocument": false,
+     "fitsOffer": false,
+     "namesOffer": true,
+     "sharesReference": null,
+     "excerpt": "The $41.00 per share in cash payable in the Merger represents a premium of approximately 26% over the closing price of Lindblad common stock on November 27, 2026, which was the last trading day prior to the public announcement of the execution of the Merger Agreement",
+     "document": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm"
+    }
+   ],
+   "premiumsSetAside": [
+    {
+     "reason": "a bound, not a premium",
+     "excerpt": "rviving Corporation will not be required to pay aggregate premiums in excess of 300% of the last annual premium paid by Lindblad prior to the date of the Merger Agreement. Prior to the Effective Time,",
+     "document": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm"
+    },
+    {
+     "reason": "a bound, not a premium",
+     "excerpt": "viving Corporation shall not be required to pay aggregate premiums in excess of 300% of the last annual premium paid by the Company prior to the date hereof in respect of the coverages (the \u201c Maximum",
+     "document": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm"
+    }
+   ],
+   "premiumReader": 7,
+   "sharesOut": 65.658,
+   "ltmRevenue": 859.6,
+   "ltmEbitda": 135.8,
+   "ltmEbit": 64.8,
+   "ltmEbitEnd": "2026-09-30",
+   "netDebt": 389.6,
+   "ltmPeriodEnd": "2026-09-30",
+   "ltmRevenueEnd": "2026-09-30",
+   "ltmEbitdaEnd": "2026-09-30",
+   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "balanceSheetDate": "2026-09-30",
+   "ebitdaBasis": "FY2025 + 3Q to 2026-09-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
+   "netDebtBasis": "Long-term debt, less current portion 664.5 - CashAndCashEquivalentsAtCarryingValue",
+   "sharesBasis": {
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "end": "2026-10-26",
+    "form": "10-Q",
+    "accession": "0001437749-26-034680"
+   },
+   "netDebtProof": "the balance sheet as printed",
+   "netDebtWhy": null,
+   "formsUsed": [
+    "10-Q for 3Q to 2026-09-30",
+    "10-K for FY2025"
+   ],
+   "financialsReader": 7,
+   "spacEvidence": {
+    "trustAccount": 0,
+    "initialBusinessCombination": 0,
+    "blankCheck": 0,
+    "specialPurpose": 0
+   },
+   "spacRule": 2,
+   "targetReader": 3,
+   "acquirerReader": 3,
+   "flags": [],
+   "dealId": "0001512499:2026-11-29",
+   "unaffectedGapDays": 2,
+   "unaffectedPrice": 32.54,
+   "unaffectedPriceMethod": "computed from the offer and the stated premium",
+   "equityValue": 2692.0,
+   "equityValueBasis": "$41 a share x 65.658m shares (dei:EntityCommonStockSharesOutstanding)",
+   "ev": 3081.6,
+   "evLtmRev": 3.58,
+   "evLtmEbit": 47.56,
+   "evLtmEbitda": 22.69,
    "doubt": []
   },
   {
@@ -1926,6 +2067,189 @@
    "doubt": []
   },
   {
+   "id": "0001104659-26-140133",
+   "source": "DEFM14A",
+   "dealType": "public merger",
+   "target": {
+    "name": "Lumentum Holdings Inc.",
+    "cik": "0001633978",
+    "sic": "3669",
+    "sicDescription": "Communications Equipment, NEC",
+    "state": "DE"
+   },
+   "sector": "Technology",
+   "buyers": [],
+   "buyerType": "Strategic",
+   "advisers": [],
+   "dealValue": null,
+   "filed": "2026-12-22",
+   "filingUrl": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/0001104659-26-140133-index.htm",
+   "announced": "2026-11-01",
+   "announcedBasis": "merger agreement",
+   "offerPrice": 883.8,
+   "offerBasis": "merger consideration of $883.80",
+   "consideration": "cash and stock",
+   "acquirer": "Marvell Technology, Inc.",
+   "acquirerBasis": "Agreement and Plan of Merger, dated as of November 1, 2026, as may be amended, restated, supplemented or otherwise modified from time to time, by and among Marvell Technology, Inc., a Delaware corporation, Java Merger Sub, Inc., a Delaware corporation, Java Merger Sub II, Inc., a Delaware corporation and Lumentum Holdings Inc., a Delaware corporation Merger Agreement Proposal The proposal to adopt",
+   "premium1Day": 0.239,
+   "premium30DayVwap": null,
+   "premium52WeekHigh": null,
+   "premiumBasis": [
+    "gan, the implied value of the per share Common Stock Merger Consideration was approximately $1,132, representing a premium of approximately 23.9% over the closing price of Lumentum Common Stock on October 28, 2026"
+   ],
+   "documentsRead": [
+    "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+   ],
+   "readErrors": [],
+   "status": "ok",
+   "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm",
+   "announcedReader": 2,
+   "statedShares": 90.889,
+   "statedSharesBasis": "90,888,998 shares of Lumentum Common Stock issued and outstanding",
+   "offerReader": 7,
+   "offerComponents": [
+    {
+     "part": "cash",
+     "value": 883.8,
+     "per": "share",
+     "excerpt": "merger consideration of $883.80",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm",
+     "reader": 7
+    },
+    {
+     "part": "stock",
+     "exchangeRatio": 4.5,
+     "excerpt": "tion\u201d). If the Merger is consummated, (a) holders of Lumentum common stock, par value $0.001 per share (\u201cLumentum Common Stock\u201d), will be entitled to receive 4.500 shares (the \u201cExchange Ratio\u201d) of Marvell common stock, par value $",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm",
+     "reader": 7
+    }
+   ],
+   "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it",
+   "premiumTie": "untied: the offer is unresolved (the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it); the premium is the filing's own statement, not checked against the offer",
+   "unaffectedPriceStated": null,
+   "unaffectedPricePer": null,
+   "unaffectedDate": "2026-10-28",
+   "unaffectedPriceBasis": null,
+   "premiumPreAnnouncement": 0.239,
+   "premiumPreAnnouncementDate": "2026-10-28",
+   "premiumStatements": [
+    {
+     "basis": "close",
+     "window": null,
+     "premium": 0.239,
+     "price": null,
+     "date": "2026-10-28",
+     "unaffected": false,
+     "proposal": false,
+     "proposalReference": false,
+     "proposalDocument": false,
+     "fitsOffer": false,
+     "namesOffer": true,
+     "sharesReference": null,
+     "excerpt": "gan, the implied value of the per share Common Stock Merger Consideration was approximately $1,132, representing a premium of approximately 23.9% over the closing price of Lumentum Common Stock on October 28, 2026",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "basis": "close",
+     "window": null,
+     "premium": 0.239,
+     "price": null,
+     "date": null,
+     "unaffected": true,
+     "proposal": false,
+     "proposalReference": false,
+     "proposalDocument": false,
+     "fitsOffer": false,
+     "namesOffer": false,
+     "sharesReference": null,
+     "excerpt": "er 28, 2026, the last trading day before market speculation regarding a potential transaction began, represented a premium of approximately 23.9% to the unaffected closing price of Lumentum Common Stock on that date,",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    }
+   ],
+   "premiumsSetAside": [
+    {
+     "reason": "a range",
+     "excerpt": "judgment and experience, Citi applied an illustrative premia reference range of 10.0% to 25.0% to the closing share price of Lumentum Common Stock as of October 28, 2026 of approximately $915. This an",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "reason": "a range",
+     "excerpt": "and experience, Citi applied an illustrative premia reference range of 10.0% to 25.0% to the closing share price of Lumentum Common Stock as of October 28, 2026 of approximately $915. This analysis in",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "reason": "a range",
+     "excerpt": "d its professional judgment and experience, Evercore applied a premium range of 10% to 20% to the 60-day VWAP of $916.37 per share of Lumentum Common Stock as of October 28, 2026, the unaffected date.",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "reason": "a range",
+     "excerpt": "rofessional judgment and experience, Evercore applied a premium range of 10% to 20% to the 60-day VWAP of $916.37 per share of Lumentum Common Stock as of October 28, 2026, the unaffected date. This a",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "reason": "a range",
+     "excerpt": "in the selected transactions, Evercore selected and applied a premium range of 10% to 20% to Lumentum\u2019s unaffected 60-day average daily VWAP exchange ratio of 3.8293x, resulting in an implied exchang",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "reason": "a range",
+     "excerpt": "selected transactions, Evercore selected and applied a premium range of 10% to 20% to Lumentum\u2019s unaffected 60-day average daily VWAP exchange ratio of 3.8293x, resulting in an implied exchange ratio",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    }
+   ],
+   "premiumReader": 7,
+   "sharesOut": 89.7,
+   "ltmRevenue": 3014.0,
+   "ltmEbitda": 789.3,
+   "ltmEbit": 524.8,
+   "ltmEbitEnd": "2026-06-27",
+   "netDebt": -1101.0,
+   "ltmPeriodEnd": "2026-06-27",
+   "ltmRevenueEnd": "2026-06-27",
+   "ltmEbitdaEnd": "2026-06-27",
+   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "balanceSheetDate": "2026-06-27",
+   "ebitdaBasis": "operating income + D&A (OperatingIncomeLoss + Depreciation+AmortizationOfIntangibleAssets)",
+   "netDebtBasis": "Current portion of long-term debt 1,596.9 + Long-term debt 40.5 - CashAndCashEquivalentsAtCarryingValue - Short-term investments",
+   "sharesBasis": {
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "end": "2026-08-14",
+    "form": "10-K",
+    "accession": "0001628280-26-057358"
+   },
+   "netDebtProof": "the balance sheet as printed",
+   "netDebtWhy": null,
+   "formsUsed": [
+    "10-K for FY2026"
+   ],
+   "financialsReader": 7,
+   "spacEvidence": {
+    "trustAccount": 5,
+    "initialBusinessCombination": 0,
+    "blankCheck": 0,
+    "specialPurpose": 0
+   },
+   "spacRule": 2,
+   "targetReader": 3,
+   "acquirerReader": 3,
+   "flags": [
+    "consideration includes stock: the cash figure is not the price",
+    "EV / LTM EBITDA 99.0x outside 1x to 75x"
+   ],
+   "dealId": "0001633978:2026-11-01",
+   "unaffectedGapDays": 4,
+   "equityValue": 79276.9,
+   "equityValueBasis": "$883.8 a share x 89.700m shares (dei:EntityCommonStockSharesOutstanding)",
+   "ev": 78175.9,
+   "evLtmRev": 25.94,
+   "evLtmEbit": 148.96,
+   "evLtmEbitda": 99.04,
+   "doubt": [
+    "multiples"
+   ]
+  },
+  {
    "id": "0001628280-26-076564",
    "source": "DEFM14A",
    "dealType": "public merger",
@@ -3010,6 +3334,15 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "revisions": [
+    {
+     "run": "2026-12-28T06:47:35Z",
+     "field": "netDebt",
+     "from": -166.8,
+     "to": -409.9,
+     "cause": "financialsReader 6 to 7"
+    }
+   ],
    "dealId": "0001676238:2026-10-19",
    "readings": [
     {
@@ -3027,15 +3360,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1676238/000114036126045933/0001140361-26-045933-index.htm",
      "status": "ok",
      "offerPrice": 47.5
-    }
-   ],
-   "revisions": [
-    {
-     "run": "2026-12-28T06:47:35Z",
-     "field": "netDebt",
-     "from": -166.8,
-     "to": -409.9,
-     "cause": "financialsReader 6 to 7"
     }
    ],
    "unaffectedGapDays": 0,
@@ -8521,7 +8845,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
-   "dealId": "0001781755:2026-09-14",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -8531,6 +8854,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001781755:2026-09-14",
    "unaffectedGapDays": 89,
    "unaffectedPrice": 17.33,
    "unaffectedPriceMethod": "stated",
@@ -21071,7 +21395,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "the balance sheet at 2025-12-31 does not add up line by line and the tags do not give the whole of the debt",
-   "dealId": "0001534248:2026-07-07",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -21081,6 +21404,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001534248:2026-07-07",
    "equityValue": 35.5,
    "equityValueBasis": "$0.06175 a share x 575.381m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -30203,6 +30527,75 @@
    "readStatus": "no-offer",
    "duplicateOf": "0002077096-26-000195",
    "dealId": "0001224133:2026-05-08",
+   "doubt": []
+  },
+  {
+   "id": "0001829126-26-013790",
+   "source": "PREM14A",
+   "dealType": "public merger",
+   "target": {
+    "name": "Greenland Energy Co",
+    "cik": "0002093507",
+    "sic": "1381",
+    "sicDescription": "Drilling Oil & Gas Wells",
+    "state": "TX"
+   },
+   "sector": "Energy",
+   "buyers": [],
+   "buyerType": "Strategic",
+   "advisers": [],
+   "dealValue": null,
+   "filed": "2026-12-23",
+   "filingUrl": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013790/0001829126-26-013790-index.htm",
+   "announced": "2026-05-08",
+   "announcedBasis": "merger agreement",
+   "offerPrice": null,
+   "offerBasis": null,
+   "consideration": "stock",
+   "acquirer": "Pelican Acquisition Corporation",
+   "acquirerBasis": "Agreement and Plan of Merger dated September 9, 2025, by and among Greenland Energy, Pelican Acquisition Corporation, a Cayman Islands exempted company (\u201cPelican\u201d), Pelican Merger Sub, Inc., a Texas corporation and a wholly owned subsidiary of Greenland Energy, Greenland Exploration Limited, a Texas corporation (\u201cGreenland Exploration\u201d), Greenland Merger Sub, Inc., a Texas corporation and wholly o",
+   "premium1Day": null,
+   "premium30DayVwap": null,
+   "premium52WeekHigh": null,
+   "premiumBasis": [],
+   "documentsRead": [
+    "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013790/greenlandenergy_prem14a.htm"
+   ],
+   "readErrors": [],
+   "status": "no-consideration",
+   "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013790/greenlandenergy_prem14a.htm",
+   "announcedReader": 2,
+   "statedShares": 43.815,
+   "statedSharesBasis": "43,815,400 shares of Common Stock were outstanding",
+   "offerReader": 7,
+   "offerComponents": [],
+   "offerUnresolved": "the consideration is stock and the filing states its value on no day near the agreement, nor an exchange ratio",
+   "unaffectedPriceStated": null,
+   "unaffectedPricePer": null,
+   "unaffectedDate": null,
+   "unaffectedPriceBasis": null,
+   "premiumPreAnnouncement": null,
+   "premiumPreAnnouncementDate": null,
+   "premiumStatements": [],
+   "premiumsSetAside": [
+    {
+     "reason": "measured to 2026-09-07, not near the agreement of 2026-05-08",
+     "excerpt": "represented a premium of approximately 71% to the closing price per 80 Mile Share of 0.75 pence on September 7, 2026 (being the last business day prior to the commencement of the offer period (as defined in the Takeover Code) on September 8, 2026)",
+     "document": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013790/greenlandenergy_prem14a.htm"
+    },
+    {
+     "reason": "measured to 2026-11-11, not near the agreement of 2026-05-08",
+     "excerpt": "represented a premium of 28% to the closing price per 80 Mile Share of 1.00 pence on November 11, 2026 (being the last practicable date prior to the date of the Offer Announcement)",
+     "document": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013790/greenlandenergy_prem14a.htm"
+    }
+   ],
+   "premiumReader": 7,
+   "error": "the filer's own holders voted on issuing shares, not on being acquired",
+   "spacRule": 2,
+   "targetReader": 3,
+   "acquirerReader": 3,
+   "flags": [],
+   "dealId": "0002093507:2026-05-08",
    "doubt": []
   },
   {
@@ -53094,7 +53487,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0000923139:2025-12-29",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -53104,6 +53496,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0000923139:2025-12-29",
    "equityValue": 667.5,
    "equityValueBasis": "$19.76 a share x 33.778m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -54905,7 +55298,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001756701:2025-12-18",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -54915,6 +55307,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001756701:2025-12-18",
    "equityValue": 297.8,
    "equityValueBasis": "$7.95 a share x 37.456m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -112609,7 +113002,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001823406:2024-09-18",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -112619,6 +113011,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001823406:2024-09-18",
    "equityValue": 144.3,
    "equityValueBasis": "$22.5 a share x 6.412m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -131738,7 +132131,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001053584:2024-04-15",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -131748,6 +132140,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001053584:2024-04-15",
    "equityValue": 475.2,
    "equityValueBasis": "$13.83 a share x 34.362m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -158343,7 +158736,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0000711772:2023-09-19",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -158353,6 +158745,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0000711772:2023-09-19",
    "equityValue": 488.8,
    "equityValueBasis": "$62.3 a share x 7.846m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -171077,7 +171470,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a lender: its borrowings fund its loans",
-   "dealId": "0001209028:2023-05-29",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -171087,6 +171479,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001209028:2023-05-29",
    "equityValue": 2.6,
    "equityValueBasis": "$0.09 a share x 28.360m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -212000,6 +212393,20 @@
      "from": null,
      "to": "Innoviva, Inc.",
      "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Innoviva, Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Innoviva, Inc.",
+     "cause": "read again"
     }
    ],
    "announcedReader": 2,
@@ -212018,6 +212425,7 @@
     "kind": "common"
    },
    "securitiesReader": 1,
+   "acquirer": null,
    "dealId": "0001724344:2022-05-23",
    "readings": [
     {
@@ -212037,7 +212445,6 @@
      "offerPrice": null
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "acquirer": "0001140361-22-022099"
    },
@@ -212229,7 +212636,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001691337:2022-05-23",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -212239,6 +212645,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001691337:2022-05-23",
    "equityValue": 337.4,
    "equityValueBasis": "$22 a share x 15.335m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -232555,7 +232962,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001046203:2021-11-09",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -232565,6 +232971,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001046203:2021-11-09",
    "equityValue": 133.7,
    "equityValueBasis": "$30.5 a share x 4.384m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -244140,6 +244547,20 @@
      "from": null,
      "to": "Montage Resources Corporation",
      "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Montage Resources Corporation",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Montage Resources Corporation",
+     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -244162,6 +244583,7 @@
    "premiumStatements": [],
    "premiumsSetAside": [],
    "premiumReader": 6,
+   "acquirer": null,
    "dealId": "0000007332:2021-06-01",
    "readings": [
     {
@@ -244181,7 +244603,6 @@
      "offerPrice": null
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "acquirer": "0001193125-21-219731"
    },
@@ -249826,7 +250247,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0000702513:2021-06-23",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -249836,6 +250256,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0000702513:2021-06-23",
    "equityValue": 281.8,
    "equityValueBasis": "$16.7 a share x 16.876m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -250101,7 +250522,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0000774569:2021-06-22",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -250111,6 +250531,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0000774569:2021-06-22",
    "equityValue": 119.3,
    "equityValueBasis": "$28 a share x 4.262m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -250222,7 +250643,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001470205:2021-06-22",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -250232,6 +250652,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001470205:2021-06-22",
    "equityValue": 226.0,
    "equityValueBasis": "$37.18 a share x 6.078m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -305076,7 +305497,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001028954:2020-03-11",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -305086,6 +305506,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001028954:2020-03-11",
    "equityValue": 162.0,
    "equityValueBasis": "$17.21 a share x 9.416m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -312935,7 +313356,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001635261:2019-12-18",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -312945,6 +313365,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001635261:2019-12-18",
    "equityValue": 93.3,
    "equityValueBasis": "$18 a share x 5.185m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -315557,7 +315978,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0000870385:2019-11-17",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -315567,6 +315987,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0000870385:2019-11-17",
    "equityValue": 235.1,
    "equityValueBasis": "$10.57 a share x 22.245m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -326563,7 +326984,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001390312:2019-08-15",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -326573,6 +326993,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001390312:2019-08-15",
    "equityValue": 118.5,
    "equityValueBasis": "$16.25 a share x 7.294m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -369513,7 +369934,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001601545:2018-09-20",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -369523,6 +369943,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001601545:2018-09-20",
    "equityValue": 141.2,
    "equityValueBasis": "$5.25 a share x 26.901m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -386649,7 +387070,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001497275:2018-05-11",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -386659,6 +387079,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001497275:2018-05-11",
    "equityValue": 1363.9,
    "equityValueBasis": "$34.87 a share x 39.115m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -394969,7 +395390,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001577603:2018-03-12",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -394979,6 +395399,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001577603:2018-03-12",
    "equityValue": 13.1,
    "equityValueBasis": "$13.87 a share x 0.945m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -395105,7 +395526,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001514131:2018-03-11",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -395115,6 +395535,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001514131:2018-03-11",
    "equityValue": 10.7,
    "equityValueBasis": "$2.54 a share x 4.201m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -402517,13 +402938,6 @@
    ],
    "revisions": [
     {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Idera Pharmaceuticals, Inc.",
-     "cause": "acquirerReader 1 to 2"
-    },
-    {
      "run": "2026-11-07T21:16:27Z",
      "field": "acquirer",
      "from": null,
@@ -402648,6 +403062,20 @@
      "from": -138.6,
      "to": -107.2,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Idera Pharmaceuticals, Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Idera Pharmaceuticals, Inc.",
+     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -402705,6 +403133,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": null,
    "dealId": "0000882796:2018-01-21",
    "readings": [
     {
@@ -402724,7 +403153,6 @@
      "offerPrice": 1.0
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "acquirer": "0001047469-18-002332"
    },
@@ -402793,20 +403221,6 @@
     "consideration includes stock: the cash figure is not the price"
    ],
    "revisions": [
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "acquirerReader 1 to 2"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "BioCryst Pharmaceuticals, Inc.",
-     "cause": "read again"
-    },
     {
      "run": "2026-11-07T21:16:27Z",
      "field": "ltmRevenue",
@@ -402932,6 +403346,20 @@
      "from": -63.9,
      "to": -65.1,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "BioCryst Pharmaceuticals, Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "BioCryst Pharmaceuticals, Inc.",
+     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -402989,6 +403417,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": null,
    "dealId": "0000861838:2018-01-21",
    "readings": [
     {
@@ -403008,7 +403437,6 @@
      "offerPrice": 1.0
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "acquirer": "0001047469-18-002331"
    },
@@ -403328,6 +403756,20 @@
      "from": null,
      "to": "Starfire Holding Corporation",
      "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Starfire Holding Corporation",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Starfire Holding Corporation",
+     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -403410,6 +403852,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": null,
    "dealId": "0000911148:2018-01-20",
    "readings": [
     {
@@ -403429,7 +403872,6 @@
      "offerPrice": 1.61
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "acquirer": "0001144204-18-009581"
    },
@@ -410371,7 +410813,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001404296:2017-11-16",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -410381,6 +410822,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001404296:2017-11-16",
    "equityValue": 21.6,
    "equityValueBasis": "$1.39 a share x 15.554m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -415594,7 +416036,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0000859222:2017-09-27",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -415604,6 +416045,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0000859222:2017-09-27",
    "equityValue": 126.4,
    "equityValueBasis": "$11.8 a share x 10.714m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -419760,7 +420202,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001599891:2017-08-12",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -419770,6 +420211,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001599891:2017-08-12",
    "equityValue": 15.5,
    "equityValueBasis": "$1.925 a share x 8.027m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -429127,7 +429569,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001500836:2017-06-13",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -429137,6 +429578,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001500836:2017-06-13",
    "equityValue": 29.5,
    "equityValueBasis": "$14 a share x 2.106m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -470962,7 +471404,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001009976:2016-08-23",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -470972,6 +471413,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001009976:2016-08-23",
    "equityValue": 61.1,
    "equityValueBasis": "$51 a share x 1.198m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -489120,20 +489562,6 @@
    "revisions": [
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "unaffectedDate",
-     "from": null,
-     "to": "2016-05-05",
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "premiumPreAnnouncement",
-     "from": null,
-     "to": 0.69,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "ltmEbit",
      "from": null,
      "to": 12.2,
@@ -489257,6 +489685,20 @@
      "from": 595.4,
      "to": 560.4,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "SBEEG Holdings, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "SBEEG Holdings, LLC",
+     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -489345,6 +489787,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": null,
    "dealId": "0001342126:2016-05-09",
    "readings": [
     {
@@ -489372,7 +489815,6 @@
      "offerPrice": 2.25
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "acquirer": "0001193125-16-628258"
    },
@@ -497629,7 +498071,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001549276:2016-03-10",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -497639,6 +498080,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001549276:2016-03-10",
    "equityValue": 97.5,
    "equityValueBasis": "$17.5 a share x 5.569m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -512395,7 +512837,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001062438:2015-12-03",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -512405,6 +512846,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001062438:2015-12-03",
    "equityValue": 206.4,
    "equityValueBasis": "$17.24 a share x 11.974m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -512923,7 +513365,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0000881790:2015-11-30",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -512933,6 +513374,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0000881790:2015-11-30",
    "equityValue": 137.6,
    "equityValueBasis": "$19.5 a share x 7.054m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -513146,7 +513588,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0000764811:2015-11-22",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -513156,6 +513597,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0000764811:2015-11-22",
    "equityValue": 346.2,
    "equityValueBasis": "$14.25 a share x 24.292m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -527557,7 +527999,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001083689:2015-08-14",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -527567,6 +528008,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001083689:2015-08-14",
    "equityValue": 94.8,
    "equityValueBasis": "$13.35 a share x 7.104m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -541538,7 +541980,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
-   "dealId": "0000741114:2015-05-18",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -541548,6 +541989,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0000741114:2015-05-18",
    "equityValue": 28.7,
    "equityValueBasis": "$2.15 a share x 13.369m shares (dei:EntityCommonStockSharesOutstanding)",
    "ev": 29.7,
@@ -549356,7 +549798,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001138817:2015-03-25",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -549366,6 +549807,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001138817:2015-03-25",
    "equityValue": 157.0,
    "equityValueBasis": "$2.35 a share x 66.826m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -550382,7 +550824,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001304740:2015-03-09",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -550392,6 +550833,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001304740:2015-03-09",
    "equityValue": 38.1,
    "equityValueBasis": "$2.39 a share x 15.958m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -566297,7 +566739,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001412109:2014-09-27",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -566307,6 +566748,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001412109:2014-09-27",
    "equityValue": 147.9,
    "equityValueBasis": "$20 a share x 7.393m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -580937,7 +581379,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001044082:2014-06-23",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -580947,6 +581388,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001044082:2014-06-23",
    "equityValue": 31.8,
    "equityValueBasis": "$8.85 a share x 3.596m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -601690,13 +602132,6 @@
    "revisions": [
     {
      "run": "2026-11-07T20:47:02Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "KKR Fund Holdings L.P.",
-     "cause": "acquirerReader 1 to 2"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
      "field": "premium1Day",
      "from": null,
      "to": 0.35,
@@ -601820,6 +602255,20 @@
      "from": null,
      "to": "KKR Fund Holdings L.P.",
      "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "KKR Fund Holdings L.P.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "KKR Fund Holdings L.P.",
+     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -601892,6 +602341,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": null,
    "dealId": "0001386926:2013-12-16",
    "readings": [
     {
@@ -602035,7 +602485,6 @@
      "document": "https://www.sec.gov/Archives/edgar/data/1386926/000104746914002920/a2219250zdefm14a.htm"
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "premium1Day": "0001104659-14-011100",
     "premium52WeekHigh": "0001104659-14-011100",
@@ -613575,7 +614024,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001072847:2013-09-09",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -613585,6 +614033,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001072847:2013-09-09",
    "equityValue": 31.5,
    "equityValueBasis": "$6.75 a share x 4.672m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -636036,20 +636485,6 @@
    "revisions": [
     {
      "run": "2026-11-07T20:47:02Z",
-     "field": "premium1Day",
-     "from": null,
-     "to": 0.311,
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "unaffectedDate",
-     "from": null,
-     "to": "2013-03-12",
-     "cause": "premiumReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T20:47:02Z",
      "field": "ltmEbit",
      "from": null,
      "to": -5.0,
@@ -636173,6 +636608,20 @@
      "from": null,
      "to": "LaunchEquity Acquisition Partners",
      "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "LaunchEquity Acquisition Partners",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "LaunchEquity Acquisition Partners",
+     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -636215,6 +636664,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": null,
    "dealId": "0000920707:2013-03-12",
    "readings": [
     {
@@ -636267,7 +636717,6 @@
      "document": "https://www.sec.gov/Archives/edgar/data/920707/000119312513122418/d506846dex99a1i.htm"
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "premium1Day": "0001193125-13-122418",
     "premiumBasis": "0001193125-13-122418",
@@ -648919,7 +649368,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001293283:2012-12-28",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -648929,6 +649377,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001293283:2012-12-28",
    "equityValue": 14.5,
    "equityValueBasis": "$8.6 a share x 1.687m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -658760,7 +659209,6 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
-   "dealId": "0001041429:2012-10-22",
    "revisions": [
     {
      "run": "2026-12-28T06:47:35Z",
@@ -658770,6 +659218,7 @@
      "cause": "financialsReader 6 to 7"
     }
    ],
+   "dealId": "0001041429:2012-10-22",
    "equityValue": 1.4,
    "equityValueBasis": "$0.36 a share x 3.975m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
@@ -672503,20 +672952,6 @@
    "flags": [],
    "revisions": [
     {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "acquirerReader 1 to 2"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Green Dynasty Holdings Limited",
-     "cause": "read again"
-    },
-    {
      "run": "2026-11-07T21:16:27Z",
      "field": "offerImplied",
      "from": null,
@@ -672641,6 +673076,20 @@
      "from": 0.7,
      "to": -197.2,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Green Dynasty Holdings Limited",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Green Dynasty Holdings Limited",
+     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -672872,6 +673321,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": null,
    "dealId": "0000710846:2012-06-28",
    "readings": [
     {
@@ -672891,7 +673341,6 @@
      "offerPrice": 9.5
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "acquirer": "0001144204-12-045222"
    },
@@ -681407,20 +681856,6 @@
    "revisions": [
     {
      "run": "2026-11-07T21:16:27Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "The Edelman Financial Group Inc.",
-     "cause": "read again"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "offerImplied",
-     "from": null,
-     "to": 8.85,
-     "cause": "offerReader 1 to 6"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
      "field": "premium1Day",
      "from": 0.43,
      "to": 0.392,
@@ -681540,6 +681975,20 @@
     },
     {
      "run": "2026-12-28T06:47:35Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "The Edelman Financial Group Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "The Edelman Financial Group Inc.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
      "field": "acquirer",
      "from": null,
      "to": "The Edelman Financial Group Inc.",
@@ -681777,6 +682226,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": null,
    "dealId": "0001071341:2012-04-16",
    "readings": [
     {
@@ -681796,7 +682246,6 @@
      "offerPrice": 8.85
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "acquirer": "0000891092-12-002898"
    },
@@ -702624,6 +703073,20 @@
      "from": null,
      "to": "MX Holdings One, LLC",
      "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "MX Holdings One, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "MX Holdings One, LLC",
+     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -702744,6 +703207,7 @@
    "filedAfterAnnouncement": null,
    "netDebtProof": "the balance sheet as printed",
    "netDebtWhy": null,
+   "acquirer": null,
    "dealId": "0000945235:2011-09-12",
    "readings": [
     {
@@ -702767,7 +703231,6 @@
    "unaffectedPriceStated": 16.96,
    "unaffectedDate": "2011-06-10",
    "unaffectedPriceBasis": "stated with the premium",
-   "acquirer": null,
    "filledFrom": {
     "premium1Day": "0000950123-11-087181",
     "unaffectedPriceStated": "0000950123-11-087181",
@@ -735358,6 +735821,20 @@
      "from": null,
      "to": "Ray Holding Corporation",
      "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Ray Holding Corporation",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Ray Holding Corporation",
+     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -735422,6 +735899,7 @@
    },
    "spacRule": 2,
    "filedAfterAnnouncement": null,
+   "acquirer": null,
    "dealId": "0001084876:2011-01-18",
    "readings": [
     {
@@ -735448,7 +735926,6 @@
    "unaffectedPriceStated": 1.04,
    "unaffectedDate": "2010-09-17",
    "unaffectedPriceBasis": "stated with the premium",
-   "acquirer": null,
    "filledFrom": {
     "premium1Day": "0000950123-11-007569",
     "premiumBasis": "0000950123-11-007569",
@@ -744054,20 +744531,6 @@
    ],
    "revisions": [
     {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "acquirerReader 1 to 2"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Family Dog, LLC",
-     "cause": "read again"
-    },
-    {
      "run": "2026-11-07T21:16:27Z",
      "field": "offerImplied",
      "from": null,
@@ -744188,6 +744651,20 @@
     },
     {
      "run": "2026-12-28T06:47:35Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Family Dog, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Family Dog, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
      "field": "acquirer",
      "from": null,
      "to": "Family Dog, LLC",
@@ -744326,6 +744803,7 @@
    },
    "spacRule": 2,
    "filedAfterAnnouncement": null,
+   "acquirer": null,
    "dealId": "0001172852:2010-11-09",
    "readings": [
     {
@@ -744345,7 +744823,6 @@
      "offerPrice": 2.25
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "acquirer": "0001144204-10-068205"
    },
@@ -759710,20 +760187,6 @@
    ],
    "revisions": [
     {
-     "run": "2026-11-07T20:47:02Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "acquirerReader 1 to 2"
-    },
-    {
-     "run": "2026-11-07T21:16:27Z",
-     "field": "acquirer",
-     "from": null,
-     "to": "Fenist, LLC",
-     "cause": "read again"
-    },
-    {
      "run": "2026-11-07T21:16:27Z",
      "field": "offerImplied",
      "from": null,
@@ -759844,6 +760307,20 @@
     },
     {
      "run": "2026-12-28T06:47:35Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Fenist, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "Fenist, LLC",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
      "field": "acquirer",
      "from": null,
      "to": "Fenist, LLC",
@@ -760049,6 +760526,7 @@
    },
    "spacRule": 2,
    "filedAfterAnnouncement": null,
+   "acquirer": null,
    "dealId": "0000276400:2010-08-10",
    "readings": [
     {
@@ -760068,7 +760546,6 @@
      "offerPrice": 8.5
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "acquirer": "0000950123-10-083884"
    },
@@ -787744,6 +788221,20 @@
      "from": null,
      "to": "72 Mobile Holdings, LLC.",
      "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:03Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "72 Mobile Holdings, LLC.",
+     "cause": "read again"
+    },
+    {
+     "run": "2026-12-28T17:36:07Z",
+     "field": "acquirer",
+     "from": null,
+     "to": "72 Mobile Holdings, LLC.",
+     "cause": "read again"
     }
    ],
    "acquirerReader": 3,
@@ -787969,6 +788460,7 @@
    },
    "spacRule": 2,
    "filedAfterAnnouncement": null,
+   "acquirer": null,
    "dealId": "0001116435:2009-12-17",
    "readings": [
     {
@@ -787988,7 +788480,6 @@
      "offerPrice": 7.65
     }
    ],
-   "acquirer": null,
    "filledFrom": {
     "acquirer": "0000950123-10-002689"
    },
