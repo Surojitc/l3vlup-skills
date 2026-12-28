@@ -83,7 +83,7 @@ A writer's plain RSS feed lists paid posts beside free ones, so a reader
 following a title often met a paywall (SemiAnalysis had no free post among its
 last 25; Net Interest one). Two methods read only what the writer has made free:
 
-- **`substack`** (34 publications). The publication's own archive endpoint,
+- **`substack`** (33 publications). The publication's own archive endpoint,
   `/api/v1/archive?sort=new&limit=25` (the endpoint refuses more than 25),
   which its archive page reads and which robots.txt on every Substack host
   allows. Each post carries an `audience`; only `everyone` is kept, and only
@@ -106,3 +106,10 @@ them Farnam Street, Abnormal Returns, Klement on Investing, Quant Seeker,
 BIG, Interconnects, One Useful Thing, Import AI and The VC Corner. The Diff
 and Commoncog were left out: their feeds mix paid posts with free ones and
 expose no audience field.
+
+**28 December 2026: Mostly Metrics retired from collection.** Its Substack
+archive stopped in July 2025, so every post aged out of the 400-day window,
+and the publication now runs on Beehiiv at mostlymetrics.com, where the post
+pages sit behind a bot challenge. The collector never passes a challenge, so
+it cannot read a post's free mark and would keep nothing. The writer stays on
+the site's writers list as someone to follow, with no feed.
