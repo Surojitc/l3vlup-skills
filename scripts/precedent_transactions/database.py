@@ -20,9 +20,11 @@ import sys
 from difflib import SequenceMatcher
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+from itertools import combinations
 from pathlib import Path
 
-from . import guard, parse
+from .balance import TRADES
+from . import announcement, guard, parse, split, verified
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -204,39 +206,22 @@ def _price_per_share(row: dict) -> float | None:
 
 #: rows whose price or share count was read by a person and found not to value the deal, by row id
 HELD: dict[str, str] = {
+    "0001193125-23-214556": "the filing counts 3.2m shares and the cover before it 31.0m, ten times as many",  # Liminal BioSciences
+    "0001104659-25-041353": "the count read is of the Series B shares alone",  # Liberty TripAdvisor
+    "0001193125-23-008976": "the count read is of the Class A shares alone, and most of the company is held in Class B",  # Weber
     "0001140361-20-026471": "the $0.39492 in cash is paid beside the buyer's shares, and the one total found leaves it out",  # MVC Capital
-    "0001193125-12-032399": "every holder also receives 0.640 of a warrant, which the $25.91 leaves out",  # El Paso
     "0001193125-21-207026": "the filing counts 63.2m shares and the last cover before the agreement 57.8m",  # Chiasma
     "0001104659-21-088893": "the filing counts 159.4m shares and the last cover before the agreement 132.1m",  # KushCo
     "0001193125-18-300842": "the filing pays 2.3m creditor warrants as shares, which the 7.2m counted leave out",  # GulfMark
-    "0001193125-21-077321": "the filer is the buyer: the price is what Inphi's holders are paid",  # MARVELL TECHNOLOGY GROUP
     "0001493152-19-011133": "the filer is the buyer: the price is what Pointer Telocation's holders are paid",  # ID SYSTEMS
-    "0001193125-12-331824": "the filer is the buyer: the price is what the holders of Corporate Property Associates 15 are paid",  # W. P. Carey
-    "0001047469-12-009810": "the filer is the buyer: the price is what Savannah Bancorp's holders are paid",  # SouthState
-    "0001047469-19-005338": "the filer is the buyer: the price is what NRC Group's holders are paid",  # US Ecology Holdings
-    "0001047469-19-000306": "the filer is the buyer: the price is what the unitholders of Antero Midstream Partners are paid",  # Antero Midstream Corp
     "0001047469-18-004165": "both companies' shares are exchanged for a new company's, whose shares had no price",  # BIOCRYST
     "0001047469-18-002332": "both companies' shares are exchanged for a new company's, whose shares had no price",  # BIOCRYST
     "0001193125-15-200274": "the $9.89 is a special dividend paid beside the buyer's shares and cash, and no one total is read",  # MONTPELIER RE
-    "0001047469-14-008476": "the shares counted are Kinder Morgan, Inc.'s, and one agreement prices this company and Kinder Morgan Energy Partners apart",  # KINDER MORGAN MANAGEMENT LLC
     "0001104659-14-063466": "one agreement prices the common units and the shares of Kinder Morgan Management apart, and only the common units are counted",  # KINDER MORGAN ENERGY PARTNERS L P
-    "0001047469-14-008474": "one agreement prices the common units and the shares of Kinder Morgan Management apart, and only the common units are counted",  # KINDER MORGAN ENERGY PARTNERS L P
-    "0001140361-18-032613": "the filer is the buyer: the price is what Express Scripts' holders are paid",  # Cigna Holding Co
-    "0000950123-11-099583": "the filer is the buyer: the price is what Medco's holders are paid",  # EXPRESS SCRIPTS INC
-    "0001193125-22-101780": "the filer is the buyer: the price is what Ortho's holders are paid",  # QUIDEL CORP /DE/
     "0001193125-14-150945": "the filer is the buyer: the price is what EPL's holders are paid",  # Energy XXI Ltd
-    "0001351541-17-000155": "the filer is the buyer: the price is what Alon's holders are paid",  # Delek US Energy, Inc.
-    "0001144204-15-060973": "the filer is the buyer: the price is what Martha Stewart Living's holders are paid",  # SQBG, Inc.
     "0001193125-12-386182": "the filer is the buyer: the price is of its own shares, issued for LINC Logistics",  # UNIVERSAL LOGISTICS HOLDINGS, INC.
     "0001193125-21-006091": "the price is what Strategic Storage Growth Trust's holders were paid in 2019",  # Strategic Storage Trust IV, Inc.
-    "0001193125-14-415642": "the $158.86 read is Zillow's own share price, and each Trulia share is paid 0.444 of a share",  # TRULIA, INC.
-    "0001193125-14-415556": "the filer is the buyer: the $158.86 read is its own share price",  # ZILLOW INC
-    "0001193125-20-310742": "the filing counts 386.8m Class A and 34.2m Class B shares, and the 95.9m read is neither",  # Parsley Energy, Inc.
-    "0001104659-21-121980": "the count read is the Class A shares alone, and the Class B shares are paid the same",  # VINE ENERGY INC.
-    "0001193125-17-220761": "the count read is the Class A shares alone, and the partnership units exchanged for them are paid the same",  # UCP, Inc.
-    "0001193125-26-031920": "the filing counts 154.7m shares and the last cover before the agreement 128.7m",  # Avidity Biosciences, Inc.
     "0001140361-25-023211": "the filing counts 21.9m shares and the count read is 19.4m",  # Piedmont Lithium Inc.
-    "0001193125-10-162744": "the filing counts 248.6m shares and the last cover before the agreement 219.4m",  # SMITH INTERNATIONAL INC
     "0001193125-22-253356": "the filing counts its shares both before and after a reverse split",  # U.S. WELL SERVICES HOLDINGS, LLC
     "0001213900-25-010950": "the filing counts 15.0m Class A and 2.4m Class V shares, and the 13.0m read is neither",  # Stronghold Digital Mining, Inc.
 }
@@ -273,6 +258,12 @@ def _at_signing(row: dict) -> tuple[float | None, str | None, dict | None]:
     return (best[1], best[2], None) if best and best[0] < away(day) - 3 else (value, day, sums)
 
 
+#: "a per share price of $105.29, the average closing market price over the first five business days": what
+#: item 402(t) of Regulation S-K has a filer value its executives' awards at. Visteon's proxy for the sale of a
+#: business, PHH's for its servicing rights and Seritage's for its wind-up were each valued on one.
+_AWARD_PRICE = re.compile(r"per\s+share\s+price\s+of\s+\$", re.I)
+
+
 def _valued_at(row: dict) -> tuple[float | None, str]:
     """
     The price per share a deal is valued at, and what it is; (None, why) where
@@ -284,11 +275,50 @@ def _valued_at(row: dict) -> tuple[float | None, str]:
     its own premium, show it is all a holder is paid. Anything else is a part
     of a price: until December 2026 it was multiplied out as the whole.
     """
-    if row.get("id") in HELD:
-        return None, HELD[row["id"]]
+    read = row.get("verified") or {}
+    if read.get("unvalued"):
+        return None, read["unvalued"]
+    if read.get("perShare") is not None:
+        day = read.get("perShareDate")
+        return read["perShare"], "the whole package as the filings value it" + (f" on {day}" if day else "") + ", read by a person"
+    if row.get("consideration") == "cash" and row.get("premium1Day") is None and _AWARD_PRICE.match(str(row.get("offerBasis") or "")):
+        return None, "the only price read is the one the filing values share awards at, not an offer"
+    held = HELD.get(row.get("id")) or ("both companies' filings are on file for this deal, and which was bought is not settled" if row.get("pairUnsettled") else None)
+    # What the announcement puts on the whole, where the rest of the row bears it out.
+    said = (row.get("announcedValue") or {}).get("perShare")
+    if held:
+        return None, held
     each = _price_per_share(row)
     if row.get("consideration") not in ("cash and stock", "stock"):
         return each, ""
+    value, why = _proxy_value(row, each)
+    if value is None:
+        v = _implied(row)
+        if v:
+            return v["value"], "the whole package as the filing values it" + (f" on {v['date']}" if v.get("date") else " before it was announced")
+    if value is None and said:
+        return said, "the whole package as the announcement values it"
+    return value, why
+
+
+def _implied(row: dict) -> dict | None:
+    """
+    The value the proxy gives the package on the last day before the deal
+    (implied.py), unless the premium the filing states says otherwise. A
+    sentence that names the figure stands over a premium, which can be measured
+    to another price; a column of a table does not.
+    """
+    v = row.get("impliedValue") or {}
+    before, premium = row.get("unaffectedPriceStated"), row.get("premium1Day")
+    if not v.get("value"):
+        return None
+    if v["how"] == "table" and before and premium is not None and abs(v["value"] / (before * (1 + premium)) - 1) > 0.03:
+        return None
+    return v
+
+
+def _proxy_value(row: dict, each: float | None) -> tuple[float | None, str]:
+    """The value of a package with shares in it as the proxy gives it, and what it is; (None, why) where it does not."""
     value, day, sums = _at_signing(row)
     if value is not None:
         off = abs((date.fromisoformat(day) - date.fromisoformat(row["announced"][:10])).days) if day and row.get("announced") else 0
@@ -351,6 +381,8 @@ def finalize(row: dict) -> dict:
         words = parse.norm_name(row["acquirer"]).split()
         if not words or all(w in _FRAGMENT for w in words):
             row["acquirer"] = None
+    if (row.get("verified") or {}).get("acquirer"):
+        row["acquirer"] = row["verified"]["acquirer"]
     row["acquirerReader"] = ACQUIRER_READER
     if not row.get("source"):
         row["source"] = "SC 13E3"
@@ -370,7 +402,7 @@ def finalize(row: dict) -> dict:
         flags.append(text)
         doubt.add(puts_in_doubt)
 
-    for k in ("unaffectedPrice", "unaffectedPriceMethod", "vwap30", "high52", "equityValue", "equityValueBasis", "ev", "evLtmRev", "evLtmEbitda", "evLtmEbit", "dealValueRatio", "doubt", "unaffectedGapDays"):
+    for k in ("unaffectedPrice", "unaffectedPriceMethod", "vwap30", "high52", "equityValue", "equityValueBasis", "evBasis", "ev", "evLtmRev", "evLtmEbitda", "evLtmEbit", "dealValueRatio", "doubt", "unaffectedGapDays", "announcedValue"):
         row.pop(k, None)
     # Days from the filing's unaffected date to the announcement. The filing
     # defines the unaffected day and its price is the record, but a reference
@@ -447,7 +479,22 @@ def finalize(row: dict) -> dict:
         flag(f"long-unaffected-window: the unaffected date is {row['unaffectedGapDays']} days before the announcement", "premiums")
     if row.get("premium1Day") is not None and row["premium1Day"] > 1.5:
         flag(f"premium of {row['premium1Day']:.0%}: distressed or misread", "premiums")
-    shares = row.get("sharesOut")
+    read = row.get("verified") or {}
+    shares = read.get("shares") or row.get("sharesOut")
+    # Shares combined between the cover's day and the deal: the price is of the new ones.
+    after = None if read.get("shares") else split.restated(row.get("sharesOut") or 0, row.get("reverseSplit"), (row.get("sharesBasis") or {}).get("end"), row.get("statedShares"))
+    if after:
+        shares = round(after, 3)
+    announced_value = announcement.settle(row)
+    if announced_value:
+        row["announcedValue"] = announced_value
+    whose = None if read.get("shares") else _not_its_count(row)
+    if row.pop("countWithheld", None) and not whose and row.get("sharesOut") is None:
+        # Its earlier name has been read since: the count was the target's all along.
+        shares = row["sharesOut"] = shares or row.get("statedShares")
+    if whose:
+        shares, row["sharesOut"], row["countWithheld"] = None, None, whose
+        flag(f"no equity value: the count of shares the filing states is of {whose}'s shares, not the target's", "multiples")
     # Equity value is a price times a count in the same unit. The count is
     # always of shares: the company facts' cover count, or the transaction
     # statement's count of its ordinary or common shares (parse_shares never
@@ -457,26 +504,50 @@ def finalize(row: dict) -> dict:
     # price must be per share: an offer quoted only per ADS, with no ratio to
     # turn it into a price per share, gives no equity value at all.
     each, what = _valued_at(row)
-    if shares and _price_per_share(row) is None and row.get("offerImplied") is None:
+    whole = announced_value.get("equity") if announced_value and announced_value.get("stands") else None
+    if read.get("valueAs") == "announced":
+        each, whole = None, read["announced"]["equity"]
+    # The enterprise value as the companies announced it, where a person found the row's own parts do not make it.
+    given = (announced_value or {}).get("wholeStands")
+    if read.get("evAs") == "announced":
+        row["ev"], row["evBasis"] = round(given, 1), "the enterprise value the deal was announced at, read by a person"
+    if read.get("classes") or (each is None and whole and not read.get("unvalued") and (read or row.get("id") not in HELD and not row.get("pairUnsettled"))):
+        # No price a share, or more than one, and a sum for the whole that
+        # stands on its own: each class at its price, or the equity value as
+        # it was announced.
+        if read.get("classes"):
+            whole = sum(c["count"] * c["price"] for c in read["classes"])
+            what = " + ".join(f"${c['price']:,.2f} a share x {c['count']:,.3f}m {c['class']} shares" for c in read["classes"])
+        else:
+            what = f"the equity value the deal was announced at{', read by a person' if read else ''}"
+        row["equityValue"], row["equityValueBasis"] = round(whole, 1), what
+    elif shares and _price_per_share(row) is None and row.get("offerImplied") is None:
         flag("the offer is quoted per ADS and the filing states no ADS ratio: no price per share to value the shares with", "multiples")
     elif shares and each is None:
         flag(f"no equity value: {what}", "multiples")
-    if shares and each is not None:
+    if shares and each is not None and row.get("equityValue") is None:
         # Classes bought at prices of their own: equity value is each class's
         # count times its own price (sharesBasis.classPrices, each with the
         # passage that prices it), never the offer times them all. A class
         # priced at the offer (price None) takes the offer per share.
         parts = (row.get("sharesBasis") or {}).get("classPrices")
-        tag = (row.get("sharesBasis") or {}).get("tag") or "company facts"
+        tag = "the count the filing prints" if read.get("shares") else f"counted after the reverse split of {row['reverseSplit']['date']}" if after else (row.get("sharesBasis") or {}).get("tag") or "company facts"
         if parts:
             row["equityValue"] = round(sum(p["count"] * (each if p["price"] is None else p["price"]) for p in parts), 1)
             row["equityValueBasis"] = " + ".join(f"${each if p['price'] is None else p['price']:,.8g} a share x {p['count']:,.3f}m {p['class']} shares" for p in parts) + f" ({tag})"
         else:
             row["equityValue"] = round(each * shares, 1)
             row["equityValueBasis"] = f"${each:,.8g} a share{f', {what},' if what else ''} x {shares:,.3f}m shares ({tag})"
+    if row.get("equityValue") is not None or row.get("ev") is not None:
         # No net debt, no enterprise value: until December 2026 the equity
         # value stood in for it, which is a debt of nil nobody had read.
-        if row.get("netDebt") is None:
+        # An announcement that gives both, and whose equity value the row bears
+        # out, gives the enterprise value as well. Not for a bank or an insurer.
+        if row.get("ev") is not None:
+            pass
+        elif row.get("netDebt") is None and given and not str(row.get("netDebtWhy") or "").startswith(TRADES):
+            row["ev"], row["evBasis"] = round(given, 1), "the enterprise value the deal was announced at: no net debt was read at the announcement"
+        elif row.get("netDebt") is None:
             flag(f"no enterprise value: {row.get('netDebtWhy') or 'no balance sheet at announcement'}", "multiples")
         else:
             row["ev"] = round(row["equityValue"] + row["netDebt"], 1)
@@ -509,6 +580,17 @@ def finalize(row: dict) -> dict:
         row["dealValueRatio"] = round(ratio, 2)
         if ratio < 0.5 or ratio > 12:
             flag(f"equity value {eq:,.0f} vs fee-table value {dv:,.0f}", "multiples")
+    # A company held through a partnership (an "Up-C") lists its Class A and
+    # leaves the rest of its owners in partnership units, each paired with a
+    # Class B vote that is cancelled for nothing. The price of the Class A is
+    # true and is not the price of the company: Sculptor's $300m beside the
+    # $639m its buyer announced.
+    basis = row.get("sharesBasis") or {}
+    if eq and not read and row.get("evBasis") is None and (
+        any(c.get("why", "").startswith("cancelled for no consideration") for c in basis.get("excluded") or [])
+        or not basis.get("classes") and re.search(r"\bClass A\b", basis.get("phrase") or "") and basis.get("tag") == "stated in the transaction statement"
+    ):
+        flag("the equity value counts the Class A shares alone: units or shares of another class are not in it, so EV and the multiples may understate the company", "multiples")
     # An enterprise value at or below nil is a company whose net cash is worth
     # more than the price: a bank's deposits read as net cash, a biotech
     # bought for its cash. It is a true reading of the filing, but no multiple
@@ -862,6 +944,68 @@ def reject_cashout_siblings(rows: dict[str, dict]) -> int:
     return n
 
 
+_GENERIC = frozenset("the a an of and inc corp corporation company co companies holdings holding holdco group llc llp ltd limited lp plc nv sa ag trust partners bancorp financial bancshares bank energy oil gas american america first united national global international new parent sub merger acquisition capital resources health healthcare media realty properties".split())
+
+
+def _names(*said) -> set[str]:
+    """The words of a company's names that are its own: 'Avago Technologies LTD' gives avago and technologies."""
+    return {w for s in said if s for w in re.findall(r"[a-z0-9]{3,}", s.lower()) if w not in _GENERIC}
+
+
+def both_sides(rows: dict[str, dict]) -> int:
+    """
+    Where both companies in a merger filed, one deal is on file twice, and the
+    buyer's copy reads as though the buyer were sold: Avago stood as a company
+    sold for $14 billion. Two rows for one day at one price, of different
+    companies where one names the other as its acquirer, are such a pair. Which
+    is which the names do not settle (Avago's proxy was read as Broadcom buying
+    it), so neither is valued until a person has said (verified.py).
+    """
+    by: dict[tuple, list[dict]] = {}
+    for r in rows.values():
+        r.pop("pairUnsettled", None)
+        if r.get("status") == "ok" and r.get("offerPrice") and r.get("announced"):
+            by.setdefault((r["announced"], r["offerPrice"]), []).append(r)
+    own = lambda r: _names((r.get("target") or {}).get("name"), (r.get("target") or {}).get("nameThen"))  # noqa: E731
+    found = 0
+    for group in by.values():
+        for a, b in combinations(group, 2):
+            if (a.get("target") or {}).get("cik") == (b.get("target") or {}).get("cik") or a.get("verified") or b.get("verified") or own(a) & own(b):
+                continue
+            if _names(a.get("acquirer")) & own(b) or _names(b.get("acquirer")) & own(a):
+                a["pairUnsettled"], b["pairUnsettled"] = b["id"], a["id"]
+                found += 1
+    return found
+
+
+def _not_its_count(row: dict) -> str | None:
+    """
+    Whose shares the stated count is of, where they are not the target's. A
+    joint proxy counts both companies' shares for its two votes: Abington was
+    valued on Susquehanna's 130 million, not its own 20 million.
+    """
+    basis = row.get("sharesBasis") or {}
+    m = re.search(r"(?:shares?|units?)\s+of\s+((?:[A-Z][\w&'’.-]*\s+){1,4}?)(?:Class\s+\w\s+|voting\s+|non-?voting\s+)?(?:common|ordinary|capital|stock|shares)\b", basis.get("phrase") or "")
+    # A sum of classes was read with each class's terms, from the target's own capitalisation.
+    if not m or basis.get("classes") or basis.get("tag") != "stated in the transaction statement":
+        return None
+    said, target = m.group(1).strip(), row.get("target") or {}
+    flat = lambda s: re.sub(r"[^a-z0-9]", "", (s or "").lower())  # noqa: E731
+    called = [target.get("nameThen") or target.get("name")]
+    buyer = row.get("acquirer")
+    if re.match(r"(?:the\s+)?(?:company|parent|our|class|common|series)\b", said, re.I):
+        return None
+    if buyer and (flat(said) in flat(buyer) or _names(said) & _names(buyer)) and not _names(said) & _names(*called):
+        return said
+    # Its name, then or now, or an abbreviation of it: MSLO, G&W, TSFG for The South Financial Group.
+    for name in filter(None, called + [target.get("name")]):
+        letters = iter(flat("the " + name) if said.startswith("T") else flat(name))
+        if flat(said) in flat(name) or _names(said) & _names(name) or all(c in letters for c in flat(said)):
+            return None
+    # A ticker can spell anything (JAXB is Jacksonville Bancorp's); a name in words is somebody's.
+    return None if re.fullmatch(r"[A-Z&]{2,5}", said) else said
+
+
 def dedupe(rows: dict[str, dict]) -> dict[str, dict]:
     """
     One row per transaction (see above). Idempotent: every earlier marking and
@@ -977,6 +1121,12 @@ METHOD = {
     "offerPrice": "per-share cash consideration as stated in the filing: the figure stated most often (offerBasis is the phrase matched), never a proposal, framework or bid the background recites, the issuer's own repurchase or self-tender, a share count printed with a dollar sign, the company's own sale of shares in a placement or an offering, or a payment per $1,000 of a debt security's principal; a stored price the reader now refuses everywhere is withdrawn and offerWithdrawn says why, and a row that had none stands as a deal again once one is read where its holders are paid (offerReader 7)",
     "offerImplied": "the whole offer per share (offerReader 4): the cash of an all-cash deal, or a package with stock, an all-stock deal included, at the value its filing states for it on the last trading day before the announcement, as the agreed price or on a date near the agreement ('stated', offerImpliedDate), or as the filing works it from its own parts, an exchange ratio times the acquirer's stated close, plus any cash ('computed from stated components'). A value stated only at the proxy's practicable date is never the offer, no ratio is assumed and no price looked up: such a row carries offerUnresolved instead. offerComponents keeps every part with its passage and document; consideration is 'stock' where no cash is part of the package. premiumTie says whether the premium was checked against the whole offer: a stock package's premium is checked only on the day the package is valued, or where its stated price reproduces it",
     "statedTotal": "the value of a package with shares where the filing prints it and cash + exchange ratio x the buyer's printed share price reproduces it to the cent: the day, the buyer's price assumed, and the passage. Only a reader version where none was found, which is not to say the filing gives none",
+    "impliedValue": "what the filing says the whole package was worth on the last trading day before the deal, in a sentence or in a price table whose rows prove one exchange ratio; used where offerImplied and statedTotal give nothing, and not where a stated premium contradicts a table",
+    "announcement": "what the target's own releases of the days around the deal (8-K, 425, 6-K and their exhibits) said it was worth, by label: equity, enterprise, headline (the figure put on the deal, with whether debt is said to be inside it), debt and perShare, each with its passage and document. As read, and by itself it values nothing",
+    "announcedValue": "the same three figures kept apart, and whether the rest of the row bears them out (stands, because). An equity value that stands values a deal whose package the proxy does not; an enterprise value that stands is used where no net debt was read (evBasis). One that does not stand is kept for the reader and used nowhere",
+    "verified": "figures a person read in the filings where no reader could settle them (data/precedent-verified.curated.json), each beside the words and the document that give it; scripts/precedent-verified.py checks the words. What the reader had is kept in beforeVerified",
+    "counterpartOf": "a buyer's own proxy, or one step of a purchase, for a deal whose target has its own row: the row that carries the value. pairUnsettled: both companies' filings are on file and which was bought has not been settled, so neither is valued",
+    "reverseSplit": "shares combined between the cover the count comes from and the deal, with the ratio, the day and the passage; the count after it is used",
     "wholePrice": "for a package with shares that the filing does not value: what its wording says offerPrice is, with the passage. cash (all the holders are paid), choice (all in cash, in place of the shares), value (the filing's value for the whole package), part (paid together with shares), or null where the wording settles nothing",
     "premiums": "as the filing states them for its own deal, to the unaffected close (the last trading day before the news, as the filing defines it), the 30-trading-day VWAP and the 52-week high; a financial adviser's analysis (an illustrative range, comparable deals), an earlier proposal and the terms of another instrument (a capped call's cap, a conversion, exercise or strike price) are never read as the deal's premium, nor, for an all-cash deal, a statement whose reference price plus its premium is not the final offer to within two points (another bid's), unless it names the agreed consideration; a proposal's statement (proposal true) is the deal's premium only where it names the agreed offer, is measured to the unaffected price, makes the agreed offer from its stated reference price (fitsOffer), names the proposal only as the day its reference ends (proposalReference), or whose only proposal word is the filing's preliminary proxy (proposalDocument), and a row with no other statement carries no premium (premiumReader 7). premiumStatements lists every statement kept with its document, premiumsSetAside the ones left out and why, premiumBasis the sentences chosen. A 30-day VWAP or 52-week-high premium measured to the same day as a kept unaffected statement is kept with sharesReference true, and fills only a basis the agreement window left empty; a premium is borrowed from another reading only where that reading states the same offer",
     "unaffectedGapDays": "days from unaffectedDate to announced; a row whose gap exceeds 90 days is flagged 'long-unaffected-window: ...' with its premiums in doubt, and keeps the filing's own unaffected price. premiumPreAnnouncement (and its date) is the premium the filing states to the last close before the announcement, where it states one",
@@ -997,6 +1147,9 @@ def write(rows: dict[str, dict]) -> dict:
     guard.py has put back what this run lost without a reason and checked that
     no field loses too much at once (GuardRefused leaves the file as it was).
     """
+    for r in rows.values():
+        verified.apply(r)
+    both_sides(rows)
     dedupe(rows)
     if _baseline:
         report = guard.protect(_baseline, rows)

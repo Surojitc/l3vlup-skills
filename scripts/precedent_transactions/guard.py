@@ -144,6 +144,8 @@ def _by_target_rule(prev: dict, cur: dict) -> str:
 
 def _cause(prev: dict, cur: dict, reader: str | None) -> str | None:
     """Why a sourced field may have changed on purpose, or None."""
+    if (cur.get("verified") or {}) != (prev.get("verified") or {}) or (cur.get("counterpartOf") and not prev.get("counterpartOf")):
+        return "read by a person (data/precedent-verified.curated.json)"
     if _advanced(prev, cur, reader):
         return f"{reader} {prev.get(reader) or 1} to {cur.get(reader)}"
     if _target(prev) != _target(cur):

@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""
+A deal no rule can value is looked up, not dropped; and a value the filing does
+not support is not published.
+
+    python3 scripts/__tests__/precedent-verified.test.py
+
+WHY THIS EXISTS
+---------------
+In December 2026 the deals paid partly in shares were withheld until their
+whole price was known, and 27 of more than $10 billion went with them: Time
+Warner, EMC and DirecTV among them. Their announcements give the figures in
+plain words. Checking the rest of the file against such announcements then
+found values already published that were wrong: Desktop Metal at $1.8 billion on
+a share count from before a one-for-ten split, Vimeo at $74 million on its Class
+B shares alone, Abington on the 130 million shares of the bank that bought it.
+
+No network. The passages are the filings' own; the sums are worked by hand.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from precedent_transactions import announcement, database, guard, implied, split, verified  # noqa: E402
+
+passed = failed = 0
+
+
+def eq(name, got, want):
+    global passed, failed
+    ok = got == want
+    print(f"{'PASS' if ok else 'FAIL'}  {name}" + ("" if ok else f" — got {got!r}, want {want!r}"))
+    passed, failed = passed + ok, failed + (not ok)
+
+
+def row(**k):
+    return {"id": "test-1", "status": "ok", "announced": "2016-10-22", "filed": "2017-01-05", "target": {"name": "Target Corp", "cik": "0000000001"}, "consideration": "cash and stock", "offerPrice": 53.75, "sharesOut": 100.0, "sharesBasis": {"tag": "dei:EntityCommonStockSharesOutstanding", "end": "2016-07-29"}, "netDebt": 200.0, **k}
+
+
+# ── the curated file ─────────────────────────────────────────────────────────
+table = verified.table()
+eq("the curated file has entries", len(table) > 100, True)
+eq("every entry quotes at least one SEC document", [i for i, e in table.items() if not e.get("sources") or any(not s["url"].startswith("https://www.sec.gov/Archives/edgar/data/") or len(s["says"]) < 5 for s in e["sources"])], [])
+known = {"name", "role", "counterpart", "target", "acquirer", "agreed", "perShare", "perShareDate", "perShareLocal", "shares", "classes", "announced", "valueAs", "evAs", "unvalued", "within", "note", "sources"}
+eq("no entry carries a field nothing reads", sorted({k for e in table.values() for k in e} - known), [])
+
+
+def digits(e):
+    return re.sub(r"[^0-9.]", " ", " ".join(s["says"] for s in e["sources"]).replace(",", "")).split()
+
+
+# A price, a count or a sum with no quoted number behind it is an assertion.
+unquoted = []
+for i, e in table.items():
+    said = [float(x.strip(".")) for x in digits(e) if x.strip(".") and x.count(".") < 2]
+    near = lambda v: any(abs(v - x * m) <= max(0.006, abs(v) * 0.0006) for x in said for m in (1, 1e-6, 1e3, 1e-3))  # noqa: E731
+    if e.get("perShare") and not near(e["perShare"]) and not e.get("note"):
+        unquoted.append((i, "perShare", e["perShare"]))
+    if e.get("shares") and not near(e["shares"]) and not e.get("note"):
+        unquoted.append((i, "shares", e["shares"]))
+eq("every price and count of an entry is in the words quoted, or its note says how it is made", unquoted, [])
+both = [(i, e["counterpart"]) for i, e in table.items() if e.get("counterpart") and (table.get(e["counterpart"]) or {}).get("role")]
+eq("no buyer's row points at another row set aside", both, [])
+
+# ── an entry on its row ──────────────────────────────────────────────────────
+verified._table = {"test-1": {"name": "T", "acquirer": "Buyer Inc.", "perShare": 107.5, "perShareDate": "2016-10-21", "announced": {"equity": 10800, "headline": 11000, "headlineIncludesDebt": True}, "sources": [{"url": "u", "says": "$107.50"}]}}
+r = row(acquirer="Parent")
+verified.apply(r)
+once = copy.deepcopy(r)
+database.finalize(r)
+eq("the whole price a person read values the deal: $107.50 x 100m", r["equityValue"], 10750.0)
+eq("the enterprise value adds the net debt on file", r["ev"], 10950.0)
+eq("what the companies announced is kept beside it, debt said to be inside", (r["announcedValue"]["headline"], r["announcedValue"]["headlineIncludesDebt"]), (11000, True))
+verified.apply(once)
+eq("applying an entry twice is applying it once, and the reader's own acquirer is kept", (once["acquirer"], once["beforeVerified"]), ("Buyer Inc.", {"acquirer": "Parent"}))
+verified._table = {}
+verified.apply(once)
+eq("an entry withdrawn gives the reading back", (once["acquirer"], "verified" in once), ("Parent", False))
+verified._table = {"test-1": {"name": "T", "role": "buyer", "counterpart": "test-2", "sources": [{"url": "u", "says": "will acquire"}]}}
+r = row()
+verified.apply(r)
+eq("a buyer's own proxy stays on file, is no deal of its own, and points at the one that is", (r["status"], r["counterpartOf"], r["offerPrice"]), ("no-consideration", "test-2", 53.75))
+verified._table = {"test-1": {"name": "T", "unvalued": "paid in a new share that had no price", "sources": [{"url": "u", "says": "x"}]}}
+r = row()
+verified.apply(r)
+database.finalize(r)
+eq("a deal that cannot be valued is kept, with the reason", (r["status"], r.get("equityValue"), any(f.endswith("paid in a new share that had no price") for f in r["flags"])), ("ok", None, True))
+verified._table = {"test-1": {"name": "T", "classes": [{"class": "A", "count": 3.436, "price": 500.0}, {"class": "B", "count": 0.2, "price": 500.0}], "sources": [{"url": "u", "says": "x"}]}}
+r = row(consideration="cash")
+verified.apply(r)
+database.finalize(r)
+eq("two classes, each at its price: 3.436m and 0.2m at $500", r["equityValue"], 1818.0)
+verified._table = None
+
+# ── the announcement ─────────────────────────────────────────────────────────
+TW = "AT&T will acquire Time Warner in a stock-and-cash transaction valued at $107.50 per share. The purchase price implies a total equity value of $85.4 billion and a total transaction value of $108.7 billion, including Time Warner’s net debt."
+a = announcement.read([{"u": "u", "x": TW}], 53.75)
+eq("the equity value, the headline and the price a share are three figures", (a["equity"]["value"], a["headline"]["value"], a["perShare"]["value"]), (85400.0, 108700.0, 107.5))
+eq("and debt is said to be inside the headline", a["headline"]["includesDebt"], True)
+eq("the two companies together are not the deal", announcement.read([{"u": "u", "x": "The combined company will have an enterprise value of $36 billion."}]).get("enterprise"), None)
+eq("a saving is not the deal", announcement.read([{"u": "u", "x": "The transaction is expected to deliver annual synergies of $500 million."}]).get("headline"), None)
+stand = {"announcement": {"perShare": {"value": 107.5, "excerpt": "", "document": "u"}, "equity": {"value": 10800.0, "excerpt": "", "document": "u"}}}
+r = row(**copy.deepcopy(stand))
+database.finalize(r)
+eq("a price and a sum that agree through the share count value the deal", r["equityValue"], 10750.0)
+r = row(announcement={"equity": {"value": 40000.0, "excerpt": "", "document": "u"}})
+database.finalize(r)
+eq("a sum nothing bears out is kept and values nothing", (r.get("equityValue"), r["announcedValue"]["equity"], r["announcedValue"]["stands"]), (None, 40000.0, False))
+
+# ── the proxy's own value for the package ────────────────────────────────────
+v = implied.read("Based on the closing price of Parent common stock on October 21, 2016, the last trading day before the public announcement of the merger, the implied value of the merger consideration was $107.50 per share of Target common stock.", "2016-10-22", 53.75)
+eq("the package's value on the last trading day before", (v or {}).get("value"), 107.5)
+eq("a banker's product of the buyer's own price is not it", implied.read("the implied value was determined by multiplying the closing sale price of $45.28 per share of Newell common stock on October 21, 2016 by 0.862", "2016-10-22", 21.0), None)
+
+# ── whose shares, and which ──────────────────────────────────────────────────
+stated = {"tag": "stated in the transaction statement"}
+r = row(target={"name": "ABINGTON BANCORP, INC./PA"}, acquirer="Susquehanna Bancshares, Inc.", sharesBasis={**stated, "phrase": "129,973,108 shares of Susquehanna common stock outstanding"}, sharesOut=129.973, offerImplied=13.04, offerPrice=13.04)
+database.finalize(r)
+eq("the buyer's shares never count the target", (r.get("equityValue"), r["sharesOut"]), (None, None))
+for name, then, said in (("MARTHA STEWART LIVING OMNIMEDIA INC", None, "MSLO"), ("GENESEE & WYOMING INC", None, "G&W"), ("SOUTH FINANCIAL GROUP INC", None, "TSFG"), ("Change Healthcare Holdings, Inc.", "Emdeon Inc.", "Emdeon"), ("JACKSONVILLE BANCORP INC /FL/", None, "JAXB")):
+    eq(f"{said} is the target's own name", database._not_its_count({"target": {"name": name, "nameThen": then}, "sharesBasis": {**stated, "phrase": f"100,000,000 shares of {said} common stock outstanding"}}), None)
+eq("a bank named in words is another bank", database._not_its_count({"target": {"name": "NEWALLIANCE BANCSHARES INC"}, "sharesBasis": {**stated, "phrase": "209,071,004 shares of First Niagara common stock outstanding"}}), "First Niagara")
+eq("Continental's proxy counts UAL's shares, though Continental is now called United", database._not_its_count({"target": {"name": "UNITED AIRLINES, INC.", "nameThen": "CONTINENTAL AIRLINES INC /DE/"}, "acquirer": "UAL Corporation", "sharesBasis": {**stated, "phrase": "168,452,800 shares of UAL capital stock outstanding"}}), "UAL")
+
+# ── a reverse split in between ───────────────────────────────────────────────
+DM = "On June 7, 2024, the Board approved a 1-for-10 reverse stock split of Desktop Metal’s Class A Common Stock. The Reverse Stock Split became effective on June 10, 2024. "
+sp = split.read([DM], "2024-05-07", "2024-08-14")
+eq("the ratio and the day", (sp["ratio"], sp["date"]), (10.0, "2024-06-10"))
+eq("a split before the cover changes nothing", split.read([DM], "2024-07-01", "2024-08-14"), None)
+eq("a clause about splits that may come is not one", split.read(["The price will be adjusted for any stock split, reverse stock split or dividend effective before the closing."], "2024-05-07", "2024-08-14"), None)
+eq("10-for-1 is said of the same thing", split.read(["Markforged’s 10-for-1 reverse stock split effective September 19, 2024"], "2024-08-07", "2024-10-30")["ratio"], 10.0)
+r = row(consideration="cash", offerPrice=5.5, sharesOut=330.396, statedShares=33.261, reverseSplit=sp, announced="2024-07-02", filed="2024-08-14", sharesBasis={"tag": "dei:EntityCommonStockSharesOutstanding", "end": "2024-05-07"}, netDebt=47.0)
+database.finalize(r)
+eq("Desktop Metal: $5.50 x 33.261m, not x 330.396m", (r["equityValue"], r["ev"]), (182.9, 229.9))
+eq("a holder's few shares are not the count after the split", round(split.restated(33.722, {"ratio": 10.0, "date": "2022-12-29"}, "2022-11-01", 2.552), 4), 3.3722)
+eq("without a split, a smaller count is a part", split.restated(194.894, None, "2022-12-31", 14.052), None)
+
+# ── a price that is no offer ─────────────────────────────────────────────────
+r = row(consideration="cash", offerPrice=105.29, offerBasis="per share price of $105.29")
+database.finalize(r)
+eq("what executives' awards are valued at is not an offer", (r.get("equityValue"), r["status"]), (None, "ok"))
+
+# ── a listed class is not the company ────────────────────────────────────────
+r = row(consideration="cash", offerPrice=12.0, sharesOut=25.014, netDebt=105.9, sharesBasis={"tag": "stated in the transaction statement", "phrase": "25,014,166 shares of Class A Common Stock", "classes": ["Class A"], "excluded": [{"class": "Class B", "why": "cancelled for no consideration: ..."}]})
+database.finalize(r)
+eq("Class B cancelled for nothing stands for partnership units bought beside it: kept, and out of the samples", (r["equityValue"], "multiples" in r["doubt"]), (300.2, True))
+
+# ── both companies' proxies ──────────────────────────────────────────────────
+a, b = row(id="a", target={"name": "Avago Technologies LTD", "cik": "1"}, acquirer="Broadcom Corporation"), row(id="b", target={"name": "BROADCOM CORP", "cik": "2"}, acquirer="Pavonia Limited")
+eq("two filings of one deal are seen", database.both_sides({"a": a, "b": b}), 1)
+for r in (a, b):
+    r["offerImplied"] = 54.5
+    database.finalize(r)
+eq("and neither is valued until someone says which was bought", (a.get("equityValue"), b.get("equityValue")), (None, None))
+c, d = row(id="c", target={"name": "Midcoast Energy Partners, L.P.", "cik": "3"}, acquirer="Mep GP"), row(id="d", target={"name": "STONEGATE MORTGAGE CORP", "cik": "4"}, acquirer="Home Point Financial Corporation")
+eq("two deals of one day at one price are two deals", database.both_sides({"c": c, "d": d}), 0)
+
+# ── the guard lets a person's correction through, and says so ────────────────
+prev = {"a": row(id="a", sharesOut=130.0)}
+cur = {"a": row(id="a", sharesOut=None, verified={"shares": 20.2})}
+guard.protect(prev, cur)
+eq("a count withdrawn by a person's reading stays withdrawn, with the cause", (cur["a"]["sharesOut"], "precedent-verified" in cur["a"]["revisions"][-1]["cause"]), (None, True))
+
+# ── the published file ───────────────────────────────────────────────────────
+rows = {r["id"]: r for r in json.loads((ROOT / "data" / "precedent-transactions.auto.json").read_text())["transactions"]}
+eq("every entry has its row", sorted(set(table) - set(rows)), [])
+eq("Time Warner is valued, at what was announced", 80000 <= (rows["0001193125-17-005295"].get("equityValue") or 0) <= 86000, True)
+eq("no entry's value is outside what the companies announced by more than a fifth", [(i, rows[i]["equityValue"], table[i]["announced"]["equity"]) for i in table if (table[i].get("announced") or {}).get("equity") and rows[i].get("equityValue") and not 0.8 <= rows[i]["equityValue"] / table[i]["announced"]["equity"] <= 1.25 and not table[i].get("note")], [])
+
+print(f"\n{passed} passed, {failed} failed")
+sys.exit(1 if failed else 0)

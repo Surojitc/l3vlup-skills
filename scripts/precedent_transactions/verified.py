@@ -1,0 +1,85 @@
+"""
+Facts about a deal that a person read and quoted, and how they reach its row.
+
+Some deals cannot be valued from their proxy by any rule: Dell paid for EMC
+partly in a share that tracked VMware and had never traded; Kinder Morgan
+priced three companies in one agreement; the proxy that carries Medco's sale
+was also filed by the buyer. data/precedent-verified.curated.json holds what
+the filings say about those, each figure beside the words that give it, and
+scripts/precedent-verified.py checks the words against the documents.
+
+An entry corrects; it never deletes. What the reader read stays on the row, and
+`verified` beside it says what stands instead and why.
+"""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+FILE = Path(__file__).resolve().parents[2] / "data" / "precedent-verified.curated.json"
+_table: dict[str, dict] | None = None
+
+
+def table() -> dict[str, dict]:
+    global _table
+    if _table is None:
+        _table = json.loads(FILE.read_text())["deals"] if FILE.exists() else {}
+    return _table
+
+
+def of(row: dict) -> dict | None:
+    return table().get(row.get("id") or "")
+
+
+def undo(row: dict) -> None:
+    """Take an earlier write's correction back off, so each write decides again from what was read."""
+    was = row.pop("beforeVerified", None)
+    row.pop("verified", None)
+    for k, v in (was or {}).items():
+        if v is None:
+            row.pop(k, None)
+        else:
+            row[k] = v
+
+
+def apply(row: dict) -> None:
+    """The entry for this row, if there is one: who was bought by whom, and the entry itself for `finalize` to value it on."""
+    undo(row)
+    e = of(row)
+    if not e:
+        return
+    was: dict = {}
+
+    def put(k: str, v) -> None:
+        if row.get(k) != v:
+            was[k] = copy.deepcopy(row.get(k))
+            if v is None:
+                row.pop(k, None)
+            else:
+                row[k] = v
+
+    if e.get("role") == "buyer":
+        # The buyer's own proxy pays none of its holders. The deal is the target's row.
+        put("status", "no-consideration")
+        put("acquirerSideBasis", [e["sources"][0]["says"]])
+        put("counterpartOf", e.get("counterpart"))
+    if e.get("role") == "step":
+        # One purchase of some holders' shares on the way to a deal that has its own row.
+        put("status", "no-consideration")
+        put("counterpartOf", e.get("counterpart"))
+    if e.get("acquirer"):
+        put("acquirer", e["acquirer"])
+    if e.get("agreed"):
+        # The proxy's agreement was amended; the deal was struck, and priced, on the first one's day.
+        put("announced", e["agreed"])
+        put("announcedBasis", "merger agreement")
+    if e.get("target"):
+        put("target", {**(row.get("target") or {}), "name": e["target"]["name"], "cik": e["target"].get("cik") or (row.get("target") or {}).get("cik")})
+        put("filedBy", (was.get("target") or {}).get("name"))
+        # The accounts read are the filer's, which is not the company bought.
+        for k in ("sharesOut", "statedShares", "netDebt", "ltmRevenue", "ltmEbitda", "ltmEbit"):
+            put(k, None)
+    row["verified"] = {k: e[k] for k in ("acquirer", "perShare", "perShareDate", "perShareLocal", "shares", "classes", "announced", "valueAs", "evAs", "unvalued", "agreed", "within", "note", "sources") if e.get(k)}
+    if was:
+        row["beforeVerified"] = was

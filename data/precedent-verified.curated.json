@@ -1,0 +1,2097 @@
+{
+ "about": "Deals whose value was read by a person, each figure with the filing it came from and the words that give it. USD millions, shares in millions. scripts/precedent-verified.py checks every passage against its filing.",
+ "checked": "2026-12-28",
+ "deals": {
+  "0001193125-21-077321": {
+   "name": "Marvell Technology",
+   "role": "buyer",
+   "counterpart": "0001193125-21-077324",
+   "note": "Marvell's own proxy, for its holders' vote on buying Inphi. The deal is on Inphi's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1058057/000119312521077321/d152349ddefm14a.htm",
+     "says": "(i) $66.00, the cash portion of the Delaware Merger Consideration"
+    }
+   ]
+  },
+  "0001140361-18-032613": {
+   "name": "Cigna",
+   "role": "buyer",
+   "counterpart": "0001140361-18-032612",
+   "note": "Cigna's own proxy, for its holders' vote on buying Express Scripts. The deal is on Express Scripts' row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/701221/000095015918000060/ex99-1.htm",
+     "says": "Cigna will acquire Express Scripts in a cash and stock transaction valued at approximately $67 billion"
+    }
+   ]
+  },
+  "0000950123-11-099583": {
+   "name": "Express Scripts",
+   "role": "buyer",
+   "counterpart": "0000950123-11-099414",
+   "note": "Express Scripts' own proxy, for its holders' vote on buying Medco. The deal is on Medco's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/885721/000095012311066984/c65523exv99w1.htm",
+     "says": "Medco shareholders will receive $71.36 per share in cash and stock, or $29.1 billion"
+    }
+   ]
+  },
+  "0001140361-18-032612": {
+   "name": "Express Scripts",
+   "acquirer": "Cigna Corporation",
+   "announced": {
+    "equity": 54000,
+    "headline": 67000,
+    "headlineIncludesDebt": true
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/701221/000095015918000060/ex99-1.htm",
+     "says": "valued at approximately $67 billion, including Cigna's assumption of approximately $15 billion in Express Scripts debt"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/701221/000095015918000060/ex99-1.htm",
+     "says": "or $54 billion in the aggregate"
+    }
+   ]
+  },
+  "0000950123-11-099414": {
+   "name": "Medco Health Solutions",
+   "acquirer": "Express Scripts, Inc.",
+   "perShare": 71.36,
+   "perShareDate": "2011-07-20",
+   "announced": {
+    "equity": 29100
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/885721/000095012311066984/c65523exv99w1.htm",
+     "says": "Medco shareholders will receive $71.36 per share in cash and stock, or $29.1 billion"
+    }
+   ]
+  },
+  "0001193125-17-005295": {
+   "name": "Time Warner",
+   "acquirer": "AT&T Inc.",
+   "perShare": 107.5,
+   "perShareDate": "2016-10-21",
+   "announced": {
+    "equity": 85400,
+    "headline": 108700,
+    "headlineIncludesDebt": true
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1105705/000095015716002367/ex99-1.htm",
+     "says": "This purchase price implies a total equity value of $85.4 billion and a total transaction value of $108.7 billion, including Time Warner’s net debt"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1105705/000095015716002367/ex99-1.htm",
+     "says": "$107.50 per share"
+    }
+   ]
+  },
+  "0001193125-14-315989": {
+   "name": "DIRECTV",
+   "acquirer": "AT&T Inc.",
+   "perShare": 95.0,
+   "perShareDate": "2014-05-16",
+   "announced": {
+    "equity": 48500,
+    "headline": 67100,
+    "headlineIncludesDebt": true
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1465112/000090951814000182/mm05-1914dtv_8ke991.htm",
+     "says": "This purchase price implies a total equity value of $48.5 billion and a total transaction value of $67.1 billion, including DIRECTV’s net debt"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1465112/000090951814000182/mm05-1914dtv_8ke991.htm",
+     "says": "$95.00 per share"
+    }
+   ]
+  },
+  "0001193125-16-614138": {
+   "name": "EMC",
+   "acquirer": "Dell Inc.",
+   "perShare": 33.15,
+   "perShareDate": "2015-10-07",
+   "agreed": "2015-10-12",
+   "announced": {
+    "headline": 67000
+   },
+   "note": "$24.05 in cash and 0.111 of a new share tracking EMC's interest in VMware, valued at $81.78, VMware's average price on 7 October 2015. The release does not say what the $67 billion counts.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/790070/000119312515342138/d54941d425.htm",
+     "says": "EMC shareholders would receive a total combined consideration of $33.15 per EMC share and the total transaction would be valued at approximately $67 billion"
+    }
+   ]
+  },
+  "0001193125-19-266855": {
+   "name": "Caesars Entertainment",
+   "acquirer": "Eldorado Resorts, Inc.",
+   "perShare": 12.75,
+   "perShareDate": "2019-05-23",
+   "agreed": "2019-06-24",
+   "announced": {
+    "headline": 17300,
+    "headlineIncludesDebt": true
+   },
+   "note": "The buyer's share is taken at its 30-day average to 23 May 2019, as the release has it.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/858339/000119312519179295/d740110dex991.htm",
+     "says": "for a total value of $12.75 per share, consisting of $8.40 per share in cash consideration and 0.0899 shares of Eldorado common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/858339/000119312519179295/d740110dex991.htm",
+     "says": "reflecting total consideration of approximately $17.3 billion"
+    }
+   ]
+  },
+  "0001193125-21-081425": {
+   "name": "GW Pharmaceuticals",
+   "acquirer": "Jazz Pharmaceuticals plc",
+   "perShare": 18.3333,
+   "perShareDate": "2021-02-02",
+   "announced": {
+    "equity": 7200,
+    "enterprise": 6700
+   },
+   "note": "$220.00 for each ADS of 12 ordinary shares; the row counts ordinary shares.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1351288/000119312521026563/d10242dex991.htm",
+     "says": "for a total consideration of $7.2 billion, or $6.7 billion net of GW cash"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1351288/000119312521081425/d320586ddefm14a.htm",
+     "says": "Because each GW ADS represents a beneficial interest in 12 GW ordinary shares"
+    }
+   ]
+  },
+  "0001193125-18-204333": {
+   "name": "GGP",
+   "acquirer": "Brookfield Property Partners L.P.",
+   "perShare": 22.41,
+   "perShareDate": "2018-02-23",
+   "announced": {
+    "headline": 14500
+   },
+   "within": 31,
+   "note": "Holders chose $23.50 in cash or a unit, cut back to $9.25 billion of cash. $22.41 is the blend the filing gives for the final terms, on the unit price of 23 February 2018. The $14.5 billion is for the shares Brookfield did not already own.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1496048/000119312518204333/d552937ddefm14a.htm",
+     "says": "implying a total offer value of approximately $14.5 billion at a blended offer price of $22.41 per share of GGP common stock"
+    }
+   ]
+  },
+  "0001193125-12-032399": {
+   "name": "El Paso",
+   "acquirer": "Kinder Morgan, Inc.",
+   "perShare": 26.87,
+   "perShareDate": "2011-10-14",
+   "announced": {
+    "headline": 38000,
+    "headlineIncludesDebt": true
+   },
+   "note": "The $26.87 counts the fraction of a warrant at $0.96. The $38 billion counts the debt of El Paso Pipeline Partners as well.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1066107/000119312512032399/d252957ddefm14a.htm",
+     "says": "merger consideration with a value of $26.87 per share of El Paso common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1066107/000090951811000346/kmiex991.htm",
+     "says": "The total purchase price, including the assumption of debt outstanding at El Paso Corporation and including the debt outstanding at El Paso Pipeline Partners, L.P. (NYSE: EPB) is approximately $38 billion"
+    }
+   ]
+  },
+  "0001047469-16-014187": {
+   "name": "Johnson Controls",
+   "acquirer": "Tyco International plc",
+   "perShare": 34.88,
+   "perShareDate": "2016-01-22",
+   "note": "A merger in which Johnson Controls' holders took 56% of the combined company. Each chose one of its shares or $34.88 in cash, cut back to $3.9 billion of cash in all. $34.88 is the five-day average price of the shares.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/53669/000110465916091095/a16-2812_1ex99d1.htm",
+     "says": "or cash equal to $34.88 per share, which represents Johnson Controls’ five-day volume-weighted average share price"
+    }
+   ]
+  },
+  "0001047469-14-008474": {
+   "name": "Kinder Morgan Energy Partners",
+   "acquirer": "Kinder Morgan, Inc.",
+   "perShare": 89.98,
+   "perShareDate": "2014-08-08",
+   "note": "Bought together with Kinder Morgan Management and El Paso Pipeline Partners. The release's $70 billion is for all three.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/888228/000110465914059087/a14-18781_1ex99d1.htm",
+     "says": "This results in a price of $89.98 per unit"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/888228/000110465914059087/a14-18781_1ex99d1.htm",
+     "says": "Approximately $70 billion total transaction value"
+    }
+   ]
+  },
+  "0001047469-14-008476": {
+   "name": "Kinder Morgan Management",
+   "acquirer": "Kinder Morgan, Inc.",
+   "perShare": 89.75,
+   "perShareDate": "2014-08-08",
+   "shares": 133.966,
+   "note": "Bought together with Kinder Morgan Energy Partners and El Paso Pipeline Partners. The release's $70 billion is for all three.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1135017/000110465914059104/a14-18783_1ex99d1.htm",
+     "says": "This results in a price of $89.75 per share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1135017/000104746914008476/a2221841zdefm14a.htm",
+     "says": "based on 133,966,228 KMR shares outstanding as of October 20, 2014"
+    }
+   ]
+  },
+  "0001047469-11-005940": {
+   "name": "Global Crossing",
+   "acquirer": "Level 3 Communications, Inc.",
+   "perShare": 23.04,
+   "perShareDate": "2011-04-08",
+   "shares": 79.0,
+   "announced": {
+    "headline": 3000,
+    "headlineIncludesDebt": true
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/794323/000104746911003492/a2203380zex-99_1.htm",
+     "says": "the transaction is valued at $23.04 per Global Crossing common or preferred share, or approximately $3.0 billion, including the assumption of approximately $1.1 billion of net debt"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/794323/000104746911003492/a2203380zex-99_1.htm",
+     "says": "Global Crossing has approximately 79 million basic and preferred shares outstanding"
+    }
+   ]
+  },
+  "0001193125-14-398471": {
+   "name": "Tim Hortons",
+   "target": {
+    "name": "Tim Hortons Inc.",
+    "cik": null
+   },
+   "acquirer": "Burger King Worldwide, Inc.",
+   "perShare": 85.66,
+   "perShareDate": "2014-08-25",
+   "shares": 132.576,
+   "perShareLocal": {
+    "currency": "CAD",
+    "value": 94.05,
+    "date": "2014-08-25"
+   },
+   "note": "C$94.05, the value the companies gave the package at Burger King's close of 25 August 2014, at C$1.0980 to the US dollar, the Bank of Canada rate of that day the filing prints: US$85.66. At the close of 22 August, before the talks were reported, it was C$89.32.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1547282/000119312514321591/d781570dex991.htm",
+     "says": "based on Burger King’s closing stock price as of August 25, 2014, this represents total value per Tim Hortons share of C$94.05"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1547282/000119312514398471/d786007ddefm14c.htm",
+     "says": "exchange rate of 1.0980 reported by the Bank of Canada as of August 25, 2014"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1547282/000119312514398471/d786007ddefm14c.htm",
+     "says": "Tim Hortons had 132,576,171 Tim Hortons common shares issued and outstanding"
+    }
+   ]
+  },
+  "0001047469-16-012302": {
+   "name": "Baxalta",
+   "acquirer": "Shire plc",
+   "perShare": 45.57,
+   "perShareDate": "2016-01-08",
+   "announced": {
+    "equity": 32000
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/936402/000104746916009625/a2227083zex-99_1.htm",
+     "says": "this implies a total current value of $45.57 per Baxalta share, representing an aggregate consideration of approximately $32 billion"
+    }
+   ]
+  },
+  "0001193125-16-743239": {
+   "name": "Envision Healthcare",
+   "acquirer": "AmSurg Corp.",
+   "perShare": 25.5,
+   "perShareDate": "2016-06-07",
+   "note": "0.334 of an AmSurg share at $76.36.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1578318/000119312516743239/d274727ddefm14a.htm",
+     "says": "June 7, 2016 $ 76.37 $ 74.80 $ 76.36 $ 25.51 $ 24.98 $ 25.50"
+    }
+   ]
+  },
+  "0001193125-23-086852": {
+   "name": "Black Knight",
+   "acquirer": "Intercontinental Exchange, Inc.",
+   "perShare": 85.0,
+   "perShareDate": "2022-05-02",
+   "announced": {
+    "equity": 13100
+   },
+   "note": "The terms were cut in March 2023 to about $75 a share; these are the ones first announced.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1627014/000119312522140596/d303452d425.htm",
+     "says": "The cash and stock transaction values Black Knight at $85 per share, or a market value of $13.1 billion"
+    }
+   ]
+  },
+  "0001193125-20-182786": {
+   "name": "TerraForm Power",
+   "acquirer": "Brookfield Renewable Partners L.P.",
+   "perShare": 16.34,
+   "perShareDate": "2020-03-13",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1599947/000119312520182786/d920956ddefm14a.htm",
+     "says": "the value of the consideration of $16.34 (based on the exchange ratio of 0.381 applied to BEP’s per unit price of $42.90 as of March 13, 2020)"
+    }
+   ]
+  },
+  "0001193125-25-026059": {
+   "name": "Paramount Global",
+   "acquirer": "Skydance Media, LLC",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 40.703,
+     "price": 23.0
+    },
+    {
+     "class": "Class B",
+     "count": 629.903,
+     "price": 15.0
+    }
+   ],
+   "announced": {
+    "combinedEnterprise": 28000
+   },
+   "note": "The $28 billion in the release is the enterprise value of the new company, Skydance included.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/813828/000119312525026059/d813356ddefm14c.htm",
+     "says": "40,702,775 shares of Paramount Class A common stock outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/813828/000119312525026059/d813356ddefm14c.htm",
+     "says": "629,903,154 shares of New Paramount Class B common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/813828/000081382824000046/form-42507072024.htm",
+     "says": "PARAMOUNT CLASS A STOCKHOLDERS TO RECEIVE $23 PER SHARE IN CASH/STOCK ELECTION, CLASS B STOCKHOLDERS TO RECEIVE $15 PER SHARE"
+    }
+   ]
+  },
+  "0001193125-10-197473": {
+   "name": "Coca-Cola Enterprises (North America)",
+   "acquirer": "The Coca-Cola Company",
+   "announced": {
+    "equity": 3400,
+    "headline": 12300,
+    "headlineIncludesDebt": true
+   },
+   "valueAs": "announced",
+   "note": "Coca-Cola took the North American business for its 34% of the company and $8.88 billion of its debt. The $10.00 and a share of the new European company were what the other holders kept.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/804055/000095016210000081/coca425no3_030110.htm",
+     "says": "is acquiring the assets and liabilities of CCE’s North American business for consideration of $12.3 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/804055/000095016210000081/coca425no3_030110.htm",
+     "says": "34% equity ownership in CCE, valued at $3.4 billion"
+    }
+   ]
+  },
+  "0001193125-23-182844": {
+   "name": "Triton International",
+   "acquirer": "Brookfield Infrastructure Corporation",
+   "perShare": 85.0,
+   "perShareDate": "2023-04-11",
+   "announced": {
+    "equity": 4700,
+    "enterprise": 13300
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1406234/000110465923044306/tm2312494d2_425.htm",
+     "says": "valuing the Company’s common equity at approximately $4.7 billion and reflecting a total enterprise value of approximately $13.3 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1406234/000110465923044306/tm2312494d2_425.htm",
+     "says": "consideration valued at $85 per share"
+    }
+   ]
+  },
+  "0001104659-24-081955": {
+   "name": "Sirius XM",
+   "acquirer": "Liberty Media Corporation",
+   "unvalued": "Sirius XM's controlling holder folded its stake into the company, and each share became a tenth of a new one. The filing puts no price on it.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/908937/000110465924081955/tm2419963-1_defm14c.htm",
+     "says": "LIBERTY MEDIA CORPORATION"
+    }
+   ]
+  },
+  "0001193125-17-314122": {
+   "name": "Scripps Networks Interactive",
+   "acquirer": "Discovery Communications, Inc.",
+   "perShare": 90.0,
+   "perShareDate": "2017-07-21",
+   "announced": {
+    "equity": 11900,
+    "headline": 14600,
+    "headlineIncludesDebt": true
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1430602/000119312517242461/d432284dex991.htm",
+     "says": "Scripps shareholders to receive $90.00 per share comprised of $63.00 per share in cash and $27.00 per share in Class C shares of Discovery stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1430602/000119312517242461/d432284dex992.htm",
+     "says": "The purchase price value Scripps equity at $11.9 billion plus approximately $2.7 billion of rolled net debt. This implies a total transaction value of $14.6 billion"
+    }
+   ]
+  },
+  "0001104659-21-086839": {
+   "name": "VEREIT",
+   "acquirer": "Realty Income Corporation",
+   "perShare": 48.36,
+   "perShareDate": "2021-04-28",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1507385/000110465921086839/tm2120273-1_defm14a.htm",
+     "says": "the Exchange Ratio represented approximately $48.36 in Realty Income common stock for each share of VEREIT common stock"
+    }
+   ]
+  },
+  "0001193125-16-691814": {
+   "name": "Westar Energy",
+   "acquirer": "Great Plains Energy Incorporated",
+   "perShare": 60.0,
+   "announced": {
+    "equity": 8600,
+    "enterprise": 12200
+   },
+   "note": "Withdrawn after Kansas refused it in 2017, and replaced by a merger of equals.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/54507/000119312516607113/d182016dex992.htm",
+     "says": "The transaction enterprise value is expected to be approximately $12.2 billion, inclusive of approximately $8.6 billion in total stock and cash consideration"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/54507/000119312516607113/d182016dex991.htm",
+     "says": "$60 per share"
+    }
+   ]
+  },
+  "0001193125-14-359171": {
+   "name": "Biomet (LVB Acquisition)",
+   "acquirer": "Zimmer Holdings, Inc.",
+   "announced": {
+    "equity": 7576,
+    "headline": 13350,
+    "headlineIncludesDebt": true
+   },
+   "valueAs": "announced",
+   "note": "The equity is the $13.35 billion less the $5.774 billion of debt the filing expects to pay off.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1136869/000119312514155811/d713847dex991.htm",
+     "says": "in a cash and stock transaction valued at approximately $13.35 billion, including the assumption of net debt"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1402366/000119312514359171/d766338ddefm14a.htm",
+     "says": "estimated to be approximately $5.774 billion as of May 31, 2014"
+    }
+   ]
+  },
+  "0001047469-12-009810": {
+   "name": "SCBT Financial",
+   "role": "buyer",
+   "counterpart": "0001047469-12-009812",
+   "note": "SCBT Financial's own filing, for its holders' side of the deal. The deal is on Savannah Bancorp's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/764038/000110465912055598/a12-17872_1ex99d1.htm",
+     "says": "under which SCBT will acquire The Savannah Bancorp"
+    }
+   ]
+  },
+  "0001193125-13-192873": {
+   "name": "Liberty Global",
+   "role": "buyer",
+   "counterpart": "0001193125-13-192844",
+   "note": "Liberty Global's own filing, for its holders' side of the deal. The deal is on Virgin Media's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1270400/000110465913007737/a13-4558_1425.htm",
+     "says": "we have reached an agreement to acquire Virgin Media"
+    }
+   ]
+  },
+  "0001437749-14-013268": {
+   "name": "Media General",
+   "role": "buyer",
+   "counterpart": "0001437749-14-013280",
+   "note": "Media General's own filing, for its holders' side of the deal. The deal is on LIN Media's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/216539/000143774914004784/meg20140321_425.htm",
+     "says": "We have announced a merger with LIN Media"
+    }
+   ]
+  },
+  "0001193125-14-415556": {
+   "name": "Zillow",
+   "role": "buyer",
+   "counterpart": "0001193125-14-415642",
+   "note": "Zillow's own filing, for its holders' side of the deal. The deal is on Trulia's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1334814/000119312514281416/d763109d8k.htm",
+     "says": "Zillow has agreed to acquire Trulia"
+    }
+   ]
+  },
+  "0001144204-15-060973": {
+   "name": "Sequential Brands",
+   "role": "buyer",
+   "counterpart": "0001144204-15-060980",
+   "note": "Sequential Brands's own filing, for its holders' side of the deal. The deal is on Martha Stewart Living Omnimedia's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/791770/000114420415038327/v413722_425.htm",
+     "says": "signing of a definitive agreement to acquire Martha Stewart Living Omnimedia"
+    }
+   ]
+  },
+  "0001193125-16-425637": {
+   "name": "Targa Resources Corp.",
+   "role": "buyer",
+   "counterpart": "0001193125-16-425647",
+   "note": "Targa Resources Corp.'s own filing, for its holders' side of the deal. The deal is on Targa Resources Partners's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1379661/000119312515363296/d10154dex991.htm",
+     "says": "TRC will acquire all of the outstanding common units of the Partnership not already owned by TRC"
+    }
+   ]
+  },
+  "0001193125-16-743236": {
+   "name": "AmSurg",
+   "role": "buyer",
+   "counterpart": "0001193125-16-743239",
+   "note": "AmSurg's own filing, for its holders' side of the deal. The deal is on Envision Healthcare's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/895930/000119312516622610/d213422d425.htm",
+     "says": "combine the resources of Envision and AMSURG"
+    }
+   ]
+  },
+  "0001351541-17-000155": {
+   "name": "Delek US",
+   "role": "buyer",
+   "counterpart": "0001325955-17-000031",
+   "note": "Delek US's own filing, for its holders' side of the deal. The deal is on Alon USA Energy's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1351541/000135154116000369/dk-8kxinvestorpresentation.htm",
+     "says": "failure of the proposal to acquire Alon USA Energy, Inc"
+    }
+   ]
+  },
+  "0001047469-19-000306": {
+   "name": "Antero Midstream GP",
+   "role": "buyer",
+   "counterpart": "0001047469-19-000305",
+   "note": "Antero Midstream GP's own filing, for its holders' side of the deal. The deal is on Antero Midstream Partners's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1598968/000110465918060938/a18-36477_1ex99d1.htm",
+     "says": "entered into a definitive agreement for AMGP to acquire all outstanding AM common units"
+    }
+   ]
+  },
+  "0001047469-18-007554": {
+   "name": "EnLink Midstream, LLC",
+   "role": "buyer",
+   "counterpart": "0001047469-18-007553",
+   "note": "EnLink Midstream, LLC's own filing, for its holders' side of the deal. The deal is on EnLink Midstream Partners's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1179060/000110465918063152/a18-36882_2ex99d1.htm",
+     "says": "ENLC will acquire all outstanding common units of ENLK not already owned by ENLC"
+    }
+   ]
+  },
+  "0001047469-19-005338": {
+   "name": "US Ecology",
+   "role": "buyer",
+   "counterpart": "0001047469-19-005334",
+   "note": "US Ecology's own filing, for its holders' side of the deal. The deal is on NRC Group's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/742126/000168316819001986/usecol_8k.htm",
+     "says": "definitive merger agreement to acquire NRC Group Holdings Corp"
+    }
+   ]
+  },
+  "0001193125-19-302569": {
+   "name": "VMware",
+   "role": "buyer",
+   "counterpart": "0001047469-19-006545",
+   "note": "VMware's own filing, for its holders' side of the deal. The deal is on Pivotal's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1124610/000112461019000033/pressreleasefinancials.htm",
+     "says": "under which VMware will acquire Pivotal for a blended price per share of $11.71"
+    }
+   ]
+  },
+  "0001193125-21-320881": {
+   "name": "Apollo Global Management",
+   "role": "buyer",
+   "counterpart": "0001193125-21-320887",
+   "note": "Apollo Global Management's own filing, for its holders' side of the deal. The deal is on Athene's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1411494/000119312521073418/d31286dex993.htm",
+     "says": "this morning Apollo entered into a definitive agreement to merge with Athene"
+    }
+   ]
+  },
+  "0001193125-22-101780": {
+   "name": "Quidel",
+   "role": "buyer",
+   "counterpart": "0001193125-22-101781",
+   "note": "Quidel's own filing, for its holders' side of the deal. The deal is on Ortho Clinical Diagnostics's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/353569/000119312521366344/d270785d425.htm",
+     "says": "the acquisition of Ortho by Quidel"
+    }
+   ]
+  },
+  "0000950123-11-062023": {
+   "name": "Cumulus Media",
+   "role": "buyer",
+   "counterpart": "0000950123-11-075161",
+   "note": "Cumulus Media's own filing, for its holders' side of the deal. The deal is on Citadel Broadcasting's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1058623/000095012311024203/g26436exv99w1.htm",
+     "says": "under which Cumulus would acquire all of the outstanding common stock and warrants of Citadel at a price of $37.00 per share"
+    }
+   ]
+  },
+  "0001193125-21-130377": {
+   "name": "ESH Hospitality",
+   "role": "buyer",
+   "counterpart": "0001193125-21-130373",
+   "note": "The two companies' shares trade as one paired share. The deal is on Extended Stay America's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1507563/000114036121008551/brhc10021811_ex99-1.htm",
+     "says": "for $19.50 per paired share in an all-cash transaction valued at approximately $6 billion"
+    }
+   ]
+  },
+  "0001047469-19-006545": {
+   "name": "Pivotal Software",
+   "acquirer": "VMware, Inc.",
+   "perShare": 11.71,
+   "announced": {
+    "enterprise": 2700
+   },
+   "evAs": "announced",
+   "note": "$15.00 in cash for each Class A share and 0.0550 of a VMware share for each Class B share. $11.71 is the blend the release gives. The $2.7 billion is what VMware said it values Pivotal at; VMware already owned part of it.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1124610/000112461019000033/pressreleasefinancials.htm",
+     "says": "under which VMware will acquire Pivotal for a blended price per share of $11.71"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1124610/000112461019000033/pressreleasefinancials.htm",
+     "says": "The transaction has an enterprise value of $2.7 billion"
+    }
+   ]
+  },
+  "0001193125-13-192844": {
+   "name": "Virgin Media",
+   "acquirer": "Liberty Global, Inc.",
+   "perShare": 47.87,
+   "perShareDate": "2013-02-04",
+   "announced": {
+    "equity": 16000,
+    "enterprise": 23300
+   },
+   "valueAs": "announced",
+   "evAs": "announced",
+   "note": "The $16.0 billion counts the shares its convertible notes and options turn into, which the cover of its accounts does not.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1270400/000110465913007705/a13-4438_9ex99d1.htm",
+     "says": "this implies a price of $47.87 per Virgin Media share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1270400/000110465913007705/a13-4438_9ex99d1.htm",
+     "says": "represents an equity value of approximately $16.0 billion and an enterprise value of approximately $23.3 billion"
+    }
+   ]
+  },
+  "0001140361-20-020508": {
+   "name": "Livongo Health",
+   "acquirer": "Teladoc Health, Inc.",
+   "perShare": 158.98,
+   "perShareDate": "2020-08-04",
+   "announced": {
+    "headline": 18500,
+    "headlineIncludesDebt": true
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1477449/000110465920090931/tm2026658d6_425.htm",
+     "says": "$158.98* per Livongo share in stock and cash"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1477449/000110465920090931/tm2026658d6_425.htm",
+     "says": "The transaction values Livongo at approximately $18.5 billion, including Teladoc’s assumption of approximately $550 million in Livongo convertible debt"
+    }
+   ]
+  },
+  "0001193125-22-001754": {
+   "name": "McAfee",
+   "announced": {
+    "equity": 12000,
+    "enterprise": 14000
+   },
+   "valueAs": "announced",
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1783317/000119312521322434/d223016dex993.htm",
+     "says": "valued at approximately $12 billion on an equity value basis, and over $14 billion on an enterprise value basis"
+    }
+   ]
+  },
+  "0001193125-26-031920": {
+   "name": "Avidity Biosciences",
+   "acquirer": "Novartis AG",
+   "perShare": 72.0,
+   "shares": 154.74,
+   "announced": {
+    "equity": 12000
+   },
+   "note": "$72.00 in cash. Holders also keep a share of a new company holding the early cardiology programmes, which is not valued here. The count is the one on the record date: the company sold shares shortly before the deal.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312525250696/d25008dex991.htm",
+     "says": "in cash for total equity value of approximately USD 12"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1599901/000119312526031920/d94337ddefm14a.htm",
+     "says": "there were 154,740,172 shares of Company Common Stock outstanding"
+    }
+   ]
+  },
+  "0001193125-23-217535": {
+   "name": "World Wrestling Entertainment",
+   "acquirer": "Endeavor Group Holdings, Inc.",
+   "perShare": 106.0,
+   "announced": {
+    "enterprise": 9300
+   },
+   "note": "Combined with UFC in a new company, of which WWE's holders took 49%. $106 is the value the release puts on each share.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1091907/000095014223000905/eh230345588_ex9901.htm",
+     "says": "The transaction values UFC at an enterprise value of $12.1 billion and WWE at an enterprise value of $9.3 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1091907/000095014223000905/eh230345588_ex9901.htm",
+     "says": "The transaction represents a contribution price of WWE of approximately $106 per share"
+    }
+   ]
+  },
+  "0001104659-24-053001": {
+   "name": "WestRock",
+   "acquirer": "Smurfit Kappa Group plc",
+   "perShare": 43.51,
+   "perShareDate": "2023-09-11",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1732845/000095014223002367/eh230398928_ex9901.htm",
+     "says": "Total consideration to WestRock stockholders equivalent to $43.51 per WestRock Share"
+    }
+   ]
+  },
+  "0001104659-23-127321": {
+   "name": "Spirit Realty Capital",
+   "acquirer": "Realty Income Corporation",
+   "perShare": 37.34,
+   "perShareDate": "2023-10-27",
+   "announced": {
+    "enterprise": 9300
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/726728/000110465923112363/tm2329370d2_ex99-1.htm",
+     "says": "in an all-stock transaction valued at an enterprise value of approximately $9.3 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1308606/000110465923127321/tm2332600-1_defm14a.htm",
+     "says": "the Exchange Ratio represented approximately $37.34 in Realty Income common stock for each share of Spirit common stock"
+    }
+   ]
+  },
+  "0001193125-25-158774": {
+   "name": "Informatica",
+   "acquirer": "Salesforce, Inc.",
+   "perShare": 25.0,
+   "shares": 303.446,
+   "announced": {
+    "equity": 8000
+   },
+   "note": "The $8 billion leaves out the stake Salesforce already held.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1868778/000119312525126272/d104080dex991.htm",
+     "says": "for approximately $8 billion in equity value, net of Salesforce’s current investment in Informatica"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1868778/000119312525158774/d74603ddefm14c.htm",
+     "says": "There were 303,446,273 shares of Class A Common Stock and Class B-1 Common Stock outstanding"
+    }
+   ]
+  },
+  "0001193125-20-310742": {
+   "name": "Parsley Energy",
+   "acquirer": "Pioneer Natural Resources Company",
+   "announced": {
+    "equity": 4500,
+    "headline": 7600,
+    "headlineIncludesDebt": true
+   },
+   "valueAs": "announced",
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1038357/000119312520272954/d50138d425.htm",
+     "says": "in an all-stock transaction valued at approximately $4.5 billion as of October 19, 2020"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1038357/000119312520272954/d50138d425.htm",
+     "says": "The total value for the transaction, inclusive of Parsley debt assumed by Pioneer, is approximately $7.6 billion"
+    }
+   ]
+  },
+  "0001193125-21-275755": {
+   "name": "Inovalon",
+   "announced": {
+    "enterprise": 7300
+   },
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1619954/000161995421000116/ex-991x08192021.htm",
+     "says": "in an all-cash transaction with an enterprise value of approximately $7.3 billion"
+    }
+   ]
+  },
+  "0001193125-21-286812": {
+   "name": "Steadfast Apartment REIT",
+   "acquirer": "Independence Realty Trust, Inc.",
+   "perShare": 18.1,
+   "perShareDate": "2021-07-23",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1585219/000119312521286812/d183700ddefm14a.htm",
+     "says": "the Exchange Ratio represented approximately $18.10 in IRT Common Stock for each share of STAR Common Stock"
+    }
+   ]
+  },
+  "0001193125-13-358289": {
+   "name": "Crestwood Midstream Partners",
+   "acquirer": "Inergy Midstream, L.P.",
+   "perShare": 27.3,
+   "perShareDate": "2013-05-03",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1389030/000119312513358289/d545065ddefm14a.htm",
+     "says": "is valued at $27.30 per Crestwood common unit based on Inergy Midstream’s closing price as of May 3, 2013"
+    }
+   ]
+  },
+  "0001047469-18-007553": {
+   "name": "EnLink Midstream Partners",
+   "acquirer": "EnLink Midstream, LLC",
+   "perShare": 18.46,
+   "perShareDate": "2018-10-19",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1179060/000110465918063334/a18-37049_1425.htm",
+     "says": "representing value of $18.46 per ENLK unit, based on the October 19, 2018 closing price"
+    }
+   ]
+  },
+  "0001047469-15-000016": {
+   "name": "International Game Technology",
+   "acquirer": "GTECH S.p.A.",
+   "perShare": 18.25,
+   "announced": {
+    "headline": 6400,
+    "headlineIncludesDebt": true
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/353944/000089882214000314/body.htm",
+     "says": "equal to an aggregate value of $18.25 per IGT share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/353944/000089882214000314/body.htm",
+     "says": "The aggregate transaction value is approximately $6.4 billion inclusive of the assumption of approximately $1.75 billion in existing IGT net debt"
+    }
+   ]
+  },
+  "0001193125-24-137492": {
+   "name": "Nuvei",
+   "announced": {
+    "enterprise": 6300
+   },
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1765159/000095010324004743/dp209291_ex9901.htm",
+     "says": "valuing Nuvei at an enterprise value of approximately US$6.3 billion"
+    }
+   ]
+  },
+  "0001193125-22-248832": {
+   "name": "EVO Payments",
+   "acquirer": "Global Payments Inc.",
+   "announced": {
+    "enterprise": 4000
+   },
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1704596/000115752322000968/a52797179ex99_1.htm",
+     "says": "in a transaction that represents an enterprise value for EVO of $4.0 billion"
+    }
+   ]
+  },
+  "0001104659-23-108594": {
+   "name": "American Equity Investment Life",
+   "acquirer": "Brookfield Reinsurance Ltd.",
+   "perShare": 55.0,
+   "announced": {
+    "equity": 4300
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1039828/000095015723000748/ex99-1.htm",
+     "says": "in a cash and stock transaction that values AEL at approximately $4.3 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1039828/000095015723000748/ex99-1.htm",
+     "says": "each AEL shareholder will receive $55.00 per AEL share"
+    }
+   ]
+  },
+  "0001104659-23-082040": {
+   "name": "Necessity Retail REIT",
+   "acquirer": "Global Net Lease, Inc.",
+   "perShare": 7.08,
+   "announced": {
+    "headline": 4000
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1568162/000110465923063817/tm2316659d1_ex99-2.htm",
+     "says": "representing a total consideration of $7.08 per share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1568162/000110465923063817/tm2316659d1_ex99-2.htm",
+     "says": "Total transaction value of $4 billion"
+    }
+   ]
+  },
+  "0001455271-14-000076": {
+   "name": "Griffin-American Healthcare REIT II",
+   "acquirer": "NorthStar Realty Finance Corp.",
+   "perShare": 11.5,
+   "announced": {
+    "headline": 4000
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1455271/000119312514294738/d767307dex991.htm",
+     "says": "in a stock and cash transaction valued at $4 billion, or $11.50 per Griffin-American share"
+    }
+   ]
+  },
+  "0001193125-13-198247": {
+   "name": "McMoRan Exploration",
+   "acquirer": "Freeport-McMoRan Copper & Gold Inc.",
+   "announced": {
+    "equity": 3400
+   },
+   "valueAs": "announced",
+   "note": "$14.75 in cash and 1.15 units of a royalty trust for each share. The $3.4 billion is the cash for the whole company, preferred and convertible holders included; the units are not in it.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/64279/000119312512491691/d449488d8k.htm",
+     "says": "FCX will acquire MMR for aggregate consideration of approximately $3.4 billion in cash"
+    }
+   ]
+  },
+  "0001193125-17-197197": {
+   "name": "Fortress Investment Group",
+   "acquirer": "SoftBank Group Corp.",
+   "announced": {
+    "equity": 3300
+   },
+   "valueAs": "announced",
+   "note": "The cover counts the Class A shares alone; the $3.3 billion pays for all of them.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1380393/000119312517044130/d337035dex991.htm",
+     "says": "under which SoftBank will acquire Fortress for approximately $3.3 billion in cash"
+    }
+   ]
+  },
+  "0001193125-19-195843": {
+   "name": "Carter Validus Mission Critical REIT",
+   "acquirer": "Carter Validus Mission Critical REIT II, Inc.",
+   "announced": {
+    "enterprise": 1200
+   },
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1482974/000119312519103768/d725703dex993.htm",
+     "says": "comprised of $1.2 billion from CVMC REIT I and $2 billion from CVMC REIT II"
+    }
+   ]
+  },
+  "0001193125-17-210383": {
+   "name": "DigitalGlobe",
+   "acquirer": "MacDonald, Dettwiler and Associates Ltd.",
+   "perShare": 35.0,
+   "announced": {
+    "equity": 2400,
+    "enterprise": 3600
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1208208/000110465917011406/a17-7147_1ex99d1.htm",
+     "says": "MDA will acquire DigitalGlobe for US$35.00 per share in a combination of cash and stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1208208/000110465917011406/a17-7147_1ex99d1.htm",
+     "says": "at an equity value of approximately C$3.1 billion (US$2.4 billion), and an enterprise value of C$4.7 billion (US$3.6 billion)"
+    }
+   ]
+  },
+  "0001193125-14-218922": {
+   "name": "Texas Industries",
+   "acquirer": "Martin Marietta Materials, Inc.",
+   "perShare": 71.95,
+   "perShareDate": "2014-01-27",
+   "announced": {
+    "enterprise": 2700
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/97472/000119312514218922/d682927ddefm14a.htm",
+     "says": "the 0.70 exchange ratio represented approximately $71.95 in value for each share of TXI common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/97472/000089882214000050/exhibit991.htm",
+     "says": "The transaction reflects an enterprise value of approximately $2.7 billion"
+    }
+   ]
+  },
+  "0001193125-14-453275": {
+   "name": "Auxilium Pharmaceuticals",
+   "acquirer": "Endo International plc",
+   "perShare": 33.25,
+   "announced": {
+    "headline": 2600
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1182129/000110465914081923/a14-24775_1ex99d1.htm",
+     "says": "for a per share consideration of $33.25 in a cash and stock transaction valued at approximately $2.6 billion"
+    }
+   ]
+  },
+  "0001193125-10-027243": {
+   "name": "Cedar Fair",
+   "acquirer": "Apollo Global Management",
+   "announced": {
+    "headline": 2400,
+    "headlineIncludesDebt": true
+   },
+   "evAs": "announced",
+   "note": "The holders voted it down in 2010.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/811532/000090951809000913/mm12-1609_defa14pressrel.htm",
+     "says": "The transaction is valued at approximately $2.4 billion, including the refinancing of the Company’s outstanding indebtedness"
+    }
+   ]
+  },
+  "0001104659-21-121980": {
+   "name": "Vine Energy",
+   "acquirer": "Chesapeake Energy Corporation",
+   "perShare": 15.0,
+   "perShareDate": "2021-08-10",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 41.041,
+     "price": 15.0
+    },
+    {
+     "class": "Class B",
+     "count": 34.219,
+     "price": 15.0
+    }
+   ],
+   "announced": {
+    "headline": 2200
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1693853/000119312521243574/d204861dex991.htm",
+     "says": "transaction valued at approximately $2.2 billion, based on a 30-day average exchange ratio as of Tuesday’s close, equating to $15.00 per share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1693853/000110465921121980/tm2128855-1_defm14a.htm",
+     "says": "there were 41,040,721 shares of Vine Class A common stock outstanding, 34,218,535 shares of Vine Class B common stock outstanding"
+    }
+   ]
+  },
+  "0000930413-17-002734": {
+   "name": "Capital Bank Financial",
+   "acquirer": "First Horizon National Corporation",
+   "perShare": 40.84,
+   "perShareDate": "2017-05-03",
+   "announced": {
+    "equity": 2200
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/36966/000093041317001978/c88324_ex99-2.htm",
+     "says": "$40.84 per Capital Bank share; aggregate consideration of $2.2 billion"
+    }
+   ]
+  },
+  "0001193125-24-158348": {
+   "name": "Matterport",
+   "acquirer": "CoStar Group, Inc.",
+   "perShare": 5.5,
+   "perShareDate": "2024-04-19",
+   "announced": {
+    "equity": 2100,
+    "enterprise": 1600
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1819394/000110465924049762/tm2411308d2_ex99-1.htm",
+     "says": "valued at $5.50 per share, representing an equity value of approximately $2.1 billion and an enterprise value of approximately $1.6 billion"
+    }
+   ]
+  },
+  "0001193125-26-134924": {
+   "name": "SkyWater Technology",
+   "acquirer": "IonQ, Inc.",
+   "perShare": 35.0,
+   "perShareDate": "2026-01-23",
+   "announced": {
+    "equity": 1800
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1819974/000119312526021614/d20158d425.htm",
+     "says": "for $35.00 per share in a cash-and-stock transaction, subject to a collar, implying a total equity value of approximately $1.8 billion"
+    }
+   ]
+  },
+  "0001193125-26-003553": {
+   "name": "CNL Healthcare Properties",
+   "acquirer": "Sonida Senior Living, Inc.",
+   "perShare": 6.9,
+   "announced": {
+    "headline": 1800
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1496454/000119312525265833/d54580dex991.htm",
+     "says": "The transaction is valued at approximately $1.8 billion, which equates to an estimated transaction consideration of $6.90 per CHP common share"
+    }
+   ]
+  },
+  "0001193125-17-220761": {
+   "name": "UCP",
+   "acquirer": "Century Communities, Inc.",
+   "perShare": 11.35,
+   "perShareDate": "2017-04-10",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 7.966,
+     "price": 11.35
+    },
+    {
+     "class": "partnership units exchanged for Class A",
+     "count": 10.402,
+     "price": 11.35
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1572684/000119312517119220/d369736dex991.htm",
+     "says": "the implied value of the total stock and cash consideration to be received by UCP’s stockholders in the merger is $11.35 per share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1572684/000119312517220761/d391974ddefm14a.htm",
+     "says": "there were 7,966,314 shares of UCP Class A Common Stock outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1572684/000119312517220761/d391974ddefm14a.htm",
+     "says": "exchangeable for 10,401,722 shares of UCP Class A Common Stock"
+    }
+   ]
+  },
+  "0001193125-10-162744": {
+   "name": "Smith International",
+   "acquirer": "Schlumberger Limited",
+   "perShare": 45.84,
+   "perShareDate": "2010-02-18",
+   "shares": 248.402,
+   "announced": {
+    "headline": 12400,
+    "headlineIncludesDebt": true
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/721083/000089882210000091/schlumbergerpressrelease-smi.htm",
+     "says": "the agreement places a value of $45.84 per Smith share"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/87347/000119312510036450/dex991.htm",
+     "says": "The value of the transaction is $12.4 billion based on the closing stock price on February 19, 2010 and includes net debt of $1.2 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/721083/000119312510162744/ddefm14a.htm",
+     "says": "there were (i) 248,401,593 outstanding shares of Smith Common Stock"
+    }
+   ]
+  },
+  "0001193125-14-415642": {
+   "name": "Trulia",
+   "acquirer": "Zillow, Inc.",
+   "perShare": 70.53,
+   "perShareDate": "2014-07-25",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1349454/000119312514415642/d778624ddefm14a.htm",
+     "says": "the Trulia merger consideration represented approximately $70.53 per share of Trulia common stock"
+    }
+   ]
+  },
+  "0001193125-12-331824": {
+   "name": "Corporate Property Associates 15",
+   "target": {
+    "name": "Corporate Property Associates 15 Inc.",
+    "cik": null
+   },
+   "acquirer": "W. P. Carey & Co. LLC",
+   "perShare": 11.73,
+   "perShareDate": "2012-02-17",
+   "shares": 131.599,
+   "announced": {
+    "headline": 2600,
+    "headlineIncludesDebt": true
+   },
+   "evAs": "announced",
+   "note": "Read from W. P. Carey's own filing.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1025378/000119312512331824/d388740ddefm14a.htm",
+     "says": "valued at approximately $11.73 based upon the closing price of W. P. Carey’s listed shares on February 17, 2012"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1025378/000119312512331824/d388740ddefm14a.htm",
+     "says": "there were 131,598,907.515 outstanding shares"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1025378/000119312512069248/d304902dex991.htm",
+     "says": "Total transaction value of $2.6 billion, including assumption of CPA"
+    }
+   ]
+  },
+  "0001144204-11-070464": {
+   "name": "Charter International",
+   "target": {
+    "name": "Charter International plc",
+    "cik": null
+   },
+   "acquirer": "Colfax Corporation",
+   "announced": {
+    "equity": 2426
+   },
+   "valueAs": "announced",
+   "note": "Read from Colfax's own filing. 910 pence a share, £1,528 million, on Colfax's share price and the exchange rate of 9 September 2011.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1420800/000114420411070464/v242942_defm14a.htm",
+     "says": "values Charter’s fully diluted share capital at approximately £1,528 million ($2,426 million)"
+    }
+   ]
+  },
+  "0000950123-11-075161": {
+   "name": "Citadel Broadcasting",
+   "acquirer": "Cumulus Media Inc.",
+   "announced": {
+    "enterprise": 2400
+   },
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1058623/000095012311024203/g26436exv99w1.htm",
+     "says": "values Citadel as an enterprise at approximately $2.4 billion"
+    }
+   ]
+  },
+  "0001193125-22-171930": {
+   "name": "Healthcare Trust of America",
+   "target": {
+    "name": "Healthcare Trust of America, Inc.",
+    "cik": "0001360604"
+   },
+   "acquirer": "Healthcare Realty Trust Incorporated",
+   "perShare": 35.08,
+   "perShareDate": "2022-02-24",
+   "note": "Read from Healthcare Realty's own filing. Healthcare Trust of America's holders took a $4.82 special dividend and kept their shares, which became the combined company's.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/899749/000119312522055690/d323322d425.htm",
+     "says": "HTA shareholders will realize an implied value of $35.08 per HTA share"
+    }
+   ]
+  },
+  "0001193125-11-076698": {
+   "name": "Abington Bancorp",
+   "acquirer": "Susquehanna Bancshares, Inc.",
+   "perShare": 13.04,
+   "perShareDate": "2011-01-25",
+   "shares": 20.232,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1397533/000119312511076698/ddefm14a.htm",
+     "says": "there were 20,231,550 shares of Abington common stock outstanding and entitled to vote"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1397533/000119312511076698/ddefm14a.htm",
+     "says": "the 1.32 exchange ratio suggested an implied value of $13.04 per share"
+    }
+   ]
+  },
+  "0001193125-17-327431": {
+   "name": "HCBF Holding Company",
+   "acquirer": "CenterState Bank Corporation",
+   "perShare": 18.08,
+   "perShareDate": "2017-08-11",
+   "shares": 20.992,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1498415/000119312517327431/d466238ddefm14a.htm",
+     "says": "the value of the merger consideration was $18.08 per share of HCBF common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1498415/000119312517327431/d466238ddefm14a.htm",
+     "says": "there were an aggregate of 20,992,219 shares of HCBF common stock outstanding and entitled to vote"
+    }
+   ]
+  },
+  "0001193125-11-111342": {
+   "name": "Smurfit-Stone Container",
+   "acquirer": "Rock-Tenn Company",
+   "perShare": 35.0,
+   "perShareDate": "2011-01-21",
+   "shares": 97.54,
+   "announced": {
+    "equity": 3500
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/94610/000119312511111342/ddefm14a.htm",
+     "says": "there were 97,539,612 shares of Smurfit-Stone common stock outstanding and entitled to vote"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/94610/000119312511111342/ddefm14a.htm",
+     "says": "the expected value per share of the merger consideration for a share of Smurfit-Stone common stock was $35.00"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/94610/000110465911002435/a11-4480_3ex99d1.htm",
+     "says": "equity in the transaction is approximately $3.5 billion"
+    }
+   ]
+  },
+  "0000950123-10-101667": {
+   "name": "NewAlliance Bancshares",
+   "acquirer": "First Niagara Financial Group, Inc.",
+   "perShare": 14.09,
+   "shares": 105.077,
+   "announced": {
+    "headline": 1500
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1264755/000095012310101667/g25131ddefm14a.htm",
+     "says": "there were 105,077,475 shares of NewAlliance common stock outstanding and entitled to vote"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1264755/000095012310101667/g25131ddefm14a.htm",
+     "says": "the blended value of the Stock and Cash Consideration represented approximately $14.09 in value for each share of NewAlliance common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1051741/000095012310079214/c05218exv99w1.htm",
+     "says": "$14.09 per NewAlliance share, or an approximate total transaction value of $1.5 billion"
+    }
+   ]
+  },
+  "0001140361-22-040977": {
+   "name": "BTRS Holdings",
+   "shares": 164.718,
+   "note": "The company traded as Billtrust.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1774155/000114036122040977/ny20005539x2_defm14a.htm",
+     "says": "there were 164,717,883 shares of Billtrust common stock issued and outstanding"
+    }
+   ]
+  },
+  "0001193125-15-329906": {
+   "name": "Avago Technologies",
+   "role": "buyer",
+   "counterpart": "0001193125-15-329911",
+   "note": "Avago Technologies's own filing, for its holders' side of the deal. The deal is on Broadcom's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1441634/000119312515329906/d11668ddefm14a.htm",
+     "says": "Avago Technologies Limited (“Avago”) and Broadcom Corporation (“Broadcom”) entered into an Agreement and Plan of Merger"
+    }
+   ]
+  },
+  "0001193125-26-234433": {
+   "name": "Columbia Financial",
+   "role": "buyer",
+   "counterpart": "0001193125-26-234468",
+   "note": "Columbia Financial's own filing, for its holders' side of the deal. The deal is on Northfield Bancorp's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1723596/000119312526234433/d147282ddefm14a.htm",
+     "says": "Northfield Bancorp will merge with and into Columbia Financial, Inc., with Columbia Financial, Inc. continuing as the surviving corporation"
+    }
+   ]
+  },
+  "0001140361-21-039391": {
+   "name": "Geneve Holdings",
+   "role": "buyer",
+   "counterpart": "0001140361-22-000842",
+   "note": "Geneve Holdings's own filing, for its holders' side of the deal. The deal is on Independence Holding's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/701869/000114036121039391/ny20001335x2_sc13e3.htm",
+     "says": "Geneve Holdings, Inc., a Delaware corporation (“ Parent ”)"
+    }
+   ]
+  },
+  "0001104659-20-022026": {
+   "name": "Centurium Capital Partners",
+   "role": "step",
+   "counterpart": "0001104659-21-052869",
+   "note": "Purchases of some holders' shares at $101 while the buyers were forming, not the purchase of the company. The deal, at $120 a share, is on its own row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1369868/000110465920022796/tm207907d3_sc13e3a.htm",
+     "says": "1,000,000 Ordinary Shares (the “ PWM Sale Shares ”) at the per Ordinary Share purchase price of US$101.00"
+    }
+   ]
+  },
+  "0001104659-20-022796": {
+   "name": "China Biologic Products (share purchases of 2019 and 2020)",
+   "role": "step",
+   "counterpart": "0001104659-21-052869",
+   "note": "Purchases of some holders' shares at $101 while the buyers were forming, not the purchase of the company. The deal, at $120 a share, is on its own row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1369868/000110465920022796/tm207907d3_sc13e3a.htm",
+     "says": "1,000,000 Ordinary Shares (the “ PWM Sale Shares ”) at the per Ordinary Share purchase price of US$101.00"
+    }
+   ]
+  },
+  "0001193125-10-191980": {
+   "name": "Continental Airlines",
+   "acquirer": "UAL Corporation",
+   "perShare": 22.68,
+   "perShareDate": "2010-04-30",
+   "shares": 140.557,
+   "note": "Continental was renamed United Airlines, Inc. after the merger.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/319687/000119312510191980/ddefm14a.htm",
+     "says": "the exchange ratio represented approximately $22.68 in value for each share of Continental common stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/319687/000119312510191980/ddefm14a.htm",
+     "says": "there were 140,557,171 shares of Continental common stock outstanding and entitled to vote"
+    }
+   ]
+  },
+  "0001193125-13-018418": {
+   "name": "60 East 42nd St. Associates",
+   "unvalued": "the only count of shares in the filing is of the listed company the partnerships were rolled into, and the partnership itself was not priced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/90794/000119312513018418/d470298ddefm14a.htm",
+     "says": "a total of 441,634,690 shares of the company’s common stock and operating partnership units are outstanding immediately after the closing of the consolidation and the IPO"
+    }
+   ]
+  },
+  "0001193125-13-018399": {
+   "name": "250 West 57th St. Associates",
+   "unvalued": "the only count of shares in the filing is of the listed company the partnerships were rolled into, and the partnership itself was not priced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/100412/000119312513018399/d470302ddefm14a.htm",
+     "says": "a total of 441,634,690 shares of the company’s common stock and operating partnership units are outstanding immediately after the closing of the consolidation and the IPO"
+    }
+   ]
+  },
+  "0001193125-14-150945": {
+   "name": "Energy XXI",
+   "role": "buyer",
+   "counterpart": "0001193125-14-150946",
+   "note": "Energy XXI's own filing, for its holders' side of the deal. The deal is on EPL Oil & Gas's row.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1343719/000119312514150945/d691178ddefm14a.htm",
+     "says": "which provides for the acquisition of EPL by EXXI"
+    }
+   ]
+  },
+  "0001193125-15-344172": {
+   "name": "Horizon Pharma",
+   "role": "buyer",
+   "note": "Horizon Pharma's own filing: it is the buyer, and Depomed is the company bought.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1492426/000119312515344172/d98172ddefm14a.htm",
+     "says": "take actions relating to our proposed acquisition of Depomed, Inc"
+    }
+   ]
+  },
+  "0001437749-14-018151": {
+   "name": "Armco Metals",
+   "role": "buyer",
+   "note": "Armco Metals's own filing: it is the buyer, and Draco Resources is the company bought.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1410711/000143774914006924/ex99-1.htm",
+     "says": "via a stock exchange valued at approximately $46 million at the closing price of Armco Metals as of April 15, 2014"
+    }
+   ]
+  },
+  "0001193125-22-254862": {
+   "name": "Signify Health",
+   "acquirer": "CVS Health Corporation",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 178.331,
+     "price": 30.5
+    },
+    {
+     "class": "Class B",
+     "count": 57.421,
+     "price": 30.5
+    }
+   ],
+   "announced": {
+    "equity": 7600,
+    "headline": 8000,
+    "headlineIncludesDebt": true
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1828182/000119312522254862/d397201ddefm14a.htm",
+     "says": "57,421,276 shares of Class B Common Stock outstanding and entitled to vote at the Special Meeting"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1828182/000119312522239250/d351759ddefa14a.htm",
+     "says": "Equity value of $7.6 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1828182/000119312522238322/d400130dex993.htm",
+     "says": "representing a total transaction value of approximately $8 billion"
+    }
+   ]
+  },
+  "0001104659-25-101569": {
+   "name": "Vimeo",
+   "acquirer": "Bending Spoons",
+   "classes": [
+    {
+     "class": "common",
+     "count": 157.95,
+     "price": 7.85
+    },
+    {
+     "class": "Class B",
+     "count": 9.399,
+     "price": 7.85
+    }
+   ],
+   "announced": {
+    "equity": 1380
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1837686/000110465925101569/tm2527227-4_defm14a.htm",
+     "says": "of which 157,950,354 shares are outstanding and entitled to vote, and 9,399,250 shares of Class B common stock issued and outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1837686/000110465925088898/tm2525763d1_ex99-1.htm",
+     "says": "in an all-cash transaction valued at approximately $1.38 billion"
+    }
+   ]
+  },
+  "0001213900-23-091383": {
+   "name": "National Western Life",
+   "acquirer": "Prosperity Life Group",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 3.436,
+     "price": 500.0
+    },
+    {
+     "class": "Class B",
+     "count": 0.2,
+     "price": 500.0
+    }
+   ],
+   "announced": {
+    "equity": 1900
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1635984/000121390023091383/defm14a1123_national.htm",
+     "says": "3,436,020.1428 shares of Class A common stock and 200,000 shares of Class B common stock were issued and outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1635984/000163598423000036/exhibit991jointpressreleas.htm",
+     "says": "in an all-cash transaction valued at approximately $1.9 billion"
+    }
+   ]
+  },
+  "0000950123-10-091478": {
+   "name": "Mariner Energy",
+   "acquirer": "Apache Corporation",
+   "perShare": 26.22,
+   "perShareDate": "2010-04-14",
+   "shares": 103.227,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1022345/000095012310091478/h73132dmdefm14a.htm",
+     "says": "there were 103,227,031 shares of Mariner common stock outstanding and entitled to vote"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1022345/000095012310091478/h73132dmdefm14a.htm",
+     "says": "26.22"
+    }
+   ]
+  },
+  "0001193125-12-235168": {
+   "name": "Bluegreen",
+   "acquirer": "BFC Financial Corporation",
+   "shares": 31.495,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/778946/000119312512235168/d271451ddefm14a.htm",
+     "says": "31,494,527 shares of Bluegreen’s Common Stock were outstanding"
+    }
+   ]
+  },
+  "0001193125-26-362085": {
+   "name": "Utz Brands",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 88.613,
+     "price": 14.25
+    },
+    {
+     "class": "Class V, paired with partnership units",
+     "count": 55.349,
+     "price": 14.25
+    }
+   ],
+   "announced": {
+    "enterprise": 2900
+   },
+   "evAs": "announced",
+   "note": "The founding family keeps its Class V holding; it is counted here at the price paid for the rest.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1739566/000119312526309592/d157266dex991.htm",
+     "says": "an enterprise value of approximately $2.9 billion"
+    }
+   ]
+  },
+  "0001193125-21-280700": {
+   "name": "MGM Growth Properties",
+   "acquirer": "VICI Properties Inc.",
+   "perShare": 43.0,
+   "perShareDate": "2021-07-30",
+   "announced": {
+    "equity": 11500,
+    "headline": 17200,
+    "headlineIncludesDebt": true
+   },
+   "valueAs": "announced",
+   "evAs": "announced",
+   "note": "The equity is the $17.2 billion less the $5.7 billion of debt inside it: the Class A shares and MGM's partnership units together.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1656936/000170569621000136/vici-mgpacquisitionxpressr.htm",
+     "says": "VICI Properties will acquire MGP for total consideration of $17.2 billion, inclusive of the assumption of approximately $5.7 billion of debt"
+    }
+   ]
+  },
+  "0001193125-26-269503": {
+   "name": "National Storage Affiliates",
+   "acquirer": "Public Storage",
+   "perShare": 41.68,
+   "perShareDate": "2026-03-13",
+   "announced": {
+    "enterprise": 10500
+   },
+   "evAs": "announced",
+   "note": "The equity value counts the listed shares alone, not the partnership units also exchanged.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1618563/000110465926027959/tm268896d2_ex99-1.htm",
+     "says": "in an all-stock transaction valued at an enterprise value of approximately $10.5 billion"
+    }
+   ]
+  },
+  "0001104659-26-120740": {
+   "name": "Accelerant Holdings",
+   "acquirer": "Thoma Bravo",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 126.442,
+     "price": 20.25
+    },
+    {
+     "class": "Class B",
+     "count": 90.917,
+     "price": 20.25
+    }
+   ],
+   "announced": {
+    "enterprise": 4000
+   },
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1997350/000119312526347925/d286225dex992.htm",
+     "says": "in an all-cash transaction with an enterprise value of more than $4 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1997350/000119312526347925/d286225dex992.htm",
+     "says": "Accelerant Class A and Class B stockholders will receive $20.25 per share"
+    }
+   ]
+  },
+  "0001104659-22-006944": {
+   "name": "FTS International",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 13.838,
+     "price": 26.52
+    },
+    {
+     "class": "Class B",
+     "count": 0.312,
+     "price": 26.52
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1529463/000110465922006944/tm2133094-4_defm14a.htm",
+     "says": "there were 13,837,746 shares of Class A Common Stock issued and outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1529463/000110465922006944/tm2133094-4_defm14a.htm",
+     "says": "312,306 shares of Class B Common Stock"
+    }
+   ]
+  },
+  "0001104659-23-074808": {
+   "name": "Embark Technology",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 20.02,
+     "price": 2.88
+    },
+    {
+     "class": "Class B",
+     "count": 4.354,
+     "price": 2.88
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1827980/000110465923074808/tm2318681-3_defm14a.htm",
+     "says": "there were 20,020,295 shares of our Class A common stock and 4,353,948 shares of our Class B common stock outstanding"
+    }
+   ]
+  },
+  "0001104659-24-096659": {
+   "name": "Enstar Group",
+   "perShare": 338.0,
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1363829/000110465924096659/tm2420342-11_sc13e3.htm",
+     "says": "will be entitled to receive a total of $338 in cash"
+    }
+   ]
+  },
+  "0001193125-23-247498": {
+   "name": "EQRx",
+   "unvalued": "paid in Revolution Medicines shares, the number set by their price just before the vote; the $25.71 read is Revolution's own share price",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1843762/000119312523247498/d508095ddefm14a.htm",
+     "says": "The exchange ratio will be determined by dividing the aggregate number of shares of Revolution Medicines common stock to be issued as merger consideration by the number of shares of EQRx common stock"
+    }
+   ],
+   "acquirer": "Revolution Medicines, Inc."
+  },
+  "0001104659-20-027964": {
+   "name": "InsPro Technologies",
+   "unvalued": "the $5.00 is paid on the Series C preferred alone, and holders of the common receive nothing",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1309442/000110465920027964/tm209373-2_defm14a.htm",
+     "says": "Holders of Series C Preferred Stock are expected to receive $5.00 per share in cash"
+    }
+   ]
+  },
+  "0001140361-23-030510": {
+   "name": "Cyclerion Therapeutics",
+   "unvalued": "a sale of assets, with shares issued to the buyer's founder: the company itself was not bought",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1755237/000114036123030510/ny20009217x2_defm14a.htm",
+     "says": "immediately preceding the execution of the Subscription Agreement as adjusted for our reverse stock split"
+    }
+   ]
+  },
+  "0001193125-21-021711": {
+   "name": "Pluralsight",
+   "acquirer": "Vista Equity Partners",
+   "classes": [
+    {
+     "class": "Class A",
+     "count": 122.729,
+     "price": 20.26
+    },
+    {
+     "class": "Class B",
+     "count": 12.097,
+     "price": 20.26
+    },
+    {
+     "class": "Class C",
+     "count": 13.401,
+     "price": 20.26
+    }
+   ],
+   "announced": {
+    "headline": 3500
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1725579/000119312521021711/d20870ddefm14a.htm",
+     "says": "122,729,434 shares of Class A common stock outstanding and entitled to vote at the special meeting, 12,097,175 shares of Class B Stock outstanding and entitled to vote at the special meeting and 13,400,787 shares of Class C Stock outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1725579/000119312520316375/d51165dex991.htm",
+     "says": "in an all-cash transaction valued at approximately $3.5 billion"
+    }
+   ]
+  },
+  "0001193125-16-678083": {
+   "name": "Memorial Resource Development",
+   "acquirer": "Range Resources Corporation",
+   "announced": {
+    "headline": 4400,
+    "headlineIncludesDebt": true
+   },
+   "evAs": "announced",
+   "note": "Its accounts still included the debt of Memorial Production Partners, a partnership it did not sell to Range.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/315852/000119312516594690/d152955dex991.htm",
+     "says": "in an all-stock transaction valued at $4.4 billion. This valuation includes the assumption of MRD’s net debt, which was $1.1 billion as of March 31, 2016"
+    }
+   ]
+  },
+  "0001193125-15-359058": {
+   "name": "MarkWest Energy Partners",
+   "acquirer": "MPLX LP",
+   "perShare": 78.64,
+   "perShareDate": "2015-07-10",
+   "shares": 200.1,
+   "announced": {
+    "enterprise": 20000,
+    "debt": 4200
+   },
+   "evAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1166036/000110465915050747/a15-15564_1ex99d1.htm",
+     "says": "for total consideration of $78.64 per MarkWest common unit, based on fully diluted units currently outstanding"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1166036/000110465915050747/a15-15564_1ex99d1.htm",
+     "says": "that implies a total enterprise value for MarkWest of approximately $20 billion, including the assumption of debt of approximately $4.2 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1166036/000110465915050747/a15-15564_1ex99d3.htm",
+     "says": "MWE Units Outstanding 2 200.1"
+    }
+   ]
+  },
+  "0001047469-16-016148": {
+   "name": "American Capital",
+   "acquirer": "Ares Capital Corporation",
+   "announced": {
+    "equity": 4000
+   },
+   "valueAs": "announced",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/817473/000110465916122506/a16-12006_2425.htm",
+     "says": "represent total value for American Capital shareholders of $4.0 billion or approximately $17.40 per fully diluted share"
+    }
+   ]
+  },
+  "0001193125-15-025716": {
+   "name": "Platinum Underwriters",
+   "acquirer": "RenaissanceRe Holdings Ltd.",
+   "perShare": 76.0,
+   "shares": 24.837,
+   "announced": {
+    "equity": 1900
+   },
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1171500/000119312514422412/d826390dex991.htm",
+     "says": "with an approximate value of $76 per share, or approximately $1.9 billion in the aggregate"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1171500/000119312515025716/d837877ddefm14a.htm",
+     "says": "24,836,879"
+    }
+   ]
+  },
+  "0001193125-12-282733": {
+   "name": "Hughes Telematics",
+   "acquirer": "Verizon Communications Inc.",
+   "announced": {
+    "equity": 612
+   },
+   "valueAs": "announced",
+   "note": "The filing pays for 47,980,197 of the 105.9 million shares outstanding: the rest were earn-out shares held in escrow and cancelled for nothing.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1410240/000119312512257196/d361276dex991.htm",
+     "says": "for $12.00 per share in cash, or a total of $612 million"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1410240/000119312512282733/d364516ddefm14c.htm",
+     "says": "Aggregate number of securities to which transaction applies: 47,980,197 shares of Common Stock"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1410240/000119312512282733/d364516ddefm14c.htm",
+     "says": "will automatically be cancelled with no consideration paid therefor"
+    }
+   ]
+  },
+  "0001193125-24-114268": {
+   "name": "Landos Biopharma",
+   "acquirer": "AbbVie Inc.",
+   "announced": {
+    "equity": 137.5
+   },
+   "valueAs": "announced",
+   "note": "The payment at closing, without the contingent value right. It covers pre-funded warrants beside the 3.1 million shares outstanding.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1785345/000119312524075991/d779916dex991.htm",
+     "says": "at a price of $20.42 per share in cash upon closing, or approximately $137.5 million in the aggregate"
+    }
+   ]
+  },
+  "0001140361-23-047968": {
+   "name": "Sculptor Capital Management",
+   "acquirer": "Rithm Capital Corp.",
+   "announced": {
+    "headline": 639
+   },
+   "note": "The $639 million is the figure of the first agreement, at $11.15 a Class A share, and includes the operating partnership's units; the equity value counts the Class A shares alone.",
+   "sources": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1403256/000119312523191866/d456371dex991.htm",
+     "says": "in a transaction valued at approximately $639 million"
+    }
+   ]
+  }
+ }
+}

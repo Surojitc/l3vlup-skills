@@ -34,7 +34,7 @@ import urllib.request
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 
-from . import balance, parse, total, whole
+from . import announcement, balance, implied, parse, split, total, whole
 
 UA = os.environ.get("SEC_USER_AGENT", "L3VLUP open skills contact@l3vlup.com")
 ARCHIVES = "https://www.sec.gov/Archives/edgar"
@@ -252,6 +252,11 @@ def read_documents(row: dict, docs: list[dict], *, cap: int | None = None, on_te
     # sit in a different document from the count of each (parse.stated_shares).
     if "statedShares" not in row:
         set_stated_shares(row, parse.stated_shares(texts, company=target_names(row, urls, texts), offer=row.get("offerPrice")))
+    # Shares combined after the last cover and before the deal (split.py). Two years back is further than any cover used.
+    if row.get("announced") and row.get("filed"):
+        combined = split.read(texts, (date.fromisoformat(row["announced"][:10]) - timedelta(days=730)).isoformat(), row["filed"][:10])
+        if combined:
+            row["reverseSplit"] = {**combined, "reader": split.SPLIT_READER}
     # The documents read, the premiums are read again against the whole offer:
     # its parts can sit in different documents (the ADS ratio on a cover, the
     # package's value in the proxy).
@@ -560,6 +565,18 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
         read_whole_price(row, urls, texts)
     if row.get("consideration") in ("cash and stock", "stock"):
         read_stated_total(row, urls, texts)
+        read_implied(row, urls, texts)
+    return row
+
+
+def read_implied(row: dict, urls: list[str], texts: list[str]) -> dict:
+    """What the proxy says the whole package was worth on the last day before it was announced (implied.py), from the first document that says."""
+    row["impliedValue"] = {"reader": implied.IMPLIED_READER}
+    for u, t in zip(urls, texts):
+        found = implied.read(t, row["announced"], row.get("offerPrice")) if row.get("announced") else None
+        if found:
+            row["impliedValue"] = {**found, "document": u, "reader": implied.IMPLIED_READER}
+            break
     return row
 
 
@@ -1997,4 +2014,89 @@ def reread_stale_financials(rows: dict[str, dict], ids: list[str], write, *, min
             if asked % 10 == 0:
                 write(rows)
     print(f"{done} of {len(todo)} rows' financials read again, {asked} with a request", file=sys.stderr, flush=True)
+    return done
+
+
+# ── what was announced ───────────────────────────────────────────────────────
+
+
+#: the most filings, documents a filing and characters a document read around one deal's day
+_ANNOUNCED_FILINGS, _ANNOUNCED_DOCS, _ANNOUNCED_CHARS = 5, 4, 45_000
+
+
+def announced_documents(cik: str, day: str, sub: dict | None = None) -> list[dict]:
+    """The releases, decks and letters the target filed around the day of the deal: [{"u": url, "x": text}]."""
+    sub = sub or submissions(str(cik).zfill(10))
+    on = date.fromisoformat(day[:10])
+    first, last = on + timedelta(announcement.DAYS[0]), on + timedelta(announcement.DAYS[1])
+    pages = [sub["filings"]["recent"]]
+    for f in sub["filings"].get("files") or []:
+        # A company with a long record has its older filings on further pages.
+        if f["filingTo"] >= first.isoformat() and f["filingFrom"] <= last.isoformat():
+            pages.append(fetch_json(f"{SUBMISSIONS}/{f['name']}"))
+    near = []
+    for p in pages:
+        for form, filed, acc in zip(p["form"], p["filingDate"], p["accessionNumber"]):
+            if form in announcement.FORMS and first.isoformat() <= filed <= last.isoformat():
+                near.append((filed, f"{ARCHIVES}/data/{int(cik)}/{acc.replace('-', '')}/{acc}-index.htm"))
+    out: list[dict] = []
+    for _, url in sorted(near)[:_ANNOUNCED_FILINGS]:
+        took = 0
+        for q in index_page(url):
+            kind = q.get("type") or ""
+            if not re.search(r"\.(?:htm|html|txt)$", q["url"]) or not (kind.startswith("EX-99") or kind in ("425", "DEFA14A", "6-K", "8-K")):
+                continue
+            out.append({"u": q["url"], "x": re.sub(r"\s+", " ", to_text(fetch(q["url"])))[:_ANNOUNCED_CHARS]})
+            took += 1
+            if took >= _ANNOUNCED_DOCS:
+                break
+        if len(out) >= 9:
+            break
+    return out
+
+
+def name_at(sub: dict, day: str) -> str | None:
+    """The company's name on a day, where EDGAR has since recorded another: DIRECTV's buyer renamed Time Warner "Warner Media, LLC"."""
+    for f in sub.get("formerNames") or []:
+        if (f.get("from") or "")[:10] <= day[:10] <= (f.get("to") or "")[:10]:
+            return f.get("name")
+    return None
+
+
+def announcement_due(row: dict) -> bool:
+    return row.get("status") == "ok" and bool(row.get("announced")) and bool((row.get("target") or {}).get("cik")) and ((row.get("announcement") or {}).get("reader") or 0) < announcement.ANNOUNCEMENT_READER
+
+
+def read_announcement(row: dict) -> dict:
+    """What the target's own releases said the deal was worth, and the name it went by. A figure read here is settled against the rest of the row (announcement.settle) before it values anything."""
+    sub = submissions(str(row["target"]["cik"]).zfill(10))
+    found = announcement.read(announced_documents(row["target"]["cik"], row["announced"], sub), row.get("offerPrice"))
+    row["announcement"] = {**found, "reader": announcement.ANNOUNCEMENT_READER}
+    then = name_at(sub, row["announced"])
+    if then and then.lower() != (row["target"].get("name") or "").lower():
+        row["target"]["nameThen"] = then
+    return row
+
+
+def reread_stale_announcements(rows: dict[str, dict], ids: list[str], write, *, minutes: float = 15) -> int:
+    """The priced rows in `ids` whose announcement has not been read, read until the budget is spent: those with no equity value first, recent filings first within each."""
+    budget = float(os.environ.get("PRECEDENTS_ANNOUNCEMENT_MINUTES", minutes)) * 60
+    todo = recent_first([i for i in ids if announcement_due(rows[i])], rows, key=lambda i: (rows[i].get("equityValue") is not None, rows[i].get("filed") or ""))
+    if not todo:
+        return 0
+    print(f"{len(todo)} priced rows whose announcement is unread; reading them for up to {budget / 60:.0f} minutes", file=sys.stderr, flush=True)
+    started, done = time.time(), 0
+    for i in todo:
+        if time.time() - started > budget:
+            break
+        try:
+            read_announcement(rows[i])
+        except Exception as e:  # noqa: BLE001
+            # Left due: the next run asks again.
+            rows[i].setdefault("readErrors", []).append(f"announcement: {str(e)[:90]}")
+            continue
+        done += 1
+        if done % 25 == 0:
+            write(rows)
+    print(f"{done} of {len(todo)} announcements read", file=sys.stderr, flush=True)
     return done
