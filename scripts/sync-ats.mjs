@@ -99,10 +99,10 @@ const DESCRIPTIONS_DIR = join(ROOT, 'data/job-descriptions');
 const DESCRIPTION_PERMISSIONS = JSON.parse(readFileSync(join(ROOT, 'lib/sources/description-permissions.json'), 'utf8')).permissions ?? [];
 const capturedDescriptions = [];
 const UA = 'Mozilla/5.0 (compatible; L3vlupTracker/1.0; +https://l3vlup.com)';
-// tal.net's front end is rendered for browsers and returns an interstitial to
-// anything it does not recognise. Used only for that family.
-const BROWSER_UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+// Every board is read under this name and no other. tal.net and Roland Berger
+// were once read with a desktop browser's name; on 28 December 2026 all nine
+// answered this one with their full boards. A board that refuses it is a board
+// that has refused us: it fails, and is never asked again under another name.
 const LEDGER = join(ROOT, 'data/deadlines.learned.json');
 const SLUGS = join(ROOT, 'data/tracker-slugs.json');
 const ARCHIVE = join(ROOT, 'data/tracker-archive.json');
@@ -2013,7 +2013,7 @@ const TALNET_POOL = 6;
 async function fetchTalnet(f) {
   const url = talnetBoardUrl(f.host, f.brand, f.appcentre, f.vacancy);
   if (!url) return [];
-  const res = await fetch(url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!res.ok) throw new Error(`${res.status}`);
   const body = await res.text();
   // A gated tenant answers 200 with a ~4.8KB interstitial. Parsed naively that
@@ -2049,7 +2049,7 @@ async function fetchTalnet(f) {
     if (f.crawlDelayMs) await new Promise((r) => setTimeout(r, f.crawlDelayMs));
     await Promise.allSettled(
       undated.slice(i, i + pool).map(async (j) => {
-        const d = await fetch(j.url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+        const d = await fetch(j.url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
         if (!d.ok) return;
         const html = await d.text();
         const deadline = parseTalnetDeadline(html);
@@ -2099,7 +2099,7 @@ async function fetchSmartRecruiters(f, stats = newRequestStats()) {
 // request, server-rendered; see lib/rolandberger.mjs.
 async function fetchRolandBerger(f) {
   const res = await fetch(f.url || ROLAND_BERGER_JOBS_URL, {
-    headers: { 'User-Agent': BROWSER_UA },
+    headers: { 'User-Agent': UA },
     redirect: 'follow',
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
