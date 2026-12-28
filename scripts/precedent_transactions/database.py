@@ -202,6 +202,95 @@ def _price_per_share(row: dict) -> float | None:
     return None if per_ads else offer
 
 
+#: rows whose price or share count was read by a person and found not to value the deal, by row id
+HELD: dict[str, str] = {
+    "0001047469-14-008476": "the shares counted are Kinder Morgan, Inc.'s, and one agreement prices this company and Kinder Morgan Energy Partners apart",  # KINDER MORGAN MANAGEMENT LLC
+    "0001104659-14-063466": "one agreement prices the common units and the shares of Kinder Morgan Management apart, and only the common units are counted",  # KINDER MORGAN ENERGY PARTNERS L P
+    "0001047469-14-008474": "one agreement prices the common units and the shares of Kinder Morgan Management apart, and only the common units are counted",  # KINDER MORGAN ENERGY PARTNERS L P
+    "0001140361-18-032613": "the filer is the buyer: the price is what Express Scripts' holders are paid",  # Cigna Holding Co
+    "0000950123-11-099583": "the filer is the buyer: the price is what Medco's holders are paid",  # EXPRESS SCRIPTS INC
+    "0001193125-22-101780": "the filer is the buyer: the price is what Ortho's holders are paid",  # QUIDEL CORP /DE/
+    "0001193125-14-150945": "the filer is the buyer: the price is what EPL's holders are paid",  # Energy XXI Ltd
+    "0001351541-17-000155": "the filer is the buyer: the price is what Alon's holders are paid",  # Delek US Energy, Inc.
+    "0001144204-15-060973": "the filer is the buyer: the price is what Martha Stewart Living's holders are paid",  # SQBG, Inc.
+    "0001193125-12-386182": "the filer is the buyer: the price is of its own shares, issued for LINC Logistics",  # UNIVERSAL LOGISTICS HOLDINGS, INC.
+    "0001193125-21-006091": "the price is what Strategic Storage Growth Trust's holders were paid in 2019",  # Strategic Storage Trust IV, Inc.
+    "0001193125-14-415642": "the $158.86 read is Zillow's own share price, and each Trulia share is paid 0.444 of a share",  # TRULIA, INC.
+    "0001193125-14-415556": "the filer is the buyer: the $158.86 read is its own share price",  # ZILLOW INC
+    "0001193125-20-310742": "the filing counts 386.8m Class A and 34.2m Class B shares, and the 95.9m read is neither",  # Parsley Energy, Inc.
+    "0001104659-21-121980": "the count read is the Class A shares alone, and the Class B shares are paid the same",  # VINE ENERGY INC.
+    "0001193125-17-220761": "the count read is the Class A shares alone, and the partnership units exchanged for them are paid the same",  # UCP, Inc.
+    "0001193125-26-031920": "the filing counts 154.7m shares and the last cover before the agreement 128.7m",  # Avidity Biosciences, Inc.
+    "0001140361-25-023211": "the filing counts 21.9m shares and the count read is 19.4m",  # Piedmont Lithium Inc.
+    "0001193125-10-162744": "the filing counts 248.6m shares and the last cover before the agreement 219.4m",  # SMITH INTERNATIONAL INC
+    "0001193125-22-253356": "the filing counts its shares both before and after a reverse split",  # U.S. WELL SERVICES HOLDINGS, LLC
+    "0001213900-25-010950": "the filing counts 15.0m Class A and 2.4m Class V shares, and the 13.0m read is neither",  # Stronghold Digital Mining, Inc.
+}
+
+
+#: how far from the agreement a package's value may be taken and still be the value agreed
+SIGNING_DAYS = 14
+
+
+def _at_signing(row: dict) -> tuple[float, str | None]:
+    """
+    The value of the whole package nearest the agreement. offerImplied is the
+    value on the day the premium is measured to, which can be weeks before a
+    leak: ANSYS's $390.19 is of 21 December 2023 and its proxy also gives the
+    $367.57 of 12 January 2024, the last trading day before the agreement.
+    """
+    value, day = row["offerImplied"], row.get("offerImpliedDate")
+    if not day or not row.get("announced"):
+        return value, day
+    signed = date.fromisoformat(row["announced"][:10])
+    away = lambda d: abs((date.fromisoformat(d) - signed).days)  # noqa: E731
+    others = [(away(c["date"]), c["value"], c["date"]) for c in row.get("offerComponents") or []
+              if c.get("part") in ("stated value", "filing's sum") and c.get("date") and c.get("value") and c.get("of") != "stock" and c["value"] > (row.get("offerPrice") or 0) * 0.98]
+    best = min(others, default=None)
+    return (best[1], best[2]) if best and best[0] < away(day) - 3 else (value, day)
+
+
+def _valued_at(row: dict) -> tuple[float | None, str]:
+    """
+    The price per share a deal is valued at, and what it is; (None, why) where
+    the filing does not show it.
+
+    For an all-cash deal, the offer. Where shares are part of the package, the
+    package's value as the filing states it, on the day the row records. With
+    no such value, the price read stands only where the filing's own words, or
+    its own premium, show it is all a holder is paid. Anything else is a part
+    of a price: until December 2026 it was multiplied out as the whole.
+    """
+    if row.get("id") in HELD:
+        return None, HELD[row["id"]]
+    each = _price_per_share(row)
+    if row.get("consideration") not in ("cash and stock", "stock"):
+        return each, ""
+    if row.get("offerImplied") is not None:
+        value, day = _at_signing(row)
+        off = abs((date.fromisoformat(day) - date.fromisoformat(row["announced"][:10])).days) if day and row.get("announced") else 0
+        if off > SIGNING_DAYS:
+            return None, f"the filing values the package only on {day}, {off} days from the agreement"
+        return value, "the whole package as the filing values it" + (f" on {day}" if day else "")
+    if each is None:
+        return None, "the offer is quoted per ADS and the filing states no ADS ratio"
+    before, premium = row.get("unaffectedPriceStated"), row.get("premium1Day")
+    if before and each < 0.8 * before:
+        return None, f"${each:,.2f} is below the ${before:,.2f} the shares traded at, so it is a part of the price"
+    reads = (row.get("wholePrice") or {}).get("reads")
+    if reads == "part":
+        return None, "the filing pays this in cash together with shares, and states no value for the two near the agreement"
+    if reads == "cash":
+        return each, "the cash the holders are paid, and nothing beside it"
+    if reads == "choice":
+        return each, "the cash a holder may choose in place of the shares"
+    if reads == "value":
+        return each, "the value the filing gives the whole package"
+    if before and premium is not None and abs(each / before - 1 - premium) <= 0.015:
+        return each, "the price the filing's own premium is measured to"
+    return None, "the package includes shares, and the filing does not show that the price read is the whole of it"
+
+
 def finalize(row: dict) -> dict:
     """
     The derived fields from the stored reading: the acquirer, the reference
@@ -314,7 +403,7 @@ def finalize(row: dict) -> dict:
         flag(f"filings of this deal made on {clash[0]} state different offers ({', '.join(f'${v:,.2f}' for v in sorted(same_day[clash[0]]))}): one of them is misread", "multiples")
         doubt.add("premiums")
     if row.get("consideration") in ("cash and stock", "stock"):
-        flag("consideration includes stock: the cash figure is not the price", "multiples")
+        flag("consideration includes stock: its value moves with the buyer's shares", "multiples")
     # The unaffected price as the filing states it, where it does. Otherwise,
     # for an all-cash deal only, the offer over one plus the stated premium,
     # labelled as worked back: a rounded percentage ("approximately 29%") gives
@@ -343,9 +432,11 @@ def finalize(row: dict) -> dict:
     # need confirms ($1.92m for the 28.3% the buyers did not hold). So the
     # price must be per share: an offer quoted only per ADS, with no ratio to
     # turn it into a price per share, gives no equity value at all.
-    each = _price_per_share(row)
-    if shares and each is None:
+    each, what = _valued_at(row)
+    if shares and _price_per_share(row) is None and row.get("offerImplied") is None:
         flag("the offer is quoted per ADS and the filing states no ADS ratio: no price per share to value the shares with", "multiples")
+    elif shares and each is None:
+        flag(f"no equity value: {what}", "multiples")
     if shares and each is not None:
         # Classes bought at prices of their own: equity value is each class's
         # count times its own price (sharesBasis.classPrices, each with the
@@ -358,7 +449,7 @@ def finalize(row: dict) -> dict:
             row["equityValueBasis"] = " + ".join(f"${each if p['price'] is None else p['price']:,.8g} a share x {p['count']:,.3f}m {p['class']} shares" for p in parts) + f" ({tag})"
         else:
             row["equityValue"] = round(each * shares, 1)
-            row["equityValueBasis"] = f"${each:,.8g} a share x {shares:,.3f}m shares ({tag})"
+            row["equityValueBasis"] = f"${each:,.8g} a share{f', {what},' if what else ''} x {shares:,.3f}m shares ({tag})"
         # No net debt, no enterprise value: until December 2026 the equity
         # value stood in for it, which is a debt of nil nobody had read.
         if row.get("netDebt") is None:
@@ -861,12 +952,13 @@ METHOD = {
     "spacEvidence": "for a merger proxy, how often its documents mention a trust account, an initial business combination, a blank-check company and a special purpose acquisition company; a proxy with at least 100 of the first and 5 of any other is a de-SPAC and rejected (spacRule 2), whatever its counterparty is called",
     "offerPrice": "per-share cash consideration as stated in the filing: the figure stated most often (offerBasis is the phrase matched), never a proposal, framework or bid the background recites, the issuer's own repurchase or self-tender, a share count printed with a dollar sign, the company's own sale of shares in a placement or an offering, or a payment per $1,000 of a debt security's principal; a stored price the reader now refuses everywhere is withdrawn and offerWithdrawn says why, and a row that had none stands as a deal again once one is read where its holders are paid (offerReader 7)",
     "offerImplied": "the whole offer per share (offerReader 4): the cash of an all-cash deal, or a package with stock, an all-stock deal included, at the value its filing states for it on the last trading day before the announcement, as the agreed price or on a date near the agreement ('stated', offerImpliedDate), or as the filing works it from its own parts, an exchange ratio times the acquirer's stated close, plus any cash ('computed from stated components'). A value stated only at the proxy's practicable date is never the offer, no ratio is assumed and no price looked up: such a row carries offerUnresolved instead. offerComponents keeps every part with its passage and document; consideration is 'stock' where no cash is part of the package. premiumTie says whether the premium was checked against the whole offer: a stock package's premium is checked only on the day the package is valued, or where its stated price reproduces it",
+    "wholePrice": "for a package with shares that the filing does not value: what its wording says offerPrice is, with the passage. cash (all the holders are paid), choice (all in cash, in place of the shares), value (the filing's value for the whole package), part (paid together with shares), or null where the wording settles nothing",
     "premiums": "as the filing states them for its own deal, to the unaffected close (the last trading day before the news, as the filing defines it), the 30-trading-day VWAP and the 52-week high; a financial adviser's analysis (an illustrative range, comparable deals), an earlier proposal and the terms of another instrument (a capped call's cap, a conversion, exercise or strike price) are never read as the deal's premium, nor, for an all-cash deal, a statement whose reference price plus its premium is not the final offer to within two points (another bid's), unless it names the agreed consideration; a proposal's statement (proposal true) is the deal's premium only where it names the agreed offer, is measured to the unaffected price, makes the agreed offer from its stated reference price (fitsOffer), names the proposal only as the day its reference ends (proposalReference), or whose only proposal word is the filing's preliminary proxy (proposalDocument), and a row with no other statement carries no premium (premiumReader 7). premiumStatements lists every statement kept with its document, premiumsSetAside the ones left out and why, premiumBasis the sentences chosen. A 30-day VWAP or 52-week-high premium measured to the same day as a kept unaffected statement is kept with sharesReference true, and fills only a basis the agreement window left empty; a premium is borrowed from another reading only where that reading states the same offer",
     "unaffectedGapDays": "days from unaffectedDate to announced; a row whose gap exceeds 90 days is flagged 'long-unaffected-window: ...' with its premiums in doubt, and keeps the filing's own unaffected price. premiumPreAnnouncement (and its date) is the premium the filing states to the last close before the announcement, where it states one",
     "announcedBasis": "merger agreement (the agreement's date as stated), amended merger agreement (a revised deal: the latest amendment or restatement, where the filings state that it revised the agreed price to the row's offer; announcedOriginal the first agreement's date, which also dates the deal's dealId) or filing date (no agreement date stated)",
     "unaffectedPrice": "the closing price the filing states for the unaffected date (unaffectedPriceMethod 'stated', unaffectedDate the date); for an all-cash deal whose filing states only the percentage, offer / (1 + premium1Day) ('computed from the offer and the stated premium'); none for a deal paid partly in stock. vwap30 and high52 are offer / (1 + premium), all-cash deals only",
     "financials": "USD millions; sharesOut from the transaction statement when the company facts carry no count at announcement: the count of shares (common, ordinary or Class A) or common units it states as outstanding, never of ADSs, the most often stated; a count of shares issuable under or underlying options, awards, RSUs, warrants, convertibles or plans, reserved, held in treasury, authorized, a holding stated as a percentage of the outstanding, a count of preferred stock, or a count of another company's shares (one whose words name an issuer other than the target) is passed over, and where the statement gives no other there is no count and no equity value; a count is the target's when its words name the target by its name, the name its own filing's cover gives (a former name), a ticker or a short name the documents define for it, and a count that names the target beats one that names no one; where the documents state the count of each of the target's share classes, the count is the sum of the classes the filing shows receive the merger consideration (sharesBasis.classes names them and sharesBasis.terms quotes the clause), a class it shows has no economic interest, is cancelled for no consideration or is paid a nominal sum for its votes is left out and named with the reason (sharesBasis.excluded), a class exchanged into the paid class before the merger counts with it, where the filing prices each class reliably each is counted at its own price (sharesBasis.classPrices, with the passage), and a class whose terms it does not show leaves no count and no equity value (statedSharesClasses.why); LTM to the last fiscal period end on or before announcement, from what was filed on or before it (no later 10-Q, 10-K or restatement; a figure first filed after is left out and filedAfterAnnouncement names it) (fiscal year + YTD - prior YTD, the prior YTD on the fiscal year's basis: from the annual filing's own quarters where it tags them; else, for a year a later filing restates, as filed with the year; else as the current filing restates it), EBITDA = operating income + D&A, net debt = debt - cash and short-term investments at the same balance sheet; sharesOut = cover-page shares (dei) at the last cover date on or before announcement, millions; a tagged count of ten billion or more that is 1,000 times the count the transaction statement states in full is read in thousands (sharesBasis.scaled). Revenue is the filed total: a larger Revenues figure for the same period replaces a part of it (a REIT's contract revenue beside its rent). A figure under $1m keeps thousands, so 0.0 means the filing says zero. companyFactsMissing is the day EDGAR last answered that it has no company facts for the target; such a row keeps what it has and is asked again after 183 days",
-    "values": "equityValue = offerPrice x sharesOut, both per share (equityValueBasis says so): sharesOut is a count of shares, never of ADSs, and an offer quoted only per ADS with no ratio stated gives no equity value; where sharesBasis.classPrices prices the classes apart, equityValue is the sum of each class's count times its own price (a class priced at the offer at the offer per share); ev = equityValue + netDebt, and there is none where netDebt is withheld (netDebtWhy says why), never the equity value in its place; no multiple is drawn where it is nil or negative (flagged, multiples in doubt); dealValue = the aggregate value from the filing-fee table, kept as a cross-check; evLtmEbit = ev / ltmEbit, LTM operating income to ltmEbitEnd, kept whether or not EBITDA could be built",
+    "values": "equityValue = the whole price per share x sharesOut (equityValueBasis says what the price is): for an all-cash deal the offer; for one that includes shares, the value the filing gives the package nearest the agreement and within 14 days of it, or the price read where the filing's own words (wholePrice) or its own premium show it is all a holder is paid; and none, with the reason in flags, where the price is the cash part alone or may be, or where the row was read by a person and held: sharesOut is a count of shares, never of ADSs, and an offer quoted only per ADS with no ratio stated gives no equity value; where sharesBasis.classPrices prices the classes apart, equityValue is the sum of each class's count times its own price (a class priced at the offer at the offer per share); ev = equityValue + netDebt, and there is none where netDebt is withheld (netDebtWhy says why), never the equity value in its place; no multiple is drawn where it is nil or negative (flagged, multiples in doubt); dealValue = the aggregate value from the filing-fee table, kept as a cross-check; evLtmEbit = ev / ltmEbit, LTM operating income to ltmEbitEnd, kept whether or not EBITDA could be built",
     "periods": "each multiple has one period: EV at the deal against LTM revenue to ltmRevenueEnd (revenueTag the concept read), or against LTM EBITDA to ltmEbitdaEnd, whose operating income and D&A end within a week of each other: the latest twelve months both are filed for, which can be the fiscal year where the filer stopped tagging one of them in its next 10-Q. An EBITDA above the revenue is flagged, multiples in doubt. Revenue and D&A fall back to a utility's or a goods company's own concepts only where none of the usual ones is current. netDebt is the borrowing on the balance sheet the target printed, less cash and short-term investments, where its liabilities add up line by line; else from tags that give both sides of the debt; else none, with netDebtWhy the reason, as for a bank, an insurer or a lender (netDebtBasis lists the lines, netDebtProof says which reading). Lease liabilities, preferred stock and minority interests are not in it. On rows read before version 7, netDebtCheck is what the company facts tag at the balance sheet date against the debt read: a larger debt liability not read ('larger'), or LongTermDebt read beside a current concept with no non-current one ('doubled'); netDebt is not changed, and where the difference exceeds a tenth of EV the row is flagged, multiples in doubt. ltmImpairment is the impairment the filing tags inside the EBITDA's twelve months; at 10% of EBITDA or more the row is flagged and doubt includes 'ebitda'",
     "revisions": "every change a run made to a sourced figure or the acquirer (offer, consideration, deal value, premiums and the unaffected price, shares, LTM revenue, EBITDA and EBIT, net debt): run, field, from, to and cause (a reader version moving forward, a target re-identified, a reclassification, or read again), newest 20 kept. A re-read that fails, or that loses a figure without one of those causes, keeps the prior reading (readErrors says so); a run that would withdraw a figure from more than 5% of the rows carrying it is refused (scripts/precedent_transactions/guard.py)",
     "startedFrom": "the dataset this run started from, which is the precedent guard's baseline: 'published main' (the commit, and the precedent file's generatedAt and sha256), or 'seed' for a review run started from another branch's copy of this file and the merger index (its ref and commit, the seed file's generatedAt and sha256, and the main it replaced). A seeded run's kept figures and revisions are relative to the seed, not to main, and a seeded run is never published on the scheduled branch (scripts/precedent-seed.mjs). 'file on disk' is a run outside the workflow",

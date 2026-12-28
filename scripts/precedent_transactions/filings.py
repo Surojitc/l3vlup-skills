@@ -34,7 +34,7 @@ import urllib.request
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 
-from . import balance, parse
+from . import balance, parse, whole
 
 UA = os.environ.get("SEC_USER_AGENT", "L3VLUP open skills contact@l3vlup.com")
 ARCHIVES = "https://www.sec.gov/Archives/edgar"
@@ -557,6 +557,20 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
         row["offerPerAds"] = o["perAds"]
     if o["unresolved"]:
         row["offerUnresolved"] = o["unresolved"]
+        read_whole_price(row, urls, texts)
+    return row
+
+
+def read_whole_price(row: dict, urls: list[str], texts: list[str]) -> dict:
+    """
+    What the filing says the price read is, on a row whose package it does not
+    value (whole.py): kept with its passage, and kept as read-and-unsettled
+    where the wording settles nothing, so a reader knows it was looked for.
+    """
+    found = whole.whole_price(texts, row.get("offerPrice"), (row.get("target") or {}).get("name"))
+    flat = [re.sub(r"\s+", " ", t) for t in texts]
+    row["wholePrice"] = {"reads": None, "reader": whole.WHOLE_READER} if not found else {
+        "reads": found["reads"], "excerpt": found["excerpt"], "document": _where(urls, flat, found["excerpt"]), "reader": whole.WHOLE_READER}
     return row
 
 
