@@ -8,7 +8,7 @@ filing is in it. It writes nothing: a difference turns the run red, and the
 row is corrected by a person. Exit 1 on any difference, or if no row could be
 compared at all, which means the file's layout has changed.
 """
-import csv, io, json, sys, zipfile
+import csv, io, itertools, json, sys, zipfile
 
 csv.field_size_limit(10**9)
 
@@ -19,11 +19,6 @@ def rows(archive, name):
     head = handle.readline().rstrip('\r\n').split('\t')
     for line in handle:
         yield dict(zip(head, line.rstrip('\r\n').split('\t')))
-
-
-def noughts(value):
-    digits = str(int(abs(value)))
-    return len(digits) - len(digits.rstrip('0'))
 
 
 def compare(doc, archive):
@@ -42,12 +37,14 @@ def compare(doc, archive):
             continue
         if r.get('dimh', '0x00000000') not in ('', '0x00000000') or int(r['qtrs']) != w['quarters'] or r['ddate'][:6] != w['end'].replace('-', '')[:6]:
             continue
-        # A note repeats a figure rounded; the exact one has the fewest noughts.
-        value = float(r['value'])
-        if at not in w['seen'] or noughts(value) < noughts(w['seen'][at]):
-            w['seen'][at] = value
+        # The files can hold several totals for one line: a note repeats it
+        # rounded, or gives a part of it without saying so.
+        w['seen'].setdefault(at, set()).add(float(r['value']))
     found = [w for w in want.values() if len(w['seen']) == len(w['lines'])]
-    wrong = [w for w in found if abs(sum(w['seen'].values()) - w['value']) > max(1.0, abs(w['value']) * 1e-6)]
+    near = lambda w: min((sum(v) for v in itertools.product(*w['seen'].values())), key=lambda t: abs(t - w['value']))
+    wrong = [w for w in found if abs(near(w) - w['value']) > max(1.0, abs(w['value']) * 1e-6)]
+    for w in wrong:
+        w['near'] = near(w)
     return found, wrong
 
 
@@ -57,5 +54,5 @@ if __name__ == '__main__':
         found, wrong = compare(json.load(f), archive)
     print(f'{len(found)} rows compared, {len(wrong)} differ')
     for w in wrong:
-        print(f"::error title=Printed D&A differs::{w['name']} to {w['end']}: {w['value']} held, {sum(w['seen'].values())} in the SEC's file")
+        print(f"::error title=Printed D&A differs::{w['name']} to {w['end']}: {w['value']} held, {w['near']} in the SEC's file")
     sys.exit(1 if wrong or not found else 0)
