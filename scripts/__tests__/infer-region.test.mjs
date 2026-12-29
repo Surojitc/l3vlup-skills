@@ -37,7 +37,7 @@ eq('a state code after a comma is US', inferRegion('Greenwich, CT'), 'US');
 eq('and another', inferRegion('Malvern, PA'), 'US');
 // "MA - Casablanca, Morocco" must not become US off a bare "MA", and India must
 // not match "\bin\b". These are the reason the codes require a leading comma.
-eq('a bare state code in prose does not match', inferRegion('MA - Casablanca, Morocco'), 'US');
+eq('a bare state code in prose does not match: "MA" here is Morocco', inferRegion('MA - Casablanca, Morocco'), 'Middle East');
 eq('Bengaluru is Asia, not US via "in"', inferRegion('Bengaluru, India'), 'Asia');
 // Toronto was US until 27 November 2026, when Canada became a region.
 eq('Toronto is Canada', inferRegion('Toronto'), 'Canada');
@@ -123,5 +123,10 @@ eq('Putrajaya is Asia', inferRegion('PERSIARAN IRC 2, IOI RESORT CITY IOI CITY T
 for (const loc of ['Sharjah, United Arab Emirates', 'Istanbul, Türkiye', 'Istanbul, Turkey', 'Cairo, Egypt', 'Jeddah', 'Muscat']) eq(`${loc} is Middle East`, inferRegion(loc), 'Middle East');
 for (const loc of ['Almaty, Kazakhstan', 'Tashkent, Uzbekistan']) eq(`${loc} is Asia`, inferRegion(loc), 'Asia');
 for (const loc of ['Cairo, GA', 'Lebanon, NH', 'Muscatine, IA']) eq(`${loc} stays US`, inferRegion(loc), 'US');
+// What was still falling to the US default on 28 December 2026: about 35 live rows.
+for (const loc of ['Montpellier', 'Guernsey', 'DGLAS, Isle of Man', 'Monaco', 'Maastricht', 'Iasi Office', 'Chisinau', 'EU']) eq(`${loc} is Europe`, inferRegion(loc), 'Europe');
+for (const loc of ['Baku, Azerbaijan', 'Yerevan', 'Colombo, Sri Lanka', 'Niural Nepal', 'Alabang, Muntinlupa City', '東京都中央区']) eq(`${loc} is Asia`, inferRegion(loc), 'Asia');
+for (const loc of ['Casablanca, Morocco', 'TLV']) eq(`${loc} is Middle East`, inferRegion(loc), 'Middle East');
+for (const loc of ['Guernsey, WY', 'Montpelier, VT', 'Eugene, OR', 'Armenia, NY', 'Jersey City', 'Nepalese Street, Queens, NY']) eq(`${loc} stays US`, inferRegion(loc), 'US');
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
