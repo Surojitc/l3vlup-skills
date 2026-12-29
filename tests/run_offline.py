@@ -54,6 +54,10 @@ assert _da(Depreciation=762, AmortizationOfIntangibleAssets=7377) == [8139], "am
 assert _da(DepreciationDepletionAndAmortization=8139, Depreciation=762, AmortizationOfIntangibleAssets=7377) == [8139], \
     "a line holding both was added to"
 assert _da(Depreciation=2465) == [2465] and _da(AmortizationOfIntangibleAssets=7377) == [], "one part read as the whole"
+# FormFactor prints one line for both under the depreciation tag.
+_form = {"cik": 1039399, "facts": {"us-gaap": {"Depreciation": _year(38), "AmortizationOfIntangibleAssets": _year(2)}}}
+assert [o.value for o in edgar.with_amortisation(_form, list(edgar.annual_series(_form, lineitems.INCOME["d_and_a"]).values()))] == [38], \
+    "amortisation counted twice"
 
 from tests.make_fixture import STALE_TAG, LIVE_TAG  # noqa: E402
 

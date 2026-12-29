@@ -262,6 +262,13 @@ def annual_series(facts: dict, tags: list[str], *, unit_kind: str = "USD",
     return dict(sorted(best_map.items())[-years:]) if best_map else {}
 
 
+# Filers whose "Depreciation" line is printed as depreciation and amortisation,
+# or whose amortisation is of right-of-use assets: adding would count it twice.
+# Read from the printed statements on 29 December 2026: FormFactor, Steakholder
+# Foods, Polyrizon, Change Agents Corporation and Uxin.
+AMORTISATION_NOT_APART = {"1039399", "1828098", "1893645", "1630212", "1729173"}
+
+
 def with_amortisation(facts: dict, rows: list[Observation]) -> list[Observation]:
     """
     D&A where the filer tags depreciation and amortisation apart.
@@ -270,6 +277,8 @@ def with_amortisation(facts: dict, rows: list[Observation]) -> list[Observation]
     of intangibles, and no line for both. The amortisation of the same dates is
     added; a line that already holds both is left as filed.
     """
+    if str(facts.get("cik", "")).lstrip("0") in AMORTISATION_NOT_APART:
+        return rows
     amortised = {(o.start, o.end): o for o in sorted(
         observations(facts, "AmortizationOfIntangibleAssets"), key=lambda o: o.filed or "9999", reverse=True)}
     out = []
