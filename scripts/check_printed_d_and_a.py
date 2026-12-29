@@ -24,6 +24,8 @@ def rows(archive, name):
 def compare(doc, archive):
     want = {}
     for cik, row in doc['printed'].items():
+        if row['read'].get('byHand'):
+            continue  # Not the sum of tagged lines, so there is nothing here to add up and compare.
         start, end, value, _form, _filed, accession = max(row['periods'], key=lambda p: p[1])
         months = round(((int(end[:4]) - int(start[:4])) * 12 + int(end[5:7]) - int(start[5:7]) + (int(end[8:]) - int(start[8:]) + 1) / 30.44))
         if round(months) % 3:

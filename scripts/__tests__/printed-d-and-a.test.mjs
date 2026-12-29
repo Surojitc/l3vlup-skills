@@ -62,6 +62,7 @@ const K = { form: '10-K', period: '2027-12-31', filed: '2028-02-10', accession: 
 const inYear = { ...row, periods: [...row.periods, ['2026-01-01', '2026-09-30', 88 * M, '10-Q', 'x', 'x'], ['2027-01-01', '2027-09-30', 97 * M, '10-Q', 'x', 'x']] };
 eq('a full year takes the place of the months inside it: 85 and 45', advance(inYear, parseStatement(year('85')), K).row.periods.map((p) => [p[1], p[2]]), [['2025-12-31', 100 * M], ['2026-12-31', 120 * M], ['2027-12-31', 130 * M]]);
 eq('a full year below its first nine months waits', why(year('50'), K, inYear), 'the year is below the months inside it');
+eq('a row corrected by hand never moves on by itself, even where its old lines still add up', why(q1(['20', '11'], ['18', '10']), Q1, { ...row, read: { ...row.read, byHand: true } }), 'its figure is read by hand from the filing');
 eq('some print one line in their quarters and two in their year', advance({ ...row, read: { ...row.read, interim: [[[DEP, 'Depreciation and amortization']]] } }, parseStatement(page([[2, 3]], ['Mar. 31, 2027', 'Mar. 31, 2026'], [line(DEP, 'Depreciation and amortization', '30', '28')])), Q1).row.periods.at(-1)[2], 30 * M);
 eq('only later reports are read, oldest first', unread([{ form: '10-K', period: '2027-12-31' }, { form: '8-K', period: '2027-04-01' }, { form: '10-Q', period: '2027-03-31' }, { form: '10-K', period: '2026-12-31' }], row).map((r) => r.period), ['2027-03-31', '2027-12-31']);
 

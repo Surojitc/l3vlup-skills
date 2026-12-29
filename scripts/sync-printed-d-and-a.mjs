@@ -45,6 +45,7 @@ async function get(url, json = false) {
 
 /** One new filing: the first of its statement pages the row can move on from, or the first reason it cannot. */
 async function read(cik, row, filing) {
+  if (row.read.byHand) return advance(row, null, filing);
   const base = `https://www.sec.gov/Archives/edgar/data/${cik}/${filing.accession.replaceAll('-', '')}/`;
   const pages = statementPages(await get(`${base}FilingSummary.xml`), row.read.statement);
   let first = null;
