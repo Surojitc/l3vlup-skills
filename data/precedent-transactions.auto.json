@@ -44,7 +44,7 @@
   "duplicates": 342,
   "withOffer": 3060,
   "withMultiples": 1153,
-  "withRevenueMultiple": 1594,
+  "withRevenueMultiple": 1593,
   "withPremium": 2483,
   "flagged": 1651,
   "noOffer": 953,
@@ -269723,10 +269723,11 @@
    "statedSharesBasis": "28,468,856 shares of First Bancorp common stock outstanding",
    "sharesOut": 17.227,
    "ltmRevenue": 3.5,
-   "netDebt": -149.3,
+   "netDebt": null,
    "ltmPeriodEnd": "2020-12-31",
    "balanceSheetDate": "2021-03-31",
-   "netDebtBasis": "shortTermDebt + longTermDebt - cash",
+   "netDebtBasis": null,
+   "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2021-04-30",
@@ -269737,7 +269738,8 @@
     "10-K for FY2020"
    ],
    "flags": [
-    "consideration includes stock: its value moves with the buyer's shares"
+    "consideration includes stock: its value moves with the buyer's shares",
+    "no enterprise value: a bank: its deposits and borrowings fund its loans"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -269831,8 +269833,8 @@
    "dealId": "0001263762:2021-06-01",
    "equityValue": 319.2,
    "equityValueBasis": "$18.53 a share, the whole package as the filing values it on 2021-06-01, x 17.227m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 169.9,
-   "evLtmRev": 48.54,
+   "ev": null,
+   "evLtmRev": null,
    "doubt": [
     "multiples"
    ]
