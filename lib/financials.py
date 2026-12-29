@@ -31,6 +31,12 @@ class Statements:
     #: The filer's own name for each period, e.g. "FY2025". Same order as `ends`.
     labels: list[str]
     rows: dict[str, list[Fact]] = field(default_factory=dict)
+    #: The year before each year's revenue, as the same report gives it, so that
+    #: growth is not measured across a business the company has since sold.
+    prior_revenue: list[Fact] = field(default_factory=list)
+    #: Years with no growth to give: the report's prior year is over a hundred
+    #: times off the figure first filed, so its amounts are not in one unit.
+    growth_unread: set[str] = field(default_factory=set)
     quarters: list[str] = field(default_factory=list)
     q_rows: dict[str, list[Fact]] = field(default_factory=dict)
     missing: list[str] = field(default_factory=list)
@@ -139,6 +145,16 @@ def load(ticker: str, *, years: int = 5, quarters: int = 0,
         # A held line was tagged: `held` says why it is not here.
         if not series and key not in held:
             st.missing.append(key)
+
+    before = {} if "revenue" in held else edgar.prior_in_same_report(
+        facts, annual.get("revenue", {}), unit_kind=L.unit_kind_for("revenue"))
+    first = dict(zip(axis[1:], axis))
+    for end in list(before):
+        filed = annual["revenue"][first[end]].value if end in first and first[end] in annual["revenue"] else 0
+        if filed and not 0.01 < abs(before[end].value / filed) < 100:
+            st.growth_unread.add(end)
+            del before[end]
+    st.prior_revenue = edgar.to_facts(st.ticker, cik, before, axis, labels_map)
 
     if quarters:
         q_obs: dict[str, list[edgar.Observation]] = {}

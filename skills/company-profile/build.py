@@ -30,12 +30,26 @@ def _pct(sheet, num_row: int, den_row: int, n: int) -> list[str]:
     return [f'=IFERROR({sheet.col(k)}{num_row}/{sheet.col(k)}{den_row},"")' for k in range(n)]
 
 
-def _growth(sheet, row: int, n: int) -> list[str]:
+def _growth(sheet, st, n: int) -> None:
+    """
+    The prior-year row and the growth row under a revenue row just written.
+
+    Growth divides by the prior year as the same report gives it, since a company
+    that has sold a business restates the years before. Where the report does not
+    give one, the column to the left stands in.
+    """
+    row = sheet.at()
+    before = st.prior_revenue
+    sheet.row("Prior year, same report", before, indent=True)
+    prior = sheet.at()
     out = [""]
     for k in range(1, n):
-        a, b = sheet.col(k - 1), sheet.col(k)
-        out.append(f'=IFERROR({b}{row}/{a}{row}-1,"")')
-    return out
+        if st.ends[k] in st.growth_unread:
+            out.append("")
+            continue
+        base = f"{sheet.col(k)}{prior}" if before[k].value is not None else f"{sheet.col(k - 1)}{row}"
+        out.append(f'=IFERROR({sheet.col(k)}{row}/{base}-1,"")')
+    sheet.pct_row("% growth", out)
 
 
 def build(ticker: str, years: int, out_dir: Path) -> Path:
@@ -67,7 +81,7 @@ def build(ticker: str, years: int, out_dir: Path) -> Path:
     p.section("Scale")
     p.row("Revenue", st.annual("revenue"))
     rev = p.at()
-    p.pct_row("% growth", _growth(p, rev, n))
+    _growth(p, st, n)
     p.row("Gross profit", st.annual("gross_profit"))
     gp = p.at()
     p.pct_row("% margin", _pct(p, gp, rev, n))
@@ -113,7 +127,13 @@ def build(ticker: str, years: int, out_dir: Path) -> Path:
     p.row("Total shareholders' equity", st.annual("equity"))
     p.blank()
     p.note("Blue = value as tagged in the filing. Black = formula computed in this workbook.")
+    p.note("Growth compares each year with the year before as the same annual report gives both. "
+           "It includes businesses bought, so it is not organic growth.")
     p.note("An em dash means the filer did not tag that line. It does not mean zero.")
+    if st.growth_unread:
+        years = ", ".join(l for e, l in zip(st.ends, st.labels) if e in st.growth_unread)
+        p.note(f"No growth is given for {years}: the report's prior-year revenue is over a hundred times "
+               "away from the figure first filed, so its amounts cannot be in one unit.")
     if st.missing:
         p.note("Not tagged by this filer: " + ", ".join(sorted(st.missing)[:12]))
     p.finish()
@@ -130,7 +150,7 @@ def build(ticker: str, years: int, out_dir: Path) -> Path:
             at[key] = sh.at()
             if key == "revenue":
                 rev_row = at[key]
-                sh.pct_row("% growth", _growth(sh, rev_row, n))
+                _growth(sh, st, n)
             elif rev_row and key in ("gross_profit", "operating_income", "net_income"):
                 sh.pct_row("% margin", _pct(sh, at[key], rev_row, n))
 

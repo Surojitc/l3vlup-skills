@@ -63,6 +63,25 @@ _short = {"cik": 896878, "facts": {"us-gaap": {"Depreciation": _year(187), "Amor
 assert edgar.with_amortisation(_short, list(edgar.annual_series(_short, lineitems.INCOME["d_and_a"]).values())) == [], \
     "a sum short of the printed statement was given"
 
+# --- regression: a business sold is not a fall in sales ----------------------
+# 2024 as first filed was 100; the 2025 report restates it to 50 without the
+# business sold, beside 55 for 2025. Growth is 10%, not a fall of 45%.
+_fy = lambda y, v, filed: {"start": f"{y}-01-01", "end": f"{y}-12-31", "val": v, "form": "10-K", "filed": f"{filed + 1}-02-20",
+                           "accn": f"k{filed}", "fy": filed, "fp": "FY"}
+_sold = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+    _fy(2023, 90, 2023), _fy(2024, 100, 2024), _fy(2024, 50, 2025), _fy(2025, 55, 2025)]}}}}}
+_series = edgar.annual_series(_sold, ["Revenues"])
+assert [o.value for o in _series.values()] == [90, 100, 55], "the first-filed figures are not the ones shown"
+_before = edgar.prior_in_same_report(_sold, _series)
+assert {k: o.value for k, o in _before.items()} == {"2025-12-31": 50}, f"the year before is not the same report's: {_before}"
+# A report whose prior year is tagged a thousand times too small gives no growth.
+_real, _mixed = edgar.company_facts, {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+    _fy(2024, 4_000_000, 2024), _fy(2024, 4_000, 2025), _fy(2025, 343_000, 2025)]}}}}}
+edgar.company_facts = lambda cik: _mixed
+_st = financials.load("FIXA", years=5)
+edgar.company_facts = _real
+assert _st.growth_unread == {"2025-12-31"} and [f.value for f in _st.prior_revenue] == [None, None], _st.prior_revenue
+
 from tests.make_fixture import STALE_TAG, LIVE_TAG  # noqa: E402
 
 # --- regression: an abandoned tag must not win on preference order ----------
@@ -87,6 +106,12 @@ from lib.banker_xlsx import BAND_FILL, FIRST_BODY_ROW  # noqa: E402
 wb = openpyxl.load_workbook(p)
 print("  sheets:", wb.sheetnames)
 assert wb.sheetnames[0] == "Cover", "the notices must open with the file"
+for name in ("Profile", "Income Statement"):
+    tab = wb[name]
+    at = {str(tab.cell(r, c).value).strip(): r for r in range(1, tab.max_row + 1) for c in (2, 3) if tab.cell(r, c).value}
+    g, prior = at["% growth"], at["Prior year, same report"]
+    said = [tab.cell(g, c).value for c in range(1, tab.max_column + 1) if str(tab.cell(g, c).value).startswith("=")]
+    assert len(said) == 4 and all(f"{prior}-1" in f for f in said), f"{name}: growth is not on the same report's prior year: {said}"
 src = wb["Sources"]
 n = sum(1 for r in range(FIRST_BODY_ROW, src.max_row + 1) if src.cell(r, 3).value)
 print("  sourced figures indexed:", n)
