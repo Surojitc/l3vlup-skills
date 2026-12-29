@@ -262,6 +262,28 @@ def annual_series(facts: dict, tags: list[str], *, unit_kind: str = "USD",
     return dict(sorted(best_map.items())[-years:]) if best_map else {}
 
 
+def prior_in_same_report(facts: dict, series: dict[str, Observation], *,
+                         unit_kind: str = "USD") -> dict[str, Observation]:
+    """
+    For each year in an annual series, the year before it as the same report gives it.
+
+    A company that sells a business restates its earlier years without it. Two
+    first-filed figures either side of the sale then measure the sale, not the
+    trading: only the pair printed in one report can be divided. A year whose
+    report does not carry the year before is left out.
+    """
+    ends = sorted(series)
+    out: dict[str, Observation] = {}
+    for before, end in zip(ends, ends[1:]):
+        now = series[end]
+        for o in observations(facts, now.tag, unit_kind=unit_kind):
+            if o.end == before and o.accession == now.accession and o.taxonomy == now.taxonomy \
+                    and 340 <= (_duration_days(o) or 0) <= 400:
+                out[end] = o
+                break
+    return out
+
+
 # Filers whose "Depreciation" line is printed as depreciation and amortisation,
 # or whose amortisation is of right-of-use assets: adding would count it twice.
 # Read from the printed statements on 29 December 2026: FormFactor, Steakholder
