@@ -602,6 +602,32 @@ export const CONTRACTS = {
   },
 
   /**
+   * printed-d-and-a.yml. One file, written every weekday: depreciation and
+   * amortisation as printed, for the companies whose tags do not give it.
+   * lib/printed-d-and-a.mjs decides row by row what may be written; this gate
+   * holds the file to never losing a company, and to its stamp.
+   */
+  'printed-d-and-a': {
+    label: 'the printed D&A file',
+    branch: 'automation/printed-d-and-a',
+    title: 'chore(data): printed depreciation and amortisation',
+    files: [
+      {
+        path: 'data/printed-d-and-a.auto.json',
+        // A weekday job. Eight days without a new stamp means a whole week of
+        // runs was missed, in weeks when these companies may all be reporting.
+        freshness: { cadence: 'daily', required: true, from: 'generatedAt', maxAgeHours: 192 },
+        label: 'the printed D&A file',
+        keyed: 'printed',
+        min: 100,
+        minRatio: 1,
+        stamp: 'generatedAt',
+        maxAgeHours: 48,
+      },
+    ],
+  },
+
+  /**
    * discover-ats.yml. Manual, and it only ever adds: a firm resolves to a
    * board and moves into the registry, where the daily sync polls it. A run
    * that removed entries would silently stop the tracker collecting from

@@ -49,6 +49,7 @@ const FETCHES_NOTHING_EXTERNAL = {
   'scripts/check-board-checks.mjs': 'checks the board-check day files and the collection-method registry on disk',
   'scripts/hold-back-side-datasets.mjs': 'judges side datasets the run already wrote, on disk, and returns a failing one to main\'s copy',
   'scripts/collection-watchdog.mjs': 'reads the feed stamp and the board-check day files on disk and a run list saved by its workflow from the GitHub API; fetches nothing',
+  'scripts/printed-d-and-a-alert.mjs': 'counts the companies waiting for a person in the published file, on disk',
   'scripts/collection-method.mjs': 'copies lib/collection-method.json to data/collection-methods.json on disk',
   'scripts/keep-published-observations.mjs': 'publication gate: merges against the previously committed files via git',
   'scripts/publication-target.mjs': 'prints which files a producer may publish',

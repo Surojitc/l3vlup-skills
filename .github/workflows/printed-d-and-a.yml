@@ -1,0 +1,159 @@
+name: Printed D&A
+
+# Reads the new 10-Qs and 10-Ks of the companies in
+# data/printed-d-and-a.auto.json, whose depreciation and amortisation the site
+# takes from the printed statement because their tags do not give it.
+#
+# THIS PUBLISHES WITHOUT A PERSON
+# -------------------------------
+# A row moves on by itself only when the same lines are printed again, the
+# period follows the one held, the year-before column equals the figure already
+# held and the new figure is 0.6 to 1.6 times the year before's
+# (lib/printed-d-and-a.mjs). Anything else is left blank: the site shows no
+# EBITDA for that company until somebody reads the report.
+#
+# CADENCE
+# -------
+# Every weekday. Most of these companies report inside the same few weeks, and
+# a day with no new report costs one request a company. On the 9th of each
+# month the rows are checked against the SEC's own statement files.
+#
+# WHEN IT GOES RED
+# ----------------
+# EDGAR refused a fifth of the reads (nothing is written), the file failed its
+# own check, more than 25 companies wait for a person (what was read is still
+# published), or a row differs from the SEC's monthly file. If it stops running
+# altogether, data-health.yml reports the file once it is 8 days old.
+#
+# Public pages, no key and no secret: the collecting job holds a read-only token.
+
+on:
+  schedule:
+    - cron: '41 22 * * 1-5'
+    - cron: '27 9 9 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: printed-d-and-a
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Read the new filings
+    if: github.event.schedule != '27 9 9 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.stage.outputs.changed }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 20
+
+      - name: Test the rules, the publication contract and the permissions
+        run: |
+          node scripts/__tests__/printed-d-and-a.test.mjs
+          node scripts/__tests__/publication-contracts.test.mjs
+          node scripts/__tests__/workflow-permissions.test.mjs
+
+      # Fails the run, and writes nothing, when EDGAR refuses or the file is not fit.
+      - name: Read the new filings
+        run: node scripts/sync-printed-d-and-a.mjs
+
+      - name: Stage the published file
+        id: stage
+        run: |
+          set -euo pipefail
+          git add -A data/printed-d-and-a.auto.json
+          if git diff --cached --quiet; then
+            echo "nothing changed; there is nothing to publish"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git diff --cached --name-only > "$RUNNER_TEMP/staged.txt"
+          sed 's/^/  /' "$RUNNER_TEMP/staged.txt"
+
+      - name: Check what is about to be published
+        if: steps.stage.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          node scripts/validate-data-publication.mjs \
+            --producer printed-d-and-a \
+            --staged "$RUNNER_TEMP/staged.txt"
+
+      - name: Pack what may be published
+        if: steps.stage.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/handoff"
+          tar -cf "$RUNNER_TEMP/handoff/publishable.tar" -T "$RUNNER_TEMP/staged.txt"
+
+      - name: Upload what may be published
+        if: steps.stage.outputs.changed == 'true'
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: printed-d-and-a-refresh
+          path: ${{ runner.temp }}/handoff
+          if-no-files-found: error
+          retention-days: 3
+
+  waiting:
+    name: Companies waiting for a person
+    needs: [collect, publish]
+    if: always() && needs.collect.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 20
+      - name: Count them
+        run: node scripts/printed-d-and-a-alert.mjs
+
+  monthly:
+    name: Check against the SEC's monthly files
+    if: github.event.schedule == '27 9 9 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+      - name: Compare last month's filings
+        run: |
+          set -euo pipefail
+          month=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y_%m)
+          curl -fsS --retry 3 -A 'L3VLUP Research (contact: hello@l3vlup.com)' -o "$RUNNER_TEMP/month.zip" \
+            "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/${month}_notes.zip"
+          python3 scripts/check_printed_d_and_a.py "$RUNNER_TEMP/month.zip"
+
+  publish:
+    name: Publish
+    needs: collect
+    if: needs.collect.outputs.changed == 'true'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/publish-data.yml
+    with:
+      producer: printed-d-and-a
+      artifact: printed-d-and-a-refresh
+      # The rules above decide what may be in the file, and the publisher checks
+      # its shape again, so it merges without waiting for a person.
+      merge: true

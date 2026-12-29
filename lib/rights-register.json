@@ -39,7 +39,9 @@
         "skills/comps-set-builder/build.py",
         "scripts/sync-market-reference.mjs",
         "scripts/sync-filing-watch.mjs",
-        "scripts/sync-official-closes.mjs"
+        "scripts/sync-official-closes.mjs",
+        "scripts/sync-printed-d-and-a.mjs",
+        "scripts/check_printed_d_and_a.py"
       ],
       "outputs": [
         "data/funds.auto.json",
@@ -61,7 +63,8 @@
         "data/filing-watch.auto.json",
         "samples/",
         "data/official-closes.auto.json",
-        "data/official-closes/"
+        "data/official-closes/",
+        "data/printed-d-and-a.auto.json"
       ],
       "termsUrl": "https://www.sec.gov/privacy.htm",
       "termsReadUrls": [

@@ -104,6 +104,7 @@ export const SUITES = [
   'market-reference',
   'official-closes',
   'fx-rates',
+  'printed-d-and-a',
   'calendar-sources',
   'rights-register',
   'collector-tests',
