@@ -37,6 +37,24 @@ assert all(f.source for f in st.annual("revenue")), "a revenue year lost its sou
 srcs = {f.source.label for f in st.annual("revenue")}
 assert srcs == {f"FIXA {l} 10-K" for l in st.labels}, f"source labels drifted: {srcs}"
 assert st.annual("d_and_a")[-1].value is not None, "D&A dropped off the axis"
+from lib import edgar, lineitems  # noqa: E402
+
+# --- regression: depreciation alone is not D&A (AbbVie 2025, $m) ------------
+_year = lambda v: {"units": {"USD": [{"start": "2025-01-01", "end": "2025-12-31", "val": v, "form": "10-K",
+                                       "filed": "2026-02-20", "accn": "0000000001-26-000001", "fy": 2025, "fp": "FY"}]}}
+
+
+def _da(**tags):
+    facts = {"facts": {"us-gaap": {k: _year(v) for k, v in tags.items()}}}
+    series = edgar.annual_series(facts, lineitems.INCOME["d_and_a"])
+    return [o.value for o in edgar.with_amortisation(facts, list(series.values()))]
+
+
+assert _da(Depreciation=762, AmortizationOfIntangibleAssets=7377) == [8139], "amortisation tagged apart was left out"
+assert _da(DepreciationDepletionAndAmortization=8139, Depreciation=762, AmortizationOfIntangibleAssets=7377) == [8139], \
+    "a line holding both was added to"
+assert _da(Depreciation=2465) == [2465] and _da(AmortizationOfIntangibleAssets=7377) == [], "one part read as the whole"
+
 from tests.make_fixture import STALE_TAG, LIVE_TAG  # noqa: E402
 
 # --- regression: an abandoned tag must not win on preference order ----------

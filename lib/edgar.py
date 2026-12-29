@@ -23,7 +23,7 @@ import os
 import time
 import urllib.error
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from .banker_xlsx import Fact, Source
@@ -260,6 +260,23 @@ def annual_series(facts: dict, tags: list[str], *, unit_kind: str = "USD",
         if best is None or score > best:
             best, best_map = score, by_end
     return dict(sorted(best_map.items())[-years:]) if best_map else {}
+
+
+def with_amortisation(facts: dict, rows: list[Observation]) -> list[Observation]:
+    """
+    D&A where the filer tags depreciation and amortisation apart.
+
+    AbbVie tags $762m of depreciation for 2025 beside $7,377m of amortisation
+    of intangibles, and no line for both. The amortisation of the same dates is
+    added; a line that already holds both is left as filed.
+    """
+    amortised = {(o.start, o.end): o for o in sorted(
+        observations(facts, "AmortizationOfIntangibleAssets"), key=lambda o: o.filed or "9999", reverse=True)}
+    out = []
+    for o in rows:
+        a = amortised.get((o.start, o.end)) if o.tag == "Depreciation" else None
+        out.append(replace(o, tag=f"{o.tag} + {a.tag}", value=o.value + a.value) if a and a.value > 0 else o)
+    return out
 
 
 def fiscal_labels(facts: dict, ends: list[str]) -> dict[str, str]:

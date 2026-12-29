@@ -81,6 +81,8 @@ def load(ticker: str, *, years: int = 5, quarters: int = 0,
         annual[key] = edgar.annual_series(
             facts, tags, unit_kind=L.unit_kind_for(key), flow=L.is_flow(key), years=years,
         )
+        if key == "d_and_a":
+            annual[key] = {o.end: o for o in edgar.with_amortisation(facts, list(annual[key].values()))}
 
     # The axis is whatever revenue reports; revenue is the one line every operating
     # filer tags. Fall back to the union of all series if a filer is exotic.
@@ -110,6 +112,8 @@ def load(ticker: str, *, years: int = 5, quarters: int = 0,
                 facts, tags, unit_kind=L.unit_kind_for(key),
                 flow=L.is_flow(key), quarters=quarters,
             )
+            if key == "d_and_a":
+                q_obs[key] = edgar.with_amortisation(facts, q_obs[key])
         ends = sorted({o.end for o in q_obs.get("revenue", [])})[-quarters:]
         if not ends:
             allends: set[str] = set()
