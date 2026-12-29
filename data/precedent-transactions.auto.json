@@ -9780,9 +9780,7 @@
    ],
    "targetReader": 2,
    "acquirerReader": 3,
-   "flags": [
-    "no LTM revenue: the 31.6 tagged as revenue is less than the net interest income of 699.9, so it is only the fees"
-   ],
+   "flags": [],
    "dealId": "0000936528:2026-09-06",
    "readings": [
     {
@@ -31259,9 +31257,7 @@
    "spacRule": 2,
    "targetReader": 3,
    "acquirerReader": 3,
-   "flags": [
-    "no LTM revenue: the 0.3 tagged as revenue is less than the net interest income of 7.5, so it is only the fees"
-   ],
+   "flags": [],
    "readStatus": "ok",
    "duplicateOf": "0001437749-26-029313",
    "dealId": "0001881592:2026-05-12",
@@ -232185,9 +232181,7 @@
    "formsUsed": [
     "10-K for FY2021"
    ],
-   "flags": [
-    "no LTM revenue: the 3.1 tagged as revenue is less than the net interest income of 31.5, so it is only the fees"
-   ],
+   "flags": [],
    "acquirerReader": 3,
    "spacEvidence": {
     "trustAccount": 8,
@@ -275180,9 +275174,7 @@
     "10-Q for Q1 2021",
     "10-K for FY2020"
    ],
-   "flags": [
-    "no LTM revenue: the 2.1 tagged as revenue is less than the net interest income of 84.7, so it is only the fees"
-   ],
+   "flags": [],
    "acquirerReader": 3,
    "spacEvidence": {
     "trustAccount": 3,
@@ -297813,9 +297805,7 @@
     "10-Q for 3Q to 2020-09-30",
     "10-K for FY2019"
    ],
-   "flags": [
-    "no LTM revenue: the 894.0 tagged as revenue is less than the net interest income of 3,179.0, so it is only the fees"
-   ],
+   "flags": [],
    "acquirerReader": 3,
    "spacEvidence": {
     "trustAccount": 3,
