@@ -179,3 +179,34 @@ try:
 finally:
     _econ.urllib.request.urlopen = _real
 print("PASS  sync_econ.get backs off, honours Retry-After, never retries a refusal and never waits past the run's budget")
+
+# --- how old, and whose year -------------------------------------------------
+# A comps sheet took each line's own latest year, so Deere's operating income of one
+# year stood beside its D&A of another, and Wells Fargo's 2019 beside today's price.
+import importlib.util as _ilu  # noqa: E402
+from datetime import date as _date  # noqa: E402
+from lib.banker_xlsx import Fact as _Fact  # noqa: E402
+
+_spec = _ilu.spec_from_file_location("comps_build_rules", ROOT / "skills/comps-set-builder/build.py")
+_comps = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_comps)
+
+
+def _st(end, **rows):
+    st = financials.Statements("T", "1", "T", ends=["2024-12-31", end], labels=["FY1", "FY2"])
+    st.rows = {k: [_Fact(v) for v in vs] for k, vs in rows.items()}
+    return st
+
+
+assert _st("2025-07-31").why_old(_date(2026, 12, 28)) is None, "515 days is still the latest year"
+assert "2025-07-31" in _st("2025-07-31").why_old(_date(2026, 12, 29)), "516 days is not"
+_now = _date.today().isoformat()
+half = _st(_now, operating_income=[5, None], d_and_a=[1, 2], long_term_debt=[90, None], short_term_debt=[10, 12])
+assert _comps._line(half, "operating_income").value is None and _comps._line(half, "d_and_a").value == 2, "one year for both lines"
+assert half.latest("operating_income").value == 5, "the earlier year is still on the record"
+assert _comps._debt(half).value is None, "half the debt is not the debt"
+assert _comps._debt(_st(_now, long_term_debt=[90, 80], short_term_debt=[10, 12])).value == 92
+assert _comps._debt(_st(_now, long_term_debt=[90, 80])).value == 80, "a filer that never tagged the other is read as before"
+gone = _st("2019-12-31", revenue=[1, 2], long_term_debt=[3, 4])
+assert _comps._line(gone, "revenue").value is None and _comps._debt(gone).value is None, "an old year is left blank"
+print("PASS  comps: one latest year for every line, nothing from a year long past, and never half the debt")
