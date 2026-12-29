@@ -30,6 +30,8 @@
  * scripts/__tests__/publication-contracts.test.mjs.
  */
 
+import { pausedFirms } from '../lib/role-retention.mjs';
+
 /**
  * The check vocabulary, which is deliberately small:
  *
@@ -65,6 +67,8 @@
 /** Tracker fields the site indexes a row by. A row missing one renders wrong. */
 const TRACKER_FIELDS = ['id', 'firm', 'role', 'vertical', 'programmeType', 'location', 'region', 'level', 'status'];
 
+const REGISTRY_PATH = 'lib/sources/ats-registry.json';
+
 export const CONTRACTS = {
   /**
    * build-samples.yml. Unchanged from the gate merged in #57: the numbers
@@ -85,7 +89,11 @@ export const CONTRACTS = {
         required: TRACKER_FIELDS,
         stamp: 'generatedAt',
         maxAgeHours: 24,
-        groups: { by: 'vertical', floor: 20, minRatio: 0.5 },
+        // A board we pause takes its roles out on purpose. On 28 December 2026
+        // eleven were paused, 17 of Equity Research's 29 roles were one bank's,
+        // and the gate refused the whole collection as a collapse. The
+        // collapse check therefore leaves paused firms out of both sides.
+        groups: { by: 'vertical', floor: 20, minRatio: 0.5, exceptPaused: 'firm' },
       },
       { path: 'data/tracker-slugs.json', freshness: { cadence: 'daily', from: 'generatedAt' }, label: 'the slug registry', shapeOnly: true },
       { path: 'data/tracker-archive.json', freshness: { cadence: 'daily', from: 'generatedAt' }, label: 'the archive of published URLs', shapeOnly: true },
@@ -1266,7 +1274,7 @@ function stampAgeHours(obj, field, now) {
  * which case the relative checks are skipped rather than failed: "there is
  * nothing to compare against" is not a defect.
  */
-export function fileProblems(spec, next, prev, now = new Date()) {
+export function fileProblems(spec, next, prev, now = new Date(), { paused = new Map() } = {}) {
   const problems = [];
   const name = spec.label ?? spec.path;
 
@@ -1358,7 +1366,11 @@ export function fileProblems(spec, next, prev, now = new Date()) {
       baselineAgeHours = spec.groups.freshBaselineOnly ? stampAgeHours(prev, spec.stamp, now) : null;
       const judged = !(baselineAgeHours !== null && spec.maxAgeHours !== undefined && baselineAgeHours > spec.maxAgeHours);
       if (!judged) staleBaseline = true;
-      for (const g of judged ? movement : []) {
+      // The table shows the real counts; the verdict sets paused firms aside.
+      const field = paused.size > 0 ? spec.groups.exceptPaused : undefined;
+      const kept = (file) => ({ [spec.rows]: (rowsOf(file, spec.rows) ?? []).filter((r) => !paused.has(r?.[field])) });
+      const compared = field ? groupMovement(kept(prev), kept(next), spec) : movement;
+      for (const g of judged ? compared : []) {
         if (g.from >= spec.groups.floor && g.to < g.from * spec.groups.minRatio) {
           problems.push(`${name}: ${g.name} collapsed from ${g.from} to ${g.to}`);
         }
@@ -1467,6 +1479,8 @@ export function contractProblems(producer, { staged, read, readPrev, existedBefo
     );
   }
 
+  // From main, never from the run: a collection cannot excuse its own losses.
+  const paused = pausedFirms(readPrev(REGISTRY_PATH)?.firms);
   const stats = [];
   for (const spec of contract.files) {
     if (spec.pattern && (spec.binary || spec.shapeOnly)) continue; // membership is the whole check
@@ -1494,7 +1508,7 @@ export function contractProblems(producer, { staged, read, readPrev, existedBefo
     // this run and has to stand up like any other.
     const next = read(spec.path);
     const prev = readPrev(spec.path);
-    const verdict = fileProblems({ ...spec, optional: false }, next, prev, now);
+    const verdict = fileProblems({ ...spec, optional: false }, next, prev, now, { paused });
     problems.push(...verdict.problems);
     // Separately from fileProblems, because that returns early for
     // shape-only files, which carry generation stamps too.

@@ -25,17 +25,6 @@
       "notes": "Open roles route to higher.gs.com; do not assume Workday"
     },
     {
-      "firm": "JPMorganChase",
-      "vertical": "Investment Bank",
-      "region": "Global / UK",
-      "careersUrl": "https://www.jpmorganchase.com/careers/explore-opportunities/students-and-graduates",
-      "studentsUrl": "https://www.jpmorganchase.com/careers/explore-opportunities/students-and-graduates",
-      "atsFamily": "Oracle Cloud",
-      "validation": "Live-open verified",
-      "batch": 1,
-      "notes": "Official page links to jpmc.fa.oraclecloud.com"
-    },
-    {
       "firm": "Morgan Stanley",
       "vertical": "Investment Bank",
       "region": "Global / UK",
@@ -92,16 +81,6 @@
       "region": "Global / UK",
       "careersUrl": "https://careers.db.com/students-graduates/",
       "studentsUrl": "https://careers.db.com/students-graduates/",
-      "atsFamily": "Derive and validate",
-      "validation": "Live-open verified",
-      "batch": 1
-    },
-    {
-      "firm": "Lazard",
-      "vertical": "Investment Bank",
-      "region": "Global / UK",
-      "careersUrl": "https://www.lazard.com/careers/students/",
-      "studentsUrl": "https://www.lazard.com/careers/students/",
       "atsFamily": "Derive and validate",
       "validation": "Live-open verified",
       "batch": 1
@@ -1990,16 +1969,6 @@
       "region": "US / UK",
       "careersUrl": "https://www.analysisgroup.com/careers/",
       "studentsUrl": "https://www.analysisgroup.com/careers/",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 4
-    },
-    {
-      "firm": "Cornerstone Research",
-      "vertical": "Consulting",
-      "region": "US / UK",
-      "careersUrl": "https://www.cornerstone.com/careers/",
-      "studentsUrl": "https://www.cornerstone.com/careers/",
       "atsFamily": "Derive and validate",
       "validation": "Official-domain seed",
       "batch": 4

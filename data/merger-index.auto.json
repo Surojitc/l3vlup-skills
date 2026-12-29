@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T13:46:01Z",
+ "generatedAt": "2026-12-29T01:16:08Z",
  "source": "https://www.sec.gov/Archives/edgar/full-index/<year>/QTR<n>/form.idx, DEFM14A and DEFM14C and PREM14A and PREM14C and SC 13E3 rows only",
  "forms": [
   "DEFM14A",
@@ -76,7 +76,7 @@
   "2026Q1": "2026-12-22",
   "2026Q2": "2026-12-22",
   "2026Q3": "2026-12-22",
-  "2026Q4": "2026-12-22"
+  "2026Q4": "2026-12-29"
  },
  "quarters": {
   "2010Q1": [
@@ -38392,6 +38392,14 @@
    },
    {
     "form": "DEFM14A",
+    "name": "Lumentum Holdings Inc.",
+    "cik": "0001633978",
+    "filed": "2026-12-22",
+    "accession": "0001104659-26-140133",
+    "file": "edgar/data/1633978/0001104659-26-140133.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "MARINEMAX INC",
     "cik": "0001057060",
     "filed": "2026-10-02",
@@ -38533,6 +38541,14 @@
     "filed": "2026-12-03",
     "accession": "0001213900-26-126534",
     "file": "edgar/data/2085659/0001213900-26-126534.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "Surgery Partners, Inc.",
+    "cik": "0001638833",
+    "filed": "2026-12-23",
+    "accession": "0001104659-26-140315",
+    "file": "edgar/data/1638833/0001104659-26-140315.txt"
    },
    {
     "form": "DEFM14A",
@@ -38688,6 +38704,14 @@
    },
    {
     "form": "PREM14A",
+    "name": "Greenland Energy Co",
+    "cik": "0002093507",
+    "filed": "2026-12-23",
+    "accession": "0001829126-26-013790",
+    "file": "edgar/data/2093507/0001829126-26-013790.txt"
+   },
+   {
+    "form": "PREM14A",
     "name": "HERON THERAPEUTICS, INC. /DE/",
     "cik": "0000818033",
     "filed": "2026-12-21",
@@ -38709,6 +38733,14 @@
     "filed": "2026-10-30",
     "accession": "0001140361-26-041332",
     "file": "edgar/data/1005286/0001140361-26-041332.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "LINDBLAD EXPEDITIONS HOLDINGS, INC.",
+    "cik": "0001512499",
+    "filed": "2026-12-22",
+    "accession": "0001104659-26-140173",
+    "file": "edgar/data/1512499/0001104659-26-140173.txt"
    },
    {
     "form": "PREM14A",

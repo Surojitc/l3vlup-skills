@@ -4,7 +4,7 @@
  *
  *   node scripts/__tests__/source-registry.test.mjs
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { buildSourceRegistry, sourceAlerts } from '../../lib/source-registry.mjs';
 
 let pass = 0, fail = 0;
@@ -86,6 +86,11 @@ eq('terms carry a checked date', /^\d{4}-\d{2}-\d{2}$/.test(realTerms.checked), 
 eq('every breaking change is dated', Object.values(realTerms.methods).flatMap((m) => m.breaking ?? []).every((b) => /^\d{4}-\d{2}-\d{2}$/.test(b.on) && b.what), true);
 eq('no credential is written into the terms or the registry',
   /token"\s*:\s*"[A-Za-z0-9]{24,}|bearer\s+[a-z0-9]/i.test(JSON.stringify(realTerms)), false);
+
+// We say who we are. No script may send a browser's name in place of ours.
+const scriptsDir = new URL('../', import.meta.url);
+eq('no script presents itself as a person\u2019s browser',
+  readdirSync(scriptsDir).filter((f) => f.endsWith('.mjs') && /AppleWebKit|Gecko\/|Chrome\/\d|Safari\/\d/.test(readFileSync(new URL(f, scriptsDir), 'utf8'))), []);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
