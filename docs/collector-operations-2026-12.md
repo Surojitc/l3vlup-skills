@@ -59,7 +59,7 @@ unread for days. The alert is now an issue labelled `data-incident`, kept by
 | Data health (`data-health.yml`) | daily 17:41 | the `data-incident` issue only | something unacknowledged is wrong: a source on `main` past its horizon, the site serving something else, a scheduled workflow failing or silent, a dataset held back |
 | Market reference prices (`market-reference.yml`) | Tue to Sat 11:40 and 17:40 | `market-reference.auto.json`, `market-history/` | IEX HIST could not be read |
 | Exchange rates (`fx-rates.yml`) | Monday 17:17 | `fx.auto.json` | the run failed; the file's header says what it checks |
-| Printed D&A (`printed-d-and-a.yml`) | Mon to Fri 22:41; the 9th of each month 09:27 (check only) | `printed-d-and-a.auto.json`, row by row without a person where the rules allow | EDGAR refused, more than 25 companies wait for a person (the run lists them), or a row differs from the SEC's monthly file |
+| Printed D&A (`printed-d-and-a.yml`) | Mon to Fri 22:41; the 9th of each month 09:27 (check only) | `printed-d-and-a.auto.json`, row by row without a person where the rules allow | EDGAR refused, a company has waited more than 14 days for a person (each run lists those waiting), or a row differs from the SEC's monthly file |
 | Letters, weekly check (`letters-discover.yml`) | Tuesday 09:17 | nothing (read-only) | the run failed; see the file's header |
 | This Week draft (`this-week-draft.yml`) | Thursday 06:30 | the draft | the run failed; see the file's header |
 | Discover ATS, Letters parse, Thesis pilot | manual only | see each file's header | n/a |

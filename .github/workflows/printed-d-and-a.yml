@@ -21,7 +21,7 @@ name: Printed D&A
 # WHEN IT GOES RED
 # ----------------
 # EDGAR refused a fifth of the reads (nothing is written), the file failed its
-# own check, more than 25 companies wait for a person (what was read is still
+# own check, a company waits more than 14 days for a person (what was read is still
 # published), or a row differs from the SEC's monthly file. If it stops running
 # altogether, data-health.yml reports the file once it is 8 days old.
 #

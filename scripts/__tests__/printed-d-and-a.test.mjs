@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { BLANK_LIMIT, advance, lastEnd, parseStatement, problems, statementPages, unread } from '../../lib/printed-d-and-a.mjs';
+import { advance, lastEnd, parseStatement, problems, sameRounded, statementPages, unread } from '../../lib/printed-d-and-a.mjs';
 
 let failed = 0;
 const eq = (name, got, want) => {
@@ -75,8 +75,11 @@ eq('the committed file is whole', problems(live, live), []);
 eq('and every row says where it ends', Object.values(live.printed).every((r) => /^\d{4}-\d\d-\d\d$/.test(lastEnd(r))), true);
 
 const dir = mkdtempSync(join(tmpdir(), 'printed-'));
-const alert = (n) => { writeFileSync(join(dir, 'f.json'), JSON.stringify({ blank: Object.fromEntries(Array.from({ length: n }, (_, i) => [i, { name: `C${i}`, form: '10-Q', period: 'p', why: 'w' }])) })); return spawnSync(process.execPath, [new URL('../printed-d-and-a-alert.mjs', import.meta.url).pathname, join(dir, 'f.json')]).status; };
-eq('the run turns red past the limit and not at it', [alert(BLANK_LIMIT), alert(BLANK_LIMIT + 1)], [0, 1]);
+const alert = (since) => { writeFileSync(join(dir, 'f.json'), JSON.stringify({ blank: Object.fromEntries(since.map((d, i) => [i, { name: `C${i}`, form: '10-Q', period: 'p', why: 'w', since: d }])) })); return spawnSync(process.execPath, [new URL('../printed-d-and-a-alert.mjs', import.meta.url).pathname, join(dir, 'f.json'), '2027-03-01']).status; };
+eq('a long list is not an alert', alert(Array(60).fill('2027-02-15')), 0);
+eq('one company waiting more than fourteen days is', alert(['2027-02-28', '2027-02-14']), 1);
+eq('a figure and its rounding are one figure', [sameRounded(144503000, 144500000), sameRounded(144500000, 144503000)], [true, true]);
+eq('a restatement is not a rounding, nor is a figure of two digits', [sameRounded(2199000000, 2093000000), sameRounded(1727000, 1700000), sameRounded(144603000, 144500000)], [false, false, false]);
 
 // ── the monthly check ────────────────────────────────────────────────────
 const py = `import io,json,sys,zipfile

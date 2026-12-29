@@ -16,7 +16,7 @@
  * Public SEC pages, no key, one request at a time and at most two a second.
  */
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { advance, parseStatement, problems, statementPages, unread } from '../lib/printed-d-and-a.mjs';
+import { advance, lastEnd, parseStatement, problems, statementPages, unread } from '../lib/printed-d-and-a.mjs';
 
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const FILE = 'data/printed-d-and-a.auto.json';
@@ -63,12 +63,14 @@ for (const cik of ciks) {
   try {
     const r = (await get(`https://data.sec.gov/submissions/CIK${cik.padStart(10, '0')}.json`, true)).filings.recent;
     const rows = r.form.map((form, i) => ({ form, period: r.reportDate[i], filed: r.filingDate[i], accession: r.accessionNumber[i] }));
+    // Somebody has read the report it was waiting on.
+    if (next.blank[cik] && lastEnd(next.printed[cik]) >= next.blank[cik].period) delete next.blank[cik];
     for (const filing of unread(rows, next.printed[cik])) {
       const known = next.blank[cik];
       if (known?.accession === filing.accession) continue;
       const answer = await read(cik, next.printed[cik], filing);
       if (answer.ok) { next.printed[cik] = answer.row; delete next.blank[cik]; moved.push(cik); console.log(`read   ${prev.printed[cik].name}: ${filing.form} to ${filing.period}`); }
-      else { next.blank[cik] = { name: prev.printed[cik].name, why: answer.why, ...filing }; console.log(`BLANK  ${prev.printed[cik].name}: ${filing.form} to ${filing.period}: ${answer.why}`); }
+      else { next.blank[cik] = { name: prev.printed[cik].name, why: answer.why, since: known?.since ?? new Date().toISOString().slice(0, 10), ...filing }; console.log(`BLANK  ${prev.printed[cik].name}: ${filing.form} to ${filing.period}: ${answer.why}`); }
     }
   } catch (e) { failed.push(cik); console.log(`FAILED ${prev.printed[cik].name}: ${e.message}`); next.printed[cik] = prev.printed[cik]; }
 }
