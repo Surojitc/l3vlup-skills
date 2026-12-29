@@ -197,6 +197,9 @@ def build(target: str, peers: list[str], out_dir: Path, years: int = 3) -> Path:
     for t, st in loaded.items():
         if st.why_old():
             s.note(f"{t} is left blank. {st.why_old()}")
+    for st in loaded.values():
+        for why in st.held:
+            s.note(why)
     if failed:
         s.note("Not resolved on EDGAR: " + "; ".join(f"{t} ({why})" for t, why in failed))
     s.finish()

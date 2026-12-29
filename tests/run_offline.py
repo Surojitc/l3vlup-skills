@@ -236,3 +236,24 @@ assert _comps._debt(_st(_now, long_term_debt=[90, 80])).value == 80, "a filer th
 gone = _st("2019-12-31", revenue=[1, 2], long_term_debt=[3, 4])
 assert _comps._line(gone, "revenue").value is None and _comps._debt(gone).value is None, "an old year is left blank"
 print("PASS  comps: one latest year for every line, nothing from a year long past, and never half the debt")
+
+# ------------------------------------------------------- figures left out
+from lib import withheld as _withheld  # noqa: E402
+
+
+def _series(**lines):
+    return {k: {e: edgar.Observation(tag="x", taxonomy="us-gaap", unit="USD", start=None, end=e, value=v * 1e6, form="10-K", filed="2026-02-20", accession="a", fy=None, fp="FY", frame=None)
+                for e, v in vs.items()} for k, vs in lines.items()}
+
+
+_ABBV = {"revenue": {"2025-12-31": 61160}, "operating_income": {"2025-12-31": 15075}}
+assert list(_withheld.held("1551152", "AbbVie", _series(**_ABBV, d_and_a={"2025-12-31": 762}))) == ["d_and_a"], "depreciation alone is left out"
+assert _withheld.held("1551152", "AbbVie", _series(**_ABBV, d_and_a={"2025-12-31": 8139})) == {}, "the printed figure stands"
+assert list(_withheld.held("1551152", "AbbVie", _series(**_ABBV, d_and_a={"2019-12-31": 464}))) == ["d_and_a"], "an older year does not stand in"
+assert "d_and_a" not in _withheld.held("2488", "AMD", _series(operating_income={"2025-12-27": 3694}, d_and_a={"2025-12-27": 3004})), "a year end rounded to the month end still matches"
+assert list(_withheld.held("1060391", "Republic", _series(revenue={"2025-12-31": 19027}))) == ["revenue"]
+assert _withheld.held("1060391", "Republic", _series(revenue={"2025-12-31": 16591})) == {}
+assert set(_withheld.held("773840", "Honeywell", _series(revenue={"2025-12-31": 37442}))) == set(_withheld.OPERATING), "a restated year takes operating income with it"
+assert _withheld.held("773840", "Honeywell", _series(revenue={"2026-12-31": 1})) == {}, "and only that year"
+assert _withheld.held("320193", "Apple", _series(revenue={"2026-09-26": 1})) == {}
+print("PASS  figures known not to be the printed ones are left out, with the reason")

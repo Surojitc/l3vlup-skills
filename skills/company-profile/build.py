@@ -62,6 +62,8 @@ def build(ticker: str, years: int, out_dir: Path) -> Path:
     old = st.why_old()
     if old:
         p.note(f"NOT CURRENT: {old}")
+    for why in st.held:
+        p.note(why)
     p.section("Scale")
     p.row("Revenue", st.annual("revenue"))
     rev = p.at()
