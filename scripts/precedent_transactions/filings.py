@@ -24,17 +24,19 @@ the one reaching the most recent period wins, because filers abandon concepts.
 
 from __future__ import annotations
 
+import copy
 import html
 import json
 import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 
-from . import balance, parse
+from . import announcement, balance, implied, parse, split, total, whole
 
 UA = os.environ.get("SEC_USER_AGENT", "L3VLUP open skills contact@l3vlup.com")
 ARCHIVES = "https://www.sec.gov/Archives/edgar"
@@ -98,15 +100,34 @@ IMPAIRMENT_SHARE = 0.10
 _last = 0.0
 
 
+def _of_the_sec(url: str) -> str:
+    """The address, if it is the SEC's; an error if it is anyone else's."""
+    host = urllib.parse.urlsplit(url)
+    if host.scheme != "https" or not (host.hostname == "sec.gov" or (host.hostname or "").endswith(".sec.gov")):
+        raise ValueError(f"not an SEC address: {url[:120]}")
+    return url
+
+
+class _StayAtTheSec(urllib.request.HTTPRedirectHandler):
+    """Every hop of a redirect is held to the rule the first address is."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, _of_the_sec(newurl))
+
+
+_opener = urllib.request.build_opener(_StayAtTheSec)
+
+
 def _get(url: str, accept: str = "application/json", cap: int = 15_000_000) -> bytes:
-    """One polite request: a contact in the user agent and a short gap."""
+    """One polite request to the SEC: a contact in the user agent and a short gap. Nowhere else is read, whatever a link in the data says."""
     global _last
+    _of_the_sec(url)
     wait = _last + 0.15 - time.time()
     if wait > 0:
         time.sleep(wait)
     _last = time.time()
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
-    with urllib.request.urlopen(req, timeout=60) as res:
+    with _opener.open(req, timeout=60) as res:
         return res.read(cap)
 
 
@@ -252,6 +273,11 @@ def read_documents(row: dict, docs: list[dict], *, cap: int | None = None, on_te
     # sit in a different document from the count of each (parse.stated_shares).
     if "statedShares" not in row:
         set_stated_shares(row, parse.stated_shares(texts, company=target_names(row, urls, texts), offer=row.get("offerPrice")))
+    # Shares combined after the last cover and before the deal (split.py). Two years back is further than any cover used.
+    if row.get("announced") and row.get("filed"):
+        combined = split.read(texts, (date.fromisoformat(row["announced"][:10]) - timedelta(days=730)).isoformat(), row["filed"][:10])
+        if combined:
+            row["reverseSplit"] = {**combined, "reader": split.SPLIT_READER}
     # The documents read, the premiums are read again against the whole offer:
     # its parts can sit in different documents (the ADS ratio on a cover, the
     # package's value in the proxy).
@@ -467,13 +493,26 @@ _FLAGGED_PREMIUM_READER = 6
 #: (parse.mixed_consideration): Integer Holdings' $127.00 is all cash.
 #: Only the rows read under 6 that show what 7 reads differently are due
 #: again (offer_symptoms); every row read before 6 is due as it was.
-OFFER_READER = 7
+#: 8: four more figures are refused, found by reading all 1,838 cash proxies
+#: again in December 2026: what the holders of an earlier deal were paid
+#: (Kraft Foods stood at Heinz's $72.50 of 2013); shares or warrants the company sold, issued or exercised; shares
+#: "valued at" a figure; and the price of a dollar of something else (a tax
+#: credit). And a price in another country's dollars carries its currency
+#: (offerCurrency): Turquoise Hill's C$43.00 and Hutchison Telecom's HK$2.20
+#: were each counted as US dollars. 49 of the 1,838 read differently. Eleven of those are a price per
+#: ADS, which the row turns into a price per share; the rest were wrong, and
+#: each was then read individually (data/precedent-verified.curated.json). So
+#: the rows read under 7 have been through 8 already and are not due again.
+OFFER_READER = 8
+
+#: the reader whose rows were all read again under 8 before it shipped
+SWEPT_READER = 7
 
 #: the first offer reader that read the whole offer, against which premiums are tied (offer_ties)
 WHOLE_OFFER_READER = 6
 
 #: the fields the offer reader owns, cleared before each reading
-OFFER_FIELDS = ("offerComponents", "offerImplied", "offerImpliedMethod", "offerImpliedDate", "offerImpliedBasis", "adsRatio", "offerPerAds", "offerUnresolved", "offerWithdrawn")
+OFFER_FIELDS = ("offerComponents", "offerImplied", "offerImpliedMethod", "offerImpliedDate", "offerImpliedBasis", "adsRatio", "offerPerAds", "offerUnresolved", "offerWithdrawn", "offerCurrency")
 
 
 def _where(urls: list[str], flat: list[str], excerpt: str | None) -> str | None:
@@ -485,6 +524,11 @@ def _where(urls: list[str], flat: list[str], excerpt: str | None) -> str | None:
         if probe in t:
             return url
     return None
+
+
+def valued_whole(row: dict, stock: bool) -> bool:
+    """Whether something other than the price a share puts a value on the deal: the proxy's own value of the package, which needs the shares it is made of to have been read, or the announcement."""
+    return bool(stock and (row.get("statedTotal") or {}).get("value") or any((row.get("announcement") or {}).get(k) for k in ("perShare", "equity", "enterprise", "headline")) or (row.get("impliedValue") or {}).get("value"))
 
 
 def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool = False) -> dict:
@@ -520,20 +564,28 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
     # correction that finds no stock puts the cash back.
     if reread and row.get("consideration") == "cash and stock" and not any(parse.mixed_consideration(t) for t in texts):
         row["consideration"] = "cash"
+    total = row.get("statedTotal")
     for k in OFFER_FIELDS:
         row.pop(k, None)
     row["offerReader"] = OFFER_READER
+    # A total the filing works from the buyer's shares alone (2.44 Equitrans
+    # shares at $8.68) never rested on the cash figure now refused.
+    if refused and total and not total.get("cash"):
+        row["statedTotal"] = total
     if refused:
         was = row.get("offerPrice")
         row["offerPrice"], row["offerBasis"] = None, None
         row["offerWithdrawn"] = f"no per-share price is stated where the holders are paid; the ${was:,.4g} read before is {refused['reason']}: {refused['excerpt'][:300]}"
-        if row.get("status") == "ok":
-            row["status"] = "no-offer"
     agreed = row.get("announced") if row.get("announcedBasis") in AGREEMENT_BASES else None
     # With no cash price the deal is read as one paid in stock: the value its
     # filing states for the acquirer's shares, or the ratio times the close it
     # states, and nothing where it states neither (parse.read_stock_offer).
     o = parse.read_offer(texts, row.get("offerPrice"), row.get("offerBasis"), agreed, row.get("announcedOriginal"), (row.get("target") or {}).get("name"))
+    # The price was wrong, not the deal. Where the filing or the announcement
+    # puts a value on the whole of it (Energy Transfer Partners, $21.3bn), the
+    # row stands on that with no price a share.
+    if refused and row.get("status") == "ok" and o["implied"] is None and not valued_whole(row, o["stock"] or row.get("consideration") in ("cash and stock", "stock")):
+        row["status"] = "no-offer"
     if row.get("offerPrice") is None and not o["stock"]:
         if row.get("offerWithdrawn"):
             row["offerUnresolved"] = row["offerWithdrawn"]
@@ -542,6 +594,9 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
         # The price read was the price per ADS: the row's price is per share.
         row["offerPrice"], row["offerBasis"] = o["perShare"]
     flat = [re.sub(r"\s+", " ", t) for t in texts]
+    money = parse.offer_currency(flat, row.get("offerPrice"))
+    if money:
+        row["offerCurrency"] = money
     row["offerComponents"] = [{**c, "document": _where(urls, flat, c.get("excerpt")), "reader": OFFER_READER} for c in o["components"]][:12]
     if o["allStock"]:
         # Paid in the acquirer's shares alone: no cash price was read, or the
@@ -557,6 +612,49 @@ def resolve_offer(row: dict, urls: list[str], texts: list[str], *, reread: bool 
         row["offerPerAds"] = o["perAds"]
     if o["unresolved"]:
         row["offerUnresolved"] = o["unresolved"]
+        read_whole_price(row, urls, texts)
+    if row.get("consideration") in ("cash and stock", "stock"):
+        read_stated_total(row, urls, texts)
+        read_implied(row, urls, texts)
+    return row
+
+
+def read_implied(row: dict, urls: list[str], texts: list[str]) -> dict:
+    """What the proxy says the whole package was worth on the last day before it was announced (implied.py), from the first document that says."""
+    row["impliedValue"] = {"reader": implied.IMPLIED_READER}
+    for u, t in zip(urls, texts):
+        found = implied.read(t, row["announced"], row.get("offerPrice")) if row.get("announced") else None
+        # Shares alone, worth less than the cash the filing pays: they are paid beside it, or in place of it, and are not the whole.
+        cash = (row.get("wholePrice") or {}).get("reads") in ("part", "choice") or "in cash" in str(row.get("offerBasis") or "").lower()
+        if found and found.get("shares") and cash and (row.get("offerPrice") or 0) > found["value"]:
+            found = None
+        if found:
+            row["impliedValue"] = {**found, "document": u, "reader": implied.IMPLIED_READER}
+            break
+    return row
+
+
+def read_stated_total(row: dict, urls: list[str], texts: list[str]) -> dict:
+    """The package's value where the filing prints it and the terms reproduce it (total.py), with its day, the buyer's price and the passage."""
+    reads = (row.get("wholePrice") or {}).get("reads")
+    # A price that is all a holder is paid needs no sum (Nalco's $38.80, or 0.7005 of an Ecolab share).
+    if reads in ("cash", "choice", "value"):
+        return row
+    found = total.stated_total(texts, row.get("offerPrice"), row.get("announced"), (row.get("target") or {}).get("name"), reads != "part", row.get("unaffectedPriceStated"))
+    row["statedTotal"] = {"reader": total.TOTAL_READER} if not found else {**found, "document": _where(urls, [re.sub(r"\s+", " ", t) for t in texts], found["excerpt"]), "reader": total.TOTAL_READER}
+    return row
+
+
+def read_whole_price(row: dict, urls: list[str], texts: list[str]) -> dict:
+    """
+    What the filing says the price read is, on a row whose package it does not
+    value (whole.py): kept with its passage, and kept as read-and-unsettled
+    where the wording settles nothing, so a reader knows it was looked for.
+    """
+    found = whole.whole_price(texts, row.get("offerPrice"), (row.get("target") or {}).get("name"))
+    flat = [re.sub(r"\s+", " ", t) for t in texts]
+    row["wholePrice"] = {"reads": None, "reader": whole.WHOLE_READER} if not found else {
+        "reads": found["reads"], "excerpt": found["excerpt"], "document": _where(urls, flat, found["excerpt"]), "reader": whole.WHOLE_READER}
     return row
 
 
@@ -1051,9 +1149,9 @@ def offer_symptoms(row: dict) -> list[str]:
 
 
 def offer_due(row: dict) -> bool:
-    """Whether a row's offer is read again: every row read before reader 6, and a row read under 6 with a symptom of what 7 corrects (offer_symptoms)."""
+    """Whether a row's offer is read again: every row read before reader 6, and a row read under 6 with a symptom of what 7 corrects (offer_symptoms). None read under 7 is: see OFFER_READER 8."""
     v = row.get("offerReader") or 1
-    if v >= OFFER_READER:
+    if v >= SWEPT_READER:
         return False
     if v < WHOLE_OFFER_READER:
         return True
@@ -1772,6 +1870,11 @@ def _facts_due(row: dict, today: date | None = None) -> bool:
             return ((today or date.today()) - date.fromisoformat(missing[:10])).days >= FACTS_404_RETRY_DAYS
         except ValueError:
             return True
+    # A deal whose agreement day has been corrected to an earlier one: accounts
+    # closed after it are not what the buyer paid for (EMC, agreed in October
+    # 2015, stood on its March 2016 balance sheet).
+    if row.get("balanceSheetDate") and row.get("announced") and row["balanceSheetDate"] > row["announced"][:10]:
+        return True
     return (row.get("financialsReader") or 1) < FACTS_CONCEPTS
 
 
@@ -1970,4 +2073,118 @@ def reread_stale_financials(rows: dict[str, dict], ids: list[str], write, *, min
             if asked % 10 == 0:
                 write(rows)
     print(f"{done} of {len(todo)} rows' financials read again, {asked} with a request", file=sys.stderr, flush=True)
+    return done
+
+
+# ── what was announced ───────────────────────────────────────────────────────
+
+
+#: the most filings, documents a filing and characters a document read around one deal's day
+_ANNOUNCED_FILINGS, _ANNOUNCED_DOCS, _ANNOUNCED_CHARS = 5, 4, 45_000
+
+
+def announced_documents(cik: str, day: str, sub: dict | None = None) -> list[dict]:
+    """The releases, decks and letters the target filed around the day of the deal: [{"u": url, "x": text}]."""
+    sub = sub or submissions(str(cik).zfill(10))
+    on = date.fromisoformat(day[:10])
+    first, last = on + timedelta(announcement.DAYS[0]), on + timedelta(announcement.DAYS[1])
+    pages = [sub["filings"]["recent"]]
+    for f in sub["filings"].get("files") or []:
+        # A company with a long record has its older filings on further pages.
+        if f["filingTo"] >= first.isoformat() and f["filingFrom"] <= last.isoformat():
+            pages.append(fetch_json(f"{SUBMISSIONS}/{f['name']}"))
+    near = []
+    for p in pages:
+        for form, filed, acc in zip(p["form"], p["filingDate"], p["accessionNumber"]):
+            if form in announcement.FORMS and first.isoformat() <= filed <= last.isoformat():
+                near.append((filed, f"{ARCHIVES}/data/{int(cik)}/{acc.replace('-', '')}/{acc}-index.htm"))
+    out: list[dict] = []
+    for _, url in sorted(near)[:_ANNOUNCED_FILINGS]:
+        took = 0
+        for q in index_page(url):
+            kind = q.get("type") or ""
+            if not re.search(r"\.(?:htm|html|txt)$", q["url"]) or not (kind.startswith("EX-99") or kind in ("425", "DEFA14A", "6-K", "8-K")):
+                continue
+            out.append({"u": q["url"], "x": re.sub(r"\s+", " ", to_text(fetch(q["url"])))[:_ANNOUNCED_CHARS]})
+            took += 1
+            if took >= _ANNOUNCED_DOCS:
+                break
+        if len(out) >= 9:
+            break
+    return out
+
+
+def name_at(sub: dict, day: str) -> str | None:
+    """The company's name on a day, where EDGAR has since recorded another: DIRECTV's buyer renamed Time Warner "Warner Media, LLC"."""
+    for f in sub.get("formerNames") or []:
+        if (f.get("from") or "")[:10] <= day[:10] <= (f.get("to") or "")[:10]:
+            return f.get("name")
+    return None
+
+
+def hold_if_it_moves(row: dict, before: dict) -> dict:
+    """
+    A reading made on a deal already published, set beside what it would change.
+
+    A run reads announcements with nobody looking on, and some of what they
+    say is another deal's or another measure's. Where the reading would move
+    the value or the status of a deal on the site, it is kept on the row under
+    announcement.held, with the figures before and after, and values nothing.
+    scripts/precedent-verified.py --review lists what is held; an entry in
+    data/precedent-verified.curated.json, with its passage, is how one is let
+    through. A reading that changes nothing published stands as read.
+    """
+    from . import database
+
+    was, now = (database.finalize(copy.deepcopy(r)) for r in (before, row))
+    moved = {k: [was.get(k), now.get(k)] for k in ("status", "equityValue", "ev") if was.get(k) != now.get(k)}
+    if moved:
+        then = (row.get("target") or {}).get("nameThen")
+        row["target"] = copy.deepcopy(before.get("target"))
+        row["announcement"]["held"] = {**moved, **({"nameThen": then} if then and then != row["target"].get("nameThen") else {})}
+    return row
+
+
+def announcement_due(row: dict) -> bool:
+    return row.get("status") == "ok" and bool(row.get("announced")) and bool((row.get("target") or {}).get("cik")) and ((row.get("announcement") or {}).get("reader") or 0) < announcement.ANNOUNCEMENT_READER
+
+
+def read_announcement(row: dict) -> dict:
+    """What the target's own releases said the deal was worth, and the name it went by. A figure read here is settled against the rest of the row (announcement.settle) before it values anything."""
+    sub = submissions(str(row["target"]["cik"]).zfill(10))
+    found = announcement.read(announced_documents(row["target"]["cik"], row["announced"], sub), row.get("offerPrice"))
+    row["announcement"] = {**found, "reader": announcement.ANNOUNCEMENT_READER}
+    then = name_at(sub, row["announced"])
+    if then and then.lower() != (row["target"].get("name") or "").lower():
+        row["target"]["nameThen"] = then
+    return row
+
+
+def reread_stale_announcements(rows: dict[str, dict], ids: list[str], write, *, minutes: float = 15) -> int:
+    """The priced rows in `ids` whose announcement has not been read, read until the budget is spent: those with no equity value first, recent filings first within each. What would move a published value is held for a review (hold_if_it_moves)."""
+    from . import database
+
+    budget = float(os.environ.get("PRECEDENTS_ANNOUNCEMENT_MINUTES", minutes)) * 60
+    todo = recent_first([i for i in ids if announcement_due(rows[i])], rows, key=lambda i: (rows[i].get("equityValue") is not None, rows[i].get("filed") or ""))
+    if not todo:
+        return 0
+    print(f"{len(todo)} priced rows whose announcement is unread; reading them for up to {budget / 60:.0f} minutes", file=sys.stderr, flush=True)
+    started, done = time.time(), 0
+    published = set(database._baseline or {})
+    for i in todo:
+        if time.time() - started > budget:
+            break
+        before = copy.deepcopy(rows[i])
+        try:
+            read_announcement(rows[i])
+            if i in published:
+                hold_if_it_moves(rows[i], before)
+        except Exception as e:  # noqa: BLE001
+            # Left due: the next run asks again.
+            rows[i].setdefault("readErrors", []).append(f"announcement: {str(e)[:90]}")
+            continue
+        done += 1
+        if done % 25 == 0:
+            write(rows)
+    print(f"{done} of {len(todo)} announcements read", file=sys.stderr, flush=True)
     return done
