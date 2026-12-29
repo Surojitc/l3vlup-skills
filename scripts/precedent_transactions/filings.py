@@ -59,6 +59,7 @@ MERGER_PROXIES = ("DEFM14A", "DEFM14C", "PREM14A", "PREM14C")
 #: Only the concepts a precedent row needs; the site's full table is far longer.
 CONCEPTS: dict[str, tuple[str, str, list[str]]] = {
     "revenue": ("Revenue", "USD", ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet"]),
+    "netInterest": ("Net interest income", "USD", ["InterestIncomeExpenseNet"]),
     "ebit": ("Operating income", "USD", ["OperatingIncomeLoss"]),
     "dAndA": ("Depreciation and amortisation", "USD", ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "DepreciationAmortizationAndAccretionNet", "Depreciation"]),
     "cash": ("Cash and equivalents", "USD", ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"]),
@@ -1752,6 +1753,27 @@ def financials_at(cik: str, asof: str, sic: str | None = None) -> dict:
     return out
 
 
+def part_of_a_lender(fl: "Filings", rev: "Fact", floor: str, sic: str | None, trade: str | None) -> str | None:
+    """
+    Why a bank's or a lender's revenue is only a part of it, or None.
+
+    A bank tags its card and account fees as revenue from contracts with
+    customers and its interest under other names, so the usual concepts read
+    1st Constitution's $0.5m of fees as all it earned, beside $58.5m of net
+    interest income. TCF tags its fees as Revenues, so the concept's name does
+    not tell. The whole cannot be less than the net interest inside it, and
+    that does: a bank that tags its whole revenue keeps it (Webster, PacWest),
+    as does one with no lending of its own (BM Technologies). Only for banks
+    and lenders: elsewhere the concept can be interest on idle cash.
+    """
+    if not (str(sic or "").startswith(("60", "61")) or str(trade or "").startswith(("a bank:", "a lender:"))):
+        return None
+    net = fl.ltm("netInterest")
+    if not net or net.end < floor or not 0 <= rev.value < net.value:
+        return None
+    return f"the {rev.value / 1e6:,.1f} tagged as revenue is less than the net interest income of {net.value / 1e6:,.1f}, so it is only the fees"
+
+
 def _financials(fl: "Filings", asof: str, sic: str | None = None) -> dict:
     """financials_at on a Filings view."""
     out: dict = {"forms": []}
@@ -1797,6 +1819,12 @@ def _financials(fl: "Filings", asof: str, sic: str | None = None) -> dict:
         got = balance.net_debt(fl, fetch, end, sic)
         out["balanceSheetDate"] = end
         out["netDebt"], out["netDebtBasis"], out["netDebtProof"], out["netDebtWhy"] = got.get("netDebt"), got.get("basis"), got.get("proof"), got.get("why")
+    why = part_of_a_lender(fl, rev, floor, sic, out.get("netDebtWhy")) if out.get("ltmRevenue") is not None else None
+    if why:
+        for k in ("ltmRevenue", "ltmRevenueEnd", "revenueTag"):
+            out.pop(k, None)
+        out["ltmPeriodEnd"] = out.get("ltmEbitdaEnd")
+        out["ltmRevenueWhy"] = why
     shares, meta = _shares_at(fl, asof, floor)
     if shares and meta:
         out["sharesOut"] = round(shares, 3)
@@ -1809,7 +1837,7 @@ def _financials(fl: "Filings", asof: str, sic: str | None = None) -> dict:
 
 
 #: what financials_at puts on a row
-FINANCIAL_FIELDS = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitEnd", "netDebt", "ltmPeriodEnd", "ltmRevenueEnd", "ltmEbitdaEnd", "revenueTag", "ltmImpairment", "impairmentTag", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "sharesBasis", "netDebtProof", "netDebtWhy", "filedAfterAnnouncement")
+FINANCIAL_FIELDS = ("sharesOut", "ltmRevenue", "ltmEbitda", "ltmEbit", "ltmEbitEnd", "netDebt", "ltmPeriodEnd", "ltmRevenueEnd", "ltmEbitdaEnd", "revenueTag", "ltmImpairment", "impairmentTag", "balanceSheetDate", "ebitdaBasis", "netDebtBasis", "sharesBasis", "netDebtProof", "netDebtWhy", "ltmRevenueWhy", "filedAfterAnnouncement")
 
 #: The reading a row's financials were made with. 3: the concept list (a
 #: priced row read before it has its company facts read again, one request:

@@ -212,6 +212,26 @@ cf["facts"]["us-gaap"]["SeniorNotes"] = bs(90.0)
 f = made_up(cf)
 eq("a larger debt tagged beside them: withheld", (f["netDebt"], f["netDebtWhy"]), (None, "SeniorNotes of 90.0 is tagged at 2023-12-31 beside the 50.0 of debt the other tags give"))
 
+# A bank's revenue below its own net interest income is its fees alone: 1st
+# Constitution's $0.5m beside $58.5m. The concept's name does not tell: TCF
+# tags its fees as Revenues.
+def bank(sic="6022", **tags):
+    real = filings.fetch_json
+    filings.fetch_json = lambda url: facts(**tags)
+    try:
+        f = filings.financials_at("0000000097", "2024-03-01", sic)
+    finally:
+        filings.fetch_json = real
+    return f.get("ltmRevenue"), f.get("revenueTag"), f.get("ltmRevenueWhy")
+WHY = "the 0.5 tagged as revenue is less than the net interest income of 58.5, so it is only the fees"
+eq("a bank's fees are not its revenue", bank(RevenueFromContractWithCustomerExcludingAssessedTax=0.5, InterestIncomeExpenseNet=58.5), (None, None, WHY))
+eq("nor where they are tagged Revenues", bank(Revenues=0.5, InterestIncomeExpenseNet=58.5), (None, None, WHY))
+eq("a bank that tags the whole keeps it", bank(Revenues=80.0, InterestIncomeExpenseNet=58.5), (80.0, "us-gaap:Revenues", None))
+eq("as does one that lends nothing itself", bank(Revenues=58.0), (58.0, "us-gaap:Revenues", None))
+eq("and a company that is no bank, with interest on idle cash", bank("2834", Revenues=0.5, InterestIncomeExpenseNet=58.5), (0.5, "us-gaap:Revenues", None))
+told = database.finalize({"id": "a", "status": "ok", "offerPrice": 10.0, "sharesOut": 10.0, "target": {"name": "A Bank"}, "filed": "2024-03-01", "ltmRevenue": None, "ltmRevenueWhy": WHY})
+eq("and the row says so", "no LTM revenue: " + WHY in told["flags"], True)
+
 # EBITDA above revenue on different twelve months says so.
 r = database.finalize({"id": "y", "status": "ok", "offerPrice": 10.0, "consideration": "cash", "sharesOut": 10.0, "netDebt": 50.0, "target": {"name": "Y Inc", "cik": "1"}, "filed": "2024-02-01", "announced": "2024-01-01", "acquirerBasis": "x",
                        "ltmRevenue": 40.0, "ltmRevenueEnd": "2023-09-30", "ltmEbitda": 45.0, "ltmEbitdaEnd": "2022-12-31"})

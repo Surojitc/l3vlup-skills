@@ -33,7 +33,7 @@
   "unaffectedPrice": "the closing price the filing states for the unaffected date (unaffectedPriceMethod 'stated', unaffectedDate the date); for an all-cash deal whose filing states only the percentage, offer / (1 + premium1Day) ('computed from the offer and the stated premium'); none for a deal paid partly in stock. vwap30 and high52 are offer / (1 + premium), all-cash deals only",
   "financials": "USD millions; sharesOut from the transaction statement when the company facts carry no count at announcement: the count of shares (common, ordinary or Class A) or common units it states as outstanding, never of ADSs, the most often stated; a count of shares issuable under or underlying options, awards, RSUs, warrants, convertibles or plans, reserved, held in treasury, authorized, a holding stated as a percentage of the outstanding, a count of preferred stock, or a count of another company's shares (one whose words name an issuer other than the target) is passed over, and where the statement gives no other there is no count and no equity value; a count is the target's when its words name the target by its name, the name its own filing's cover gives (a former name), a ticker or a short name the documents define for it, and a count that names the target beats one that names no one; where the documents state the count of each of the target's share classes, the count is the sum of the classes the filing shows receive the merger consideration (sharesBasis.classes names them and sharesBasis.terms quotes the clause), a class it shows has no economic interest, is cancelled for no consideration or is paid a nominal sum for its votes is left out and named with the reason (sharesBasis.excluded), a class exchanged into the paid class before the merger counts with it, where the filing prices each class reliably each is counted at its own price (sharesBasis.classPrices, with the passage), and a class whose terms it does not show leaves no count and no equity value (statedSharesClasses.why); LTM to the last fiscal period end on or before announcement, from what was filed on or before it (no later 10-Q, 10-K or restatement; a figure first filed after is left out and filedAfterAnnouncement names it) (fiscal year + YTD - prior YTD, the prior YTD on the fiscal year's basis: from the annual filing's own quarters where it tags them; else, for a year a later filing restates, as filed with the year; else as the current filing restates it), EBITDA = operating income + D&A, net debt = debt - cash and short-term investments at the same balance sheet; sharesOut = cover-page shares (dei) at the last cover date on or before announcement, millions; a tagged count of ten billion or more that is 1,000 times the count the transaction statement states in full is read in thousands (sharesBasis.scaled). Revenue is the filed total: a larger Revenues figure for the same period replaces a part of it (a REIT's contract revenue beside its rent). A figure under $1m keeps thousands, so 0.0 means the filing says zero. companyFactsMissing is the day EDGAR last answered that it has no company facts for the target; such a row keeps what it has and is asked again after 183 days",
   "values": "equityValue = the whole price per share x sharesOut (equityValueBasis says what the price is): for an all-cash deal the offer; for one that includes shares, the value the filing gives the package nearest the agreement and within 14 days of it, or the price read where the filing's own words (wholePrice) or its own premium show it is all a holder is paid; and none, with the reason in flags, where the price is the cash part alone or may be, or where the row was read individually in the filings and held: sharesOut is a count of shares, never of ADSs, and an offer quoted only per ADS with no ratio stated gives no equity value; where sharesBasis.classPrices prices the classes apart, equityValue is the sum of each class's count times its own price (a class priced at the offer at the offer per share); ev = equityValue + netDebt, and there is none where netDebt is withheld (netDebtWhy says why), never the equity value in its place; no multiple is drawn where it is nil or negative (flagged, multiples in doubt); dealValue = the aggregate value from the filing-fee table, kept as a cross-check; evLtmEbit = ev / ltmEbit, LTM operating income to ltmEbitEnd, kept whether or not EBITDA could be built",
-  "periods": "each multiple has one period: EV at the deal against LTM revenue to ltmRevenueEnd (revenueTag the concept read), or against LTM EBITDA to ltmEbitdaEnd, whose operating income and D&A end within a week of each other: the latest twelve months both are filed for, which can be the fiscal year where the filer stopped tagging one of them in its next 10-Q. An EBITDA above the revenue is flagged, multiples in doubt. Revenue and D&A fall back to a utility's or a goods company's own concepts only where none of the usual ones is current. netDebt is the borrowing on the balance sheet the target printed, less cash and short-term investments, where its liabilities add up line by line; else from tags that give both sides of the debt; else none, with netDebtWhy the reason, as for a bank, an insurer or a lender (netDebtBasis lists the lines, netDebtProof says which reading). Lease liabilities, preferred stock and minority interests are not in it. On rows read before version 7, netDebtCheck is what the company facts tag at the balance sheet date against the debt read: a larger debt liability not read ('larger'), or LongTermDebt read beside a current concept with no non-current one ('doubled'); netDebt is not changed, and where the difference exceeds a tenth of EV the row is flagged, multiples in doubt. ltmImpairment is the impairment the filing tags inside the EBITDA's twelve months; at 10% of EBITDA or more the row is flagged and doubt includes 'ebitda'",
+  "periods": "each multiple has one period: EV at the deal against LTM revenue to ltmRevenueEnd (revenueTag the concept read), or against LTM EBITDA to ltmEbitdaEnd, whose operating income and D&A end within a week of each other: the latest twelve months both are filed for, which can be the fiscal year where the filer stopped tagging one of them in its next 10-Q. An EBITDA above the revenue is flagged, multiples in doubt. A bank's or a lender's revenue is left out, with ltmRevenueWhy the reason, where it is less than its own net interest income: it is the fees alone. Revenue and D&A fall back to a utility's or a goods company's own concepts only where none of the usual ones is current. netDebt is the borrowing on the balance sheet the target printed, less cash and short-term investments, where its liabilities add up line by line; else from tags that give both sides of the debt; else none, with netDebtWhy the reason, as for a bank, an insurer or a lender (netDebtBasis lists the lines, netDebtProof says which reading). Lease liabilities, preferred stock and minority interests are not in it. On rows read before version 7, netDebtCheck is what the company facts tag at the balance sheet date against the debt read: a larger debt liability not read ('larger'), or LongTermDebt read beside a current concept with no non-current one ('doubled'); netDebt is not changed, and where the difference exceeds a tenth of EV the row is flagged, multiples in doubt. ltmImpairment is the impairment the filing tags inside the EBITDA's twelve months; at 10% of EBITDA or more the row is flagged and doubt includes 'ebitda'",
   "revisions": "every change a run made to a sourced figure or the acquirer (offer, consideration, deal value, premiums and the unaffected price, shares, LTM revenue, EBITDA and EBIT, net debt): run, field, from, to and cause (a reader version moving forward, a target re-identified, a reclassification, or read again), newest 20 kept. A re-read that fails, or that loses a figure without one of those causes, keeps the prior reading (readErrors says so); a run that would withdraw a figure from more than 5% of the rows carrying it is refused (scripts/precedent_transactions/guard.py)",
   "startedFrom": "the dataset this run started from, which is the precedent guard's baseline: 'published main' (the commit, and the precedent file's generatedAt and sha256), or 'seed' for a review run started from another branch's copy of this file and the merger index (its ref and commit, the seed file's generatedAt and sha256, and the main it replaced). A seeded run's kept figures and revisions are relative to the seed, not to main, and a seeded run is never published on the scheduled branch (scripts/precedent-seed.mjs). 'file on disk' is a run outside the workflow",
   "flags": "rows whose figures fail a sanity check (stock in the consideration, equity value far from the fee-table value, a premium above 150%, multiples out of range) are kept but flagged, and select() leaves them out"
@@ -9747,11 +9747,11 @@
    "premiumsSetAside": [],
    "premiumReader": 6,
    "sharesOut": 73.995,
-   "ltmRevenue": 31.6,
+   "ltmRevenue": null,
    "netDebt": -676.5,
-   "ltmPeriodEnd": "2026-06-30",
-   "ltmRevenueEnd": "2026-06-30",
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "ltmPeriodEnd": null,
+   "ltmRevenueEnd": null,
+   "revenueTag": null,
    "balanceSheetDate": "2026-06-30",
    "netDebtBasis": " - cash",
    "sharesBasis": {
@@ -9780,7 +9780,9 @@
    ],
    "targetReader": 2,
    "acquirerReader": 3,
-   "flags": [],
+   "flags": [
+    "no LTM revenue: the 31.6 tagged as revenue is less than the net interest income of 699.9, so it is only the fees"
+   ],
    "dealId": "0000936528:2026-09-06",
    "readings": [
     {
@@ -9800,7 +9802,17 @@
      "offerPrice": null
     }
    ],
-   "doubt": []
+   "doubt": [],
+   "revisions": [
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 31.6,
+     "to": null,
+     "cause": "a bank: the 31.6 tagged as revenue is less than the net interest income of 699.9, so it is only the fees"
+    }
+   ],
+   "ltmRevenueWhy": "the 31.6 tagged as revenue is less than the net interest income of 699.9, so it is only the fees"
   },
   {
    "id": "0001140361-26-040429",
@@ -31016,9 +31028,9 @@
    "statedShares": 5.253,
    "statedSharesBasis": "5,253,131 shares of our common stock outstanding",
    "sharesOut": 5.262,
-   "ltmRevenue": 0.252,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2025-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2025-12-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -31031,7 +31043,8 @@
     "10-K for FY2025"
    ],
    "flags": [
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 0.3 tagged as revenue is less than the net interest income of 7.5, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -31087,14 +31100,21 @@
      "from": -34.0,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 0.252,
+     "to": null,
+     "cause": "a bank: the 0.3 tagged as revenue is less than the net interest income of 7.5, so it is only the fees"
     }
    ],
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2025-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -31139,7 +31159,8 @@
    "equityValueBasis": "$14.28 a share x 5.262m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 0.3 tagged as revenue is less than the net interest income of 7.5, so it is only the fees"
   },
   {
    "id": "0001437749-26-028538",
@@ -31210,11 +31231,11 @@
    ],
    "premiumReader": 7,
    "sharesOut": 5.262,
-   "ltmRevenue": 0.252,
+   "ltmRevenue": null,
    "netDebt": -34.0,
-   "ltmPeriodEnd": "2025-12-31",
-   "ltmRevenueEnd": "2025-12-31",
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "ltmPeriodEnd": null,
+   "ltmRevenueEnd": null,
+   "revenueTag": null,
    "balanceSheetDate": "2025-12-31",
    "netDebtBasis": " - cash",
    "sharesBasis": {
@@ -31238,11 +31259,23 @@
    "spacRule": 2,
    "targetReader": 3,
    "acquirerReader": 3,
-   "flags": [],
+   "flags": [
+    "no LTM revenue: the 0.3 tagged as revenue is less than the net interest income of 7.5, so it is only the fees"
+   ],
    "readStatus": "ok",
    "duplicateOf": "0001437749-26-029313",
    "dealId": "0001881592:2026-05-12",
-   "doubt": []
+   "doubt": [],
+   "revisions": [
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 0.252,
+     "to": null,
+     "cause": "a bank: the 0.3 tagged as revenue is less than the net interest income of 7.5, so it is only the fees"
+    }
+   ],
+   "ltmRevenueWhy": "the 0.3 tagged as revenue is less than the net interest income of 7.5, so it is only the fees"
   },
   {
    "id": "0001193125-26-270369",
@@ -51860,9 +51893,9 @@
    "statedShares": 104.143,
    "statedSharesBasis": "104,142,951 shares of Columbia Financial common stock outstanding",
    "sharesOut": 41.801,
-   "ltmRevenue": 6.7,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2025-09-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2025-09-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -51877,7 +51910,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 6.7 tagged as revenue is less than the net interest income of 130.4, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -51962,14 +51996,21 @@
      "from": -131.7,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 6.7,
+     "to": null,
+     "cause": "a bank: the 6.7 tagged as revenue is less than the net interest income of 130.4, so it is only the fees"
     }
    ],
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2025-09-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -52025,7 +52066,8 @@
    "equityValueBasis": "$14.25 a share, the cash a holder may choose in place of the shares, x 41.801m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 6.7 tagged as revenue is less than the net interest income of 130.4, so it is only the fees"
   },
   {
    "id": "0001193125-26-234433",
@@ -52398,9 +52440,9 @@
    "statedShares": 50.911,
    "statedSharesBasis": "50,910,698 shares of Stellar common stock outstanding",
    "sharesOut": 51.187,
-   "ltmRevenue": 6.3,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2025-09-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2025-09-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -52415,7 +52457,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 6.3 tagged as revenue is less than the net interest income of 401.2, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -52497,14 +52540,21 @@
      "from": -728.4,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 6.3,
+     "to": null,
+     "cause": "a bank: the 6.3 tagged as revenue is less than the net interest income of 401.2, so it is only the fees"
     }
    ],
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2025-09-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -52535,7 +52585,8 @@
    "equityValueBasis": "$39.08 a share, the whole package as the filing values it on 2026-01-27, x 51.187m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 6.3 tagged as revenue is less than the net interest income of 401.2, so it is only the fees"
   },
   {
    "id": "0001193125-26-134924",
@@ -56020,9 +56071,9 @@
    "statedShares": 57.402,
    "statedSharesBasis": "57,402,016 shares of OceanFirst common stock outstanding",
    "sharesOut": 33.778,
-   "ltmRevenue": 7.6,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2025-09-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2025-09-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -56037,7 +56088,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 7.6 tagged as revenue is less than the net interest income of 211.3, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -56062,9 +56114,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2025-09-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -56117,6 +56169,13 @@
      "from": -142.9,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 7.6,
+     "to": null,
+     "cause": "a bank: the 7.6 tagged as revenue is less than the net interest income of 211.3, so it is only the fees"
     }
    ],
    "wholePrice": {
@@ -56149,7 +56208,8 @@
    "equityValueBasis": "$16.8 a share, the whole package as the filing values it on 2025-12-26, x 33.778m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 7.6 tagged as revenue is less than the net interest income of 211.3, so it is only the fees"
   },
   {
    "id": "0001193125-26-067473",
@@ -58105,9 +58165,9 @@
    "statedShares": 135.793,
    "statedSharesBasis": "135,792,701 shares of CVBF common stock were outstanding",
    "sharesOut": 61.284,
-   "ltmRevenue": 3.6,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2025-09-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2025-09-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -58122,7 +58182,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 3.6 tagged as revenue is less than the net interest income of 180.9, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -58263,14 +58324,21 @@
      "from": -747.7,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 3.6,
+     "to": null,
+     "cause": "a bank: the 3.6 tagged as revenue is less than the net interest income of 180.9, so it is only the fees"
     }
    ],
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2025-09-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -58310,7 +58378,8 @@
    "equityValueBasis": "$13 a share, the whole package as the filing values it on 2025-12-16, x 61.284m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 3.6 tagged as revenue is less than the net interest income of 180.9, so it is only the fees"
   },
   {
    "id": "0001140361-26-008785",
@@ -66882,9 +66951,9 @@
    "statedShares": 82.884,
    "statedSharesBasis": "82,884,401 shares of First Foundation common stock outstanding",
    "sharesOut": 82.386,
-   "ltmRevenue": 36.0,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2025-06-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2025-06-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -66899,7 +66968,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 36.0 tagged as revenue is less than the net interest income of 202.3, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -66942,9 +67012,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2025-06-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -66971,6 +67041,13 @@
      "from": -1055.6,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 36.0,
+     "to": null,
+     "cause": "a bank: the 36.0 tagged as revenue is less than the net interest income of 202.3, so it is only the fees"
     }
    ],
    "netDebtProof": null,
@@ -66994,7 +67071,8 @@
    "equityValueBasis": "$6.46 a share, the whole package as the filing values it on 2025-10-27 (0.16083 of the buyer's share at $40.15), x 82.386m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 36.0 tagged as revenue is less than the net interest income of 202.3, so it is only the fees"
   },
   {
    "id": "0001193125-25-251559",
@@ -71329,9 +71407,9 @@
    "statedShares": 127.794,
    "statedSharesBasis": "127,794,131 shares of Comerica common stock outstanding",
    "sharesOut": 128.525,
-   "ltmRevenue": 750.0,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2025-06-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2025-06-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -71346,7 +71424,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 750.0 tagged as revenue is less than the net interest income of 2,259.0, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -71438,9 +71517,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2025-06-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -71467,6 +71546,13 @@
      "from": 474.0,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 750.0,
+     "to": null,
+     "cause": "a bank: the 750.0 tagged as revenue is less than the net interest income of 2,259.0, so it is only the fees"
     }
    ],
    "netDebtProof": null,
@@ -71482,7 +71568,8 @@
    "equityValueBasis": "$82.88 a share, the value the filing gives the whole package, x 128.525m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 750.0 tagged as revenue is less than the net interest income of 2,259.0, so it is only the fees"
   },
   {
    "id": "0001193125-25-261675",
@@ -87254,9 +87341,9 @@
    "statedShares": 2.64,
    "statedSharesBasis": "2,640,397 shares of PB Bankshares common stock outstanding",
    "sharesOut": 2.552,
-   "ltmRevenue": 1.1,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2025-03-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2025-03-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -87271,7 +87358,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 1.1 tagged as revenue is less than the net interest income of 11.5, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -87314,9 +87402,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2025-03-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -87343,6 +87431,13 @@
      "from": -18.6,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 1.1,
+     "to": null,
+     "cause": "a bank: the 1.1 tagged as revenue is less than the net interest income of 11.5, so it is only the fees"
     }
    ],
    "netDebtProof": null,
@@ -87358,7 +87453,8 @@
    "equityValueBasis": "$19.75 a share, the cash a holder may choose in place of the shares, x 2.552m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 1.1 tagged as revenue is less than the net interest income of 11.5, so it is only the fees"
   },
   {
    "id": "0001140361-25-029741",
@@ -121089,9 +121185,9 @@
    "statedShares": 5.541,
    "statedSharesBasis": "5,541,064 shares of Evans common stock outstanding",
    "sharesOut": 5.526,
-   "ltmRevenue": 5.4,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2024-06-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2024-06-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -121106,7 +121202,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 5.4 tagged as revenue is less than the net interest income of 56.4, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -121236,14 +121333,21 @@
      "from": -126.3,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 5.4,
+     "to": null,
+     "cause": "a bank: the 5.4 tagged as revenue is less than the net interest income of 56.4, so it is only the fees"
     }
    ],
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2024-06-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -121263,7 +121367,8 @@
    "equityValueBasis": "$42.11 a share, the value the filing gives the whole package, x 5.526m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 5.4 tagged as revenue is less than the net interest income of 56.4, so it is only the fees"
   },
   {
    "id": "0001437749-24-030447",
@@ -132249,9 +132354,9 @@
    "statedShares": 9.174,
    "statedSharesBasis": "9,174,425 shares of Company common stock outstanding",
    "sharesOut": 9.174,
-   "ltmRevenue": 2.9,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2024-03-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2024-03-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -132265,15 +132370,16 @@
     "10-K for FY2023"
    ],
    "flags": [
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 2.9 tagged as revenue is less than the net interest income of 38.2, so it is only the fees"
    ],
    "acquirerReader": 3,
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2024-03-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -132325,6 +132431,13 @@
      "from": -49.1,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 2.9,
+     "to": null,
+     "cause": "a bank: the 2.9 tagged as revenue is less than the net interest income of 38.2, so it is only the fees"
     }
    ],
    "filedAfterAnnouncement": null,
@@ -132338,7 +132451,8 @@
    "equityValueBasis": "$23.59 a share x 9.174m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 2.9 tagged as revenue is less than the net interest income of 38.2, so it is only the fees"
   },
   {
    "id": "0001437749-24-022218",
@@ -137826,9 +137940,9 @@
    "statedShares": 48.744,
    "statedSharesBasis": "48,744,131 shares of UMB common stock outstanding",
    "sharesOut": 42.689,
-   "ltmRevenue": 97.5,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2023-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2023-12-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -137842,15 +137956,16 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 97.5 tagged as revenue is less than the net interest income of 601.2, so it is only the fees"
    ],
    "acquirerReader": 3,
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2023-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -137998,6 +138113,13 @@
      "from": 671.6,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 97.5,
+     "to": null,
+     "cause": "a bank: the 97.5 tagged as revenue is less than the net interest income of 601.2, so it is only the fees"
     }
    ],
    "filedAfterAnnouncement": null,
@@ -138030,7 +138152,8 @@
    "equityValueBasis": "$45.74 a share, the whole package as the filing values it on 2024-04-26, x 42.689m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 97.5 tagged as revenue is less than the net interest income of 601.2, so it is only the fees"
   },
   {
    "id": "0001193125-24-158702",
@@ -161451,8 +161574,8 @@
    "statedShares": 20.707,
    "statedSharesBasis": "20,707,232 shares of CapStar common stock outstanding",
    "sharesOut": 20.824,
-   "ltmRevenue": 3.6,
-   "ltmPeriodEnd": "2023-06-30",
+   "ltmRevenue": null,
+   "ltmPeriodEnd": null,
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2023-08-02",
@@ -161465,16 +161588,17 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 3.6 tagged as revenue is less than the net interest income of 96.3, so it is only the fees"
    ],
    "acquirerReader": 3,
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
    "netDebt": null,
-   "ltmRevenueEnd": "2023-06-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "balanceSheetDate": "2023-06-30",
@@ -161538,6 +161662,13 @@
      "from": "2023-10-09",
      "to": null,
      "cause": "premiumReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 3.6,
+     "to": null,
+     "cause": "a bank: the 3.6 tagged as revenue is less than the net interest income of 96.3, so it is only the fees"
     }
    ],
    "offerComponents": [
@@ -161621,7 +161752,8 @@
    "equityValueBasis": "$15.41 a share, the whole package as the filing values it on 2023-10-25, x 20.824m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 3.6 tagged as revenue is less than the net interest income of 96.3, so it is only the fees"
   },
   {
    "id": "0001193125-23-280779",
@@ -200015,9 +200147,9 @@
    "statedShares": 19.569,
    "statedSharesBasis": "19,569,334 shares of First Bank common stock outstanding",
    "sharesOut": 7.634,
-   "ltmRevenue": 1.5,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2021-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2022-06-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -200032,7 +200164,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 1.5 tagged as revenue is less than the net interest income of 28.2, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -200045,9 +200178,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2021-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -200132,6 +200265,13 @@
      "from": -39.8,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 1.5,
+     "to": null,
+     "cause": "a bank: the 1.5 tagged as revenue is less than the net interest income of 28.2, so it is only the fees"
     }
    ],
    "filedAfterAnnouncement": null,
@@ -200172,7 +200312,8 @@
    "equityValueBasis": "$19.64 a share, the whole package as the filing values it on 2022-12-13 ($7.8 + 0.7733 of the buyer's share at $15.31), x 7.634m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 1.5 tagged as revenue is less than the net interest income of 28.2, so it is only the fees"
   },
   {
    "id": "0001193125-23-012656",
@@ -205851,9 +205992,9 @@
    "statedShares": 2.242,
    "statedSharesBasis": "2,242,421 shares of HVBC common stock outstanding",
    "sharesOut": 2.241,
-   "ltmRevenue": 0.736,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2022-06-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2022-06-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -205868,7 +206009,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 0.7 tagged as revenue is less than the net interest income of 15.7, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -205881,9 +206023,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2022-06-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -205937,6 +206079,13 @@
      "from": -37.1,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 0.736,
+     "to": null,
+     "cause": "a bank: the 0.7 tagged as revenue is less than the net interest income of 15.7, so it is only the fees"
     }
    ],
    "targetReader": 3,
@@ -205999,7 +206148,8 @@
    "equityValueBasis": "$30.5 a share, the cash a holder may choose in place of the shares, x 2.241m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 0.7 tagged as revenue is less than the net interest income of 15.7, so it is only the fees"
   },
   {
    "id": "0001193125-22-292358",
@@ -232021,9 +232171,9 @@
    "statedShares": 2.735,
    "statedSharesBasis": "2,735,212 shares of Emclaire common stock outstanding",
    "sharesOut": 2.735,
-   "ltmRevenue": 3.1,
+   "ltmRevenue": null,
    "netDebt": 13.0,
-   "ltmPeriodEnd": "2021-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2021-12-31",
    "netDebtBasis": "shortTermDebt + longTermDebt - cash",
    "sharesBasis": {
@@ -232035,7 +232185,9 @@
    "formsUsed": [
     "10-K for FY2021"
    ],
-   "flags": [],
+   "flags": [
+    "no LTM revenue: the 3.1 tagged as revenue is less than the net interest income of 31.5, so it is only the fees"
+   ],
    "acquirerReader": 3,
    "spacEvidence": {
     "trustAccount": 8,
@@ -232047,9 +232199,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2021-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -232140,6 +232292,13 @@
      "from": 40.0,
      "to": null,
      "cause": "reclassified ok/public merger to no-consideration/public merger under targetReader 2 to 3"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 3.1,
+     "to": null,
+     "cause": "a bank: the 3.1 tagged as revenue is less than the net interest income of 31.5, so it is only the fees"
     }
    ],
    "netDebtCheck": null,
@@ -232150,7 +232309,8 @@
    ],
    "dealId": "0000858800:2022-03-23",
    "unaffectedGapDays": 1,
-   "doubt": []
+   "doubt": [],
+   "ltmRevenueWhy": "the 3.1 tagged as revenue is less than the net interest income of 31.5, so it is only the fees"
   },
   {
    "id": "0001104659-22-071245",
@@ -246548,9 +246708,9 @@
    "statedShares": 15.598,
    "statedSharesBasis": "15,597,619 shares were issued and outstanding",
    "sharesOut": 4.384,
-   "ltmRevenue": 1.7,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2021-09-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2021-09-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -246565,7 +246725,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 1.7 tagged as revenue is less than the net interest income of 33.4, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -246578,9 +246739,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2021-09-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -246625,6 +246786,13 @@
      "from": -151.3,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 1.7,
+     "to": null,
+     "cause": "a bank: the 1.7 tagged as revenue is less than the net interest income of 33.4, so it is only the fees"
     }
    ],
    "wholePrice": {
@@ -246672,7 +246840,8 @@
    "equityValueBasis": "$34.03 a share, the whole package as the filings value it on 2021-11-08, read individually in the filings, x 4.384m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 1.7 tagged as revenue is less than the net interest income of 33.4, so it is only the fees"
   },
   {
    "id": "0001104659-21-154306",
@@ -259728,9 +259897,9 @@
    "statedShares": 247.694,
    "statedSharesBasis": "247,694,280 shares of Investors common stock were outstanding",
    "sharesOut": 247.67,
-   "ltmRevenue": 27.1,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2021-03-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2021-03-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -259745,7 +259914,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 27.1 tagged as revenue is less than the net interest income of 733.1, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -259758,9 +259928,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2021-03-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -259865,6 +260035,13 @@
      "from": -173.3,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 27.1,
+     "to": null,
+     "cause": "a bank: the 27.1 tagged as revenue is less than the net interest income of 733.1, so it is only the fees"
     }
    ],
    "filedAfterAnnouncement": null,
@@ -259892,7 +260069,8 @@
    "equityValueBasis": "$14.62 a share, the whole package as the filing values it on 2021-07-27 ($1.46 + 0.297 of the buyer's share at $44.32), x 247.670m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 27.1 tagged as revenue is less than the net interest income of 733.1, so it is only the fees"
   },
   {
    "id": "0001213900-21-038617",
@@ -262434,9 +262612,9 @@
    "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1606440/000110465921129099/tm2128683-7_defm14a.htm",
    "sharesOut": 16.407,
-   "ltmRevenue": 6.1,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2021-03-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2021-03-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -262451,7 +262629,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 6.1 tagged as revenue is less than the net interest income of 121.0, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -262466,9 +262645,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2021-03-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -262531,6 +262710,13 @@
      "from": "cash and stock",
      "to": "stock",
      "cause": "offerReader 6 to 8"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 6.1,
+     "to": null,
+     "cause": "a bank: the 6.1 tagged as revenue is less than the net interest income of 121.0, so it is only the fees"
     }
    ],
    "netDebtProof": null,
@@ -262564,7 +262750,8 @@
    "equityValueBasis": "$30.58 a share, the whole package as the filing values it on 2021-07-13 (0.9842 of the buyer's share at $31.07), x 16.407m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 6.1 tagged as revenue is less than the net interest income of 121.0, so it is only the fees"
   },
   {
    "id": "0001193125-21-291812",
@@ -262989,9 +263176,9 @@
    "statedShares": 50.606,
    "statedSharesBasis": "50,606,365 shares of Lakeland common stock were outstanding",
    "sharesOut": 10.266,
-   "ltmRevenue": 0.505,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2021-03-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2021-03-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -263006,7 +263193,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 0.5 tagged as revenue is less than the net interest income of 60.8, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -263019,9 +263207,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2021-03-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -263082,6 +263270,13 @@
      "from": -165.9,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 0.505,
+     "to": null,
+     "cause": "a bank: the 0.5 tagged as revenue is less than the net interest income of 60.8, so it is only the fees"
     }
    ],
    "targetReader": 3,
@@ -263150,7 +263345,8 @@
    "equityValueBasis": "$23.53 a share, the price the filing's own premium is measured to, x 10.266m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 0.5 tagged as revenue is less than the net interest income of 60.8, so it is only the fees"
   },
   {
    "id": "0001140361-21-030520",
@@ -265657,9 +265853,9 @@
    "statedShares": 4.256,
    "statedSharesBasis": "4,256,187 shares of Cortland common stock outstanding",
    "sharesOut": 4.262,
-   "ltmRevenue": 2.1,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2021-03-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2021-03-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -265674,7 +265870,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 2.1 tagged as revenue is less than the net interest income of 24.0, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -265687,9 +265884,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2021-03-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -265740,6 +265937,13 @@
      "from": -47.3,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 2.1,
+     "to": null,
+     "cause": "a bank: the 2.1 tagged as revenue is less than the net interest income of 24.0, so it is only the fees"
     }
    ],
    "wholePrice": {
@@ -265753,7 +265957,8 @@
    "equityValueBasis": "$28 a share, the cash a holder may choose in place of the shares, x 4.262m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 2.1 tagged as revenue is less than the net interest income of 24.0, so it is only the fees"
   },
   {
    "id": "0001104659-21-110554",
@@ -267648,9 +267853,9 @@
    "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1571398/000149315221024925/defm14a.htm",
    "sharesOut": 0.793,
-   "ltmRevenue": 0.077,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2020-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2021-03-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -267663,7 +267868,8 @@
     "10-K for FY2020"
    ],
    "flags": [
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 0.1 tagged as revenue is less than the net interest income of 2.0, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -267678,9 +267884,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2020-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -267713,6 +267919,13 @@
      "from": -1.2,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 0.077,
+     "to": null,
+     "cause": "a bank: the 0.1 tagged as revenue is less than the net interest income of 2.0, so it is only the fees"
     }
    ],
    "targetReader": 3,
@@ -267763,7 +267976,8 @@
    "equityValueBasis": "$20.25 a share x 0.793m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 0.1 tagged as revenue is less than the net interest income of 2.0, so it is only the fees"
   },
   {
    "id": "0001561743-21-000060",
@@ -269722,9 +269936,9 @@
    "statedShares": 28.469,
    "statedSharesBasis": "28,468,856 shares of First Bancorp common stock outstanding",
    "sharesOut": 17.227,
-   "ltmRevenue": 3.5,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2020-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2021-03-31",
    "netDebtBasis": null,
    "netDebtWhy": "a bank: its deposits and borrowings fund its loans",
@@ -269739,7 +269953,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 3.5 tagged as revenue is less than the net interest income of 56.9, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -269752,9 +269967,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2020-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -269828,6 +270043,13 @@
      "from": null,
      "to": 18.53,
      "cause": "offerReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 3.5,
+     "to": null,
+     "cause": "a bank: the 3.5 tagged as revenue is less than the net interest income of 56.9, so it is only the fees"
     }
    ],
    "dealId": "0001263762:2021-06-01",
@@ -269837,7 +270059,8 @@
    "evLtmRev": null,
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 3.5 tagged as revenue is less than the net interest income of 56.9, so it is only the fees"
   },
   {
    "id": "0001104659-21-074583",
@@ -274942,9 +275165,9 @@
    "statedShares": 31.247,
    "statedSharesBasis": "31,247,366 shares of Enterprise common stock outstanding",
    "sharesOut": 11.824,
-   "ltmRevenue": 2.1,
+   "ltmRevenue": null,
    "netDebt": -164.4,
-   "ltmPeriodEnd": "2021-03-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2021-03-31",
    "netDebtBasis": "shortTermDebt - cash",
    "sharesBasis": {
@@ -274957,7 +275180,9 @@
     "10-Q for Q1 2021",
     "10-K for FY2020"
    ],
-   "flags": [],
+   "flags": [
+    "no LTM revenue: the 2.1 tagged as revenue is less than the net interest income of 84.7, so it is only the fees"
+   ],
    "acquirerReader": 3,
    "spacEvidence": {
     "trustAccount": 3,
@@ -274969,9 +275194,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2021-03-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -275046,6 +275271,13 @@
      "from": null,
      "to": 0.35,
      "cause": "premiumReader 1 to 6"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 2.1,
+     "to": null,
+     "cause": "a bank: the 2.1 tagged as revenue is less than the net interest income of 84.7, so it is only the fees"
     }
    ],
    "offerComponents": [
@@ -275061,7 +275293,8 @@
    "premiumTie": "untied: the offer is unresolved (the consideration is stock and the filing states its value on no day near the agreement, nor multiplies the exchange ratio by the acquirer's close); the premium is the filing's own statement, not checked against the offer",
    "dealId": "0001716697:2021-04-26",
    "unaffectedGapDays": 3,
-   "doubt": []
+   "doubt": [],
+   "ltmRevenueWhy": "the 2.1 tagged as revenue is less than the net interest income of 84.7, so it is only the fees"
   },
   {
    "id": "0001140361-21-020729",
@@ -275393,9 +275626,9 @@
    "statedShares": 465.061,
    "statedSharesBasis": "465,060,525 shares of NYCB common stock outstanding",
    "sharesOut": 52.679,
-   "ltmRevenue": 41.0,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2020-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2020-12-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -275409,7 +275642,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 41.0 tagged as revenue is less than the net interest income of 685.0, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -275422,9 +275656,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2020-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -275509,6 +275743,13 @@
      "from": 3277.0,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 41.0,
+     "to": null,
+     "cause": "a bank: the 41.0 tagged as revenue is less than the net interest income of 685.0, so it is only the fees"
     }
    ],
    "offerComponents": [
@@ -275587,7 +275828,8 @@
    "equityValueBasis": "$48.14 a share, the whole package as the filing values it on 2021-04-23, x 52.679m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 41.0 tagged as revenue is less than the net interest income of 685.0, so it is only the fees"
   },
   {
    "id": "0001193125-21-196309",
@@ -276427,9 +276669,9 @@
    "statedShares": 90.594,
    "statedSharesBasis": "90,593,960 shares of Webster common stock outstanding",
    "sharesOut": 193.461,
-   "ltmRevenue": 23.9,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2020-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2020-12-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -276443,7 +276685,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 23.9 tagged as revenue is less than the net interest income of 864.9, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -276456,9 +276699,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2020-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -276562,6 +276805,13 @@
      "from": 1016.7,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 23.9,
+     "to": null,
+     "cause": "a bank: the 23.9 tagged as revenue is less than the net interest income of 864.9, so it is only the fees"
     }
    ],
    "offerComponents": [
@@ -276634,7 +276884,8 @@
    "equityValueBasis": "$26.56 a share, the whole package as the filing values it on 2021-04-16, x 193.461m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 23.9 tagged as revenue is less than the net interest income of 864.9, so it is only the fees"
   },
   {
    "id": "0001140361-21-022961",
@@ -276677,9 +276928,9 @@
    "statedShares": 12.03,
    "statedSharesBasis": "12,030,269 shares of Company common stock outstanding",
    "sharesOut": 11.988,
-   "ltmRevenue": 5.7,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2020-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2020-12-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -276692,7 +276943,8 @@
     "10-K for FY2020"
    ],
    "flags": [
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 5.7 tagged as revenue is less than the net interest income of 83.5, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -276705,9 +276957,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2020-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -276859,6 +277111,13 @@
      "from": -135.7,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 5.7,
+     "to": null,
+     "cause": "a bank: the 5.7 tagged as revenue is less than the net interest income of 83.5, so it is only the fees"
     }
    ],
    "filedAfterAnnouncement": null,
@@ -276882,7 +277141,8 @@
    "equityValueBasis": "$23.5 a share x 11.988m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 5.7 tagged as revenue is less than the net interest income of 83.5, so it is only the fees"
   },
   {
    "id": "0001019056-21-000383",
@@ -277767,9 +278027,9 @@
    "statedShares": 10.55,
    "statedSharesBasis": "10,550,393 shares of Mackinac common stock outstanding",
    "sharesOut": 10.55,
-   "ltmRevenue": 1.1,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2020-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2020-12-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -277783,7 +278043,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 1.1 tagged as revenue is less than the net interest income of 54.8, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -277796,9 +278057,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2020-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -277831,6 +278092,13 @@
      "from": -219.0,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 1.1,
+     "to": null,
+     "cause": "a bank: the 1.1 tagged as revenue is less than the net interest income of 54.8, so it is only the fees"
     }
    ],
    "targetReader": 3,
@@ -277887,7 +278155,8 @@
    "equityValueBasis": "$23.21 a share, the whole package as the filing values it on 2021-04-09 ($4.64 + 0.22 of the buyer's share at $84.40), x 10.550m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 1.1 tagged as revenue is less than the net interest income of 54.8, so it is only the fees"
   },
   {
    "id": "0001193125-21-167764",
@@ -297294,9 +297563,9 @@
    "statedShares": 1017.245,
    "statedSharesBasis": "1,017,245,480 shares of Huntington common stock outstanding",
    "sharesOut": 152.487,
-   "ltmRevenue": 546.9,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2020-09-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2020-09-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -297311,7 +297580,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 546.9 tagged as revenue is less than the net interest income of 1,565.8, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -297324,9 +297594,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2020-09-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:Revenues",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -297437,6 +297707,13 @@
      "from": -243.9,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 546.9,
+     "to": null,
+     "cause": "a bank: the 546.9 tagged as revenue is less than the net interest income of 1,565.8, so it is only the fees"
     }
    ],
    "filedAfterAnnouncement": null,
@@ -297477,7 +297754,8 @@
    },
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 546.9 tagged as revenue is less than the net interest income of 1,565.8, so it is only the fees"
   },
   {
    "id": "0001140361-21-005226",
@@ -297520,9 +297798,9 @@
    "statedShares": 1017.245,
    "statedSharesBasis": "1,017,245,480 shares of Huntington common stock outstanding",
    "sharesOut": 1017.311,
-   "ltmRevenue": 894.0,
+   "ltmRevenue": null,
    "netDebt": 3121.0,
-   "ltmPeriodEnd": "2020-09-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2020-09-30",
    "netDebtBasis": "shortTermDebt + longTermDebt - cash",
    "sharesBasis": {
@@ -297535,7 +297813,9 @@
     "10-Q for 3Q to 2020-09-30",
     "10-K for FY2019"
    ],
-   "flags": [],
+   "flags": [
+    "no LTM revenue: the 894.0 tagged as revenue is less than the net interest income of 3,179.0, so it is only the fees"
+   ],
    "acquirerReader": 3,
    "spacEvidence": {
     "trustAccount": 3,
@@ -297547,9 +297827,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2020-09-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -297573,10 +297853,18 @@
      "from": 38.83,
      "to": null,
      "cause": "reclassified ok/public merger to no-consideration/public merger under targetReader 1 to 2"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 894.0,
+     "to": null,
+     "cause": "a bank: the 894.0 tagged as revenue is less than the net interest income of 3,179.0, so it is only the fees"
     }
    ],
    "dealId": "0000049196:2020-12-13",
-   "doubt": []
+   "doubt": [],
+   "ltmRevenueWhy": "the 894.0 tagged as revenue is less than the net interest income of 3,179.0, so it is only the fees"
   },
   {
    "id": "0001047469-21-000931",
@@ -319897,9 +320185,9 @@
    "statedShares": 19.749,
    "statedSharesBasis": "19,748,837 shares of Bridge common stock were outstanding",
    "sharesOut": 33.305,
-   "ltmRevenue": 5.9,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2020-03-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2020-03-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -319914,7 +320202,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 5.9 tagged as revenue is less than the net interest income of 152.6, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -319927,9 +320216,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2020-03-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -319986,6 +320275,13 @@
      "from": -246.2,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 5.9,
+     "to": null,
+     "cause": "a bank: the 5.9 tagged as revenue is less than the net interest income of 152.6, so it is only the fees"
     }
    ],
    "netDebtProof": null,
@@ -320025,7 +320321,8 @@
    "equityValueBasis": "$14.8 a share, the whole package as the filing values it on 2020-06-30, x 33.305m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 5.9 tagged as revenue is less than the net interest income of 152.6, so it is only the fees"
   },
   {
    "id": "0001104659-20-105756",
@@ -330576,9 +330873,9 @@
    "statedShares": 2.208,
    "statedSharesBasis": "2,208,000 shares of UpState common stock outstanding",
    "sharesOut": 6.301,
-   "ltmRevenue": 5.4,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2019-09-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2019-09-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -330593,7 +330890,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 5.4 tagged as revenue is less than the net interest income of 38.2, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -330606,9 +330904,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2019-09-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -330674,6 +330972,13 @@
      "from": 31.9,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 5.4,
+     "to": null,
+     "cause": "a bank: the 5.4 tagged as revenue is less than the net interest income of 38.2, so it is only the fees"
     }
    ],
    "netDebtProof": null,
@@ -330689,7 +330994,8 @@
    "equityValueBasis": "$33.33 a share, the cash a holder may choose in place of the shares, x 6.301m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 5.4 tagged as revenue is less than the net interest income of 38.2, so it is only the fees"
   },
   {
    "id": "0001445866-20-000088",
@@ -347383,9 +347689,9 @@
    "statedShares": 50.768,
    "statedSharesBasis": "50,767,554 shares of OceanFirst common stock issued and outstanding",
    "sharesOut": 8.691,
-   "ltmRevenue": 1.3,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2019-06-30",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2019-06-30",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -347400,7 +347706,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 1.3 tagged as revenue is less than the net interest income of 37.1, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -347489,14 +347796,21 @@
      "from": -70.0,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 1.3,
+     "to": null,
+     "cause": "a bank: the 1.3 tagged as revenue is less than the net interest income of 37.1, so it is only the fees"
     }
    ],
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2019-06-30",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -347528,7 +347842,8 @@
    "equityValueBasis": "$20.79 a share, the whole package as the filing values it on 2019-08-08 ($5.375 + 0.6663 of the buyer's share at $23.14), x 8.691m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 1.3 tagged as revenue is less than the net interest income of 37.1, so it is only the fees"
   },
   {
    "id": "0001047469-19-005228",
@@ -351346,9 +351661,9 @@
    "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1676667/000155278119000426/e19449_cart-defm14a.htm",
    "sharesOut": 9.297,
-   "ltmRevenue": 0.229,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2018-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2019-03-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -351362,7 +351677,8 @@
    ],
    "flags": [
     "consideration includes stock: its value moves with the buyer's shares",
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 0.2 tagged as revenue is less than the net interest income of 18.4, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -351395,9 +351711,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2018-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -351423,6 +351739,13 @@
      "from": -42.3,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 0.229,
+     "to": null,
+     "cause": "a bank: the 0.2 tagged as revenue is less than the net interest income of 18.4, so it is only the fees"
     }
    ],
    "offerComponents": [
@@ -351480,7 +351803,8 @@
    "equityValueBasis": "$10.57 a share, the cash a holder may choose in place of the shares, x 9.297m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 0.2 tagged as revenue is less than the net interest income of 18.4, so it is only the fees"
   },
   {
    "id": "0001437749-19-017624",
@@ -358213,9 +358537,9 @@
    "statedShares": 8.714,
    "statedSharesBasis": "8,714,222 shares of Stewardship common stock were outstanding",
    "sharesOut": 8.712,
-   "ltmRevenue": 2.6,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2018-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2019-03-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -358228,7 +358552,8 @@
     "10-K for FY2018"
    ],
    "flags": [
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 2.6 tagged as revenue is less than the net interest income of 28.3, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -358253,9 +358578,9 @@
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2018-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -358295,6 +358620,13 @@
      "from": -13.2,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 2.6,
+     "to": null,
+     "cause": "a bank: the 2.6 tagged as revenue is less than the net interest income of 28.3, so it is only the fees"
     }
    ],
    "filedAfterAnnouncement": null,
@@ -358305,7 +358637,8 @@
    "equityValueBasis": "$15.75 a share x 8.712m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 2.6 tagged as revenue is less than the net interest income of 28.3, so it is only the fees"
   },
   {
    "id": "0001140361-19-015448",
@@ -365355,9 +365688,9 @@
    "statedShares": 6.923,
    "statedSharesBasis": "6,922,564 shares of common stock outstanding",
    "sharesOut": 6.92,
-   "ltmRevenue": 0.958,
+   "ltmRevenue": null,
    "netDebt": null,
-   "ltmPeriodEnd": "2018-12-31",
+   "ltmPeriodEnd": null,
    "balanceSheetDate": "2018-12-31",
    "netDebtBasis": null,
    "sharesBasis": {
@@ -365370,7 +365703,8 @@
     "10-K for FY2018"
    ],
    "flags": [
-    "no enterprise value: a bank: its deposits and borrowings fund its loans"
+    "no enterprise value: a bank: its deposits and borrowings fund its loans",
+    "no LTM revenue: the 1.0 tagged as revenue is less than the net interest income of 49.3, so it is only the fees"
    ],
    "acquirerReader": 3,
    "spacEvidence": {
@@ -365495,14 +365829,21 @@
      "from": -69.1,
      "to": null,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2026-12-29",
+     "field": "ltmRevenue",
+     "from": 0.958,
+     "to": null,
+     "cause": "a bank: the 1.0 tagged as revenue is less than the net interest income of 49.3, so it is only the fees"
     }
    ],
    "ltmEbitda": null,
    "ltmEbit": null,
    "ltmEbitEnd": null,
-   "ltmRevenueEnd": "2018-12-31",
+   "ltmRevenueEnd": null,
    "ltmEbitdaEnd": null,
-   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "revenueTag": null,
    "ltmImpairment": null,
    "impairmentTag": null,
    "ebitdaBasis": null,
@@ -365542,7 +365883,8 @@
    "equityValueBasis": "$30.18 a share x 6.920m shares (dei:EntityCommonStockSharesOutstanding)",
    "doubt": [
     "multiples"
-   ]
+   ],
+   "ltmRevenueWhy": "the 1.0 tagged as revenue is less than the net interest income of 49.3, so it is only the fees"
   },
   {
    "id": "0001144204-19-020301",
