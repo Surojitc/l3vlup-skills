@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-28T16:52:01Z",
+ "generatedAt": "2026-12-29T01:08:04Z",
  "startedFrom": {
   "dataset": "file on disk",
-  "generatedAt": "2026-12-28T16:51:46Z",
-  "sha256": "e465d6cb9de5cb4e041db3ea6e4da8cb89041d922d9fdf130c217c337833fe68"
+  "generatedAt": "2026-12-29T01:07:56Z",
+  "sha256": "78e1ad7dba33086b22c3788f98ae54daf449dd63898e6588f14a8c72df6350b6"
  },
  "method": {
   "source": "SEC EDGAR: Schedule 13E-3 transaction statements and the proxy statements attached to or filed with them (dealType take-private), and DEFM14A / DEFM14C definitive merger proxies found through the quarterly form index (dealType public merger); XBRL company facts for the target's financials",
@@ -39,20 +39,20 @@
   "flags": "rows whose figures fail a sanity check (stock in the consideration, equity value far from the fee-table value, a premium above 150%, multiples out of range) are kept but flagged, and select() leaves them out"
  },
  "counts": {
-  "transactions": 4486,
-  "deals": 4144,
+  "transactions": 4489,
+  "deals": 4147,
   "duplicates": 342,
-  "withOffer": 3058,
-  "withMultiples": 1151,
-  "withRevenueMultiple": 1592,
-  "withPremium": 2481,
-  "flagged": 1650,
+  "withOffer": 3060,
+  "withMultiples": 1153,
+  "withRevenueMultiple": 1594,
+  "withPremium": 2483,
+  "flagged": 1651,
   "noOffer": 953,
-  "noConsideration": 268,
+  "noConsideration": 269,
   "rejected": 232,
   "errors": 0,
   "takePrivates": 815,
-  "publicMergers": 3652,
+  "publicMergers": 3655,
   "reverseMergers": 19
  },
  "transactions": [
@@ -91,6 +91,147 @@
    "error": "blank-check shell",
    "acquirerReader": 3,
    "flags": [],
+   "doubt": []
+  },
+  {
+   "id": "0001104659-26-140173",
+   "source": "PREM14A",
+   "dealType": "public merger",
+   "target": {
+    "name": "LINDBLAD EXPEDITIONS HOLDINGS, INC.",
+    "cik": "0001512499",
+    "sic": "4700",
+    "sicDescription": "Transportation Services",
+    "state": "DE"
+   },
+   "sector": "Industrials",
+   "buyers": [],
+   "buyerType": "Unclassified",
+   "advisers": [],
+   "dealValue": null,
+   "filed": "2026-12-22",
+   "filingUrl": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/0001104659-26-140173-index.htm",
+   "announced": "2026-11-29",
+   "announcedBasis": "merger agreement",
+   "offerPrice": 41.0,
+   "offerBasis": "$41.00 in cash",
+   "consideration": "cash",
+   "acquirer": "Latitude Parent, LLC",
+   "acquirerBasis": "Agreement and Plan of Merger, dated November 29, 2026 (as it may be amended from time to time, the \u201c Merger Agreement \u201d), by and among the Company, Latitude Parent, LLC, a Delaware limited liability company (\u201c Parent \u201d), Latitude Merger Sub, Inc., a Delaware corporation and a wholly owned subsidiary of Parent (\u201c Merger Sub \u201d), and solely for the limited purposes set forth in the Merger Agreement, ",
+   "premium1Day": 0.26,
+   "premium30DayVwap": null,
+   "premium52WeekHigh": null,
+   "premiumBasis": [
+    "The $41.00 per share in cash payable in the Merger represents a premium of approximately 26% over the closing price of Lindblad common stock on November 27, 2026, which was the last trading day prior to the public announcement of the execution of the Merger Agreement"
+   ],
+   "documentsRead": [
+    "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm"
+   ],
+   "readErrors": [],
+   "status": "ok",
+   "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm",
+   "announcedReader": 2,
+   "statedShares": 65.662,
+   "statedSharesBasis": "65,662,286 shares of Lindblad common stock outstanding",
+   "offerReader": 8,
+   "offerComponents": [
+    {
+     "part": "cash",
+     "value": 41.0,
+     "per": "share",
+     "excerpt": "$41.00 in cash",
+     "document": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm",
+     "reader": 8
+    }
+   ],
+   "offerImplied": 41.0,
+   "offerImpliedMethod": "cash",
+   "offerImpliedDate": null,
+   "offerImpliedBasis": "the per-share cash is the whole consideration",
+   "premiumTie": "tied to the whole offer",
+   "unaffectedPriceStated": null,
+   "unaffectedPricePer": null,
+   "unaffectedDate": "2026-11-27",
+   "unaffectedPriceBasis": null,
+   "premiumPreAnnouncement": 0.26,
+   "premiumPreAnnouncementDate": "2026-11-27",
+   "premiumStatements": [
+    {
+     "basis": "close",
+     "window": null,
+     "premium": 0.26,
+     "price": null,
+     "date": "2026-11-27",
+     "unaffected": true,
+     "proposal": false,
+     "proposalReference": false,
+     "proposalDocument": false,
+     "fitsOffer": false,
+     "namesOffer": true,
+     "sharesReference": null,
+     "excerpt": "The $41.00 per share in cash payable in the Merger represents a premium of approximately 26% over the closing price of Lindblad common stock on November 27, 2026, which was the last trading day prior to the public announcement of the execution of the Merger Agreement",
+     "document": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm"
+    }
+   ],
+   "premiumsSetAside": [
+    {
+     "reason": "a bound, not a premium",
+     "excerpt": "rviving Corporation will not be required to pay aggregate premiums in excess of 300% of the last annual premium paid by Lindblad prior to the date of the Merger Agreement. Prior to the Effective Time,",
+     "document": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm"
+    },
+    {
+     "reason": "a bound, not a premium",
+     "excerpt": "viving Corporation shall not be required to pay aggregate premiums in excess of 300% of the last annual premium paid by the Company prior to the date hereof in respect of the coverages (the \u201c Maximum",
+     "document": "https://www.sec.gov/Archives/edgar/data/1512499/000110465926140173/tm2632075-1_prem14a.htm"
+    }
+   ],
+   "premiumReader": 7,
+   "sharesOut": 65.658,
+   "ltmRevenue": 859.6,
+   "ltmEbitda": 135.8,
+   "ltmEbit": 64.8,
+   "ltmEbitEnd": "2026-09-30",
+   "netDebt": 389.6,
+   "ltmPeriodEnd": "2026-09-30",
+   "ltmRevenueEnd": "2026-09-30",
+   "ltmEbitdaEnd": "2026-09-30",
+   "revenueTag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "balanceSheetDate": "2026-09-30",
+   "ebitdaBasis": "FY2025 + 3Q to 2026-09-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
+   "netDebtBasis": "Long-term debt, less current portion 664.5 - CashAndCashEquivalentsAtCarryingValue",
+   "sharesBasis": {
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "end": "2026-10-26",
+    "form": "10-Q",
+    "accession": "0001437749-26-034680"
+   },
+   "netDebtProof": "the balance sheet as printed",
+   "netDebtWhy": null,
+   "formsUsed": [
+    "10-Q for 3Q to 2026-09-30",
+    "10-K for FY2025"
+   ],
+   "financialsReader": 7,
+   "spacEvidence": {
+    "trustAccount": 0,
+    "initialBusinessCombination": 0,
+    "blankCheck": 0,
+    "specialPurpose": 0
+   },
+   "spacRule": 2,
+   "targetReader": 3,
+   "acquirerReader": 3,
+   "flags": [],
+   "dealId": "0001512499:2026-11-29",
+   "unaffectedGapDays": 2,
+   "unaffectedPrice": 32.54,
+   "unaffectedPriceMethod": "computed from the offer and the stated premium",
+   "equityValue": 2692.0,
+   "equityValueBasis": "$41 a share x 65.658m shares (dei:EntityCommonStockSharesOutstanding)",
+   "ev": 3081.6,
+   "evLtmRev": 3.58,
+   "evLtmEbit": 47.56,
+   "evLtmEbitda": 22.69,
    "doubt": []
   },
   {
@@ -2027,6 +2168,204 @@
    "duplicateOf": "0001213900-26-120640",
    "dealId": "0001361113:2026-10-15",
    "doubt": []
+  },
+  {
+   "id": "0001104659-26-140133",
+   "source": "DEFM14A",
+   "dealType": "public merger",
+   "target": {
+    "name": "Lumentum Holdings Inc.",
+    "cik": "0001633978",
+    "sic": "3669",
+    "sicDescription": "Communications Equipment, NEC",
+    "state": "DE"
+   },
+   "sector": "Technology",
+   "buyers": [],
+   "buyerType": "Strategic",
+   "advisers": [],
+   "dealValue": null,
+   "filed": "2026-12-22",
+   "filingUrl": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/0001104659-26-140133-index.htm",
+   "announced": "2026-11-01",
+   "announcedBasis": "merger agreement",
+   "offerPrice": 883.8,
+   "offerBasis": "merger consideration of $883.80",
+   "consideration": "cash and stock",
+   "acquirer": "Marvell Technology, Inc.",
+   "acquirerBasis": "Agreement and Plan of Merger, dated as of November 1, 2026, as may be amended, restated, supplemented or otherwise modified from time to time, by and among Marvell Technology, Inc., a Delaware corporation, Java Merger Sub, Inc., a Delaware corporation, Java Merger Sub II, Inc., a Delaware corporation and Lumentum Holdings Inc., a Delaware corporation Merger Agreement Proposal The proposal to adopt",
+   "premium1Day": 0.239,
+   "premium30DayVwap": null,
+   "premium52WeekHigh": null,
+   "premiumBasis": [
+    "gan, the implied value of the per share Common Stock Merger Consideration was approximately $1,132, representing a premium of approximately 23.9% over the closing price of Lumentum Common Stock on October 28, 2026"
+   ],
+   "documentsRead": [
+    "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+   ],
+   "readErrors": [],
+   "status": "ok",
+   "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm",
+   "announcedReader": 2,
+   "statedShares": 90.889,
+   "statedSharesBasis": "90,888,998 shares of Lumentum Common Stock issued and outstanding",
+   "offerReader": 8,
+   "offerComponents": [
+    {
+     "part": "cash",
+     "value": 883.8,
+     "per": "share",
+     "excerpt": "merger consideration of $883.80",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm",
+     "reader": 8
+    },
+    {
+     "part": "stock",
+     "exchangeRatio": 4.5,
+     "excerpt": "tion\u201d). If the Merger is consummated, (a) holders of Lumentum common stock, par value $0.001 per share (\u201cLumentum Common Stock\u201d), will be entitled to receive 4.500 shares (the \u201cExchange Ratio\u201d) of Marvell common stock, par value $",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm",
+     "reader": 8
+    }
+   ],
+   "offerUnresolved": "the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it",
+   "wholePrice": {
+    "reads": "value",
+    "excerpt": "alue per share range for shares of Lumentum Common Stock, rounded to the nearest $0.25, as compared to (a) the closing price of Lumentum Common Stock of $840.70 on October 30, 2026, (b) the closing price of Lumentum Common Stock of $913.95 on the Unaffected Date and (c) the implied value of the merger consideration of $883.80 per share of Lumentum Common Stock based on the Exchange Ratio of 4.500x and the closing price per share of Marvell Common Stock on October 30, 2026 of $196.40: Range of Implied Equity Values Per Share P / CY 2028E $ 560.50 \u2013 $948.50 126 Table of Contents Discounted Cash Flow Analysis Marvell J.P. Morgan conducted a d",
+    "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm",
+    "reader": 1
+   },
+   "impliedValue": {
+    "value": 1132.43,
+    "date": "2026-10-28",
+    "how": "table",
+    "shares": 4.5,
+    "excerpt": "October 28, 2026 $ 251.65 $ 913.95 $ 1,132.43 \u2026 December 15, 2026 $ 149.16 $ 585.28 $ 671.22",
+    "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm",
+    "reader": 1
+   },
+   "premiumTie": "untied: the offer is unresolved (the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it); the premium is the filing's own statement, not checked against the offer",
+   "unaffectedPriceStated": null,
+   "unaffectedPricePer": null,
+   "unaffectedDate": "2026-10-28",
+   "unaffectedPriceBasis": null,
+   "premiumPreAnnouncement": 0.239,
+   "premiumPreAnnouncementDate": "2026-10-28",
+   "premiumStatements": [
+    {
+     "basis": "close",
+     "window": null,
+     "premium": 0.239,
+     "price": null,
+     "date": "2026-10-28",
+     "unaffected": false,
+     "proposal": false,
+     "proposalReference": false,
+     "proposalDocument": false,
+     "fitsOffer": false,
+     "namesOffer": true,
+     "sharesReference": null,
+     "excerpt": "gan, the implied value of the per share Common Stock Merger Consideration was approximately $1,132, representing a premium of approximately 23.9% over the closing price of Lumentum Common Stock on October 28, 2026",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "basis": "close",
+     "window": null,
+     "premium": 0.239,
+     "price": null,
+     "date": null,
+     "unaffected": true,
+     "proposal": false,
+     "proposalReference": false,
+     "proposalDocument": false,
+     "fitsOffer": false,
+     "namesOffer": false,
+     "sharesReference": null,
+     "excerpt": "er 28, 2026, the last trading day before market speculation regarding a potential transaction began, represented a premium of approximately 23.9% to the unaffected closing price of Lumentum Common Stock on that date,",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    }
+   ],
+   "premiumsSetAside": [
+    {
+     "reason": "a range",
+     "excerpt": "judgment and experience, Citi applied an illustrative premia reference range of 10.0% to 25.0% to the closing share price of Lumentum Common Stock as of October 28, 2026 of approximately $915. This an",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "reason": "a range",
+     "excerpt": "and experience, Citi applied an illustrative premia reference range of 10.0% to 25.0% to the closing share price of Lumentum Common Stock as of October 28, 2026 of approximately $915. This analysis in",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "reason": "a range",
+     "excerpt": "d its professional judgment and experience, Evercore applied a premium range of 10% to 20% to the 60-day VWAP of $916.37 per share of Lumentum Common Stock as of October 28, 2026, the unaffected date.",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "reason": "a range",
+     "excerpt": "rofessional judgment and experience, Evercore applied a premium range of 10% to 20% to the 60-day VWAP of $916.37 per share of Lumentum Common Stock as of October 28, 2026, the unaffected date. This a",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "reason": "a range",
+     "excerpt": "in the selected transactions, Evercore selected and applied a premium range of 10% to 20% to Lumentum\u2019s unaffected 60-day average daily VWAP exchange ratio of 3.8293x, resulting in an implied exchang",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    },
+    {
+     "reason": "a range",
+     "excerpt": "selected transactions, Evercore selected and applied a premium range of 10% to 20% to Lumentum\u2019s unaffected 60-day average daily VWAP exchange ratio of 3.8293x, resulting in an implied exchange ratio",
+     "document": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+    }
+   ],
+   "premiumReader": 7,
+   "sharesOut": 89.7,
+   "ltmRevenue": 3014.0,
+   "ltmEbitda": 789.3,
+   "ltmEbit": 524.8,
+   "ltmEbitEnd": "2026-06-27",
+   "netDebt": -1101.0,
+   "ltmPeriodEnd": "2026-06-27",
+   "ltmRevenueEnd": "2026-06-27",
+   "ltmEbitdaEnd": "2026-06-27",
+   "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "balanceSheetDate": "2026-06-27",
+   "ebitdaBasis": "operating income + D&A (OperatingIncomeLoss + Depreciation+AmortizationOfIntangibleAssets)",
+   "netDebtBasis": "Current portion of long-term debt 1,596.9 + Long-term debt 40.5 - CashAndCashEquivalentsAtCarryingValue - Short-term investments",
+   "sharesBasis": {
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "end": "2026-08-14",
+    "form": "10-K",
+    "accession": "0001628280-26-057358"
+   },
+   "netDebtProof": "the balance sheet as printed",
+   "netDebtWhy": null,
+   "formsUsed": [
+    "10-K for FY2026"
+   ],
+   "financialsReader": 7,
+   "spacEvidence": {
+    "trustAccount": 5,
+    "initialBusinessCombination": 0,
+    "blankCheck": 0,
+    "specialPurpose": 0
+   },
+   "spacRule": 2,
+   "targetReader": 3,
+   "acquirerReader": 3,
+   "flags": [
+    "consideration includes stock: its value moves with the buyer's shares",
+    "EV / LTM EBITDA 99.0x outside 1x to 75x"
+   ],
+   "dealId": "0001633978:2026-11-01",
+   "unaffectedGapDays": 4,
+   "equityValue": 79276.9,
+   "equityValueBasis": "$883.8 a share, the value the filing gives the whole package, x 89.700m shares (dei:EntityCommonStockSharesOutstanding)",
+   "ev": 78175.9,
+   "evLtmRev": 25.94,
+   "evLtmEbit": 148.96,
+   "evLtmEbitda": 99.04,
+   "doubt": [
+    "multiples"
+   ]
   },
   {
    "id": "0001628280-26-076564",
@@ -31523,6 +31862,85 @@
    "readStatus": "no-offer",
    "duplicateOf": "0002077096-26-000195",
    "dealId": "0001224133:2026-05-08",
+   "doubt": []
+  },
+  {
+   "id": "0001829126-26-013790",
+   "source": "PREM14A",
+   "dealType": "public merger",
+   "target": {
+    "name": "Greenland Energy Co",
+    "cik": "0002093507",
+    "sic": "1381",
+    "sicDescription": "Drilling Oil & Gas Wells",
+    "state": "TX"
+   },
+   "sector": "Energy",
+   "buyers": [],
+   "buyerType": "Strategic",
+   "advisers": [],
+   "dealValue": null,
+   "filed": "2026-12-23",
+   "filingUrl": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013790/0001829126-26-013790-index.htm",
+   "announced": "2026-05-08",
+   "announcedBasis": "merger agreement",
+   "offerPrice": null,
+   "offerBasis": null,
+   "consideration": "stock",
+   "acquirer": "Pelican Acquisition Corporation",
+   "acquirerBasis": "Agreement and Plan of Merger dated September 9, 2025, by and among Greenland Energy, Pelican Acquisition Corporation, a Cayman Islands exempted company (\u201cPelican\u201d), Pelican Merger Sub, Inc., a Texas corporation and a wholly owned subsidiary of Greenland Energy, Greenland Exploration Limited, a Texas corporation (\u201cGreenland Exploration\u201d), Greenland Merger Sub, Inc., a Texas corporation and wholly o",
+   "premium1Day": null,
+   "premium30DayVwap": null,
+   "premium52WeekHigh": null,
+   "premiumBasis": [],
+   "documentsRead": [
+    "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013790/greenlandenergy_prem14a.htm"
+   ],
+   "readErrors": [],
+   "status": "no-consideration",
+   "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013790/greenlandenergy_prem14a.htm",
+   "announcedReader": 2,
+   "statedShares": 43.815,
+   "statedSharesBasis": "43,815,400 shares of Common Stock were outstanding",
+   "offerReader": 8,
+   "offerComponents": [],
+   "offerUnresolved": "the consideration is stock and the filing states its value on no day near the agreement, nor an exchange ratio",
+   "wholePrice": {
+    "reads": null,
+    "reader": 1
+   },
+   "statedTotal": {
+    "reader": 1
+   },
+   "impliedValue": {
+    "reader": 1
+   },
+   "unaffectedPriceStated": null,
+   "unaffectedPricePer": null,
+   "unaffectedDate": null,
+   "unaffectedPriceBasis": null,
+   "premiumPreAnnouncement": null,
+   "premiumPreAnnouncementDate": null,
+   "premiumStatements": [],
+   "premiumsSetAside": [
+    {
+     "reason": "measured to 2026-09-07, not near the agreement of 2026-05-08",
+     "excerpt": "represented a premium of approximately 71% to the closing price per 80 Mile Share of 0.75 pence on September 7, 2026 (being the last business day prior to the commencement of the offer period (as defined in the Takeover Code) on September 8, 2026)",
+     "document": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013790/greenlandenergy_prem14a.htm"
+    },
+    {
+     "reason": "measured to 2026-11-11, not near the agreement of 2026-05-08",
+     "excerpt": "represented a premium of 28% to the closing price per 80 Mile Share of 1.00 pence on November 11, 2026 (being the last practicable date prior to the date of the Offer Announcement)",
+     "document": "https://www.sec.gov/Archives/edgar/data/2093507/000182912626013790/greenlandenergy_prem14a.htm"
+    }
+   ],
+   "premiumReader": 7,
+   "error": "the filer's own holders voted on issuing shares, not on being acquired",
+   "spacRule": 2,
+   "targetReader": 3,
+   "acquirerReader": 3,
+   "flags": [],
+   "dealId": "0002093507:2026-05-08",
    "doubt": []
   },
   {

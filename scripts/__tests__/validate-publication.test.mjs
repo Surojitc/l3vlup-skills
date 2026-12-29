@@ -268,7 +268,7 @@ const feedSpec = CONTRACTS.tracker.files.find((f) => f.path === 'data/opportunit
 eq('the contract carries the tracker row floor', feedSpec.min, 200);
 eq('...the ratio band', [feedSpec.minRatio, feedSpec.maxRatio], [0.6, 2.0]);
 eq('...the stamp age', feedSpec.maxAgeHours, 24);
-eq('...and the per-vertical collapse check', feedSpec.groups, { by: 'vertical', floor: 20, minRatio: 0.5 });
+eq('...and the per-vertical collapse check', feedSpec.groups, { by: 'vertical', floor: 20, minRatio: 0.5, exceptPaused: 'firm' });
 check('...and the required fields', Array.isArray(feedSpec.required) && feedSpec.required.length > 0);
 
 console.log(`\n${pass} passed, ${fail} failed`);

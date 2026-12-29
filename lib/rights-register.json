@@ -960,7 +960,7 @@
     },
     {
       "id": "employer-careers-pages",
-      "owner": "Individual employers (206 firms in lib/sources/careers-seed.json and career-pages.json: banks, funds, consultancies, tech)",
+      "owner": "Individual employers (203 firms in lib/sources/careers-seed.json and career-pages.json: banks, funds, consultancies, tech)",
       "source": "Employers' own careers and programme pages and the postings' application URLs (HTML): discover-ats reads each seed page to find the board; detect-career-changes reads four pages in career-pages.json (Goldman Sachs, Point72, Jane Street, Rothschild & Co), optionally rendered through Firecrawl (api.firecrawl.dev, a processor); sync-ats reads posting pages for JSON-LD JobPosting deadlines and prose dates",
       "collectors": [
         "scripts/detect-career-changes.mjs",

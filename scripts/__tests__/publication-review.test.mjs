@@ -197,6 +197,8 @@ const QUEUE = 'data/career-review-queue.json';
   for (const f of ['publication-contracts.mjs', 'publication-target.mjs', 'validate-archive-members.mjs', 'keep-published-observations.mjs', 'validate-data-publication.mjs', 'check-publication-branch.mjs']) {
     cpSync(join(ROOT, 'scripts', f), join(seed, 'scripts', f));
   }
+  mkdirSync(join(seed, 'lib'));
+  cpSync(join(ROOT, 'lib', 'role-retention.mjs'), join(seed, 'lib', 'role-retention.mjs')); // the gate reads which boards are paused through it
   writeFileSync(join(seed, QUEUE), JSON.stringify({ generatedAt: new Date(Date.now() - 6 * 3_600_000).toISOString(), by: 'main' }));
   git(seed, 'add', '-A');
   git(seed, 'commit', '-q', '-m', 'main');

@@ -99,10 +99,10 @@ const DESCRIPTIONS_DIR = join(ROOT, 'data/job-descriptions');
 const DESCRIPTION_PERMISSIONS = JSON.parse(readFileSync(join(ROOT, 'lib/sources/description-permissions.json'), 'utf8')).permissions ?? [];
 const capturedDescriptions = [];
 const UA = 'Mozilla/5.0 (compatible; L3vlupTracker/1.0; +https://l3vlup.com)';
-// tal.net's front end is rendered for browsers and returns an interstitial to
-// anything it does not recognise. Used only for that family.
-const BROWSER_UA =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+// Every board is read under this name and no other. tal.net and Roland Berger
+// were once read with a desktop browser's name; on 28 December 2026 all nine
+// answered this one with their full boards. A board that refuses it is a board
+// that has refused us: it fails, and is never asked again under another name.
 const LEDGER = join(ROOT, 'data/deadlines.learned.json');
 const SLUGS = join(ROOT, 'data/tracker-slugs.json');
 const ARCHIVE = join(ROOT, 'data/tracker-archive.json');
@@ -1069,15 +1069,15 @@ const REGION_PATTERNS = [
   ['Remote', /\bremote\b|work from home|virtual/],
   [
     'Europe',
-    /\beurope\b|\bemea\b|headquarters emag|metzingen|\borly\b|tirana|albania|dublin|ireland|amsterdam|netherlands|nederland|deutschland|österreich|schweiz|suisse|españa|italia|belgique|reykjavik|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|z[uü]rich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjav[ií]k|iceland|cyprus|nicosia|limassol|trento|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
+    /\beurope\b|\beu\b|\bemea\b|montpellier|maastricht|\bmonaco\b|\bguernsey\b(?!,? (?:wy|wyoming)\b)|isle of man|\bia[sș]i\b|chi[sș]in[aă]u|moldova|headquarters emag|metzingen|\borly\b|tirana|albania|dublin|ireland|amsterdam|netherlands|nederland|deutschland|österreich|schweiz|suisse|españa|italia|belgique|reykjavik|rotterdam|paris|france|berlin|münchen|munich|frankfurt|hamburg|germany|madrid|barcelona|spain|z[uü]rich|geneva|basel|switzerland|stockholm|sweden|milan|rome|italy|lisbon|porto\b|portugal|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań|lodz|łódź|katowice|poland|copenhagen|denmark|aarhus|helsinki|finland|oslo|norway|vienna|austria|brussels|bruxelles|belgium|prague|czech|budapest|hungary|bucharest|romania|sofia|bulgaria|athens|greece|luxembourg|malta|zagreb|croatia|vilnius|lithuania|riga|latvia|tallinn|estonia|bratislava|slovakia|ljubljana|slovenia|reykjav[ií]k|iceland|cyprus|nicosia|limassol|trento|kyiv|kiev|ukraine|belgrade|serbia|\bpisa\b|turin|torino|florence|firenze|bologna|naples|\bnapoli\b|genoa|genova|lyon|marseille|toulouse|lille|nantes|bordeaux|cologne|köln|stuttgart|düsseldorf|dusseldorf|leipzig|dresden|hanover|hannover|nuremberg|nürnberg|valencia|seville|sevilla|bilbao|malaga|málaga|antwerp|ghent|gothenburg|göteborg|malmö|malmo|tampere|espoo|cork|galway|limerick|utrecht|eindhoven|the hague|den haag|lausanne|lugano|graz|salzburg|brno|cluj|timisoara|timișoara|thessaloniki/,
   ],
   [
     'Asia',
-    /\basia\b|\bapac\b|singapore|hong kong|tokyo|osaka|japan|bangalore|bengaluru|mumbai|hyderabad|pune|chennai|gurgaon|gurugram|noida|\bdelhi\b|\bindia\b|gift city|gandhinagar|shanghai|beijing|shenzhen|\bchina\b|taiwan|taipei|hsinchu|seoul|korea|sydney|melbourne|brisbane|perth|australia|auckland|new zealand|kuala lumpur|malaysia|jakarta|indonesia|bangkok|thailand|manila|philippines|hanoi|ho chi minh|vietnam|putrajaya|cyberjaya|penang|cebu|chengdu|guangzhou|hangzhou|suzhou|dalian|kolkata|ahmedabad|coimbatore|jaipur|chandigarh|nagoya|fukuoka|yokohama|busan|canberra|adelaide|christchurch|kazakhstan|almaty|astana|uzbekistan|tashkent/,
+    /\basia\b|\bapac\b|singapore|hong kong|tokyo|osaka|japan|bangalore|bengaluru|mumbai|hyderabad|pune|chennai|gurgaon|gurugram|noida|\bdelhi\b|\bindia\b|gift city|gandhinagar|shanghai|beijing|shenzhen|\bchina\b|taiwan|taipei|hsinchu|seoul|korea|sydney|melbourne|brisbane|perth|australia|auckland|new zealand|kuala lumpur|malaysia|jakarta|indonesia|bangkok|thailand|manila|philippines|hanoi|ho chi minh|vietnam|putrajaya|cyberjaya|penang|cebu|chengdu|guangzhou|hangzhou|suzhou|dalian|kolkata|ahmedabad|coimbatore|jaipur|chandigarh|nagoya|fukuoka|yokohama|busan|canberra|adelaide|christchurch|kazakhstan|almaty|astana|uzbekistan|tashkent|\bbaku\b|azerbaijan|yerevan|\barmenia\b(?!,? (?:ny|new york)\b)|sri lanka|\bnepal\b|kathmandu|muntinlupa|makati|taguig|東京/,
   ],
   [
     'Middle East',
-    /dubai|abu dhabi|riyadh|qatar|doha|\buae\b|saudi|bahrain|kuwait|\boman\b|tel aviv|ramat gan|herzliya|haifa|israel|amman|jordan|\bemirates\b|sharjah|\bajman\b|ras al khaimah|jeddah|manama|\bmuscat\b|beirut|\bcairo\b(?!,? (?:ga|il|ny|georgia|illinois)\b)|\begypt\b|istanbul|ankara|t[uü]rkiye|\bturkey\b/,
+    /dubai|abu dhabi|riyadh|qatar|doha|\buae\b|saudi|bahrain|kuwait|\boman\b|tel aviv|ramat gan|herzliya|haifa|israel|amman|jordan|\bemirates\b|sharjah|\bajman\b|ras al khaimah|jeddah|manama|\bmuscat\b|beirut|\bcairo\b(?!,? (?:ga|il|ny|georgia|illinois)\b)|\begypt\b|istanbul|ankara|t[uü]rkiye|\bturkey\b|\btlv\b|morocco|casablanca|\brabat\b/,
   ],
   [
     'UK',
@@ -2013,7 +2013,7 @@ const TALNET_POOL = 6;
 async function fetchTalnet(f) {
   const url = talnetBoardUrl(f.host, f.brand, f.appcentre, f.vacancy);
   if (!url) return [];
-  const res = await fetch(url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!res.ok) throw new Error(`${res.status}`);
   const body = await res.text();
   // A gated tenant answers 200 with a ~4.8KB interstitial. Parsed naively that
@@ -2049,7 +2049,7 @@ async function fetchTalnet(f) {
     if (f.crawlDelayMs) await new Promise((r) => setTimeout(r, f.crawlDelayMs));
     await Promise.allSettled(
       undated.slice(i, i + pool).map(async (j) => {
-        const d = await fetch(j.url, { headers: { 'User-Agent': BROWSER_UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+        const d = await fetch(j.url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
         if (!d.ok) return;
         const html = await d.text();
         const deadline = parseTalnetDeadline(html);
@@ -2099,7 +2099,7 @@ async function fetchSmartRecruiters(f, stats = newRequestStats()) {
 // request, server-rendered; see lib/rolandberger.mjs.
 async function fetchRolandBerger(f) {
   const res = await fetch(f.url || ROLAND_BERGER_JOBS_URL, {
-    headers: { 'User-Agent': BROWSER_UA },
+    headers: { 'User-Agent': UA },
     redirect: 'follow',
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
