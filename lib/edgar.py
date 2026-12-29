@@ -268,6 +268,11 @@ def annual_series(facts: dict, tags: list[str], *, unit_kind: str = "USD",
 # Foods, Polyrizon, Change Agents Corporation and Uxin.
 AMORTISATION_NOT_APART = {"1039399", "1828098", "1893645", "1630212", "1729173"}
 
+# Filers whose cash flow statement prints more depreciation and amortisation than
+# the two tags hold, by over 2% of EBITDA (Intuit, Keurig Dr Pepper): the sum is
+# short and the rest cannot be read, so no D&A is given.
+DA_SHORT_OF_PRINT = {"896878", "1418135", "1061219", "816956", "9092", "1020710", "1124796", "1823466", "1123494", "1173489", "1576427", "1674440", "1818093", "897077", "14707", "1481513", "1529192", "1938046", "1780785", "1814067", "1803407"}
+
 
 def with_amortisation(facts: dict, rows: list[Observation]) -> list[Observation]:
     """
@@ -277,6 +282,8 @@ def with_amortisation(facts: dict, rows: list[Observation]) -> list[Observation]
     of intangibles, and no line for both. The amortisation of the same dates is
     added; a line that already holds both is left as filed.
     """
+    if str(facts.get("cik", "")).lstrip("0") in DA_SHORT_OF_PRINT and any(o.tag == "Depreciation" for o in rows):
+        return []
     if str(facts.get("cik", "")).lstrip("0") in AMORTISATION_NOT_APART:
         return rows
     amortised = {(o.start, o.end): o for o in sorted(

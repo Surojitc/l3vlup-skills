@@ -58,6 +58,10 @@ assert _da(Depreciation=2465) == [2465] and _da(AmortizationOfIntangibleAssets=7
 _form = {"cik": 1039399, "facts": {"us-gaap": {"Depreciation": _year(38), "AmortizationOfIntangibleAssets": _year(2)}}}
 assert [o.value for o in edgar.with_amortisation(_form, list(edgar.annual_series(_form, lineitems.INCOME["d_and_a"]).values()))] == [38], \
     "amortisation counted twice"
+# Intuit's tags hold 672 of the 846 its statement prints: no figure, unless one line holds both.
+_short = {"cik": 896878, "facts": {"us-gaap": {"Depreciation": _year(187), "AmortizationOfIntangibleAssets": _year(485)}}}
+assert edgar.with_amortisation(_short, list(edgar.annual_series(_short, lineitems.INCOME["d_and_a"]).values())) == [], \
+    "a sum short of the printed statement was given"
 
 from tests.make_fixture import STALE_TAG, LIVE_TAG  # noqa: E402
 
