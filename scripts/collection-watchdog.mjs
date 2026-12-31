@@ -31,6 +31,13 @@
  *             MAX_PER_DAY collections today (UTC): stop asking, fail the run
  *             so GitHub tells the owner
  *
+ * And separately, `failing`: the last FAILING_FROM finished collections all
+ * failed while the feed is stale. The run then ends red whatever it decided,
+ * after starting the collection it was going to start. From 29 to 31 December
+ * 2026 nine collections failed in the same suite and this stayed green: GitHub
+ * ran it only two or three times a day, so MAX_PER_DAY starts never fell in
+ * one UTC day and it never gave up.
+ *
  * Why it cannot loop or double-collect: it dispatches only when nothing is
  * queued or running, never within SPACING_MINUTES of the last start, at most
  * MAX_PER_DAY times a UTC day, and never once today's board checks are on
@@ -44,9 +51,20 @@ import { pathToFileURL } from 'node:url';
 export const STALE_HOURS = 28;
 export const MAX_PER_DAY = 3;
 export const SPACING_MINUTES = 150;
+/** One failure can be a board or GitHub; this many running is a fault a restart will not fix. */
+export const FAILING_FROM = 2;
 /** Who a dispatch from the watchdog runs as: the repository's GITHUB_TOKEN. */
 export const WATCHDOG_ACTOR = 'github-actions[bot]';
 const ACTIVE = ['queued', 'in_progress', 'waiting', 'pending', 'requested'];
+
+/** How many of the newest finished runs failed in a row. A cancelled run says nothing either way. */
+export function failuresInARow(runs = []) {
+  const done = runs
+    .filter((r) => r.status === 'completed' && r.conclusion !== 'cancelled' && r.conclusion !== 'skipped')
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+  const ok = done.findIndex((r) => r.conclusion === 'success');
+  return ok === -1 ? done.length : ok;
+}
 
 /**
  * @param feedGeneratedAt  data/opportunities.auto.json's generatedAt on main (string, or null if unreadable)
@@ -61,7 +79,8 @@ export function watchdogDecision({ feedGeneratedAt, haveToday = false, runs = []
   const age = Number.isFinite(ageHours) ? `${Math.round(ageHours)}h` : 'unreadable';
   const today = now.toISOString().slice(0, 10);
   const mine = runs.filter((r) => r.event === 'workflow_dispatch' && (r.triggering_actor?.login ?? r.actor?.login) === actor && String(r.created_at).slice(0, 10) === today);
-  const base = { ageHours: Number.isFinite(ageHours) ? Math.round(ageHours * 10) / 10 : null, dispatchedToday: mine.length };
+  const failures = failuresInARow(runs);
+  const base = { ageHours: Number.isFinite(ageHours) ? Math.round(ageHours * 10) / 10 : null, dispatchedToday: mine.length, failures, failing: ageHours > staleHours && !haveToday && failures >= FAILING_FROM };
 
   if (ageHours <= staleHours) return { ...base, action: 'none', reason: `the feed on main is ${age} old, inside ${staleHours}h` };
   if (haveToday) return { ...base, action: 'none', reason: `main already holds today's (${today}) board checks` };
@@ -105,6 +124,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (d.action === 'give-up') console.log(`::error title=Tracker not collected::${line}`);
   else if (d.action === 'dispatch') console.log(`::warning title=Tracker collection started by the watchdog::${line}`);
   else console.log(line);
+  if (d.failing) console.log(`::error title=Tracker collections keep failing::the last ${d.failures} collections failed and the feed is ${d.ageHours ?? 'an unknown number of'} hours old; read the newest Collect and build run`);
   const out = arg('output');
-  if (out) appendFileSync(out, `action=${d.action}\n`);
+  if (out) appendFileSync(out, `action=${d.action}\nfailing=${d.failing}\n`);
 }
