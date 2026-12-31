@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T14:14:58.370Z",
-  "weekEnding": "2026-12-25",
+  "generatedAt": "2026-12-31T14:49:56.694Z",
+  "weekEnding": "2027-01-01",
   "status": "draft",
   "modelStage": "failed",
   "failure": "call_failed: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for one of the \"X-Api-Key\" or \"Authorization\" headers to be explicitly omitted",
@@ -8,24 +8,24 @@
     "promptVersion": "this-week-draft-v1",
     "model": "claude-sonnet-5",
     "budgetUsd": 0.5,
-    "estimatedUsd": 0.103676,
+    "estimatedUsd": 0.074562,
     "actualUsd": null,
-    "inputTokensApprox": 21838,
+    "inputTokensApprox": 7281,
     "hardStopUsd": 1
   },
   "feeds": {
-    "newsflow": "2026-12-24T12:54:12.765Z",
-    "deals": "2026-12-24T12:53:49.208Z"
+    "newsflow": "2026-12-31T13:36:18.757Z",
+    "deals": "2026-12-31T13:35:57.111Z"
   },
   "shortlist": {
     "headlines": [
       {
         "item": {
-          "title": "XPLR Infrastructure to be acquired by Ares for $11.00 per common unit in cash",
-          "link": "https://www.prnewswire.com/news-releases/xplr-infrastructure-to-be-acquired-by-ares-for-11-00-per-common-unit-in-cash-302974781.html",
-          "source": "PR Newswire",
-          "vertical": "ma",
-          "date": "2026-12-24T12:30:00.000Z",
+          "title": "Sugar Set for Best Year Since 2021 on El Niño-Linked Bad Weather",
+          "link": "https://www.bloomberg.com/news/articles/2026-12-31/sugar-set-for-best-year-since-2021-on-el-nino-linked-bad-weather",
+          "source": "Bloomberg",
+          "vertical": "hf",
+          "date": "2026-12-31T13:14:20.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -35,25 +35,25 @@
       },
       {
         "item": {
-          "title": "GTCR nears deal for $10bn insurance software business Applied Systems",
-          "link": "https://privateequitywire.com/news/gtcr-nears-deal-for-10bn-insurance-software-business-applied-systems",
-          "source": "Private Equity Wire",
-          "vertical": "pe",
-          "date": "2026-12-23T11:30:00.000Z",
-          "dealValue": "$10B",
-          "valueUsdB": 10,
-          "value": 10,
+          "title": "ChipMOS SECURES NT$24.0 BILLION SYNDICATED CREDIT FACILITY TO SUPPORT LONG-TERM GROWTH",
+          "link": "https://www.prnewswire.com/news-releases/chipmos-secures-nt24-0-billion-syndicated-credit-facility-to-support-long-term-growth-302976170.html",
+          "source": "PR Newswire",
+          "vertical": "capital-raises",
+          "date": "2026-12-30T11:00:00.000Z",
+          "dealValue": "$24B",
+          "valueUsdB": 24,
+          "value": 24,
           "alsoReportedBy": []
         },
-        "why": "largest disclosed value ($10B)"
+        "why": "largest disclosed value ($24B)"
       },
       {
         "item": {
-          "title": "Bloomberg News Now",
-          "link": "https://www.bloomberg.com/news/videos/2026-12-24/bloomberg-news-now-video-my1i04e6",
-          "source": "Bloomberg",
-          "vertical": "hf",
-          "date": "2026-12-24T11:48:33.000Z",
+          "title": "Missing the cut: how Wall Street’s bid to revive LIV Golf unravelled",
+          "link": "https://www.ft.com/content/e127fbc7-1ce8-4d12-86cf-592f4e77b16e?syn-25a6b1a6=1",
+          "source": "FT",
+          "vertical": "ma",
+          "date": "2026-12-31T11:00:07.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -65,38 +65,38 @@
     "deals": [
       {
         "item": {
-          "title": "Highway Holdings Projects Adding US$8.5 Million in Annual Revenue from German Acquisition",
-          "link": "https://www.prnewswire.com/news-releases/highway-holdings-projects-adding-us8-5-million-in-annual-revenue-from-german-acquisition-302974309.html",
+          "title": "American Industrial Technologies Executes Definitive Merger Agreement to Go Public on Nasdaq Through $450 Million Merger with SIM Acquisition Corp. I",
+          "link": "https://www.prnewswire.com/news-releases/american-industrial-technologies-executes-definitive-merger-agreement-to-go-public-on-nasdaq-through-450-million-merger-with-sim-acquisition-corp-i-302976632.html",
           "source": "PR Newswire",
-          "date": "2026-12-23T12:00:00.000Z",
-          "dealValue": "$9M",
+          "date": "2026-12-30T21:45:00.000Z",
+          "dealValue": "$450M",
           "vertical": "tape",
-          "value": 0.009,
+          "value": 0.45,
           "alsoReportedBy": []
         },
         "why": "most recent with a disclosed value"
       },
       {
         "item": {
-          "title": "IHH abandons pursuit of TPG’s $7bn Malaysian hospital business",
-          "link": "https://privateequitywire.com/news/ihh-abandons-pursuit-of-tpgs-7bn-malaysian-hospital-business",
-          "source": "Private Equity Wire",
-          "vertical": "pe",
-          "date": "2026-12-22T10:25:00.000Z",
-          "dealValue": "$7B",
-          "valueUsdB": 7,
-          "value": 7,
+          "title": "Japan’s SMFG to take control of India’s Yes Bank in $5.7bn deal",
+          "link": "https://www.ft.com/content/6cd08a58-e98e-4795-9ab3-cc37560d3ef0?syn-25a6b1a6=1",
+          "source": "FT",
+          "vertical": "ma",
+          "date": "2026-12-30T12:21:46.000Z",
+          "dealValue": "$5.7B",
+          "valueUsdB": 5.7,
+          "value": 5.7,
           "alsoReportedBy": []
         },
-        "why": "largest disclosed value ($7B)"
+        "why": "largest disclosed value ($5.7B)"
       },
       {
         "item": {
-          "title": "Imperial Investor: Takeover Bid Too Low",
-          "link": "https://www.bloomberg.com/news/videos/2026-12-24/imperial-investor-takeover-bid-too-low-video",
-          "source": "Bloomberg",
-          "vertical": "ma",
-          "date": "2026-12-24T09:46:27.000Z",
+          "title": "Private equity the weak spot as global M&A tops $5.1tn in 2026",
+          "link": "https://privateequitywire.com/news/private-equity-the-weak-spot-as-global-m-a-tops-5-1tn-in-2026",
+          "source": "Private Equity Wire",
+          "vertical": "pe",
+          "date": "2026-12-30T13:00:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -108,25 +108,11 @@
     "moves": [
       {
         "item": {
-          "title": "Hyperscale Data Announces Intent to Launch a Cash Tender Offer to Acquire Up to $5,000,000 of Outstanding Shares at $0.19 Per Share",
-          "link": "https://www.prnewswire.com/news-releases/hyperscale-data-announces-intent-to-launch-a-cash-tender-offer-to-acquire-up-to-5-000-000-of-outstanding-shares-at-0-19-per-share-302974663.html",
-          "source": "PR Newswire",
-          "vertical": "ma",
-          "date": "2026-12-24T11:30:00.000Z",
-          "dealValue": null,
-          "valueUsdB": null,
-          "value": null,
-          "alsoReportedBy": []
-        },
-        "why": "most recent in M&A"
-      },
-      {
-        "item": {
-          "title": "Bitcoin Climbs Above $48,000 as Oil Drops, Quantum Concerns Ease",
-          "link": "https://www.bloomberg.com/news/articles/2026-12-24/bitcoin-climbs-above-48-000-as-oil-drops-quantum-concerns-ease",
+          "title": "US Futures Slump as Surging Copper, Oil Reignite Inflation Fears",
+          "link": "https://www.bloomberg.com/news/articles/2026-12-31/us-futures-slump-as-surging-copper-oil-reignite-inflation-fears",
           "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-12-24T11:13:44.000Z",
+          "date": "2026-12-31T12:44:18.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -136,39 +122,11 @@
       },
       {
         "item": {
-          "title": "ZIEGLER CLOSES $152,520,000 FINANCING FOR FOREFRONT LIVING",
-          "link": "https://www.prnewswire.com/news-releases/ziegler-closes-152-520-000-financing-for-forefront-living-302973891.html",
-          "source": "PR Newswire",
-          "vertical": "capital-raises",
-          "date": "2026-12-23T15:00:00.000Z",
-          "dealValue": null,
-          "valueUsdB": null,
-          "value": null,
-          "alsoReportedBy": []
-        },
-        "why": "most recent in capital-raises"
-      },
-      {
-        "item": {
-          "title": "Brookfield sells stake in $3.4bn hydropower portfolio",
-          "link": "https://privateequitywire.com/news/brookfield-sells-stake-in-3-4bn-hydropower-portfolio",
-          "source": "Private Equity Wire",
-          "vertical": "pe",
-          "date": "2026-12-23T11:25:00.000Z",
-          "dealValue": "$3.4B",
-          "valueUsdB": 3.4,
-          "value": 3.4,
-          "alsoReportedBy": []
-        },
-        "why": "most recent in Private equity"
-      },
-      {
-        "item": {
-          "title": "/C O R R E C T I O N - CenterCheck/",
-          "link": "https://www.prnewswire.com/news-releases/centercheck-raises-2-million-after-signing-150-customers-without-outside-funding-302967958.html",
+          "title": "Bridging the Weekend Trading Gap: Longbridge and Bruce Markets Bring US Stock Trading into the 24/7 Era",
+          "link": "https://www.prnewswire.com/news-releases/bridging-the-weekend-trading-gap-longbridge-and-bruce-markets-bring-us-stock-trading-into-the-247-era-302976965.html",
           "source": "PR Newswire",
           "vertical": "vc",
-          "date": "2026-12-23T05:49:00.000Z",
+          "date": "2026-12-31T09:57:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
@@ -178,139 +136,171 @@
       },
       {
         "item": {
-          "title": "Bolt considers spinning out autonomous vehicle division",
-          "link": "https://www.ft.com/content/1cac8788-b88e-49f4-afcb-f7556a7bf1f6?syn-25a6b1a6=1",
-          "source": "FT",
+          "title": "Blueport Acquisition Ltd and SINGAUTO Inc. Announce Shareholder Approval of Business Combination",
+          "link": "https://www.prnewswire.com/news-releases/blueport-acquisition-ltd-and-singauto-inc-announce-shareholder-approval-of-business-combination-302976778.html",
+          "source": "PR Newswire",
           "vertical": "ma",
-          "date": "2026-12-24T05:00:17.000Z",
+          "date": "2026-12-31T09:00:00.000Z",
           "dealValue": null,
           "valueUsdB": null,
           "value": null,
           "alsoReportedBy": []
         },
-        "why": "next in M&A"
+        "why": "most recent in M&A"
       },
       {
         "item": {
-          "title": "Bitcoin’s $9 Billion Christmas Options Expiry Puts Traders on Edge",
-          "link": "https://www.bloomberg.com/news/newsletters/2026-12-24/bitcoin-s-9-billion-christmas-options-expiry-puts-traders-on-edge",
+          "title": "Pudu Robotics Secures Approximately US$150 Million in New Funding, Post-Money Valuation Exceeds US$2 Billion",
+          "link": "https://www.prnewswire.com/news-releases/pudu-robotics-secures-approximately-us150-million-in-new-funding-post-money-valuation-exceeds-us2-billion-302976377.html",
+          "source": "PR Newswire",
+          "vertical": "capital-raises",
+          "date": "2026-12-30T14:00:00.000Z",
+          "dealValue": "$150M",
+          "valueUsdB": 0.15,
+          "value": 0.15,
+          "alsoReportedBy": []
+        },
+        "why": "most recent in capital-raises"
+      },
+      {
+        "item": {
+          "title": "Four in 10 private capital investors say AI infrastructure is too expensive to back",
+          "link": "https://privateequitywire.com/news/four-in-10-private-capital-investors-say-ai-infrastructure-is-too-expensive-to-back",
+          "source": "Private Equity Wire",
+          "vertical": "pe",
+          "date": "2026-12-29T16:04:00.000Z",
+          "dealValue": null,
+          "valueUsdB": null,
+          "value": null,
+          "alsoReportedBy": []
+        },
+        "why": "most recent in Private equity"
+      },
+      {
+        "item": {
+          "title": "Petronet Renews Force Majeure as Qatar LNG Supplies Uncertain",
+          "link": "https://www.bloomberg.com/news/articles/2026-12-31/petronet-renews-force-majeure-as-qatar-lng-supplies-uncertain",
           "source": "Bloomberg",
           "vertical": "hf",
-          "date": "2026-12-24T11:04:03.000Z",
-          "dealValue": "$9B",
-          "valueUsdB": 9,
-          "value": 9,
+          "date": "2026-12-31T12:12:12.000Z",
+          "dealValue": null,
+          "valueUsdB": null,
+          "value": null,
           "alsoReportedBy": []
         },
         "why": "next in Hedge funds"
       },
       {
         "item": {
-          "title": "WhiteFiber Announces Funding of $200 Million Initial Term Loan from Stonepeak Credit for NC-1 Data Center",
-          "link": "https://www.prnewswire.com/news-releases/whitefiber-announces-funding-of-200-million-initial-term-loan-from-stonepeak-credit-for-nc-1-data-center-302973960.html",
+          "title": "Pudu Robotics obtient environ 150 millions de dollars de fonds supplémentaires, portant sa valorisation à plus de 2 milliards de dollars",
+          "link": "https://www.prnewswire.com/news-releases/pudu-robotics-obtient-environ-150-millions-de-dollars-de-fonds-supplementaires-portant-sa-valorisation-a-plus-de-2-milliards-de-dollars-302976955.html",
           "source": "PR Newswire",
-          "vertical": "capital-raises",
-          "date": "2026-12-22T21:30:00.000Z",
-          "dealValue": "$200M",
-          "valueUsdB": 0.2,
-          "value": 0.2,
+          "vertical": "vc",
+          "date": "2026-12-31T09:31:00.000Z",
+          "dealValue": null,
+          "valueUsdB": null,
+          "value": null,
           "alsoReportedBy": []
         },
-        "why": "next in capital-raises"
+        "why": "next in vc"
+      },
+      {
+        "item": {
+          "title": "Sixth Street and Bayview frontrunners for Aldermore acquisition",
+          "link": "https://www.ft.com/content/bdc7ea55-daa6-40e7-9bc5-787de51f641d?syn-25a6b1a6=1",
+          "source": "FT",
+          "vertical": "ma",
+          "date": "2026-12-31T05:00:36.000Z",
+          "dealValue": null,
+          "valueUsdB": null,
+          "value": null,
+          "alsoReportedBy": []
+        },
+        "why": "next in M&A"
       }
     ],
     "counts": {
-      "newsInWindow": 125,
-      "dealsInWindow": 85,
+      "newsInWindow": 81,
+      "dealsInWindow": 39,
       "days": 7
     }
   },
   "sources": [
     {
       "index": 0,
-      "url": "https://www.prnewswire.com/news-releases/xplr-infrastructure-to-be-acquired-by-ares-for-11-00-per-common-unit-in-cash-302974781.html",
-      "name": "PR Newswire",
-      "date": "2026-12-24",
-      "title": "XPLR Infrastructure to be acquired by Ares for $11.00 per common unit in cash",
-      "area": "M&A",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-31/sugar-set-for-best-year-since-2021-on-el-nino-linked-bad-weather",
+      "name": "Bloomberg",
+      "date": "2026-12-31",
+      "title": "Sugar Set for Best Year Since 2021 on El Niño-Linked Bad Weather",
+      "area": "Hedge funds",
       "dealValue": null,
       "alsoReportedBy": [],
-      "fetched": true
+      "fetched": false,
+      "error": "restricted source: headline only, read it at the publisher"
     },
     {
       "index": 1,
-      "url": "https://privateequitywire.com/news/gtcr-nears-deal-for-10bn-insurance-software-business-applied-systems",
-      "name": "Private Equity Wire",
-      "date": "2026-12-23",
-      "title": "Private Equity Wire | GTCR nears deal for $10bn insurance software…",
-      "area": "Private equity",
-      "dealValue": "$10B",
+      "url": "https://www.prnewswire.com/news-releases/chipmos-secures-nt24-0-billion-syndicated-credit-facility-to-support-long-term-growth-302976170.html",
+      "name": "PR Newswire",
+      "date": "2026-12-30",
+      "title": "ChipMOS SECURES NT$24.0 BILLION SYNDICATED CREDIT FACILITY TO SUPPORT LONG-TERM GROWTH",
+      "area": "capital-raises",
+      "dealValue": "$24B",
       "alsoReportedBy": [],
       "fetched": true
     },
     {
       "index": 2,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-24/bloomberg-news-now-video-my1i04e6",
-      "name": "Bloomberg",
-      "date": "2026-12-24",
-      "title": "Bloomberg News Now",
-      "area": "Hedge funds",
+      "url": "https://www.ft.com/content/e127fbc7-1ce8-4d12-86cf-592f4e77b16e?syn-25a6b1a6=1",
+      "name": "FT",
+      "date": "2026-12-31",
+      "title": "Missing the cut: how Wall Street’s bid to revive LIV Golf unravelled",
+      "area": "M&A",
       "dealValue": null,
       "alsoReportedBy": [],
       "fetched": false,
-      "error": "restricted source: headline only, read it at the publisher"
+      "error": "HTTP 403"
     },
     {
       "index": 3,
-      "url": "https://www.prnewswire.com/news-releases/highway-holdings-projects-adding-us8-5-million-in-annual-revenue-from-german-acquisition-302974309.html",
+      "url": "https://www.prnewswire.com/news-releases/american-industrial-technologies-executes-definitive-merger-agreement-to-go-public-on-nasdaq-through-450-million-merger-with-sim-acquisition-corp-i-302976632.html",
       "name": "PR Newswire",
-      "date": "2026-12-23",
-      "title": "Highway Holdings Projects Adding US$8.5 Million in Annual Revenue from German Acquisition",
+      "date": "2026-12-30",
+      "title": "American Industrial Technologies Executes Definitive Merger Agreement to Go Public on Nasdaq Through $450 Million Merger with SIM Acquisition Corp. I",
       "area": "Deal tape",
-      "dealValue": "$9M",
+      "dealValue": "$450M",
       "alsoReportedBy": [],
       "fetched": true
     },
     {
       "index": 4,
-      "url": "https://privateequitywire.com/news/ihh-abandons-pursuit-of-tpgs-7bn-malaysian-hospital-business",
-      "name": "Private Equity Wire",
-      "date": "2026-12-22",
-      "title": "Private Equity Wire | IHH abandons pursuit of TPG’s $7bn Malaysian…",
-      "area": "Private equity",
-      "dealValue": "$7B",
+      "url": "https://www.ft.com/content/6cd08a58-e98e-4795-9ab3-cc37560d3ef0?syn-25a6b1a6=1",
+      "name": "FT",
+      "date": "2026-12-30",
+      "title": "Japan’s SMFG to take control of India’s Yes Bank in $5.7bn deal",
+      "area": "M&A",
+      "dealValue": "$5.7B",
       "alsoReportedBy": [],
-      "fetched": true
+      "fetched": false,
+      "error": "HTTP 403"
     },
     {
       "index": 5,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-24/imperial-investor-takeover-bid-too-low-video",
-      "name": "Bloomberg",
-      "date": "2026-12-24",
-      "title": "Imperial Investor: Takeover Bid Too Low",
-      "area": "M&A",
-      "dealValue": null,
-      "alsoReportedBy": [],
-      "fetched": false,
-      "error": "restricted source: headline only, read it at the publisher"
-    },
-    {
-      "index": 6,
-      "url": "https://www.prnewswire.com/news-releases/hyperscale-data-announces-intent-to-launch-a-cash-tender-offer-to-acquire-up-to-5-000-000-of-outstanding-shares-at-0-19-per-share-302974663.html",
-      "name": "PR Newswire",
-      "date": "2026-12-24",
-      "title": "Hyperscale Data Announces Intent to Launch a Cash Tender Offer to Acquire Up to $5,000,000 of Outstanding Shares at $0.19 Per Share",
-      "area": "M&A",
+      "url": "https://privateequitywire.com/news/private-equity-the-weak-spot-as-global-m-a-tops-5-1tn-in-2026",
+      "name": "Private Equity Wire",
+      "date": "2026-12-30",
+      "title": "Private Equity Wire | Private equity the weak spot as global M&amp;A tops…",
+      "area": "Private equity",
       "dealValue": null,
       "alsoReportedBy": [],
       "fetched": true
     },
     {
-      "index": 7,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-24/bitcoin-climbs-above-48-000-as-oil-drops-quantum-concerns-ease",
+      "index": 6,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-31/us-futures-slump-as-surging-copper-oil-reignite-inflation-fears",
       "name": "Bloomberg",
-      "date": "2026-12-24",
-      "title": "Bitcoin Climbs Above $48,000 as Oil Drops, Quantum Concerns Ease",
+      "date": "2026-12-31",
+      "title": "US Futures Slump as Surging Copper, Oil Reignite Inflation Fears",
       "area": "Hedge funds",
       "dealValue": null,
       "alsoReportedBy": [],
@@ -318,24 +308,35 @@
       "error": "restricted source: headline only, read it at the publisher"
     },
     {
-      "index": 8,
-      "url": "https://www.prnewswire.com/news-releases/ziegler-closes-152-520-000-financing-for-forefront-living-302973891.html",
+      "index": 7,
+      "url": "https://www.prnewswire.com/news-releases/bridging-the-weekend-trading-gap-longbridge-and-bruce-markets-bring-us-stock-trading-into-the-247-era-302976965.html",
       "name": "PR Newswire",
-      "date": "2026-12-23",
-      "title": "ZIEGLER CLOSES $152,520,000 FINANCING FOR FOREFRONT LIVING",
-      "area": "capital-raises",
+      "date": "2026-12-31",
+      "title": "Bridging the Weekend Trading Gap: Longbridge and Bruce Markets Bring US Stock Trading into the 24/7 Era",
+      "area": "vc",
+      "dealValue": null,
+      "alsoReportedBy": [],
+      "fetched": true
+    },
+    {
+      "index": 8,
+      "url": "https://www.prnewswire.com/news-releases/blueport-acquisition-ltd-and-singauto-inc-announce-shareholder-approval-of-business-combination-302976778.html",
+      "name": "PR Newswire",
+      "date": "2026-12-31",
+      "title": "Blueport Acquisition Ltd and SINGAUTO Inc. Announce Shareholder Approval of Business Combination",
+      "area": "M&A",
       "dealValue": null,
       "alsoReportedBy": [],
       "fetched": true
     },
     {
       "index": 9,
-      "url": "https://privateequitywire.com/news/brookfield-sells-stake-in-3-4bn-hydropower-portfolio",
-      "name": "Private Equity Wire",
-      "date": "2026-12-23",
-      "title": "Private Equity Wire | Brookfield sells stake in $3.4bn hydropower…",
-      "area": "Private equity",
-      "dealValue": "$3.4B",
+      "url": "https://www.prnewswire.com/news-releases/pudu-robotics-secures-approximately-us150-million-in-new-funding-post-money-valuation-exceeds-us2-billion-302976377.html",
+      "name": "PR Newswire",
+      "date": "2026-12-30",
+      "title": "Pudu Robotics Secures Approximately US$150 Million in New Funding, Post-Money Valuation Exceeds US$2 Billion",
+      "area": "capital-raises",
+      "dealValue": "$150M",
       "alsoReportedBy": [],
       "fetched": true
     }

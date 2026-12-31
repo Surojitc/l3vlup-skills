@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T08:49:34.291Z",
+ "generatedAt": "2026-12-31T13:39:57.798Z",
  "source": "US Securities and Exchange Commission, EDGAR",
  "eventDays": 400,
  "tradeDays": 180,
@@ -9279,7 +9279,7 @@
    "cik": "0000063908",
    "name": "McDonald's",
    "itemised": true,
-   "insiderForms": 6,
+   "insiderForms": 7,
    "events": [
     {
      "kind": "leadership",
@@ -9354,6 +9354,18 @@
    "trades": [
     {
      "code": "S",
+     "date": "2026-12-29",
+     "shares": 1774,
+     "value": 514460,
+     "role": "EVP - Global CMO",
+     "owner": "0001962944",
+     "plan": true,
+     "filed": "2026-12-31",
+     "accession": "0001962944-26-000011",
+     "url": "https://www.sec.gov/Archives/edgar/data/63908/000196294426000011/xslF345X06/form4.xml"
+    },
+    {
+     "code": "S",
      "date": "2026-11-13",
      "shares": 750,
      "value": 207930,
@@ -9378,6 +9390,7 @@
     }
    ],
    "formsRead": [
+    "0001962944-26-000011",
     "0001943551-26-000007",
     "0001943551-26-000005",
     "0001332215-26-000004",

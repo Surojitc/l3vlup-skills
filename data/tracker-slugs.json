@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T17:53:28.689Z",
-  "count": 13557,
+  "generatedAt": "2026-12-31T09:28:25.885Z",
+  "count": 13836,
   "roles": {
     "ashby-1password-6d3acd23-5a6d-4e38-bf5a-bee4d9a3460b": {
       "slug": "1password-strategic-finance-analyst-15-month-contract",
@@ -13,6 +13,10 @@
     "ashby-a-place-for-mom-7e933bf6-82e5-4d7b-bfec-d815c642c577": {
       "slug": "a-place-for-mom-senior-manager-fpanda",
       "since": "2026-12-28"
+    },
+    "ashby-abound-18c1cc79-7f55-4144-a8b6-506f3bdb1606": {
+      "slug": "abound-graduate-customer-care-advisor",
+      "since": "2026-12-31"
     },
     "ashby-abound-c1d66530-4d9f-433c-93a0-bec3a9768ae8": {
       "slug": "abound-graduate-talent-acquisition-partner-business-and-operations",
@@ -1752,6 +1756,10 @@
       "slug": "harmattan-ai-fpanda-lead",
       "since": "2026-12-28"
     },
+    "ashby-harperinsure-c6562a40-797f-40cc-bd58-253bcc72351d": {
+      "slug": "harper-premium-finance-lead-us",
+      "since": "2026-12-31"
+    },
     "ashby-harperinsure-cb4f1dc5-739d-47ef-8605-9962fc4c5cb3": {
       "slug": "harper-premium-finance-lead",
       "since": "2026-12-28"
@@ -2424,6 +2432,10 @@
       "slug": "lightspeed-commerce-senior-product-manager-information-systems",
       "since": "2026-12-26"
     },
+    "ashby-lightspeedhq-4f1c1c71-9fc6-4648-9b09-d3c1fb265c24": {
+      "slug": "lightspeed-commerce-senior-analyst-financial-reporting-canada",
+      "since": "2026-12-31"
+    },
     "ashby-lightspeedhq-5d123c47-2f56-42c2-9206-16d0d1733dc9": {
       "slug": "lightspeed-commerce-analyst-internal-audit-canada",
       "since": "2026-12-28"
@@ -2851,6 +2863,10 @@
     "ashby-mistral-ai-25de1f2a-391f-4de6-9d48-a7d21131b475": {
       "slug": "mistral-ai-product-manager-deployment",
       "since": "2026-12-26"
+    },
+    "ashby-mistral-ai-2904cab0-06a3-4b6a-a30f-5737aac1dc92": {
+      "slug": "mistral-ai-cybersecurity-engineer-soc-analyst",
+      "since": "2026-12-31"
     },
     "ashby-mistral-ai-36f5f453-92c1-4f55-ac2a-bcfad5ffe2d2": {
       "slug": "mistral-ai-ai-scientist-physics-models-internship-masters-or-phd",
@@ -3316,6 +3332,10 @@
       "slug": "nubank-internal-audit-senior-specialist-latin-america",
       "since": "2026-12-28"
     },
+    "ashby-nubank-e2a66926-09d8-4ee3-8e42-0568f6f17727": {
+      "slug": "nubank-financial-crime-risk-senior-specialist",
+      "since": "2026-12-31"
+    },
     "ashby-numerixs-quant-ae69634e-327b-4708-ae73-07fc812ab72b": {
       "slug": "numerixs-quantitative-researcher",
       "since": "2026-12-28"
@@ -3331,6 +3351,10 @@
     "ashby-oaknorth-2f8b9cce-94b8-41d9-9575-b18c35b2379f": {
       "slug": "oaknorth-intern-ventures",
       "since": "2026-11-12"
+    },
+    "ashby-oaknorth-64a7c670-d84d-49c8-88ec-f3ec8189c188": {
+      "slug": "oaknorth-intern-internal-audit",
+      "since": "2026-12-31"
     },
     "ashby-oaknorth-9bb335d1-9f05-4034-aee9-e62a9b3dcf97": {
       "slug": "oaknorth-intern-gen-ai",
@@ -3996,6 +4020,10 @@
       "slug": "perplexity-member-of-technical-staff-software-engineer-design-system",
       "since": "2026-12-21"
     },
+    "ashby-perplexity-7e730968-12e8-44b6-a8d6-2b9dbfeff725": {
+      "slug": "perplexity-member-of-technical-staff-software-engineer-ai-policy-and-strategic-initiatives-us",
+      "since": "2026-12-31"
+    },
     "ashby-perplexity-7f880194-7276-4b46-8a50-58b48da8882e": {
       "slug": "perplexity-product-manager-ai-capabilities",
       "since": "2026-12-26"
@@ -4011,6 +4039,10 @@
     "ashby-perplexity-9246cf02-26fd-4ae8-90c5-639c6e85e9e2": {
       "slug": "perplexity-internship-search-machine-learning-engineer-us",
       "since": "2026-09-18"
+    },
+    "ashby-perplexity-941866a9-b1aa-4b2d-ba21-91b8e07c68d4": {
+      "slug": "perplexity-member-of-technical-staff-ai-software-engineer-agent-engine-us",
+      "since": "2026-12-31"
     },
     "ashby-perplexity-94ccf41e-d3e1-41aa-9569-c3bcbffc4184": {
       "slug": "perplexity-member-of-technical-staff-backend-software-engineer-search-crawler",
@@ -4312,9 +4344,17 @@
       "slug": "propelus-financial-planning-analyst-hybrid-jacksonville-fl-usa",
       "since": "2026-12-28"
     },
+    "ashby-propelus-e105635e-ddf0-4ffa-986f-b7e64203d750": {
+      "slug": "propelus-financial-planning-analyst-hybrid-jacksonville-fl-usa-us",
+      "since": "2026-12-31"
+    },
     "ashby-protege-22d77f49-d26e-4d70-8a09-15204fe2bc6b": {
       "slug": "protege-commercial-finance-lead",
       "since": "2026-12-28"
+    },
+    "ashby-qonto-0f65550d-733a-4dc5-9ef1-097756e6149b": {
+      "slug": "qonto-events-intern-italy",
+      "since": "2026-12-31"
     },
     "ashby-qonto-1f49c74a-9a65-4614-9f05-002e21161a09": {
       "slug": "qonto-partnerships-intern",
@@ -4347,6 +4387,10 @@
     "ashby-qonto-3feef158-4099-46c5-9a04-242b61c66495": {
       "slug": "qonto-sales-representative-internship-6-months",
       "since": "2026-12-18"
+    },
+    "ashby-qonto-42c6d7fe-93dd-4fa8-bb35-2a13c2433f35": {
+      "slug": "qonto-marketing-werkstudent-in-praktikant-in",
+      "since": "2026-12-31"
     },
     "ashby-qonto-48eee3dc-7c22-4074-99bc-46ba4264cfd6": {
       "slug": "qonto-product-marketing-manager-intern",
@@ -4691,6 +4735,10 @@
     "ashby-riveron-6c2ec6a7-1154-42b3-9762-d9609924beab": {
       "slug": "riveron-tax-advisory-asc-740-manager",
       "since": "2026-12-26"
+    },
+    "ashby-riveron-7f2ebbe2-fce2-4700-8a6b-4e4d250e1296": {
+      "slug": "riveron-tax-advisory-manda-senior-associate",
+      "since": "2026-12-31"
     },
     "ashby-riveron-b06bb972-bec7-4c47-b55f-f399a0037e52": {
       "slug": "riveron-capital-markets-manager",
@@ -5348,6 +5396,10 @@
       "slug": "skydio-key-account-leader-campus",
       "since": "2026-12-23"
     },
+    "ashby-skydio-8994767e-fd53-4ca2-b0ef-fe0923c1e260": {
+      "slug": "skydio-embedded-software-engineer-intern-fall-2027",
+      "since": "2026-12-31"
+    },
     "ashby-skydio-89bb6fee-3cd2-4e0b-a1c2-c73de8c1f9bd": {
       "slug": "skydio-frontend-software-engineer-intern",
       "since": "2026-12-23"
@@ -5787,6 +5839,10 @@
     "ashby-tenex-fbfefd5c-ae95-4a71-8a75-e2b61facb304": {
       "slug": "tenex-software-engineer-intern",
       "since": "2026-12-24"
+    },
+    "ashby-tensorwave-f0951cc9-2317-4dfa-a875-a707959bb645": {
+      "slug": "tensorwave-treasury-analyst",
+      "since": "2026-12-31"
     },
     "ashby-tensorwave-ff295fcf-e55a-4f6e-b140-49957f2caa64": {
       "slug": "tensorwave-senior-analyst-capital-markets",
@@ -6280,6 +6336,10 @@
       "slug": "voodoo-product-manager-loop-sort-middle-east",
       "since": "2026-12-28"
     },
+    "ashby-voodoo-f8f26f9b-d9cd-47d6-a1a5-3b77a50d6dc4": {
+      "slug": "voodoo-product-manager-midcore-games",
+      "since": "2026-12-31"
+    },
     "ashby-watershed-2a0d84f2-7d5d-406f-8c0a-322e16aaf959": {
       "slug": "watershed-product-manager-energy-management",
       "since": "2026-12-26"
@@ -6499,6 +6559,10 @@
     "ashby-wealthsimple-16932a79-ab82-4b86-9c81-84a5b7300568": {
       "slug": "wealthsimple-senior-manager-investor-relations",
       "since": "2026-12-28"
+    },
+    "ashby-wealthsimple-28ea187f-8cf4-4df9-ba44-e4b188d88d20": {
+      "slug": "wealthsimple-senior-manager-margin-and-counterparty-credit-risk",
+      "since": "2026-12-31"
     },
     "ashby-wealthsimple-b6df1708-ebd6-4699-a31e-c6a1f346b0d1": {
       "slug": "wealthsimple-senior-product-manager-clients-and-accounts",
@@ -7528,6 +7592,10 @@
       "slug": "millennium-2027-quantitative-modeler-intern-tel-aviv",
       "since": "2026-11-12"
     },
+    "eightfold-campusjobs-mlp-com-755959802654": {
+      "slug": "millennium-2028-investment-internship-hong-kong",
+      "since": "2026-12-31"
+    },
     "eightfold-campusjobs-mlp-com-755960235042": {
       "slug": "millennium-off-cycle-quant-research-trading-intern-volatility-arbitrage-2027-hong-kong",
       "since": "2026-12-10"
@@ -7816,6 +7884,10 @@
       "slug": "affirm-senior-product-manager-consumer-payments",
       "since": "2026-12-26"
     },
+    "greenhouse-affirm-8009665003": {
+      "slug": "affirm-senior-product-manager-consumer-payments-remote",
+      "since": "2026-12-31"
+    },
     "greenhouse-affirm-8010617003": {
       "slug": "affirm-software-engineer-early-career-sf",
       "since": "2026-10-07"
@@ -7831,6 +7903,10 @@
     "greenhouse-affirm-8011718003": {
       "slug": "affirm-software-engineer-i-new-grad-2027-instruments-team",
       "since": "2026-10-24"
+    },
+    "greenhouse-affirm-8020318003": {
+      "slug": "affirm-senior-product-manager",
+      "since": "2026-12-31"
     },
     "greenhouse-affirm-8039471003": {
       "slug": "affirm-analyst-early-career-full-stack",
@@ -8744,6 +8820,10 @@
       "slug": "alphasense-research-project-manager-energy-and-industrials",
       "since": "2026-12-28"
     },
+    "greenhouse-alphasense-9001438002": {
+      "slug": "alphasense-research-project-manager-energy-and-industrials-us",
+      "since": "2026-12-31"
+    },
     "greenhouse-alphasights-7092776": {
       "slug": "alphasights-graduate-compliance-associate",
       "since": "2026-12-21"
@@ -8852,6 +8932,10 @@
       "slug": "altruist-senior-product-manager-portfolio-reporting-us",
       "since": "2026-12-27"
     },
+    "greenhouse-altruist-6306112004": {
+      "slug": "altruist-sr-trading-credit-risk-margin-and-options",
+      "since": "2026-12-31"
+    },
     "greenhouse-ambiqmicroinc-4409799009": {
       "slug": "ambiq-finance-manager-product-revenue-and-margin",
       "since": "2026-12-28"
@@ -8927,6 +9011,10 @@
     "greenhouse-andurilindustries-5200923007": {
       "slug": "anduril-senior-technical-revenue-accountant",
       "since": "2026-12-26"
+    },
+    "greenhouse-andurilindustries-5213033007": {
+      "slug": "anduril-senior-program-finance-manager-adands",
+      "since": "2026-12-31"
     },
     "greenhouse-andurilindustries-5228868007": {
       "slug": "anduril-2027-early-career-flight-software-engineer",
@@ -10012,6 +10100,10 @@
       "slug": "audax-private-debt-summer-analyst-private-debt-2028",
       "since": "2026-12-24"
     },
+    "greenhouse-audaxprivatedebt-4767448005": {
+      "slug": "audax-private-debt-tax-manager",
+      "since": "2026-12-31"
+    },
     "greenhouse-audaxprivateequity-4765177005": {
       "slug": "audax-private-equity-2028-private-equity-deal-summer-analyst-dartmouth",
       "since": "2026-12-24"
@@ -10400,6 +10492,10 @@
       "slug": "bill-treasury-manager-capital-markets-and-investments",
       "since": "2026-12-28"
     },
+    "greenhouse-billcom-6307225004": {
+      "slug": "bill-senior-product-manager-ledger-subscriber-ecosystem",
+      "since": "2026-12-31"
+    },
     "greenhouse-binance-5002409101": {
       "slug": "binance-senior-product-manager-core-trading",
       "since": "2026-12-28"
@@ -10519,6 +10615,14 @@
     "greenhouse-bitgo-8977740002": {
       "slug": "bitgo-compliance-manager-fiu",
       "since": "2026-12-26"
+    },
+    "greenhouse-bitgo-8995874002": {
+      "slug": "bitgo-senior-manager-internal-audit-soc-and-technology-assurance",
+      "since": "2026-12-31"
+    },
+    "greenhouse-bitgo-8995925002": {
+      "slug": "bitgo-senior-auditor-soc-and-internal-audit",
+      "since": "2026-12-31"
     },
     "greenhouse-bitmovin-8660599002": {
       "slug": "bitmovin-computer-science-graduate-engineering-cx-solutions",
@@ -10647,6 +10751,18 @@
     "greenhouse-braze-8494675": {
       "slug": "braze-application-security-intern",
       "since": "2026-12-23"
+    },
+    "greenhouse-braze-8506448": {
+      "slug": "braze-integrated-marketing-and-campaigns-intern-latam",
+      "since": "2026-12-31"
+    },
+    "greenhouse-braze-8506450": {
+      "slug": "braze-field-marketing-and-events-intern-latam",
+      "since": "2026-12-31"
+    },
+    "greenhouse-braze-8506837": {
+      "slug": "braze-marketing-data-and-analytics-intern-latam",
+      "since": "2026-12-31"
     },
     "greenhouse-brex-8606210002": {
       "slug": "brex-finance-associate",
@@ -10903,6 +11019,10 @@
     "greenhouse-bybit-4988000101": {
       "slug": "bybit-eu-aml-specialist-kyb",
       "since": "2026-12-26"
+    },
+    "greenhouse-bybit-5002796101": {
+      "slug": "bybit-lead-it-engineer",
+      "since": "2026-12-31"
     },
     "greenhouse-bybit-5015081101": {
       "slug": "bybit-principal-backend-development-engineer-asia",
@@ -11744,6 +11864,10 @@
       "slug": "charles-river-associates-intern-european-competition-practice-europe",
       "since": "2026-11-27"
     },
+    "greenhouse-charlesriverassociates-849996": {
+      "slug": "charles-river-associates-associate-strategy-consulting-life-sciences",
+      "since": "2026-12-31"
+    },
     "greenhouse-charlesriverassociates-996633": {
       "slug": "charles-river-associates-senior-associate-pricing-and-market-access-life-sciences-practice-m-w-d",
       "since": "2026-12-26"
@@ -12384,6 +12508,10 @@
       "slug": "complyadvantage-fpanda-senior-manager",
       "since": "2026-12-28"
     },
+    "greenhouse-connectwise-4753271005": {
+      "slug": "connectwise-fpanda-analyst",
+      "since": "2026-12-31"
+    },
     "greenhouse-connectwise-4765097005": {
       "slug": "connectwise-fpanda-manager-adaptive-admin",
       "since": "2026-12-28"
@@ -12391,6 +12519,10 @@
     "greenhouse-constructionresources-5475865008": {
       "slug": "construction-resources-senior-financial-analyst",
       "since": "2026-12-28"
+    },
+    "greenhouse-convenientmd-5519806008": {
+      "slug": "convenientmd-financial-analyst",
+      "since": "2026-12-31"
     },
     "greenhouse-convera-4603329101": {
       "slug": "convera-senior-product-manager-with-convera-usa-llc-denver-co",
@@ -12468,6 +12600,10 @@
       "slug": "coupang-senior-product-manager-rocket-pay",
       "since": "2026-12-28"
     },
+    "greenhouse-coupang-8068894": {
+      "slug": "coupang-mba-fpanda-coupang-finance-development-program",
+      "since": "2026-12-31"
+    },
     "greenhouse-coupang-8069101": {
       "slug": "coupang-financial-accountant-retail",
       "since": "2026-12-28"
@@ -12535,6 +12671,10 @@
     "greenhouse-curicapital-4455347009": {
       "slug": "curi-capital-senior-tax-associate",
       "since": "2026-12-27"
+    },
+    "greenhouse-curicapital-4571839009": {
+      "slug": "curi-capital-fpanda-manager",
+      "since": "2026-12-31"
     },
     "greenhouse-danielshealth-4502858009": {
       "slug": "daniels-health-senior-commercial-finance-analyst",
@@ -13095,6 +13235,10 @@
     "greenhouse-dropbox-8471857": {
       "slug": "dropbox-global-collections-analyst-intern",
       "since": "2026-12-11"
+    },
+    "greenhouse-dropbox-8509807": {
+      "slug": "dropbox-global-marketing-campaigns-intern-summer-2027",
+      "since": "2026-12-31"
     },
     "greenhouse-druva-8929133002": {
       "slug": "druva-senior-manager-corporate-fpanda",
@@ -13944,6 +14088,18 @@
       "slug": "ebury-credit-risk-manager-mexico",
       "since": "2026-12-26"
     },
+    "greenhouse-ebury-5080645101": {
+      "slug": "ebury-product-manager-application-ledger",
+      "since": "2026-12-31"
+    },
+    "greenhouse-ebury-5081019101": {
+      "slug": "ebury-product-manager-general-ledger",
+      "since": "2026-12-31"
+    },
+    "greenhouse-ebury-5083534101": {
+      "slug": "ebury-tax-trainee",
+      "since": "2026-12-31"
+    },
     "greenhouse-ebury-5085212101": {
       "slug": "ebury-compliance-officer-and-dmlro",
       "since": "2026-12-26"
@@ -14128,6 +14284,10 @@
       "slug": "engineers-gate-quantitative-researcher-2",
       "since": "2026-12-07"
     },
+    "greenhouse-engineersgate-8521152": {
+      "slug": "engineers-gate-quantitative-researcher-intern",
+      "since": "2026-12-31"
+    },
     "greenhouse-enterpret-7723230003": {
       "slug": "enterpret-machine-learning-intern",
       "since": "2026-12-24"
@@ -14251,6 +14411,10 @@
     "greenhouse-esri-5313717007": {
       "slug": "esri-internal-auditor",
       "since": "2026-12-26"
+    },
+    "greenhouse-esri-5328030007": {
+      "slug": "esri-sr-financial-analyst-lead",
+      "since": "2026-12-31"
     },
     "greenhouse-esri-5338660007": {
       "slug": "esri-internal-auditor-us",
@@ -14535,6 +14699,10 @@
     "greenhouse-figma-6290596004": {
       "slug": "figma-senior-revenue-accountant",
       "since": "2026-12-26"
+    },
+    "greenhouse-figure-8919499002": {
+      "slug": "figure-lending-lead-analyst-business-operations-and-strategy",
+      "since": "2026-12-31"
     },
     "greenhouse-figure-8931756002": {
       "slug": "figure-lending-senior-product-manager-integrations-and-new-verticals",
@@ -16211,6 +16379,10 @@
     "greenhouse-hellofresh-8505976": {
       "slug": "hellofresh-senior-commercial-finance-manager",
       "since": "2026-12-26"
+    },
+    "greenhouse-hellofresh-8521070": {
+      "slug": "hellofresh-sr-finance-business-partner-f-m-x",
+      "since": "2026-12-31"
     },
     "greenhouse-helsing-4125061101": {
       "slug": "helsing-software-engineer-backend",
@@ -19912,6 +20084,38 @@
       "slug": "netskope-sr-analyst-corporate-finance",
       "since": "2026-12-28"
     },
+    "greenhouse-neweratech-8976309002": {
+      "slug": "new-era-technology-manager-financial-planning-and-analysis-fpanda-managed-and-digital-services",
+      "since": "2026-12-31"
+    },
+    "greenhouse-newsweek-4728713006": {
+      "slug": "newsweek-senior-financial-analyst-fpanda",
+      "since": "2026-12-31"
+    },
+    "greenhouse-newsweek-4728720006": {
+      "slug": "newsweek-manager-sr-manager-of-revenue-fpanda",
+      "since": "2026-12-31"
+    },
+    "greenhouse-nex-5420802008": {
+      "slug": "nex-summer-2027-software-engineer-intern-game-development-sports-and-multiplayer",
+      "since": "2026-12-31"
+    },
+    "greenhouse-nex-5422027008": {
+      "slug": "nex-summer-2027-software-engineer-intern-platform",
+      "since": "2026-12-31"
+    },
+    "greenhouse-nex-5485430008": {
+      "slug": "nex-sr-manager-fpanda-game-development-and-publishing",
+      "since": "2026-12-31"
+    },
+    "greenhouse-nex-5490340008": {
+      "slug": "nex-part-time-data-analyst-for-students-only",
+      "since": "2026-12-31"
+    },
+    "greenhouse-nextinsurance66-8011104003": {
+      "slug": "ergo-next-insurance-strategic-finance-manager-ai-and-forecasting",
+      "since": "2026-12-31"
+    },
     "greenhouse-nice-5010848101": {
       "slug": "nice-senior-fpanda-analyst",
       "since": "2026-12-28"
@@ -19947,6 +20151,14 @@
     "greenhouse-nice-5080244101": {
       "slug": "nice-senior-product-manager-feedback-intelligence",
       "since": "2026-12-28"
+    },
+    "greenhouse-nielenschuman-4073564002": {
+      "slug": "nielen-schuman-internship",
+      "since": "2026-12-31"
+    },
+    "greenhouse-nielenschuman-4073583002": {
+      "slug": "nielen-schuman-internship-europe",
+      "since": "2026-12-31"
     },
     "greenhouse-nielenschuman-4103899002": {
       "slug": "nielen-schuman-associate-manda-amsterdam",
@@ -19991,6 +20203,22 @@
     "greenhouse-nscaleoperationsukltd-5078278101": {
       "slug": "nscale-senior-manager-external-financial-reporting-us",
       "since": "2026-12-28"
+    },
+    "greenhouse-nuro-8114353": {
+      "slug": "nuro-senior-manager-fpanda",
+      "since": "2026-12-31"
+    },
+    "greenhouse-nuro-8470421": {
+      "slug": "nuro-2027-summer-intern-embedded-software-engineer",
+      "since": "2026-12-31"
+    },
+    "greenhouse-nve-8396935": {
+      "slug": "nve-experience-agency-finance-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-nve-8416964": {
+      "slug": "nve-experience-agency-finance-manager-uk",
+      "since": "2026-12-31"
     },
     "greenhouse-oakhilladvisors-4357741009": {
       "slug": "oak-hill-advisors-investment-associate-distressed-debt-and-special-situations",
@@ -20063,6 +20291,10 @@
     "greenhouse-octus-5233428007": {
       "slug": "octus-credit-workflow-strategist",
       "since": "2026-12-26"
+    },
+    "greenhouse-ohio-4413172009": {
+      "slug": "oh-io-financial-analyst",
+      "since": "2026-12-31"
     },
     "greenhouse-oklo-6187718004": {
       "slug": "oklo-senior-accountant-financial-reporting",
@@ -20140,6 +20372,26 @@
       "slug": "okx-senior-compliance-manager-fcc-risk-assessment-rcsa-and-compliance-control-inventory",
       "since": "2026-12-28"
     },
+    "greenhouse-oldcastlebuildingenvelope-4449780009": {
+      "slug": "oldcastle-buildingenvelope-senior-fpanda-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-oldcastlebuildingenvelope-4464404009": {
+      "slug": "oldcastle-buildingenvelope-senior-financial-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-oldcastlebuildingenvelope-4514855009": {
+      "slug": "oldcastle-buildingenvelope-senior-corporate-fpanda-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-olipop-8237254003": {
+      "slug": "olipop-sr-manager-fpanda",
+      "since": "2026-12-31"
+    },
+    "greenhouse-olipop-8239756003": {
+      "slug": "olipop-sr-analyst-commercial-finance",
+      "since": "2026-12-31"
+    },
     "greenhouse-oncap-7766604003": {
       "slug": "oncap-investment-team-associate",
       "since": "2026-12-26"
@@ -20156,6 +20408,10 @@
       "slug": "ondo-finance-business-operations-senior-associate",
       "since": "2026-12-26"
     },
+    "greenhouse-onenergy-4465949009": {
+      "slug": "on-energy-corporate-development-associate",
+      "since": "2026-12-31"
+    },
     "greenhouse-openfx-4823425008": {
       "slug": "openfx-business-operations-manager",
       "since": "2026-12-28"
@@ -20167,6 +20423,10 @@
     "greenhouse-openfx-5499475008": {
       "slug": "openfx-regional-product-manager-apac",
       "since": "2026-12-28"
+    },
+    "greenhouse-oportun-4754923005": {
+      "slug": "oportun-sr-financial-analyst-r14363",
+      "since": "2026-12-31"
     },
     "greenhouse-optiverus-5823852002": {
       "slug": "optiver-positional-options-trader",
@@ -20652,6 +20912,22 @@
       "slug": "optiver-institutional-trader-2",
       "since": "2026-12-24"
     },
+    "greenhouse-orchestra-8976613002": {
+      "slug": "orchestra-senior-financial-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-orenda-7649227003": {
+      "slug": "orenda-senior-associate-capital-markets",
+      "since": "2026-12-31"
+    },
+    "greenhouse-origisenergy-6252846004": {
+      "slug": "origis-energy-capital-markets-associate",
+      "since": "2026-12-31"
+    },
+    "greenhouse-oriongroup-4722388006": {
+      "slug": "orion-group-treasury-analyst-orion-platform",
+      "since": "2026-12-31"
+    },
     "greenhouse-oscar-8011066": {
       "slug": "oscar-health-associate-strategic-finance",
       "since": "2026-12-26"
@@ -20708,6 +20984,22 @@
       "slug": "oscar-health-manager-insurance-product-strategy-and-innovation",
       "since": "2026-12-26"
     },
+    "greenhouse-oscar-8521556": {
+      "slug": "oscar-health-pharmacy-intern",
+      "since": "2026-12-31"
+    },
+    "greenhouse-oulahealth-5519833008": {
+      "slug": "oula-senior-manager-of-strategic-finance",
+      "since": "2026-12-31"
+    },
+    "greenhouse-oura-4535498009": {
+      "slug": "oura-senior-financial-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-ownwell-4737139006": {
+      "slug": "ownwell-strategic-finance",
+      "since": "2026-12-31"
+    },
     "greenhouse-pagaya-8027664003": {
       "slug": "pagaya-lead-capital-markets-risk",
       "since": "2026-12-26"
@@ -20715,6 +21007,10 @@
     "greenhouse-pagaya-8044831003": {
       "slug": "pagaya-strategy-and-operations-senior-lead",
       "since": "2026-12-26"
+    },
+    "greenhouse-pagerduty-6199424004": {
+      "slug": "pagerduty-senior-fpanda-manager",
+      "since": "2026-12-31"
     },
     "greenhouse-palmettocleantech-5378132008": {
       "slug": "palmetto-capital-markets-associate-structured-finance",
@@ -20732,6 +21028,10 @@
       "slug": "palmetto-treasury-manager",
       "since": "2026-12-28"
     },
+    "greenhouse-panthalassa-6203732004": {
+      "slug": "panthalassa-strategic-finance-manager",
+      "since": "2026-12-31"
+    },
     "greenhouse-pantheonpublic-8945075002": {
       "slug": "pantheon-ventures-associate-pe-secondaries-investment",
       "since": "2026-12-26"
@@ -20747,6 +21047,10 @@
     "greenhouse-paretocaptiveservicesllc-4734037006": {
       "slug": "paretohealth-senior-financial-analyst-commercial",
       "since": "2026-12-26"
+    },
+    "greenhouse-parklandretirementcareers-4510139009": {
+      "slug": "parkland-retirement-living-financial-analyst-parkland-lifestyle-residences-full-time-permanant",
+      "since": "2026-12-31"
     },
     "greenhouse-pathstone-4684043006": {
       "slug": "pathstone-senior-associate-client-advisory",
@@ -20848,6 +21152,22 @@
       "slug": "payoneer-portfolio-risk-lead-north-america",
       "since": "2026-12-28"
     },
+    "greenhouse-paypay-5725653004": {
+      "slug": "paypay-fpanda",
+      "since": "2026-12-31"
+    },
+    "greenhouse-paypaycard-5486066008": {
+      "slug": "paypay-card-fpanda",
+      "since": "2026-12-31"
+    },
+    "greenhouse-pbgconsultingllc-4731843006": {
+      "slug": "pbg-financial-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-pbgconsultingllc-4731844006": {
+      "slug": "pbg-senior-financial-analyst",
+      "since": "2026-12-31"
+    },
     "greenhouse-pdtpartners-1473516": {
       "slug": "pdt-partners-applied-ml-scientist",
       "since": "2026-10-23"
@@ -20887,6 +21207,14 @@
     "greenhouse-pdtpartners-8336807": {
       "slug": "pdt-partners-finance-associate",
       "since": "2026-12-26"
+    },
+    "greenhouse-perfectserve-6298685004": {
+      "slug": "perfectserve-senior-financial-analyst-us-remote",
+      "since": "2026-12-31"
+    },
+    "greenhouse-perfectserve-6309962004": {
+      "slug": "perfectserve-senior-financial-analyst-canada-remote",
+      "since": "2026-12-31"
     },
     "greenhouse-permiraexternalprivate-4764713101": {
       "slug": "permira-associate-fund-finance-uk-platform",
@@ -21143,6 +21471,10 @@
     "greenhouse-planetlabs-8496900": {
       "slug": "planet-intern-radiometry-software-engineering-calibration-and-validation",
       "since": "2026-12-28"
+    },
+    "greenhouse-playsports-4551590009": {
+      "slug": "playfly-sports-financial-analyst-fpanda",
+      "since": "2026-12-31"
     },
     "greenhouse-podium81-8395930": {
       "slug": "podium-product-intern",
@@ -21652,9 +21984,37 @@
       "slug": "point72-quantitative-researcher-intern-2",
       "since": "2026-12-25"
     },
+    "greenhouse-pointdigitalfinance-8903987002": {
+      "slug": "point-digital-finance-senior-fpanda-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-powerx-4549059009": {
+      "slug": "powerx-financial-planning-and-analysis-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-preciselyusjobs-4731329005": {
+      "slug": "precisely-senior-financial-analyst-corporate-fpanda",
+      "since": "2026-12-31"
+    },
     "greenhouse-pretiumpartnersllc-8858269002": {
       "slug": "pretium-new-origination-trader-analyst",
       "since": "2026-12-24"
+    },
+    "greenhouse-princo-investment-analyst-5210363007": {
+      "slug": "princo-investment-analyst-evergreen",
+      "since": "2026-12-31"
+    },
+    "greenhouse-princo-investment-analyst-5252159007": {
+      "slug": "princo-2027-investment-summer-associate",
+      "since": "2026-12-31"
+    },
+    "greenhouse-probio-5254469007": {
+      "slug": "probio-finance-business-partner",
+      "since": "2026-12-31"
+    },
+    "greenhouse-profitrecoverypartners-4230002009": {
+      "slug": "profit-recovery-partners-senior-financial-analyst-print-practice-group",
+      "since": "2026-12-31"
     },
     "greenhouse-proshares-6277542004": {
       "slug": "proshares-associate-portfolio-manager",
@@ -21715,6 +22075,10 @@
     "greenhouse-quadraturecapital-8028012": {
       "slug": "quadrature-capital-quantitative-developer",
       "since": "2026-10-24"
+    },
+    "greenhouse-quantumspacellc-4519717009": {
+      "slug": "quantum-space-investor-relations",
+      "since": "2026-12-31"
     },
     "greenhouse-quberesearchandtechnologies-4104490002": {
       "slug": "qube-research-and-technologies-quantitative-researcher",
@@ -22171,6 +22535,18 @@
       "slug": "qube-research-and-technologies-2027-internship-quantitative-research",
       "since": "2026-12-24"
     },
+    "greenhouse-queracomputinginc-5435902008": {
+      "slug": "quera-computing-internship-scientific-software-and-compilation",
+      "since": "2026-12-31"
+    },
+    "greenhouse-queracomputinginc-5481503008": {
+      "slug": "quera-computing-fpanda-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-queracomputinginc-5495037008": {
+      "slug": "quera-computing-internship-technical-product-management",
+      "since": "2026-12-31"
+    },
     "greenhouse-questrade-4535477009": {
       "slug": "questrade-associate-treasury",
       "since": "2026-12-28"
@@ -22178,6 +22554,10 @@
     "greenhouse-questrade-4547482009": {
       "slug": "questrade-analyst-treasury",
       "since": "2026-12-28"
+    },
+    "greenhouse-quince-5453185008": {
+      "slug": "quince-strategic-finance-manager",
+      "since": "2026-12-31"
     },
     "greenhouse-quintoandar-4289947009": {
       "slug": "quintoandar-grupo-quintoandar-sr-strategy-manager",
@@ -22275,6 +22655,10 @@
       "slug": "rapidsos-senior-corporate-development-and-strategy-associate",
       "since": "2026-12-28"
     },
+    "greenhouse-razorpaysoftwareprivatelimited-4725604005": {
+      "slug": "razorpay-senior-associate-corporate-strategy",
+      "since": "2026-12-31"
+    },
     "greenhouse-rclco-8243963": {
       "slug": "rclco-2027-summer-intern-investments-and-portfolio-management",
       "since": "2026-12-24"
@@ -22282,6 +22666,22 @@
     "greenhouse-rclco-8266046": {
       "slug": "rclco-2027-summer-intern-real-estate-economics-and-consulting",
       "since": "2026-12-24"
+    },
+    "greenhouse-realchemistry-5489750008": {
+      "slug": "real-chemistry-client-finance-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-realchemistry-5501574008": {
+      "slug": "real-chemistry-client-finance-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-recordedfuture-8946511002": {
+      "slug": "recorded-future-financial-analyst-fpanda",
+      "since": "2026-12-31"
+    },
+    "greenhouse-redapt-5507024008": {
+      "slug": "redapt-financial-analyst",
+      "since": "2026-12-31"
     },
     "greenhouse-reddingridge-5514988008": {
       "slug": "redding-ridge-asset-management-compliance-analyst",
@@ -22338,6 +22738,50 @@
     "greenhouse-redventures-8411999": {
       "slug": "red-ventures-group-ai-product-manager-compass-platform",
       "since": "2026-12-26"
+    },
+    "greenhouse-redwoodsoftware-4285127009": {
+      "slug": "redwood-software-senior-financial-analyst-randd",
+      "since": "2026-12-31"
+    },
+    "greenhouse-regentbank-4484803009": {
+      "slug": "regent-bank-credit-analyst-ii",
+      "since": "2026-12-31"
+    },
+    "greenhouse-regentbank-4521807009": {
+      "slug": "regent-bank-credit-analyst-i",
+      "since": "2026-12-31"
+    },
+    "greenhouse-relativity-8727422002": {
+      "slug": "relativity-space-lead-corporate-finance",
+      "since": "2026-12-31"
+    },
+    "greenhouse-relaypro-8099638": {
+      "slug": "relay-senior-financial-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-relex-8238425003": {
+      "slug": "relex-solutions-strategic-finance-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-revloncorporate-5492031008": {
+      "slug": "revlon-senior-manager-financial-planning-and-analysis",
+      "since": "2026-12-31"
+    },
+    "greenhouse-revolutionmedicines-8242551003": {
+      "slug": "revolution-medicines-senior-financial-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-rhombuspower-8238212003": {
+      "slug": "rhombus-power-financial-planning-and-analysis-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-ridgeline-7820678003": {
+      "slug": "ridgeline-senior-financial-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-rimestechnologies-6306515004": {
+      "slug": "rimes-technologies-fpanda-manager",
+      "since": "2026-12-31"
     },
     "greenhouse-riotgames-7648785": {
       "slug": "riot-games-senior-game-product-manager-events-wild-rift",
@@ -22466,6 +22910,10 @@
     "greenhouse-ripple-8372917": {
       "slug": "ripple-senior-treasury-manager-liquidity-management",
       "since": "2026-12-26"
+    },
+    "greenhouse-riversidenaturalfoodsltd-5491336008": {
+      "slug": "riverside-natural-foods-commercial-finance-manager-private-label-and-emerging-brands",
+      "since": "2026-12-31"
     },
     "greenhouse-roarkcapitalgroup-5442468008": {
       "slug": "roark-capital-2028-roark-summer-analyst",
@@ -22807,6 +23255,14 @@
       "slug": "roblox-2027-machine-learning-engineer-early-career",
       "since": "2026-12-16"
     },
+    "greenhouse-rocketlab-8165843003": {
+      "slug": "rocket-lab-senior-financial-analyst-i",
+      "since": "2026-12-31"
+    },
+    "greenhouse-rocketlab-8232634003": {
+      "slug": "rocket-lab-flight-software-intern-summer-2027",
+      "since": "2026-12-31"
+    },
     "greenhouse-roku-7663977": {
       "slug": "roku-senior-product-manager-canada",
       "since": "2026-12-26"
@@ -22846,6 +23302,10 @@
     "greenhouse-roku-8475677": {
       "slug": "roku-ai-software-engineer-early-careers",
       "since": "2026-12-24"
+    },
+    "greenhouse-roofstock-8969973002": {
+      "slug": "roofstock-financial-analyst",
+      "since": "2026-12-31"
     },
     "greenhouse-rtwinvestments-5164335008": {
       "slug": "rtw-investments-policy-intern",
@@ -22907,6 +23367,22 @@
       "slug": "rubrik-product-management-intern-asia",
       "since": "2026-12-24"
     },
+    "greenhouse-rvohealth-4741998005": {
+      "slug": "rvo-health-associate-fpanda-pharmacy-and-care",
+      "since": "2026-12-31"
+    },
+    "greenhouse-rzr-4248777009": {
+      "slug": "rzr-global-fpanda-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-rzr-4359840009": {
+      "slug": "rzr-global-senior-manager-fpanda",
+      "since": "2026-12-31"
+    },
+    "greenhouse-rzr-4540118009": {
+      "slug": "rzr-global-fpanda-analyst-asia",
+      "since": "2026-12-31"
+    },
     "greenhouse-sagesure-4719384006": {
       "slug": "sagesure-intern-learning-and-culture",
       "since": "2026-12-24"
@@ -22934,6 +23410,10 @@
     "greenhouse-sagesure-4728685006": {
       "slug": "sagesure-ux-research-intern",
       "since": "2026-12-24"
+    },
+    "greenhouse-salesloft-8114019": {
+      "slug": "salesloft-financial-analyst",
+      "since": "2026-12-31"
     },
     "greenhouse-samayaai-4648919007": {
       "slug": "samaya-ai-machine-learning-engineer",
@@ -23389,6 +23869,10 @@
       "slug": "samsung-semiconductor-intern-generative-ai-software-engineer",
       "since": "2026-12-24"
     },
+    "greenhouse-sbusa-5480234008": {
+      "slug": "sandb-usa-fpanda-analyst",
+      "since": "2026-12-31"
+    },
     "greenhouse-scaleai-4488520005": {
       "slug": "scale-ai-senior-staff-machine-learning-research-scientist-agents",
       "since": "2026-12-21"
@@ -23612,6 +24096,30 @@
     "greenhouse-scandit-8411004": {
       "slug": "scandit-senior-accountant-gl-6-month-fixed-term-contract",
       "since": "2026-12-26"
+    },
+    "greenhouse-schneiderdowns-4480065009": {
+      "slug": "schneider-downs-2028-audit-summer-intern",
+      "since": "2026-12-31"
+    },
+    "greenhouse-schneiderdowns-4482408009": {
+      "slug": "schneider-downs-2028-audit-summer-intern-us",
+      "since": "2026-12-31"
+    },
+    "greenhouse-schneiderdowns-4483074009": {
+      "slug": "schneider-downs-2028-tax-summer-intern",
+      "since": "2026-12-31"
+    },
+    "greenhouse-schneiderdowns-4483090009": {
+      "slug": "schneider-downs-2028-tax-summer-intern-us",
+      "since": "2026-12-31"
+    },
+    "greenhouse-schneiderdowns-4483114009": {
+      "slug": "schneider-downs-2028-tax-winter-intern",
+      "since": "2026-12-31"
+    },
+    "greenhouse-schneiderdowns-4483136009": {
+      "slug": "schneider-downs-2028-tax-winter-intern-us",
+      "since": "2026-12-31"
     },
     "greenhouse-schonfeld-5460823": {
       "slug": "schonfeld-quantitative-researcher-hong-kong",
@@ -24205,6 +24713,10 @@
       "slug": "sendbird-forward-deployed-product-manager",
       "since": "2026-12-26"
     },
+    "greenhouse-sentinellabs-8196290003": {
+      "slug": "sentinelone-senior-fpanda-manager",
+      "since": "2026-12-31"
+    },
     "greenhouse-sertis-8843973002": {
       "slug": "sertis-data-scientist-intern",
       "since": "2026-12-24"
@@ -24433,6 +24945,14 @@
       "slug": "shift-technology-data-scientist-internship-6-months",
       "since": "2026-12-24"
     },
+    "greenhouse-shipbobinc-4746411005": {
+      "slug": "shipbob-operations-finance-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-shopmy-5510283008": {
+      "slug": "shopmy-senior-associate-strategic-finance-corporate",
+      "since": "2026-12-31"
+    },
     "greenhouse-sigmacomputing-7690411003": {
       "slug": "sigma-computing-software-engineer-new-grad-program",
       "since": "2026-12-23"
@@ -24456,6 +24976,10 @@
     "greenhouse-sigmacomputing-8208914003": {
       "slug": "sigma-computing-product-design-graduate-intern-summer-2027",
       "since": "2026-12-23"
+    },
+    "greenhouse-simplepractice55-6277629004": {
+      "slug": "simplepractice-strategic-finance-associate",
+      "since": "2026-12-31"
     },
     "greenhouse-simplextrading-4181808008": {
       "slug": "simplex-trading-fpga-engineer",
@@ -24544,6 +25068,10 @@
     "greenhouse-skhynixamerica-5513127008": {
       "slug": "sk-hynix-america-sr-manager-corporate-development",
       "since": "2026-12-28"
+    },
+    "greenhouse-skillzinc-8333309": {
+      "slug": "skillz-fpanda-business-finance-lead",
+      "since": "2026-12-31"
     },
     "greenhouse-snorkelai-5822681004": {
       "slug": "snorkel-ai-senior-strategy-and-operations-manager",
@@ -24657,6 +25185,10 @@
       "slug": "soho-house-and-co-finance-manager-soho-house-los-cabos",
       "since": "2026-12-28"
     },
+    "greenhouse-sohohouseco-5089869101": {
+      "slug": "soho-house-and-co-finance-manager",
+      "since": "2026-12-31"
+    },
     "greenhouse-solarisbank-8933030002": {
       "slug": "solaris-senior-credit-risk-manager",
       "since": "2026-12-28"
@@ -24669,6 +25201,10 @@
       "slug": "solaris-quantitative-credit-risk-manager",
       "since": "2026-12-28"
     },
+    "greenhouse-soloioinc-4766042005": {
+      "slug": "solo-io-fpanda-manager",
+      "since": "2026-12-31"
+    },
     "greenhouse-solomonpartnersstudentsgraduates-4716102006": {
       "slug": "solomon-partners-2028-investment-banking-summer-analyst-program-new-york",
       "since": "2026-12-23"
@@ -24680,6 +25216,10 @@
     "greenhouse-solomonpartnersstudentsgraduates-4733014006": {
       "slug": "solomon-partners-2028-investment-banking-summer-analyst-program-distribution-group-tampa",
       "since": "2026-12-23"
+    },
+    "greenhouse-sonicwall-8382077": {
+      "slug": "sonicwall-fpanda-senior-manager",
+      "since": "2026-12-31"
     },
     "greenhouse-sonymusicentertainment-8690344002": {
       "slug": "sony-music-senior-finance-manager",
@@ -24704,6 +25244,10 @@
     "greenhouse-sonymusicentertainment-8989924002": {
       "slug": "sony-music-senior-product-manager-fansifter-pdego",
       "since": "2026-12-28"
+    },
+    "greenhouse-sothebys-6281032004": {
+      "slug": "sotheby-s-finance-analyst",
+      "since": "2026-12-31"
     },
     "greenhouse-spacex-8621756002": {
       "slug": "spacex-spring-2027-software-engineering-internship-co-op",
@@ -24805,6 +25349,10 @@
       "slug": "spacex-finance-manager",
       "since": "2026-12-28"
     },
+    "greenhouse-spacex-8904060002": {
+      "slug": "spacex-sr-financial-analyst-us",
+      "since": "2026-12-31"
+    },
     "greenhouse-spacex-8939697002": {
       "slug": "spacex-new-graduate-engineer-aerospace-software-starfall",
       "since": "2026-12-28"
@@ -24820,6 +25368,30 @@
     "greenhouse-spacex-8965291002": {
       "slug": "spacex-business-operations-analyst-ii-starlink-solar-terafab",
       "since": "2026-12-28"
+    },
+    "greenhouse-sparkadvisors-5475702008": {
+      "slug": "spark-advisors-strategic-finance-lead",
+      "since": "2026-12-31"
+    },
+    "greenhouse-speedbaywarehousesolutions-4387639009": {
+      "slug": "speed-bay-warehouse-solutions-senior-associate-debt-capital-markets",
+      "since": "2026-12-31"
+    },
+    "greenhouse-splitero-5486002008": {
+      "slug": "splitero-capital-markets-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-sprchrgr-4441160006": {
+      "slug": "sprchrgr-senior-financial-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-sprchrgr-4441182006": {
+      "slug": "sprchrgr-fpanda-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-sproutsocial-8336294": {
+      "slug": "sprout-social-financial-planning-and-analysis-analyst-corporate-fpanda",
+      "since": "2026-12-31"
     },
     "greenhouse-squarepointcapital-1163559": {
       "slug": "squarepoint-capital-senior-quant-researcher-fixed-income",
@@ -25045,6 +25617,10 @@
       "slug": "squarepoint-capital-software-developer-data-pipelines-python",
       "since": "2026-10-12"
     },
+    "greenhouse-squarespace-8463355": {
+      "slug": "squarespace-senior-fpanda-analyst",
+      "since": "2026-12-31"
+    },
     "greenhouse-stepstone-7567953": {
       "slug": "stepstone-group-vice-president-corporate-finance",
       "since": "2026-10-23"
@@ -25189,6 +25765,10 @@
       "slug": "stepstone-group-investment-execution-senior-associate-private-equity",
       "since": "2026-12-24"
     },
+    "greenhouse-stone-7831995003": {
+      "slug": "stoneco-especialista-de-fpanda",
+      "since": "2026-12-31"
+    },
     "greenhouse-straitsx-4942133101": {
       "slug": "straitsx-software-engineer-intern-card-issuing-team",
       "since": "2026-12-24"
@@ -25225,6 +25805,10 @@
       "slug": "straitsx-senior-product-manager-treasury-asia",
       "since": "2026-12-26"
     },
+    "greenhouse-straitsx-5044270101": {
+      "slug": "straitsx-software-engineer-intern-transaction-experience",
+      "since": "2026-12-31"
+    },
     "greenhouse-straitsx-5054560101": {
       "slug": "straitsx-product-manager-trading-desk",
       "since": "2026-12-26"
@@ -25240,6 +25824,18 @@
     "greenhouse-straitsx-5087737101": {
       "slug": "straitsx-talent-acquisition-and-employer-branding-intern",
       "since": "2026-12-24"
+    },
+    "greenhouse-straitsx-5090307101": {
+      "slug": "straitsx-compliance-officer",
+      "since": "2026-12-31"
+    },
+    "greenhouse-straitsx-5090437101": {
+      "slug": "straitsx-sr-regulatory-compliance-officer-asia",
+      "since": "2026-12-31"
+    },
+    "greenhouse-stratolaunch-5444647008": {
+      "slug": "stratolaunch-fpanda-analyst",
+      "since": "2026-12-31"
     },
     "greenhouse-stripe-7392697": {
       "slug": "stripe-product-manager-link-consumer",
@@ -25513,6 +26109,10 @@
       "slug": "synack-graduate-software-engineer",
       "since": "2026-12-24"
     },
+    "greenhouse-systemstechnologyresearch-4716432006": {
+      "slug": "str-senior-manager-of-financial-planning-and-analysis-fpanda",
+      "since": "2026-12-31"
+    },
     "greenhouse-taketwo-8201563": {
       "slug": "take-two-interactive-manager-corporate-development",
       "since": "2026-12-28"
@@ -25625,6 +26225,10 @@
       "slug": "tastytrade-senior-product-manager-growth-engagement",
       "since": "2026-12-26"
     },
+    "greenhouse-tcl-4485310009": {
+      "slug": "tcl-north-america-channel-finance-analyst",
+      "since": "2026-12-31"
+    },
     "greenhouse-teads1-4777757101": {
       "slug": "teads-senior-product-manager-enterprise-performance-solutions",
       "since": "2026-12-26"
@@ -25664,6 +26268,18 @@
     "greenhouse-teads1-5089557101": {
       "slug": "teads-join-our-software-engineer-intern-and-assistant-network",
       "since": "2026-12-28"
+    },
+    "greenhouse-tebra-4757801005": {
+      "slug": "tebra-strategic-finance-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-tekmetric-6181933004": {
+      "slug": "tekmetric-senior-manager-strategic-finance",
+      "since": "2026-12-31"
+    },
+    "greenhouse-tenableinc-5478490008": {
+      "slug": "tenable-investor-relations-analyst",
+      "since": "2026-12-31"
     },
     "greenhouse-teneo-6238340003": {
       "slug": "teneo-management-consulting-senior-consultant",
@@ -25848,6 +26464,10 @@
     "greenhouse-terrapowerllc-4557005009": {
       "slug": "terrapower-ai-developer-intern",
       "since": "2026-12-28"
+    },
+    "greenhouse-thanx-8039587003": {
+      "slug": "thanx-finance-manager",
+      "since": "2026-12-31"
     },
     "greenhouse-thealleninstitute-7723570": {
       "slug": "allen-institute-for-ai-research-scientist-asta",
@@ -26045,6 +26665,54 @@
       "slug": "the-farmer-s-dog-senior-finance-analyst-ops",
       "since": "2026-12-28"
     },
+    "greenhouse-thehutgroup-5019983101": {
+      "slug": "thg-commercial-fpanda-manager-nutrition-and-beauty",
+      "since": "2026-12-31"
+    },
+    "greenhouse-theknotworldwide-5468481008": {
+      "slug": "the-knot-worldwide-manager-fpanda",
+      "since": "2026-12-31"
+    },
+    "greenhouse-theknotworldwide-5489814008": {
+      "slug": "the-knot-worldwide-fpanda-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-thenuclearcompany-5383218008": {
+      "slug": "the-nuclear-company-spring-2027-data-science-intern",
+      "since": "2026-12-31"
+    },
+    "greenhouse-thenuclearcompany-5383231008": {
+      "slug": "the-nuclear-company-summer-2027-ai-ml-engineering-intern",
+      "since": "2026-12-31"
+    },
+    "greenhouse-thenuclearcompany-5383236008": {
+      "slug": "the-nuclear-company-summer-2027-software-engineering-intern",
+      "since": "2026-12-31"
+    },
+    "greenhouse-thenuclearcompany-5391888008": {
+      "slug": "the-nuclear-company-spring-2027-ai-applied-research-intern",
+      "since": "2026-12-31"
+    },
+    "greenhouse-thenuclearcompany-5391923008": {
+      "slug": "the-nuclear-company-summer-2027-ai-applied-research-intern",
+      "since": "2026-12-31"
+    },
+    "greenhouse-thenuclearcompany-5468703008": {
+      "slug": "the-nuclear-company-financial-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-theorchard-8843398002": {
+      "slug": "the-orchard-manager-corporate-development-the-orchard",
+      "since": "2026-12-31"
+    },
+    "greenhouse-thesiscareers-4260885007": {
+      "slug": "thesis-finance-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-thevitacococompany-4385815009": {
+      "slug": "the-vita-coco-company-finance-manager-thailand-operations",
+      "since": "2026-12-31"
+    },
     "greenhouse-thirdbridge-4857124101": {
       "slug": "third-bridge-associate-intern-korean-speaker-2026",
       "since": "2026-12-21"
@@ -26157,6 +26825,10 @@
       "slug": "third-bridge-graduate-programme-commercial-uae-national-only",
       "since": "2026-12-21"
     },
+    "greenhouse-thrivemarket-4507420009": {
+      "slug": "thrive-market-finance-manager-merchandise",
+      "since": "2026-12-31"
+    },
     "greenhouse-thunes-8000429003": {
       "slug": "thunes-kyc-officer",
       "since": "2026-12-26"
@@ -26184,6 +26856,10 @@
     "greenhouse-thunes-8235618003": {
       "slug": "thunes-go-to-market-operations-and-enablement-intern",
       "since": "2026-12-23"
+    },
+    "greenhouse-thunes-8241441003": {
+      "slug": "thunes-aml-ctf-compliance-analyst",
+      "since": "2026-12-31"
     },
     "greenhouse-tide-7630894003": {
       "slug": "tide-senior-commercial-finance-broker",
@@ -26256,6 +26932,14 @@
     "greenhouse-toast-8494493": {
       "slug": "toast-senior-associate-strategic-finance-retail-2",
       "since": "2026-12-28"
+    },
+    "greenhouse-togetherai-5211582007": {
+      "slug": "together-ai-software-engineer-new-grad-2027",
+      "since": "2026-12-31"
+    },
+    "greenhouse-togetherai-5212018007": {
+      "slug": "together-ai-strategic-finance-senior-associate-compute",
+      "since": "2026-12-31"
     },
     "greenhouse-tollesonwealthmanagement-8856562002": {
       "slug": "tolleson-wealth-management-client-advisory-team-analyst",
@@ -26541,6 +27225,10 @@
       "slug": "tower-research-capital-hardware-engineer-iii",
       "since": "2026-12-16"
     },
+    "greenhouse-tpcengineeringholdingsllc-5290211007": {
+      "slug": "trexon-analyst-erp-and-corporate-finance",
+      "since": "2026-12-31"
+    },
     "greenhouse-tpgcareers-7790754003": {
       "slug": "tpg-capital-markets-associate-cross-platform",
       "since": "2026-10-23"
@@ -26576,6 +27264,14 @@
     "greenhouse-tpgcareers-8036208003": {
       "slug": "tpg-y-analytics-responsible-investing-summer-research-assistant-internship",
       "since": "2026-10-23"
+    },
+    "greenhouse-traderepublicbank-7527243003": {
+      "slug": "trade-republic-brand-strategy-intern-italian-speaker",
+      "since": "2026-12-31"
+    },
+    "greenhouse-traderepublicbank-8177472003": {
+      "slug": "trade-republic-treasury-manager",
+      "since": "2026-12-31"
     },
     "greenhouse-transmarketgroup-5151549007": {
       "slug": "transmarket-group-junior-software-engineer",
@@ -26637,6 +27333,10 @@
       "slug": "transmarket-group-senior-mortgage-trader",
       "since": "2026-12-23"
     },
+    "greenhouse-transportationinsight-4515102009": {
+      "slug": "transportation-insight-analyst-corporate-fpanda",
+      "since": "2026-12-31"
+    },
     "greenhouse-tripactions-8160539": {
       "slug": "navan-senior-product-manager-ava-channels",
       "since": "2026-12-28"
@@ -26665,6 +27365,18 @@
       "slug": "navan-senior-product-manager",
       "since": "2026-12-28"
     },
+    "greenhouse-tripledotstudios-4988215101": {
+      "slug": "tripledot-studios-finance-business-partner",
+      "since": "2026-12-31"
+    },
+    "greenhouse-trivago-8732475002": {
+      "slug": "trivago-senior-investor-relations-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-trovebrands-4547859009": {
+      "slug": "trove-brands-financial-analyst",
+      "since": "2026-12-31"
+    },
     "greenhouse-trueanomalyinc-5221555007": {
       "slug": "true-anomaly-software-engineer-i-spacecraft-simulation-new-grad",
       "since": "2026-12-28"
@@ -26676,6 +27388,10 @@
     "greenhouse-trueanomalyinc-5269107007": {
       "slug": "true-anomaly-senior-financial-analyst-program-finance",
       "since": "2026-12-28"
+    },
+    "greenhouse-trueanomalyinc-5340091007": {
+      "slug": "true-anomaly-financial-analyst-program-finance",
+      "since": "2026-12-31"
     },
     "greenhouse-trustbank-7772746003": {
       "slug": "trust-bank-product-lead",
@@ -26749,6 +27465,10 @@
       "slug": "twilio-senior-accounting-manager",
       "since": "2026-12-26"
     },
+    "greenhouse-twistbioscience-8278891": {
+      "slug": "twist-bioscience-sr-financial-analyst-corporate-fpanda",
+      "since": "2026-12-31"
+    },
     "greenhouse-twitch-8886605002": {
       "slug": "twitch-undergrad-software-engineering-intern-grad-year-winter-2027",
       "since": "2026-12-21"
@@ -26809,6 +27529,14 @@
       "slug": "two-six-technologies-summer-research-intern-3",
       "since": "2026-12-24"
     },
+    "greenhouse-underdog-4739104005": {
+      "slug": "underdog-treasury-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-underdog-4757368005": {
+      "slug": "underdog-strategic-finance-manager",
+      "since": "2026-12-31"
+    },
     "greenhouse-unybrands-6190468004": {
       "slug": "unybrands-fpanda-manager",
       "since": "2026-12-28"
@@ -26836,6 +27564,22 @@
     "greenhouse-upstart-8460572": {
       "slug": "upstart-senior-financial-analyst-fpanda",
       "since": "2026-12-26"
+    },
+    "greenhouse-upwork-8220081003": {
+      "slug": "upwork-lead-financial-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-urbangolfperformance-4503288009": {
+      "slug": "urban-golf-performance-fpanda-analyst-urban-golf-performance-ugp",
+      "since": "2026-12-31"
+    },
+    "greenhouse-valaratomics-4376107009": {
+      "slug": "valar-atomics-senior-manager-strategic-finance",
+      "since": "2026-12-31"
+    },
+    "greenhouse-varicent-5508152008": {
+      "slug": "varicent-senior-fpanda-manager",
+      "since": "2026-12-31"
     },
     "greenhouse-vaticlabs-5114560": {
       "slug": "vatic-labs-ai-researcher",
@@ -26889,6 +27633,14 @@
       "slug": "veeam-customer-experience-intern-summer-2027",
       "since": "2026-12-24"
     },
+    "greenhouse-veeamsoftware-5090298101": {
+      "slug": "veeam-senior-monetization-strategy-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-veracyte-5279460007": {
+      "slug": "veracyte-sr-financial-analyst",
+      "since": "2026-12-31"
+    },
     "greenhouse-vercel-5855000004": {
       "slug": "vercel-strategic-finance-manager-product",
       "since": "2026-12-26"
@@ -26928,6 +27680,14 @@
     "greenhouse-vercel-6236530004": {
       "slug": "vercel-strategy-and-planning-lead",
       "since": "2026-12-26"
+    },
+    "greenhouse-verifone-8014472003": {
+      "slug": "verifone-fpanda-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-verifone-8208170003": {
+      "slug": "verifone-credit-risk-analyst",
+      "since": "2026-12-31"
     },
     "greenhouse-veritiongroupllcinternships-5260165007": {
       "slug": "verition-fund-management-2027-investment-internship-us",
@@ -27069,6 +27829,10 @@
       "slug": "verkada-hardware-engineer-summer-co-op-2027",
       "since": "2026-12-22"
     },
+    "greenhouse-vertexservicepartners-4525813009": {
+      "slug": "vertex-service-partners-senior-strategic-finance-manager",
+      "since": "2026-12-31"
+    },
     "greenhouse-vestwell-8039992003": {
       "slug": "vestwell-2027-summer-internship-program",
       "since": "2026-12-23"
@@ -27160,6 +27924,10 @@
     "greenhouse-virtu-7617953002": {
       "slug": "virtu-financial-2027-internship-quantitative-researcher-phd",
       "since": "2026-10-23"
+    },
+    "greenhouse-virtu-8040387002": {
+      "slug": "virtu-financial-trading-developer-java-c",
+      "since": "2026-12-31"
     },
     "greenhouse-virtu-8142539002": {
       "slug": "virtu-financial-2027-internship-quantitative-researcher-undergrad",
@@ -27257,6 +28025,14 @@
       "slug": "voloridge-investment-management-senior-cybersecurity-engineer",
       "since": "2026-12-28"
     },
+    "greenhouse-volterapower-5334857007": {
+      "slug": "voltera-power-fpanda-associate",
+      "since": "2026-12-31"
+    },
+    "greenhouse-vulcanelements-5480909008": {
+      "slug": "vulcan-elements-strategic-finance-associate",
+      "since": "2026-12-31"
+    },
     "greenhouse-walleyecapital-external-fulltime-4571230006": {
       "slug": "walleye-capital-quantitative-research-and-development",
       "since": "2026-11-27"
@@ -27292,6 +28068,22 @@
     "greenhouse-warburgpincusllc-5461136008": {
       "slug": "warburg-pincus-us-future-opportunities-investing-analyst-and-associate-programs-2026-2027",
       "since": "2026-12-23"
+    },
+    "greenhouse-waverlyadvisorsllc-4360610009": {
+      "slug": "waverly-advisors-associate-wealth-advisor",
+      "since": "2026-12-31"
+    },
+    "greenhouse-waverlyadvisorsllc-4437944009": {
+      "slug": "waverly-advisors-tax-intern",
+      "since": "2026-12-31"
+    },
+    "greenhouse-waverlyadvisorsllc-4539008009": {
+      "slug": "waverly-advisors-portfolio-manager",
+      "since": "2026-12-31"
+    },
+    "greenhouse-waverlyadvisorsllc-4565826009": {
+      "slug": "waverly-advisors-associate-financial-planner",
+      "since": "2026-12-31"
     },
     "greenhouse-waymo-8052733": {
       "slug": "waymo-senior-fpanda-analyst-commercial-finance",
@@ -27721,6 +28513,10 @@
       "slug": "weiss-asset-management-summer-2028-internship-fundamental",
       "since": "2026-12-23"
     },
+    "greenhouse-wekatest-5319020007": {
+      "slug": "weka-fpanda-finance-manager",
+      "since": "2026-12-31"
+    },
     "greenhouse-williamblair-4715906007": {
       "slug": "william-blair-investment-banking-senior-analyst-technology",
       "since": "2026-10-12"
@@ -28008,6 +28804,10 @@
     "greenhouse-williamblair-5331089007": {
       "slug": "william-blair-london-investment-banking-summer-analyst-debt-advisory",
       "since": "2026-12-22"
+    },
+    "greenhouse-wing-8935924002": {
+      "slug": "wing-senior-strategic-finance-manager",
+      "since": "2026-12-31"
     },
     "greenhouse-winton-4725821101": {
       "slug": "winton-senior-full-stack-software-developer-post-trade",
@@ -28485,6 +29285,10 @@
       "slug": "xtx-markets-trading-analyst",
       "since": "2026-12-07"
     },
+    "greenhouse-yerbamadre-4726467006": {
+      "slug": "yerba-madre-fpanda-analyst",
+      "since": "2026-12-31"
+    },
     "greenhouse-zetaglobal-5701071004": {
       "slug": "zeta-global-corporate-finance",
       "since": "2026-12-28"
@@ -28500,6 +29304,26 @@
     "greenhouse-zetaglobal-6270423004": {
       "slug": "zeta-global-publisher-strategy-and-analytics-lead",
       "since": "2026-12-28"
+    },
+    "greenhouse-zinnia-4732255006": {
+      "slug": "zinnia-manager-fpanda",
+      "since": "2026-12-31"
+    },
+    "greenhouse-zinnov-4310350009": {
+      "slug": "zinnov-engagement-manager-manda",
+      "since": "2026-12-31"
+    },
+    "greenhouse-zinnov-4423826009": {
+      "slug": "zinnov-senior-consultant",
+      "since": "2026-12-31"
+    },
+    "greenhouse-zipcolimited-4722163006": {
+      "slug": "zip-co-treasury-analyst",
+      "since": "2026-12-31"
+    },
+    "greenhouse-zipcolimited-4732932006": {
+      "slug": "zip-co-senior-data-analyst-ii-credit-risk",
+      "since": "2026-12-31"
     },
     "greenhouse-ziprecruiter-8127108": {
       "slug": "ziprecruiter-software-engineer-new-grad",
@@ -28528,6 +29352,10 @@
     "greenhouse-zocdoc-8470090": {
       "slug": "zocdoc-senior-associate-strategic-finance",
       "since": "2026-12-28"
+    },
+    "greenhouse-zoominfo-8925794002": {
+      "slug": "zoominfo-senior-analyst-strategic-finance",
+      "since": "2026-12-31"
     },
     "janestreet-jane-street-5866838002": {
       "slug": "jane-street-tools-and-compilers-research-and-development",
@@ -30288,6 +31116,10 @@
       "slug": "woven-by-toyota-machine-learning-platform-engineer-fy27-internship",
       "since": "2026-12-24"
     },
+    "lever-woven-by-toyota-2560d437-1b0f-4fdf-80be-c2e9a1b13296": {
+      "slug": "woven-by-toyota-software-engineer-tooling-internship",
+      "since": "2026-12-31"
+    },
     "lever-woven-by-toyota-262e9ed7-ea7f-4b28-abdc-8e9f3a5c4daa": {
       "slug": "woven-by-toyota-software-engineer-robot-platform-software-fy27-internship",
       "since": "2026-12-24"
@@ -30327,6 +31159,14 @@
     "lever-woven-by-toyota-75a328dd-3cc4-4fd9-ac35-d5cd2cfa5ad8": {
       "slug": "woven-by-toyota-data-engineer-data-and-model-enablement-fy27-internship",
       "since": "2026-12-28"
+    },
+    "lever-woven-by-toyota-8a2a89e6-21ea-48ae-b62e-fec680b8aedd": {
+      "slug": "woven-by-toyota-software-engineer-full-stack-internship",
+      "since": "2026-12-31"
+    },
+    "lever-woven-by-toyota-a732926c-44b0-460a-81da-e68eb4e73f02": {
+      "slug": "woven-by-toyota-software-engineer-embedded-internship",
+      "since": "2026-12-31"
     },
     "lever-woven-by-toyota-ab01e5d9-3959-4948-b942-3a42e53747c0": {
       "slug": "woven-by-toyota-robotics-mechanical-engineer-robot-pf-hardware-fy27-internship",
@@ -37572,6 +38412,10 @@
       "slug": "jefferies-2027-corporate-technology-summer-internship-new-york-and-jersey-city",
       "since": "2026-12-23"
     },
+    "talnet-jefferies-tal-net-2002": {
+      "slug": "jefferies-2027-fixed-income-off-cycle-internship-programme-dubai-mena-january-february-2027",
+      "since": "2026-12-31"
+    },
     "talnet-jefferies-tal-net-2010": {
       "slug": "jefferies-2027-investment-banking-off-cycle-internship-milan-q1-february-start",
       "since": "2026-12-21"
@@ -37659,6 +38503,10 @@
     "talnet-jefferies-tal-net-2069": {
       "slug": "jefferies-2027-equity-sales-and-trading-quantitative-summer-analyst-new-york",
       "since": "2026-12-21"
+    },
+    "talnet-jefferies-tal-net-2072": {
+      "slug": "jefferies-2027-investment-banking-graduate-analyst-hong-kong",
+      "since": "2026-12-31"
     },
     "talnet-lek-tal-net-4068": {
       "slug": "l-e-k-consulting-munich-office-life-sciences-associate-m-f-d-entry-level-position-start-march-2027",
@@ -39952,6 +40800,10 @@
       "slug": "ares-management-analyst-portfolio-management-us-direct-lending",
       "since": "2026-11-24"
     },
+    "workday-aresmgmt-R8944": {
+      "slug": "ares-management-associate-us-liquid-credit-quantitative-risk-and-research",
+      "since": "2026-12-31"
+    },
     "workday-aresmgmt-R8949": {
       "slug": "ares-management-2027-marketing-summer-intern",
       "since": "2026-12-28"
@@ -41475,6 +42327,10 @@
       "slug": "barclays-equity-research-tmt-and-media-avp",
       "since": "2026-11-06"
     },
+    "workday-barclays-JR-0000138156-1": {
+      "slug": "barclays-quant-analytics-counterparty-credit-risk-ccr-vice-president-asia",
+      "since": "2026-12-31"
+    },
     "workday-barclays-JR-0000138309-1": {
       "slug": "barclays-investment-banking-technology-coverage-vp",
       "since": "2026-11-18"
@@ -41598,6 +42454,10 @@
     "workday-barclays-JR-0000144799": {
       "slug": "barclays-quantitative-developer-linear-rates",
       "since": "2026-12-23"
+    },
+    "workday-barclays-JR-0000145558": {
+      "slug": "barclays-vp-markets-trading-securitized-products-residential-finance",
+      "since": "2026-12-31"
     },
     "workday-barings-006683-1": {
       "slug": "barings-2027-corporate-finance-and-operations-summer-internship",
@@ -42306,6 +43166,10 @@
       "slug": "bmo-capital-markets-bmo-personal-and-business-banking-development-program-new-graduate-2-year-program",
       "since": "2026-11-13"
     },
+    "workday-bmo-R260031097": {
+      "slug": "bmo-capital-markets-quantitative-analyst-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
     "workday-bmo-R260031128": {
       "slug": "bmo-capital-markets-personal-banking-associate-summer-2027-co-op-internship-4-months",
       "since": "2026-11-27"
@@ -42534,6 +43398,54 @@
       "slug": "bmo-capital-markets-private-wealth-administrative-assistant-summer-2027-co-op-internship-4-months",
       "since": "2026-12-28"
     },
+    "workday-bmo-R260032869-1": {
+      "slug": "bmo-capital-markets-analyst-capital-markets-treasury-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260032870-1": {
+      "slug": "bmo-capital-markets-financial-governance-and-controls-analyst-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260032874-2": {
+      "slug": "bmo-capital-markets-valuation-product-controls-analyst-summer-2027-co-op-internship-8-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260032928-1": {
+      "slug": "bmo-capital-markets-finance-analyst-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260032930-1": {
+      "slug": "bmo-capital-markets-data-analyst-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260032931-1": {
+      "slug": "bmo-capital-markets-audit-analyst-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260032932-1": {
+      "slug": "bmo-capital-markets-data-science-analyst-audit-ai-and-analytics-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260032955-1": {
+      "slug": "bmo-capital-markets-analyst-planning-and-forecasting-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260032959-2": {
+      "slug": "bmo-capital-markets-market-risk-analyst-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260032960-1": {
+      "slug": "bmo-capital-markets-credit-risk-analyst-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260032963-1": {
+      "slug": "bmo-capital-markets-risk-governance-and-controls-analyst-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260032965-1": {
+      "slug": "bmo-capital-markets-risk-analyst-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
     "workday-bmo-R260033067": {
       "slug": "bmo-capital-markets-bmo-capital-markets-summer-2028-investment-banking-analyst-intern-calgary",
       "since": "2026-12-23"
@@ -42570,9 +43482,25 @@
       "slug": "bmo-capital-markets-wealth-digital-first-analyst-summer-2027-co-op-internship-4-months",
       "since": "2026-12-28"
     },
+    "workday-bmo-R260034414-2": {
+      "slug": "bmo-capital-markets-repr-sentant-e-service-la-client-le-co-op-internship-t-2027-4-mois",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260034421-2": {
+      "slug": "bmo-capital-markets-repr-sentant-e-service-la-client-le-co-op-internship-t-2027-4-mois-canada",
+      "since": "2026-12-31"
+    },
     "workday-bmo-R260034422": {
       "slug": "bmo-capital-markets-private-wealth-administrative-assistant-winnipeg-mb-summer-2027-co-op-internship-4-months",
       "since": "2026-12-28"
+    },
+    "workday-bmo-R260034425-2": {
+      "slug": "bmo-capital-markets-repr-sentant-e-service-la-client-le-co-op-internship-t-2027-4-mois-2",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260034430-3": {
+      "slug": "bmo-capital-markets-repr-sentant-e-service-la-client-le-co-op-internship-t-2027-4-mois-3",
+      "since": "2026-12-31"
     },
     "workday-bmo-R260034559-1": {
       "slug": "bmo-capital-markets-bmo-capital-markets-summer-2028-investment-banking-analyst-montreal",
@@ -42582,6 +43510,14 @@
       "slug": "bmo-capital-markets-product-and-strategy-intern-summer-2027-co-op-internship-4-months",
       "since": "2026-12-28"
     },
+    "workday-bmo-R260034678-2": {
+      "slug": "bmo-capital-markets-agent-gestion-de-portefeuille-co-op-stage-t-2027-4-mois",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260034686-2": {
+      "slug": "bmo-capital-markets-agent-gestion-de-portefeuille-co-op-stage-t-2027-4-mois-canada",
+      "since": "2026-12-31"
+    },
     "workday-bmo-R260034781-1": {
       "slug": "bmo-capital-markets-private-wealth-administrative-assistant-edmonton-ab-summer-2027-co-op-internship-4-months",
       "since": "2026-12-28"
@@ -42589,6 +43525,30 @@
     "workday-bmo-R260034906-3": {
       "slug": "bmo-capital-markets-business-analyst-summer-2027-co-op-internship-4-months-3",
       "since": "2026-12-28"
+    },
+    "workday-bmo-R260034923-2": {
+      "slug": "bmo-capital-markets-coordonnateur-rice-marketing-co-op-internship-t-2027-4-mois",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260035120": {
+      "slug": "bmo-capital-markets-private-wealth-administrative-assistant-regina-sk-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260035130": {
+      "slug": "bmo-capital-markets-data-science-analyst-audit-ai-and-analytics-new-or-recent-graduate-opportunity-immediate-start-date-1-year-contract",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260035132-1": {
+      "slug": "bmo-capital-markets-data-science-analyst-audit-ai-and-analytics-new-or-recent-graduate-opportunity-immediate-start-date-1-year-contract-canada",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260035186": {
+      "slug": "bmo-capital-markets-legal-and-regulatory-compliance-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-bmo-R260035196": {
+      "slug": "bmo-capital-markets-business-analyst-data-and-change-management-summer-2027-co-op-internship-4-months",
+      "since": "2026-12-31"
     },
     "workday-bpinternational-RQ115461-2": {
       "slug": "bp-graduate-technology-enterprise-tech-malaysia",
@@ -42754,6 +43714,10 @@
       "slug": "capital-one-analyst-specialty-underwriting-and-portfolio-management-fig",
       "since": "2026-10-12"
     },
+    "workday-capitalone-R1000286": {
+      "slug": "capital-one-senior-associate-financial-analyst",
+      "since": "2026-12-31"
+    },
     "workday-capitalone-R1000526-1": {
       "slug": "capital-one-manager-card-risk-vertical-risk-manager-business-cards-and-payments-bcandp",
       "since": "2026-12-26"
@@ -42761,6 +43725,10 @@
     "workday-capitalone-R1000596-1": {
       "slug": "capital-one-manager-financial-planning-and-analysis",
       "since": "2026-12-26"
+    },
+    "workday-capitalone-R1000656-2": {
+      "slug": "capital-one-senior-associate-financial-analyst-card-external-planning-and-analysis",
+      "since": "2026-12-31"
     },
     "workday-capitalone-R1000870-1": {
       "slug": "capital-one-senior-manager-privacy-compliance",
@@ -46072,6 +47040,10 @@
       "slug": "ing-praktikant-transaction-advice-and-control-credit-risk-w-m-d",
       "since": "2026-12-24"
     },
+    "workday-ing-REQ-10113899": {
+      "slug": "ing-praktikant-marketing-und-sales-geldanlagen-w-m-d",
+      "since": "2026-12-31"
+    },
     "workday-ing-REQ-10114460": {
       "slug": "ing-internship-sustainable-finance-business-banking",
       "since": "2026-09-18"
@@ -47143,6 +48115,10 @@
       "slug": "ing-internship-for-client-services-uk-team-only-for-students",
       "since": "2026-12-23"
     },
+    "workday-ing-REQ-10126387-1": {
+      "slug": "ing-market-risk-and-alm-specialist",
+      "since": "2026-12-31"
+    },
     "workday-ing-REQ-10126422": {
       "slug": "ing-internship-robust-and-stable-evidence-retrieval-in-retrieval-augmented-generation",
       "since": "2026-12-23"
@@ -47171,6 +48147,10 @@
       "slug": "ing-talent-acquisition-intern",
       "since": "2026-12-23"
     },
+    "workday-ing-REQ-10126621": {
+      "slug": "ing-internship-client-services-intern-with-german-and-english-for-students-only",
+      "since": "2026-12-31"
+    },
     "workday-ing-REQ-10126659": {
       "slug": "ing-legal-intern",
       "since": "2026-12-23"
@@ -47186,6 +48166,18 @@
     "workday-ing-REQ-10126722": {
       "slug": "ing-internship-hr-asset-monitoring-legal",
       "since": "2026-12-28"
+    },
+    "workday-ing-REQ-10126734": {
+      "slug": "ing-internship-assistant-commercial-private-banking-europe",
+      "since": "2026-12-31"
+    },
+    "workday-ing-REQ-10126762": {
+      "slug": "ing-internship-risk-management",
+      "since": "2026-12-31"
+    },
+    "workday-ing-REQ-10126768": {
+      "slug": "ing-internship-azure-devops-cicd",
+      "since": "2026-12-31"
     },
     "workday-intel-JR0281401": {
       "slug": "intel-practical-engineering-student-kiryat-gat",
@@ -49480,6 +50472,10 @@
       "slug": "oliver-wyman-oliver-wyman-data-and-analytics-internship-greece",
       "since": "2026-12-26"
     },
+    "workday-mmc-377312-1": {
+      "slug": "oliver-wyman-oliver-wyman-summer-2027-intern-montreal",
+      "since": "2026-12-31"
+    },
     "workday-morningstar-AP-25154526": {
       "slug": "morningstar-intern",
       "since": "2026-11-27"
@@ -51005,6 +52001,118 @@
     "workday-omers-JR-8593": {
       "slug": "omers-intern-infrastructure-investments-summer-2027",
       "since": "2026-12-23"
+    },
+    "workday-omers-JR-8619": {
+      "slug": "omers-student-pension-accounting-and-payroll-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8630": {
+      "slug": "omers-student-corporate-finance-summer-2027-8-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8632": {
+      "slug": "omers-student-derivative-operations-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8634": {
+      "slug": "omers-student-analyst-total-portfolio-management-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8635": {
+      "slug": "omers-student-economic-research-summer-2027-8-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8636": {
+      "slug": "omers-student-portfolio-construction-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8637": {
+      "slug": "omers-student-platforms-investment-finance-and-operations-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8638": {
+      "slug": "omers-student-strategy-and-asset-liability-management-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8640": {
+      "slug": "omers-student-operations-and-sustainability-summer-2027-4-or-8-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8641": {
+      "slug": "omers-student-investment-operations-capital-markets-finance-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8643": {
+      "slug": "omers-student-accounting-summer-2027-4-or-8-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8644": {
+      "slug": "omers-student-analyst-valuations-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8645": {
+      "slug": "omers-student-analyst-global-multi-asset-strategies-summer-2027-8-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8646": {
+      "slug": "omers-student-analyst-global-credit-structured-capital-and-insurance-summer-2027-4-or-8-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8647": {
+      "slug": "omers-student-junior-building-operator-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8648": {
+      "slug": "omers-student-data-analyst-capital-market-finance-summer-2027-8-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8649": {
+      "slug": "omers-student-analyst-investment-data-operations-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8650": {
+      "slug": "omers-student-leasing-and-operations-summer-2027-4-months-calgary",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8652": {
+      "slug": "omers-student-oxford-retail-marketing-summer-2027-4-months-hillcrest-mall",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8653": {
+      "slug": "omers-student-data-engineering-analytics-and-ai-summer-2027-8-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8654": {
+      "slug": "omers-student-full-stack-developer-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8655": {
+      "slug": "omers-student-software-engineer-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8656": {
+      "slug": "omers-student-analyst-investment-accounting-summer-2027-8-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8657": {
+      "slug": "omers-student-investment-accounting-summer-2027-8-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8659": {
+      "slug": "omers-student-analyst-technology-strategy-and-innovation-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8660": {
+      "slug": "omers-student-user-device-management-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8661": {
+      "slug": "omers-student-ai-governance-summer-2027-4-months",
+      "since": "2026-12-31"
+    },
+    "workday-omers-JR-8663": {
+      "slug": "omers-student-analyst-leasing-and-innovation-summer-2027-4-months-vancouver",
+      "since": "2026-12-31"
     },
     "workday-pacificlife-R17460": {
       "slug": "pacific-life-summer-2027-actuarial-intern-newport-beach",
@@ -53834,6 +54942,10 @@
       "slug": "u-s-bank-student-ambassador-university-of-missouri-columbia",
       "since": "2026-12-23"
     },
+    "workday-usbank-2026-0039027": {
+      "slug": "u-s-bank-2027-business-banking-rotational-development-program",
+      "since": "2026-12-31"
+    },
     "workday-vanguard-177644-1": {
       "slug": "vanguard-college-to-corporate-internship-application-development-pa",
       "since": "2026-09-18"
@@ -54706,6 +55818,10 @@
     "workday-wf-R-591593": {
       "slug": "wells-fargo-customer-service-representative-fresh-graduates-4",
       "since": "2026-12-23"
+    },
+    "workday-wf-R-594956": {
+      "slug": "wells-fargo-branch-banking-management-military-apprentice-safe-delaware-county-pa-us",
+      "since": "2026-12-31"
     }
   }
 }
