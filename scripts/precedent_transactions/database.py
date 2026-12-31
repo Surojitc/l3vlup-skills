@@ -332,7 +332,9 @@ def _proxy_value(row: dict, each: float | None) -> tuple[float | None, str]:
         off = abs((date.fromisoformat(day) - date.fromisoformat(row["announced"][:10])).days) if day and row.get("announced") else 0
         if off > SIGNING_DAYS:
             return None, f"the filing values the package only on {day}, {off} days from the agreement"
-        made = f" ({f'${sums['cash']:g} + ' if sums['cash'] else ''}{sums['ratio']:g} of the buyer's share at ${sums['buyerPrice']:,.2f})" if sums else ""
+        # Two steps: a quote reused inside an f-string does not parse before Python 3.12, and the collection runs on 3.11.
+        cash = f"${sums['cash']:g} + " if sums and sums["cash"] else ""
+        made = f" ({cash}{sums['ratio']:g} of the buyer's share at ${sums['buyerPrice']:,.2f})" if sums else ""
         return value, "the whole package as the filing values it" + (f" on {day}" if day else "") + made
     if each is None and row.get("offerWithdrawn"):
         return None, "no price a share is stated where the holders are paid"
