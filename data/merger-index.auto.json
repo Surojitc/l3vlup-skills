@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T01:08:00Z",
+ "generatedAt": "2026-12-31T08:53:52Z",
  "source": "https://www.sec.gov/Archives/edgar/full-index/<year>/QTR<n>/form.idx, DEFM14A and DEFM14C and PREM14A and PREM14C and SC 13E3 rows only",
  "forms": [
   "DEFM14A",
@@ -76,7 +76,7 @@
   "2026Q1": "2026-12-22",
   "2026Q2": "2026-12-22",
   "2026Q3": "2026-12-22",
-  "2026Q4": "2026-12-29"
+  "2026Q4": "2026-12-31"
  },
  "quarters": {
   "2010Q1": [
@@ -38184,6 +38184,14 @@
    },
    {
     "form": "DEFM14A",
+    "name": "BILL Holdings, Inc.",
+    "cik": "0001786352",
+    "filed": "2026-12-29",
+    "accession": "0001193125-26-513445",
+    "file": "edgar/data/1786352/0001193125-26-513445.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "BLUE RIDGE BANKSHARES, INC.",
     "cik": "0000842717",
     "filed": "2026-11-03",
@@ -38368,6 +38376,14 @@
    },
    {
     "form": "DEFM14A",
+    "name": "INSMED Inc",
+    "cik": "0001104506",
+    "filed": "2026-12-28",
+    "accession": "0001140361-26-049559",
+    "file": "edgar/data/1104506/0001140361-26-049559.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "JATT II Acquisition Corp.",
     "cik": "0002112446",
     "filed": "2026-11-09",
@@ -38456,11 +38472,27 @@
    },
    {
     "form": "DEFM14A",
+    "name": "Nine Energy Service, Inc.",
+    "cik": "0001532286",
+    "filed": "2026-12-28",
+    "accession": "0001213900-26-133092",
+    "file": "edgar/data/1532286/0001213900-26-133092.txt"
+   },
+   {
+    "form": "DEFM14A",
     "name": "Option Care Health, Inc.",
     "cik": "0001014739",
     "filed": "2026-11-09",
     "accession": "0001140361-26-042547",
     "file": "edgar/data/1014739/0001140361-26-042547.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "PENSKE AUTOMOTIVE GROUP, INC.",
+    "cik": "0001019849",
+    "filed": "2026-12-28",
+    "accession": "0001140361-26-049638",
+    "file": "edgar/data/1019849/0001140361-26-049638.txt"
    },
    {
     "form": "DEFM14A",
@@ -38541,6 +38573,22 @@
     "filed": "2026-12-03",
     "accession": "0001213900-26-126534",
     "file": "edgar/data/2085659/0001213900-26-126534.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "Skye Bioscience, Inc.",
+    "cik": "0001516551",
+    "filed": "2026-12-29",
+    "accession": "0001628280-26-081410",
+    "file": "edgar/data/1516551/0001628280-26-081410.txt"
+   },
+   {
+    "form": "DEFM14A",
+    "name": "Summit Healthcare REIT, Inc",
+    "cik": "0001310383",
+    "filed": "2026-12-29",
+    "accession": "0001104659-26-141163",
+    "file": "edgar/data/1310383/0001104659-26-141163.txt"
    },
    {
     "form": "DEFM14A",
@@ -38631,6 +38679,14 @@
     "file": "edgar/data/1830043/0001193125-26-502443.txt"
    },
    {
+    "form": "DEFM14C",
+    "name": "Global Arena Holding, Inc.",
+    "cik": "0001138724",
+    "filed": "2026-12-30",
+    "accession": "0001493152-26-058711",
+    "file": "edgar/data/1138724/0001493152-26-058711.txt"
+   },
+   {
     "form": "PREM14A",
     "name": "ADT Inc.",
     "cik": "0001703056",
@@ -38709,6 +38765,14 @@
     "filed": "2026-12-23",
     "accession": "0001829126-26-013790",
     "file": "edgar/data/2093507/0001829126-26-013790.txt"
+   },
+   {
+    "form": "PREM14A",
+    "name": "HARTE HANKS INC",
+    "cik": "0000045919",
+    "filed": "2026-12-29",
+    "accession": "0001628280-26-081397",
+    "file": "edgar/data/45919/0001628280-26-081397.txt"
    },
    {
     "form": "PREM14A",
@@ -38893,6 +38957,14 @@
     "filed": "2026-11-20",
     "accession": "0001193125-26-470223",
     "file": "edgar/data/1830043/0001193125-26-470223.txt"
+   },
+   {
+    "form": "PREM14C",
+    "name": "CN Healthy Food Tech Group Corp.",
+    "cik": "0001901203",
+    "filed": "2026-12-28",
+    "accession": "0001213900-26-132980",
+    "file": "edgar/data/1901203/0001213900-26-132980.txt"
    },
    {
     "form": "PREM14C",
