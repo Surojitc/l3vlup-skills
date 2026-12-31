@@ -241,6 +241,10 @@ eq('with the records sorted by id',
   const rows = stampFirstSeen([row('greenhouse-acme-1', 'acme-summer-analyst'), row('greenhouse-acme-2', undefined)], again);
   check('a returning role keeps the day it was first collected', rows[0].firstSeen === '2026-11-01', rows[0].firstSeen);
   check('a row with no slug carries no first-seen day', !('firstSeen' in rows[1]));
+  const slugs = new Map([['greenhouse-acme-1', 'acme-summer-analyst']]);
+  const dated = updateArchive({}, [{ ...a, closingDate: '2026-12-30' }], slugs, '2026-12-28').roles;
+  check('the archive keeps a stated closing date', dated['acme-summer-analyst'].closingDate === '2026-12-30');
+  check('...and drops it when the listing no longer states one', !('closingDate' in updateArchive(dated, [a], slugs, '2026-12-29').roles['acme-summer-analyst']));
   check('a malformed archive day is not copied', !('firstSeen' in stampFirstSeen([row('x', 's')], { s: { firstSeen: 'yesterday' } })[0]));
 }
 
