@@ -1188,6 +1188,31 @@ class Fact:
     also: str | None = None
 
 
+def _period_values(rows: list[dict]) -> dict[tuple[str, str], float]:
+    """The latest filed figure for each period."""
+    out: dict[tuple[str, str], dict] = {}
+    for r in rows:
+        k = (r["start"], r["end"])
+        if k not in out or (r.get("filed") or "") >= (out[k].get("filed") or ""):
+            out[k] = r
+    return {k: float(r["val"]) for k, r in out.items()}
+
+
+def _years_mended(rows: list[dict], whole: list[dict]) -> list[dict]:
+    """
+    A year cannot hold less than nine months of itself. Ladenburg Thalmann
+    tagged all its revenue as contract revenue in its 10-Qs ($1,036m to
+    September 2018) and only a part of it in its 10-K ($474m for the year), so
+    the twelve months to September 2019 came to $512m in place of $1,429m.
+    Where a year is below a shorter period from the same first day, the
+    Revenues total for that year takes its place, if one is tagged and is not.
+    """
+    vals, tot = _period_values(rows), _period_values(whole)
+    bad = {k for k, v in vals.items() if any(s == k[0] and e < k[1] and x > v for (s, e), x in vals.items())}
+    fix = {k for k in bad if k in tot and tot[k] >= max(x for (s, e), x in vals.items() if s == k[0] and e < k[1])}
+    return [r for r in rows if (r["start"], r["end"]) not in fix] + [r for r in whole if (r["start"], r["end"]) in fix] if fix else rows
+
+
 class Filings:
     """
     A filer's XBRL company facts, read as they stood on a given day.
@@ -1334,6 +1359,8 @@ class Filings:
             at = [r for r in tot if r["end"] == end]
             if at and mine and max(abs(float(r["val"])) for r in at) > max(abs(float(r["val"])) for r in mine):
                 tag, rows = "Revenues", tot
+            else:
+                rows = _years_mended(rows, tot)
         # The fallback concepts, only where every usual one is missing or more
         # than fifteen months older than the date (see FALLBACK).
         floor = (date.fromisoformat(self.asof) - timedelta(days=456)).isoformat() if self.asof else ""

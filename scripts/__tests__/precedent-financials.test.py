@@ -148,5 +148,19 @@ found = dict(held, target={"cik": FIX["CAPRI"]["cik"], "name": "Capri Holdings L
 filings.reread_financials(found)
 eq("once EDGAR has the facts, the marker goes and the row is read at this version", (found.get("companyFactsMissing"), found.get("financialsReader"), found.get("ltmEbit")), (None, filings.FINANCIALS_READER, 528.0))
 
+# A year tagged only in part. Ladenburg Thalmann's 10-Qs tag all its revenue as
+# contract revenue and its 10-K for 2018 only a part of it, beside the total.
+def q(start, end, val, filed="2019-11-08"):
+    return {"start": start, "end": end, "val": val, "filed": filed, "form": "10-Q"}
+
+
+part = [q("2018-01-01", "2018-09-30", 1036e6), q("2018-01-01", "2018-12-31", 474e6), q("2019-01-01", "2019-09-30", 1074e6)]
+whole = [q("2018-01-01", "2018-09-30", 1036e6), q("2018-01-01", "2018-12-31", 1391e6)]
+mended = {(r["start"], r["end"]): r["val"] for r in filings._years_mended(part, whole)}
+eq("a year below nine months of itself takes the Revenues total", mended[("2018-01-01", "2018-12-31")], 1391e6)
+eq("and nothing else in it moves", (len(mended), mended[("2018-01-01", "2018-09-30")], mended[("2019-01-01", "2019-09-30")]), (3, 1036e6, 1074e6))
+eq("a total that is itself below nine months of the year is not taken", filings._years_mended(part, [q("2018-01-01", "2018-12-31", 900e6)]), part)
+eq("a year above every shorter period stands, whatever the total says", filings._years_mended(part[:1] + [q("2018-01-01", "2018-12-31", 1400e6)], whole)[1]["val"], 1400e6)
+
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)
