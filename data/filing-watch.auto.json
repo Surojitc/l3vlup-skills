@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T13:21:32.802Z",
+ "generatedAt": "2026-12-31T08:49:34.291Z",
  "source": "US Securities and Exchange Commission, EDGAR",
  "eventDays": 400,
  "tradeDays": 180,
@@ -376,7 +376,7 @@
    "cik": "0001559720",
    "name": "Airbnb",
    "itemised": true,
-   "insiderForms": 47,
+   "insiderForms": 48,
    "events": [],
    "reports": [
     {
@@ -426,6 +426,18 @@
     }
    ],
    "trades": [
+    {
+     "code": "S",
+     "date": "2026-12-29",
+     "shares": 208219,
+     "value": 37871384,
+     "role": "CEO and Chairman",
+     "owner": "0001834152",
+     "plan": true,
+     "filed": "2026-12-30",
+     "accession": "0001193125-26-515471",
+     "url": "https://www.sec.gov/Archives/edgar/data/1559720/000119312526515471/xslF345X06/ownership.xml"
+    },
     {
      "code": "S",
      "date": "2026-12-15",
@@ -824,6 +836,7 @@
     }
    ],
    "formsRead": [
+    "0001193125-26-515471",
     "0001193125-26-510961",
     "0001193125-26-501658",
     "0001193125-26-500059",
@@ -2095,7 +2108,7 @@
    "cik": "0000320193",
    "name": "Apple",
    "itemised": true,
-   "insiderForms": 36,
+   "insiderForms": 37,
    "events": [
     {
      "kind": "leadership",
@@ -2180,6 +2193,18 @@
     }
    ],
    "trades": [
+    {
+     "code": "S",
+     "date": "2026-12-29",
+     "shares": 2480,
+     "value": 853715,
+     "role": "SVP, GC and Government Affairs",
+     "owner": "0001780525",
+     "plan": true,
+     "filed": "2026-12-30",
+     "accession": "0001140361-26-049908",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126049908/xslF345X06/form4.xml"
+    },
     {
      "code": "S",
      "date": "2026-12-22",
@@ -2518,6 +2543,7 @@
     }
    ],
    "formsRead": [
+    "0001140361-26-049908",
     "0001140361-26-049485",
     "0001140361-26-048649",
     "0001140361-26-048647",
@@ -5587,7 +5613,7 @@
    "cik": "0000909832",
    "name": "Costco",
    "itemised": true,
-   "insiderForms": 52,
+   "insiderForms": 53,
    "events": [
     {
      "kind": "leadership",
@@ -5783,6 +5809,7 @@
     }
    ],
    "formsRead": [
+    "0000909832-26-000199",
     "0000909832-26-000197",
     "0000909832-26-000195",
     "0000909832-26-000193",
@@ -9567,7 +9594,7 @@
    "cik": "0001326801",
    "name": "Meta Platforms",
    "itemised": true,
-   "insiderForms": 64,
+   "insiderForms": 65,
    "events": [
     {
      "kind": "leadership",
@@ -9661,6 +9688,18 @@
     }
    ],
    "trades": [
+    {
+     "code": "S",
+     "date": "2026-12-28",
+     "shares": 1466,
+     "value": 1063979,
+     "role": "Chief Operating Officer",
+     "owner": "0001564475",
+     "plan": true,
+     "filed": "2026-12-30",
+     "accession": "0000950103-26-020033",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326020033/xslF345X06/ownership.xml"
+    },
     {
      "code": "S",
      "date": "2026-12-21",
@@ -10143,6 +10182,7 @@
     }
    ],
    "formsRead": [
+    "0000950103-26-020033",
     "0000950103-26-019780",
     "0000950103-26-019375",
     "0000950103-26-019066",
@@ -11005,6 +11045,15 @@
    "reports": [
     {
      "form": "10-Q",
+     "period": "2026-11-30",
+     "filed": "2026-12-30",
+     "days": 30,
+     "daysYearBefore": 30,
+     "accession": "0000320187-26-000235",
+     "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm"
+    },
+    {
+     "form": "10-Q",
      "period": "2026-08-31",
      "filed": "2026-10-02",
      "days": 32,
@@ -11038,15 +11087,6 @@
      "daysYearBefore": 34,
      "accession": "0000320187-25-000151",
      "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000151/nke-20251130.htm"
-    },
-    {
-     "form": "10-Q",
-     "period": "2025-08-31",
-     "filed": "2025-10-01",
-     "days": 31,
-     "daysYearBefore": 37,
-     "accession": "0000320187-25-000097",
-     "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000097/nke-20250831.htm"
     }
    ],
    "trades": [
@@ -12663,7 +12703,7 @@
    "cik": "0000078003",
    "name": "Pfizer",
    "itemised": true,
-   "insiderForms": 23,
+   "insiderForms": 24,
    "events": [
     {
      "kind": "leadership",
@@ -12786,6 +12826,7 @@
     }
    ],
    "formsRead": [
+    "0001225208-26-009885",
     "0001225208-26-009726",
     "0001225208-26-009250",
     "0001225208-26-009022",
