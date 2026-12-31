@@ -15,7 +15,9 @@ name: Tracker watchdog
 #   - wait, while a collection is queued or running, or started in the last
 #     150 minutes;
 #   - start one from main, at most three times a UTC day;
-#   - fail, when three starts today have not refreshed the feed.
+#   - fail, when three starts today have not refreshed the feed;
+#   - and end red, after doing the above, while the last two collections or
+#     more all failed.
 #
 # It cannot double-collect: it never dispatches while a collection is queued
 # or running or once today's board checks are on main, and build-samples.yml
@@ -86,4 +88,11 @@ jobs:
         if: steps.decide.outputs.action == 'give-up'
         run: |
           echo "::error::the tracker feed is stale and today's collections have not refreshed it; read the Collect and build runs"
+          exit 1
+
+      # Last, so a collection due a restart has been started first.
+      - name: Say that collections keep failing
+        if: steps.decide.outputs.failing == 'true'
+        run: |
+          echo "::error::the last collections all failed and the feed is stale; read the newest Collect and build run"
           exit 1

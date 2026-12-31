@@ -39,5 +39,12 @@ jobs:
         with:
           node-version: 20
 
+      # The version the collection runs on. The runner's own is newer: #512 used
+      # syntax 3.11 cannot parse, passed here, and stopped every collection from
+      # 29 December 2026.
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+
       - name: Run the collector's suites
         run: node scripts/run-collector-tests.mjs
