@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-31T09:10:03Z",
+ "generatedAt": "2027-01-01T16:19:07Z",
  "startedFrom": {
   "dataset": "published main",
   "ref": "refs/heads/main",
-  "commit": "e4f916377039619aa686b73d95b43e4bcc3e9503",
-  "generatedAt": "2026-12-29T01:08:04Z",
-  "sha256": "222799e968536c92ed1e0c0a29099e50fcda650c2a7f630545461ebaf59f4e5d",
-  "run": "52933657340"
+  "commit": "5b409959caa51f83652fbfd6a9bd378f4daa1450",
+  "generatedAt": "2026-12-31T09:10:03Z",
+  "sha256": "54fdb0858ad2d09343e6d81ee64a2e0f7c04fc461e4e81f1199b14d6f09cd09d",
+  "run": "53164223660"
  },
  "method": {
   "source": "SEC EDGAR: Schedule 13E-3 transaction statements and the proxy statements attached to or filed with them (dealType take-private), and DEFM14A / DEFM14C definitive merger proxies found through the quarterly form index (dealType public merger); XBRL company facts for the target's financials",
