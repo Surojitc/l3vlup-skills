@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updatedAt": "2026-12-31T09:28:25.885Z",
+ "updatedAt": "2027-01-01T15:19:24.827Z",
  "shards": {
   "wd1.myworkdayjobs.com": {
    "lastRefusedAt": "2026-12-31T09:28:25.885Z",
@@ -11,7 +11,7 @@
    "coolOffUntil": "2027-01-02T09:28:25.885Z"
   },
   "wd10.myworkdayjobs.com": {
-   "lastAnsweredAt": "2026-12-31T09:28:25.885Z",
+   "lastAnsweredAt": "2027-01-01T15:19:24.827Z",
    "refusedRuns": 0,
    "lastRequests": 9,
    "lastAnswered": 9,
@@ -26,17 +26,17 @@
    "coolOffUntil": "2027-01-02T09:28:25.885Z"
   },
   "wd108.myworkdayjobs.com": {
-   "lastAnsweredAt": "2026-12-31T09:28:25.885Z",
+   "lastAnsweredAt": "2027-01-01T15:19:24.827Z",
    "refusedRuns": 0,
-   "lastRequests": 65,
-   "lastAnswered": 65,
+   "lastRequests": 63,
+   "lastAnswered": 63,
    "coolOffUntil": null
   },
   "wd12.myworkdayjobs.com": {
-   "lastAnsweredAt": "2026-12-31T09:28:25.885Z",
+   "lastAnsweredAt": "2027-01-01T15:19:24.827Z",
    "refusedRuns": 0,
-   "lastRequests": 158,
-   "lastAnswered": 158,
+   "lastRequests": 138,
+   "lastAnswered": 138,
    "coolOffUntil": null
   },
   "wd3.myworkdayjobs.com": {
@@ -56,12 +56,12 @@
    "coolOffUntil": "2027-01-02T09:28:25.885Z"
   },
   "wd501.myworkdayjobs.com": {
-   "lastRefusedAt": "2026-12-25T14:15:22.225Z",
-   "refusedRuns": 0,
+   "lastRefusedAt": "2027-01-01T15:19:24.827Z",
+   "refusedRuns": 1,
    "lastRefusal": "challenge",
    "lastRequests": 10,
-   "lastAnswered": 10,
-   "coolOffUntil": null,
+   "lastAnswered": 9,
+   "coolOffUntil": "2027-01-01T21:19:24.827Z",
    "lastAnsweredAt": "2026-12-31T09:28:25.885Z"
   }
  },
@@ -88,7 +88,7 @@
   },
   "AIMCo": {
    "shard": "wd10.myworkdayjobs.com",
-   "lastReadAt": "2026-12-31T09:28:25.885Z"
+   "lastReadAt": "2027-01-01T15:19:24.827Z"
   },
   "Alantra": {
    "shard": "wd3.myworkdayjobs.com",
@@ -195,7 +195,7 @@
   },
   "Capital One": {
    "shard": "wd12.myworkdayjobs.com",
-   "lastReadAt": "2026-12-31T09:28:25.885Z"
+   "lastReadAt": "2027-01-01T15:19:24.827Z"
   },
   "Carlyle": {
    "shard": "wd1.myworkdayjobs.com",
@@ -213,7 +213,7 @@
   },
   "Compass Lexecon": {
    "shard": "wd108.myworkdayjobs.com",
-   "lastReadAt": "2026-12-31T09:28:25.885Z"
+   "lastReadAt": "2027-01-01T15:19:24.827Z"
   },
   "Corebridge Financial": {
    "shard": "wd1.myworkdayjobs.com",
@@ -234,7 +234,7 @@
   },
   "FactSet": {
    "shard": "wd108.myworkdayjobs.com",
-   "lastReadAt": "2026-12-31T09:28:25.885Z"
+   "lastReadAt": "2027-01-01T15:19:24.827Z"
   },
   "Fidelity Investments": {
    "shard": "wd1.myworkdayjobs.com",
@@ -247,7 +247,7 @@
   },
   "FTI Consulting": {
    "shard": "wd108.myworkdayjobs.com",
-   "lastReadAt": "2026-12-31T09:28:25.885Z"
+   "lastReadAt": "2027-01-01T15:19:24.827Z"
   },
   "G-Research": {
    "shard": "wd103.myworkdayjobs.com",
@@ -261,7 +261,7 @@
   "Golub Capital": {
    "shard": "wd501.myworkdayjobs.com",
    "lastReadAt": "2026-12-31T09:28:25.885Z",
-   "lastIncompleteAt": "2026-12-07T20:09:13.320Z"
+   "lastIncompleteAt": "2027-01-01T15:19:24.827Z"
   },
   "Guardian Life": {
    "shard": "wd5.myworkdayjobs.com",
@@ -277,7 +277,7 @@
   },
   "Hamilton Lane": {
    "shard": "wd108.myworkdayjobs.com",
-   "lastReadAt": "2026-12-31T09:28:25.885Z"
+   "lastReadAt": "2027-01-01T15:19:24.827Z"
   },
   "Harris Williams": {
    "shard": "wd5.myworkdayjobs.com",
@@ -394,7 +394,7 @@
   "Piper Sandler": {
    "shard": "wd501.myworkdayjobs.com",
    "lastReadAt": "2026-12-28T17:53:28.689Z",
-   "lastIncompleteAt": "2026-12-25T14:15:22.225Z"
+   "lastIncompleteAt": "2027-01-01T15:19:24.827Z"
   },
   "PJT Partners": {
    "shard": "wd1.myworkdayjobs.com",
@@ -470,7 +470,7 @@
   },
   "Trinity Life Sciences": {
    "shard": "wd108.myworkdayjobs.com",
-   "lastReadAt": "2026-12-31T09:28:25.885Z"
+   "lastReadAt": "2027-01-01T15:19:24.827Z"
   },
   "U.S. Bank": {
    "shard": "wd1.myworkdayjobs.com",
