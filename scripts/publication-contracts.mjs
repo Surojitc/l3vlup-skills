@@ -323,16 +323,33 @@ export const CONTRACTS = {
         // Monthly, and a stale map is still a correct one, so freshness is
         // deliberately not checked here. What matters is that it never
         // shrinks: a mapping is only ever added.
+        //
+        // Counted by symbol. Until January 2027 this entry named nothing to
+        // count, so count() fell back to the file's six top-level keys and
+        // `neverShrinks` compared 6 with 6 on every run: a map that lost half
+        // its symbols would have passed. The peer lists had the same defect
+        // and were fixed the same way; neverShrinksCounts() in the suite now
+        // refuses any such entry.
+        keyed: 'tickers',
         neverShrinks: true,
         optional: true,
       },
       {
         path: 'data/precedent-transactions.auto.json', freshness: { cadence: 'monthly', from: 'generatedAt' },
         label: 'the precedent transactions database',
+        // Counted by transaction, for the reason given at the CUSIP map
+        // above: with no `rows` this compared the file's five top-level keys.
+        // The collector's guard (precedent_transactions/guard.py) already
+        // puts back a row a run drops, so this is the second lock.
+        rows: 'transactions',
         neverShrinks: true,
         optional: true,
       },
-      { path: 'data/funds.auto.json', freshness: { cadence: 'monthly', from: 'generatedAt' }, label: '13F holdings', neverShrinks: true, optional: true },
+      // Counted by manager (it compared the four top-level keys until
+      // January 2027). sync_funds.py carries a manager it could not read this
+      // run from the copy on main, so a lost manager here is a real loss: a
+      // run that dropped one, or a universe edit, which a reviewer should see.
+      { path: 'data/funds.auto.json', freshness: { cadence: 'monthly', from: 'generatedAt' }, label: '13F holdings', rows: 'managers', neverShrinks: true, optional: true },
       // The long 13F record (scripts/funds_history.py): one folder per manager,
       // an index the pages read and one file per year of full positions. A
       // history accumulates, so a run that lost quarters is refused; a run
@@ -615,6 +632,9 @@ export const CONTRACTS = {
       {
         path: 'lib/sources/ats-registry.json', freshness: { cadence: 'manual' },
         label: 'the board registry',
+        // Counted by firm: with nothing named, both rules compared the file's
+        // two top-level keys and could never fail (see the CUSIP map above).
+        rows: 'firms',
         neverShrinks: true,
         maxRatio: 1.5,
       },

@@ -583,6 +583,67 @@ check("universe: Eisler, Scion and Tybourne carry their stop records",
       {"eisler-capital-management", "scion-asset-management", "tybourne-capital-management-hk"} <= stopped_ids,
       stopped_ids)
 
+# ── 6b. a failed read is not a quiet quarter (January 2027) ────────────────
+sub = sub_of([
+    ("13F-HR", "2026-06-30", "2026-08-14", "L2"),
+    ("13F-HR", "2026-03-31", "2026-05-15", "L1"),
+])
+good = {"L2": [pos("AAA", 600e6, 100)], "L1": [pos("AAA", 500e6, 90)]}
+
+
+def build_with(read):
+    sf.read_filing = read
+    sf.read_cover = lambda cik, acc, use_cache=True: {}
+    sf.read_notice = lambda cik, acc, use_cache=True: {}
+    stats = {k: 0 for k in ("fetched", "cached", "filingErrors", "filingsEmpty", "amendmentsSkipped",
+                            "amendmentsApplied", "amendmentsTreatedAsRestated", "tickerTried", "tickerHit")}
+    stats.update({"totalMismatch": [], "failed": [], "notCurrent": []})
+    with redirect_stdout(io.StringIO()):
+        return sf.build_manager({"name": "Test Capital"}, "0000000001", sub, 8,
+                                use_cache=False, tickers={}, stats=stats, today="2026-10-08")
+
+
+def timeout_on(acc):
+    def read(cik, f, use_cache=True):
+        if f["accession"] == acc:
+            raise RuntimeError("https://www.sec.gov/... failed after 4 attempts: timed out")
+        return filing(f["accession"], [dict(p) for p in good[f["accession"]]],
+                      quarter=f["quarter"], period=f["periodOfReport"], filed=f["filed"])
+    return read
+
+
+try:
+    build_with(timeout_on("L2"))
+    check("a latest quarter EDGAR would not serve fails the manager", False, "built from the older quarter")
+except RuntimeError as e:
+    check("a latest quarter EDGAR would not serve fails the manager", "could not be read" in str(e), e)
+m = build_with(timeout_on("L1"))
+check("an older quarter that fails costs only that quarter",
+      m["latest"]["quarter"] == "2026Q2" and [h["quarter"] for h in m["history"]] == ["2026Q2"], m["history"])
+check("...and nothing is read as an exit against the missing quarter", m["latest"]["exitedTotal"] == 0)
+
+
+def empty_latest(cik, f, use_cache=True):
+    if f["accession"] == "L2":
+        return None  # a filing with no table: the filer's own report, not a failure
+    return filing(f["accession"], [dict(p) for p in good[f["accession"]]],
+                  quarter=f["quarter"], period=f["periodOfReport"], filed=f["filed"])
+
+
+check("a latest filing with no table is not treated as a failure", build_with(empty_latest) is not None)
+
+prev_doc = {"managers": [{"slug": "alpha", "latest": {"quarter": "2026Q2"}}, {"slug": "beta", "latest": {"quarter": "2026Q2"}},
+                         {"slug": "gone", "latest": {"quarter": "2026Q1"}}]}
+rows, carried = sf.carry_failed([{"slug": "alpha", "latest": {"quarter": "2026Q3"}}],
+                                [{"id": "beta", "name": "Beta"}, {"id": "new-one", "name": "New"}], prev_doc)
+check("carry: a manager that failed keeps its published row", [r["slug"] for r in rows] == ["alpha", "beta"] and carried == ["beta"], rows)
+check("carry: a manager read this run is not replaced by its old row", rows[0]["latest"]["quarter"] == "2026Q3")
+check("carry: a manager never published has nothing to carry", "new-one" not in carried)
+check("carry: a manager no longer in the universe is not carried", "gone" not in [r["slug"] for r in rows])
+rows, carried = sf.carry_failed([], [{"name": "Beta"}], {"managers": [{"slug": "beta"}]})
+check("carry: matched by the slug the collector would give the entry", carried == ["beta"], carried)
+check("carry: no previous file carries nothing", sf.carry_failed([], [{"id": "beta"}], None) == ([], []))
+
 # ── 7. the user agent ────────────────────────────────────────────────────────
 check("user agent: fallback contact without the environment", "contact@l3vlup.com" in sf.UA, sf.UA)
 sf_env = load("L3VLUP data desk data@example.com")
