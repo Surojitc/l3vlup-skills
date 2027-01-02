@@ -1125,6 +1125,12 @@ def quarter_signature(f: dict) -> list[str]:
     return [f["accession"], *(a["accession"] for a in f.get("extras", []))]
 
 
+def read_signature(f: dict, got: dict | None) -> list[str]:
+    """The accessions a quarter was actually read from: the planned signature less any amendment read_quarter could not fetch."""
+    unread = set((got or {}).get("unread", []))
+    return [a for a in quarter_signature(f) if a not in unread]
+
+
 def read_quarter(entry: dict, f: dict, *, use_cache: bool, stats: dict) -> dict | None:
     """A planned quarter's full table, with its amendments merged and its filer recorded."""
     try:
@@ -1138,12 +1144,22 @@ def read_quarter(entry: dict, f: dict, *, use_cache: bool, stats: dict) -> dict 
         return None
     stats["cached" if got.get("fromCache") else "fetched"] += 1
     amended = []
+    # An amendment EDGAR would not serve is left out of this reading, and
+    # named in `unread`. The quarter is still usable today, but it is not the
+    # quarter quarter_signature() describes: funds_history.py stores the
+    # signature a quarter was read from, and until January 2027 it stored the
+    # planned one, so a NEW HOLDINGS amendment that failed once was never read
+    # again (the signature already listed it). Callers that record a
+    # signature take `unread` out of it (read_signature), so the next run
+    # sees the difference and reads the quarter again.
+    unread = []
     for a in f.get("extras", []):
         try:
             extra = read_filing(a["cik"], a, use_cache=use_cache)
         except Exception as e:
             print(f"    {a['quarter']} {a['accession']} (amendment): {type(e).__name__}: {e}")
             stats["filingErrors"] += 1
+            unread.append(a["accession"])
             continue
         if not extra or not extra.get("holdings"):
             continue
@@ -1152,6 +1168,8 @@ def read_quarter(entry: dict, f: dict, *, use_cache: bool, stats: dict) -> dict 
         amended.append({"accession": a["accession"], "filed": a["filed"], "mode": mode})
     if amended:
         got["amendedBy"] = amended
+    if unread:
+        got["unread"] = unread
     got["cik"] = f["cik"]
     delta = (got.get("checks") or {}).get("valueTotalDeltaPct")
     if delta is not None and abs(delta) > 0.5:

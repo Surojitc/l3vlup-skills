@@ -393,7 +393,8 @@ def build_history(entry: dict, sources: list[tuple[dict, dict]], *, since: str, 
         i = periods.index(period)
         prev = table(periods[i - 1]) if i > 0 else None
         names.update(issuer_names(cur))
-        rec = quarter_record(cur, derive(cur, prev), sf.quarter_signature(by_period[period]))
+        # The signature it was read from, so an amendment that failed is read next run (sf.read_signature).
+        rec = quarter_record(cur, derive(cur, prev), sf.read_signature(by_period[period], cur))
         # Compared across a change of filer: say so, and whose holdings the new
         # filer's report also includes, so "new" is read with that in mind.
         if prev is not None and rec["vsPrior"] and prev.get("cik") != cur["cik"]:

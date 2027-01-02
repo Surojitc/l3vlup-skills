@@ -644,6 +644,34 @@ rows, carried = sf.carry_failed([], [{"name": "Beta"}], {"managers": [{"slug": "
 check("carry: matched by the slug the collector would give the entry", carried == ["beta"], carried)
 check("carry: no previous file carries nothing", sf.carry_failed([], [{"id": "beta"}], None) == ([], []))
 
+# An amendment that fails is named, not silently dropped from the reading.
+sub = sub_of([
+    ("13F-HR/A", "2026-06-30", "2026-09-01", "UA"),
+    ("13F-HR", "2026-06-30", "2026-08-14", "UO"),
+])
+
+
+def amendment_times_out(cik, f, use_cache=True):
+    if f["accession"] == "UA":
+        raise RuntimeError("timed out")
+    return filing(f["accession"], [pos("AAA", 100e6, 10)], quarter=f["quarter"], period=f["periodOfReport"], filed=f["filed"])
+
+
+sf.read_filing = amendment_times_out
+sf.read_cover = lambda cik, acc, use_cache=True: {"amendmentType": "NEW HOLDINGS"} if acc == "UA" else {}
+st = {k: 0 for k in ("fetched", "cached", "filingErrors", "filingsEmpty", "amendmentsSkipped",
+                     "amendmentsApplied", "amendmentsTreatedAsRestated", "tickerTried", "tickerHit")}
+st.update({"totalMismatch": [], "failed": [], "notCurrent": []})
+with redirect_stdout(io.StringIO()):
+    fs = sf.quarter_filings([({"cik": "0000000001"}, sub)])
+    planned = sf.plan_quarters(fs, use_cache=False, stats=st)
+    got = sf.read_quarter({"name": "T"}, planned[0], use_cache=False, stats=st)
+check("unread amendment: the quarter is still read from its original", got is not None and got["accession"] == "UO", got and got.get("accession"))
+check("unread amendment: and names the amendment it could not read", got.get("unread") == ["UA"], got.get("unread"))
+check("unread amendment: the signature it was read from leaves it out",
+      sf.read_signature(planned[0], got) == ["UO"] and sf.quarter_signature(planned[0]) == ["UO", "UA"],
+      (sf.read_signature(planned[0], got), sf.quarter_signature(planned[0])))
+
 # ── 7. the user agent ────────────────────────────────────────────────────────
 check("user agent: fallback contact without the environment", "contact@l3vlup.com" in sf.UA, sf.UA)
 sf_env = load("L3VLUP data desk data@example.com")
