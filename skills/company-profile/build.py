@@ -44,6 +44,9 @@ def build(ticker: str, years: int, out_dir: Path) -> Path:
     if n == 0:
         raise SystemExit(f"No annual filing data found for {ticker} on EDGAR.")
 
+    if st.why_old():
+        print(f"warning: {st.ticker}: {st.why_old()}", file=sys.stderr)
+
     book = Book(
         f"{st.name} ({st.ticker})",
         period_caption="For Fiscal Year Ending",
@@ -56,6 +59,9 @@ def build(ticker: str, years: int, out_dir: Path) -> Path:
     # ---------------------------------------------------------------- Profile
     p = book.sheet("Profile", title="Company profile", periods=periods,
                    subtitle=f"Source: SEC EDGAR XBRL company facts · CIK {st.cik} · filings only")
+    old = st.why_old()
+    if old:
+        p.note(f"NOT CURRENT: {old}")
     p.section("Scale")
     p.row("Revenue", st.annual("revenue"))
     rev = p.at()

@@ -9,9 +9,16 @@ value is a Fact carrying the filing it came from.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import date
 
 from . import edgar, lineitems as L
 from .banker_xlsx import Fact
+
+
+#: Days after a fiscal year ends for which it is still the latest one a reader can
+#: expect: a year, and the longest a 20-F or a late 10-K takes. The website's comps
+#: page has the same limit (CURRENT_FOR.annual, lib/current-for.ts in L3vlup).
+CURRENT_FOR = 515
 
 
 @dataclass
@@ -38,6 +45,24 @@ class Statements:
         vals = [f for f in self.annual(key) if f.value is not None]
         return vals[-1] if vals else Fact(None)
 
+    def in_latest_year(self, key: str) -> Fact:
+        """The line in the latest year, or nothing. `latest` reaches back to whichever
+        year last had a value, which is no use beside another line: operating income
+        for one year plus D&A for another is nobody's EBITDA."""
+        vals = self.annual(key)
+        return vals[-1] if vals else Fact(None)
+
+    def why_old(self, on: date | None = None) -> str | None:
+        """What to say where the latest year that can be read is long past, else None.
+        It happens when a company moves to a tag this repo does not read, or stops filing."""
+        if not self.ends:
+            return None
+        end = self.ends[-1]
+        if ((on or date.today()) - date.fromisoformat(end)).days <= CURRENT_FOR:
+            return None
+        return (f"The latest year that can be read ended on {end}, too long ago to be current. "
+                "A later report may exist.")
+
     @property
     def period_labels(self) -> list[tuple[str, bool]]:
         return [(lbl, False) for lbl in self.labels]
@@ -52,7 +77,6 @@ class Statements:
         """Month the fiscal year ends, for calendarisation notes on comps."""
         if not self.ends:
             return ""
-        from datetime import date
         return date.fromisoformat(self.ends[-1]).strftime("%b")
 
 
