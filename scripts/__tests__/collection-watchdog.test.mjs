@@ -13,7 +13,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { DUE_BY_HOUR, FAILING_FROM, MAX_PER_DAY, SPACING_MINUTES, STALE_HOURS, failuresInARow, watchdogDecision } from '../collection-watchdog.mjs';
+import { DUE_BY_HOUR, FAILING_FROM, HEALTH_SILENT_HOURS, MAX_PER_DAY, SPACING_MINUTES, STALE_HOURS, failuresInARow, healthSilence, watchdogDecision } from '../collection-watchdog.mjs';
 
 let pass = 0;
 let fail = 0;
@@ -80,6 +80,17 @@ eq('a cancelled run neither counts nor resets, and order does not matter', failu
   eq('before the hour, a young feed is never red', decide('2027-01-02T12:00:00Z', { runs: [bad(31, 5), bad(32, 12)] }).failing, false);
 }
 
+// Who watches data health: this run, on its own schedule (January 2027).
+{
+  const h = (hours, o = {}) => ({ event: 'schedule', head_branch: 'main', status: 'completed', created_at: hoursAgo(hours), ...o });
+  eq(`data health that started ${HEALTH_SILENT_HOURS - 1}h ago is running`, healthSilence([h(HEALTH_SILENT_HOURS - 1)], now).silent, false);
+  eq(`...${HEALTH_SILENT_HOURS + 1}h ago is silent`, healthSilence([h(HEALTH_SILENT_HOURS + 1)], now).silent, true);
+  eq('...the newest run decides, in any order', healthSilence([h(60), h(5), h(40)], now).silent, false);
+  eq('...one in progress counts as started', healthSilence([h(1, { status: 'in_progress' }), h(60)], now).silent, false);
+  eq('...a run on another branch does not count', healthSilence([h(2, { head_branch: 'feature' }), h(60)], now).silent, true);
+  eq('...no runs at all is silent', healthSilence([], now).silent, true);
+}
+
 // ── the CLI, from a checkout ─────────────────────────────────────────────
 {
   const dir = mkdtempSync(join(tmpdir(), 'watchdog-'));
@@ -92,9 +103,15 @@ eq('a cancelled run neither counts nor resets, and order does not matter', failu
     execFileSync(process.execPath, [join(process.cwd(), 'scripts/collection-watchdog.mjs'), '--runs', 'runs.json', '--now', now.toISOString(), '--output', out, ...extra], { cwd: dir, encoding: 'utf8' });
     return readFileSync(out, 'utf8').trim();
   };
-  eq('CLI: a stale feed with nothing running starts a collection', cli(), 'action=dispatch\nfailing=false');
+  eq('CLI: a stale feed with nothing running starts a collection', cli(), 'action=dispatch\nfailing=false\nhealth_silent=false');
   writeFileSync(join(dir, 'data/board-checks/2026-12-02.json'), '{}');
-  eq('CLI: today\'s board checks on main stop it', cli(), 'action=none\nfailing=false');
+  eq('CLI: today\'s board checks on main stop it', cli(), 'action=none\nfailing=false\nhealth_silent=false');
+  writeFileSync(join(dir, 'health.json'), JSON.stringify({ workflow_runs: [{ event: 'schedule', head_branch: 'main', created_at: hoursAgo(50) }] }));
+  eq('CLI: data health silent for 50h is said, whatever the tracker', cli(['--health-runs', 'health.json']).split('\n').at(-1), 'health_silent=true');
+  writeFileSync(join(dir, 'health.json'), JSON.stringify({ workflow_runs: [{ event: 'schedule', head_branch: 'main', created_at: hoursAgo(20) }] }));
+  eq('CLI: data health that ran yesterday is not', cli(['--health-runs', 'health.json']).split('\n').at(-1), 'health_silent=false');
+  writeFileSync(join(dir, 'health.json'), 'not json');
+  eq('CLI: runs that cannot be read are never read as healthy', cli(['--health-runs', 'health.json']).split('\n').at(-1), 'health_silent=true');
 }
 
 // ── the workflow that runs it ────────────────────────────────────────────
@@ -105,6 +122,8 @@ eq('a cancelled run neither counts nor resets, and order does not matter', failu
   eq('...and fails the run when it gives up', /if: steps\.decide\.outputs\.action == 'give-up'[\s\S]*?exit 1/.test(wf), true);
   eq('...and when collections keep failing, after the start step', wf.indexOf('- name: Start the collection') < wf.indexOf("if: steps.decide.outputs.failing == 'true'") && /failing == 'true'[\s\S]*?exit 1/.test(wf), true);
   eq('it reads main, not the commit it was started on', /ref: main/.test(wf), true);
+  eq('it reads data health\'s runs and hands them to the decision', /data-health\.yml\/runs\?branch=main[\s\S]*?--health-runs/.test(wf), true);
+  eq('...and fails the run when data health is silent, whatever failed before it', /if: \$\{\{ !cancelled\(\) && steps\.decide\.outputs\.health_silent == 'true' \}\}[\s\S]*?exit 1/.test(wf), true);
   const build = readFileSync('.github/workflows/build-samples.yml', 'utf8');
   eq('build-samples.yml is one concurrency group that never cancels, so a dispatch only queues', /concurrency:\n {2}group: build-samples\n {2}cancel-in-progress: false/.test(build), true);
 }

@@ -118,6 +118,33 @@ export function watchdogDecision({ feedGeneratedAt, haveToday = false, runs = []
   return { ...base, action: 'dispatch', reason: `${why}, and no collection is running; starting one (${mine.length + 1} of ${maxPerDay} today)` };
 }
 
+/**
+ * Who watches the check from outside? scripts/data-health.mjs, run once a day
+ * by data-health.yml, is what turns a missed day, a silent schedule or a stale
+ * source into the `data-incident` issue, and it watches this watchdog (12
+ * hours of silence is an incident). Nothing watched it back: a dropped
+ * data-health schedule was noticed by nobody, and every alert it would have
+ * raised went with it. So this run, which GitHub starts several times a day
+ * on a different schedule, reads data-health.yml's recent runs too and ends
+ * red when none has started for HEALTH_SILENT_HOURS. Pure.
+ *
+ * @param runs  data-health.yml's workflow_runs from the Actions API
+ * @returns { silent, ageHours, reason }
+ */
+export const HEALTH_SILENT_HOURS = 36;
+export function healthSilence(runs = [], now = new Date(), silentHours = HEALTH_SILENT_HOURS) {
+  const started = (Array.isArray(runs) ? runs : [])
+    .filter((r) => (r.head_branch ?? 'main') === 'main' && ['schedule', 'workflow_dispatch'].includes(r.event))
+    .map((r) => Date.parse(r.created_at))
+    .filter(Number.isFinite)
+    .sort((a, b) => b - a)[0];
+  if (started === undefined) return { silent: true, ageHours: null, reason: 'data-health.yml has no run on main in the runs read' };
+  const ageHours = Math.round(((now.getTime() - started) / 3_600_000) * 10) / 10;
+  return ageHours > silentHours
+    ? { silent: true, ageHours, reason: `data-health.yml has not started on main for ${Math.round(ageHours)}h (allowed ${silentHours}h); nothing is checking the collections from outside` }
+    : { silent: false, ageHours, reason: `data-health.yml last started ${Math.round(ageHours)}h ago` };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arg = (n) => {
     const i = process.argv.indexOf(`--${n}`);
@@ -147,6 +174,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   else if (d.action === 'dispatch') console.log(`::warning title=Tracker collection started by the watchdog::${line}`);
   else console.log(line);
   if (d.failing) console.log(`::error title=Tracker collections keep failing::the last ${d.failures} collections failed and ${d.dayDue ? "today's board checks are not on main" : `the feed is ${d.ageHours ?? 'an unknown number of'} hours old`}; read the newest Collect and build run`);
+  // Optional, so an older workflow file that does not fetch them still runs.
+  let health = null;
+  const healthFile = arg('health-runs');
+  if (healthFile) {
+    try {
+      const parsed = JSON.parse(readFileSync(healthFile, 'utf8'));
+      health = healthSilence(Array.isArray(parsed) ? parsed : parsed.workflow_runs ?? [], now);
+    } catch (e) {
+      health = { silent: true, ageHours: null, reason: `data-health.yml's runs could not be read (${e.message})` };
+    }
+    if (health.silent) console.log(`::error title=Data health is not running::${health.reason}`);
+    else console.log(health.reason);
+  }
   const out = arg('output');
-  if (out) appendFileSync(out, `action=${d.action}\nfailing=${d.failing}\n`);
+  if (out) appendFileSync(out, `action=${d.action}\nfailing=${d.failing}\nhealth_silent=${health?.silent === true}\n`);
 }
