@@ -1303,9 +1303,13 @@ function toIsoDate(value, { allowFuture = false } = {}) {
  * `token || tenant` stays first so every id already in the ledger and the
  * history file keeps its value; only the families that were producing
  * `undefined` change.
+ *
+ * `idToken` keeps the ids of a firm whose board was renamed. Lendable's Ashby
+ * board became `zable` in December 2026 with the same postings on it: under a
+ * new key each would be a second role at a second address.
  */
 export function firmKey(firm) {
-  const raw = firm.token || firm.tenant || firm.host || firm.domain || firm.firm || 'unknown';
+  const raw = firm.idToken || firm.token || firm.tenant || firm.host || firm.domain || firm.firm || 'unknown';
   return String(raw).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
