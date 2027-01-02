@@ -7,9 +7,10 @@
 // Runs in GitHub Actions (open internet); /macro/calendar renders from the
 // committed JSON. One failing source never wipes the others.
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { carryUndelivered, nothingAnswered } from '../lib/feed-outcomes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = { 'User-Agent': 'L3VLUP-calendar/1.0 (educational; contact: suro@l3vlup.com)' };
@@ -442,23 +443,42 @@ const SOURCES = [
 const invoked = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (invoked) {
   let events = [];
+  const outcomes = [];
   for (const s of SOURCES) {
     process.stdout.write(`Fetching ${s.name}… `);
     try {
       const got = await s.fetch();
       const inWindow = got.filter((e) => e.date >= today && e.date <= horizon);
       console.log(`${got.length} parsed, ${inWindow.length} in the next ${HORIZON_DAYS} days`);
-      events.push(...inWindow);
+      // `feed` names the reader, so tomorrow a failed one can carry its dates.
+      events.push(...inWindow.map((e) => ({ ...e, feed: s.name })));
+      // A schedule page that parses to nothing has changed shape; it is not
+      // an agency with no releases (lib/feed-outcomes.mjs).
+      outcomes.push({ source: s.name, ok: true, items: got.length });
+      if (!got.length) console.log(`  ${s.name} answered and nothing on it could be read; its dates already on main are kept`);
     } catch (err) {
       console.log(`FAILED: ${err.message}`);
+      outcomes.push({ source: s.name, ok: false, items: 0 });
     }
     await new Promise((r) => setTimeout(r, 800));
   }
 
-  if (events.length === 0) {
-    console.error('No events fetched — leaving existing calendar untouched.');
+  const silent = nothingAnswered(outcomes);
+  if (silent || events.length === 0) {
+    console.error(`Economic calendar: ${silent ?? 'no event fell in the window'}; leaving the existing calendar untouched.`);
     process.exit(1);
   }
+
+  // A source that did not deliver keeps the dates it gave before that are
+  // still ahead, rather than taking them out of the calendar this morning.
+  let previous = null;
+  try {
+    previous = JSON.parse(readFileSync(join(ROOT, 'data', 'calendar.auto.json'), 'utf8'));
+  } catch { /* first run, or unreadable: nothing to carry */ }
+  const carried = carryUndelivered({ previous, outcomes, fresh: events, from: today, to: horizon });
+  if (carried.length) console.log(`Carried ${carried.length} dates from sources that did not deliver this run`);
+  events.push(...carried);
+  const failedFeeds = outcomes.filter((o) => !o.ok || !o.items).map((o) => o.source);
 
   // The statistical agencies publish a long tail of niche releases. Keep the ones
   // a finance candidate could plausibly be asked about; drop the rest.
@@ -479,7 +499,7 @@ if (invoked) {
   mkdirSync(join(ROOT, 'data'), { recursive: true });
   writeFileSync(
     join(ROOT, 'data', 'calendar.auto.json'),
-    JSON.stringify({ generatedAt: new Date().toISOString(), events })
+    JSON.stringify({ generatedAt: new Date().toISOString(), ...(failedFeeds.length ? { failedFeeds } : {}), events })
   );
 
   const byCountry = events.reduce((acc, e) => ({ ...acc, [e.country]: (acc[e.country] ?? 0) + 1 }), {});
