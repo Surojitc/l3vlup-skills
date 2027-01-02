@@ -23,7 +23,7 @@ import os
 import time
 import urllib.error
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from .banker_xlsx import Fact, Source
@@ -260,6 +260,39 @@ def annual_series(facts: dict, tags: list[str], *, unit_kind: str = "USD",
         if best is None or score > best:
             best, best_map = score, by_end
     return dict(sorted(best_map.items())[-years:]) if best_map else {}
+
+
+# Filers whose "Depreciation" line is printed as depreciation and amortisation,
+# or whose amortisation is of right-of-use assets: adding would count it twice.
+# Read from the printed statements on 29 December 2026: FormFactor, Steakholder
+# Foods, Polyrizon, Change Agents Corporation and Uxin.
+AMORTISATION_NOT_APART = {"1039399", "1828098", "1893645", "1630212", "1729173"}
+
+# Filers whose own statements do not agree with the two tags added together, by
+# over 1% of EBITDA, for the year or the quarters since (Intuit, Keurig Dr Pepper,
+# MasterBrand, Marriott): the sum cannot be relied on, so no D&A is given.
+DA_SHORT_OF_PRINT = {"896878", "1418135", "1061219", "816956", "9092", "1020710", "1124796", "1823466", "1123494", "1173489", "1576427", "1674440", "1818093", "897077", "14707", "1481513", "1529192", "1938046", "1780785", "1814067", "1803407", "1941365", "1048286", "1800227", "1356093", "2077709", "104889", "1679268", "912093", "936395", "1805833", "946644", "948320", "855658", "88941", "1938109", "1787306", "2000178", "1621832", "2053641", "1734107", "1723690", "1078271", "1035267", "1517413", "1624794", "1708035", "78749", "1826457", "1699031", "1117057", "3453"}
+
+
+def with_amortisation(facts: dict, rows: list[Observation]) -> list[Observation]:
+    """
+    D&A where the filer tags depreciation and amortisation apart.
+
+    AbbVie tags $762m of depreciation for 2025 beside $7,377m of amortisation
+    of intangibles, and no line for both. The amortisation of the same dates is
+    added; a line that already holds both is left as filed.
+    """
+    if str(facts.get("cik", "")).lstrip("0") in DA_SHORT_OF_PRINT and any(o.tag == "Depreciation" for o in rows):
+        return []
+    if str(facts.get("cik", "")).lstrip("0") in AMORTISATION_NOT_APART:
+        return rows
+    amortised = {(o.start, o.end): o for o in sorted(
+        observations(facts, "AmortizationOfIntangibleAssets"), key=lambda o: o.filed or "9999", reverse=True)}
+    out = []
+    for o in rows:
+        a = amortised.get((o.start, o.end)) if o.tag == "Depreciation" else None
+        out.append(replace(o, tag=f"{o.tag} + {a.tag}", value=o.value + a.value) if a and a.value > 0 else o)
+    return out
 
 
 def fiscal_labels(facts: dict, ends: list[str]) -> dict[str, str]:
