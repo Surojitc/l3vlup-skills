@@ -997,14 +997,14 @@
    "ltmEbitda": -539.8,
    "ltmEbit": -564.0,
    "ltmEbitEnd": "2026-09-30",
-   "netDebt": -591.5,
+   "netDebt": -445.3,
    "ltmPeriodEnd": "2026-09-30",
    "ltmRevenueEnd": "2026-09-30",
    "ltmEbitdaEnd": "2026-09-30",
    "revenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
    "balanceSheetDate": "2026-09-30",
    "ebitdaBasis": "FY2025 + 3Q to 2026-09-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + Depreciation+AmortizationOfIntangibleAssets)",
-   "netDebtBasis": "Current portion of royalty financing agreement 10.2 + Debt, long-term 544.9 - CashAndCashEquivalentsAtCarryingValue - Marketable securities",
+   "netDebtBasis": "Current portion of royalty financing agreement 10.2 + Debt, long-term 544.9 + Royalty financing agreement 146.2 - CashAndCashEquivalentsAtCarryingValue - Marketable securities",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2026-10-23",
@@ -1053,9 +1053,18 @@
    "vwap30": 105.42,
    "equityValue": 38391.5,
    "equityValueBasis": "$175 a share x 219.380m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 37800.0,
-   "evLtmRev": 24.87,
-   "doubt": []
+   "ev": 37946.2,
+   "evLtmRev": 24.97,
+   "doubt": [],
+   "revisions": [
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": -591.5,
+     "to": -445.3,
+     "cause": "the long-term part of a royalty financing was not counted as debt"
+    }
+   ]
   },
   {
    "id": "0001140361-26-047921",

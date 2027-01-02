@@ -153,7 +153,7 @@ _DEBT_WORDS = (
     r"|\bnotes? (?:and (?:loans?|bonds?|debentures?|mortgages?|other borrowings?) )?payable\b|\b(?:senior|subordinated|convertible|exchangeable|secured|unsecured|promissory|medium-term|long-term|short-term|current|equipment) (?:\w+ ){0,3}notes?\b"
     r"|\bbonds? payable\b|\bbonds\b|\bmortgages?\b|\bnotes, (?:net|less|current)|^notes?\b|\bbank overdrafts?\b|\b(?:first|second|junior)[- ]lien\b|\bcurrent (?:portion|maturities|installments?) of (?:long-term|the long-term)|\bmaturities of long-term|\bfinancial liabilities, (?:current|non-?current)|^loans?\b|\bterm loan|\bcollateralized financing"
     r"|\blong-?term obligations?\b(?!.*(?:benefit|closure))|^financial obligations?\b|\breceivables? (?:securiti[sz]ation|facility|financing)|\bsecuriti[sz]ation (?:facility|borrowing)"
-    r"|\binterest[- ]bearing (?:loans|liabilities)|\bfinancing obligations?\b|\bsenior notes\b|\bnon-?recourse"
+    r"|\binterest[- ]bearing (?:loans|liabilities)|\bfinancing obligations?\b|\broyalty financing\b|\bsenior notes\b|\bnon-?recourse"
     # Ormat's project loans are lines called only "Full recourse"; Gemini owes "Related party loans"
     r"|^(?:full |limited )?recourse\b|^(?:related|third)[- ]party loans\b|^other notes\b(?!.*(?:accounts|trade|payable))|\bbond liabilities\b|\bsecuriti[sz]ation obligations?\b|^financing arrangements?\b|^(?:equipment|vehicle) financing\b"
 )
