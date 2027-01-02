@@ -1484,8 +1484,12 @@
     {
       "firm": "Lendable",
       "ats": "ashby",
-      "token": "lendable",
-      "tier": "Fintech"
+      "token": "zable",
+      "idToken": "lendable",
+      "tier": "Fintech",
+      "discoveredVia": "https://careers.zable.com/",
+      "discoveredAt": "2027-01-02",
+      "postingsAtDiscovery": 55
     },
     {
       "firm": "Mako",

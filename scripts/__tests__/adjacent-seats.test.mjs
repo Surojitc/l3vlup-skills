@@ -25,10 +25,17 @@ function eq(name, got, want) {
     ['Manager, Corporate FP&A', 'Finance & Accounting'],
     ['Treasury Analyst', 'Finance & Accounting'],
     ['Capital Markets Associate', 'Finance & Accounting'],
+    ['Senior Business Controller', 'Finance & Accounting'],
+    ['Senior Treasury Specialist', 'Finance & Accounting'],
+    ['Financial Risk Analyst', 'Finance & Accounting'],
   ]) eq(`finance only, kept: ${t}`, row(t), v);
-  for (const t of ['Senior Accountant', 'Tax Manager', 'Internal Audit Manager', 'Senior Product Manager', 'Strategy & Operations Manager'])
+  for (const t of ['Senior Accountant', 'Tax Manager', 'Internal Audit Manager', 'Senior Product Manager', 'Strategy & Operations Manager', 'Project Controller', 'Plant Controller', 'Accounting Controller', 'Controller', 'Head of Business Controlling'])
     eq(`finance only, left out: ${t}`, row(t), null);
   eq('without the setting the product manager is read', row('Senior Product Manager', { ...AXLE, experiencedSeats: undefined }), 'Product Management');
+  eq('a renamed board keeps the ids its roles had', [
+    toExperiencedOpportunity({ id: '1', title: 'Treasury Analyst', location: 'London', url: 'https://example.com/1' }, { ...AXLE, token: 'renamed', idToken: 'axle' })?.id,
+    row('Treasury Analyst', { ...AXLE, token: 'renamed' }),
+  ], ['greenhouse-axle-1', 'Finance & Accounting']);
   eq('no seat is no finance seat', isFinanceOrDealSeat('Treasury Analyst', null), false);
 }
 const area = (title, tier) => classifyAdjacentSeat(title, { tier })?.vertical ?? null;
