@@ -34,8 +34,21 @@ from openpyxl.styles import Font, PatternFill  # noqa: E402
 EST_FILL = PatternFill("solid", fgColor="FFFFF2CC")
 
 
-def _ltm_or_fy(st: financials.Statements, key: str) -> Fact:
-    return st.latest(key)
+def _line(st: financials.Statements, key: str) -> Fact:
+    """One line for one filer: the latest year's, and nothing where that year is long
+    past. A multiple of an old year beside today's price is not a multiple."""
+    return Fact(None) if st.why_old() else st.in_latest_year(key)
+
+
+def _debt(st: financials.Statements) -> Fact:
+    """Short and long-term debt in the latest year. Where a filer has tagged one of
+    them before and not in that year, half its debt is unread: nothing, not the half."""
+    keys = ("long_term_debt", "short_term_debt")
+    now = [_line(st, k) for k in keys]
+    known = [f for f in now if f.value is not None]
+    if not known or any(f.value is None and st.latest(k).value is not None for f, k in zip(now, keys)):
+        return Fact(None)
+    return Fact(sum(f.value for f in known), next((f.source for f in known if f.source), None))
 
 
 def build(target: str, peers: list[str], out_dir: Path, years: int = 3) -> Path:
@@ -72,7 +85,7 @@ def build(target: str, peers: list[str], out_dir: Path, years: int = 3) -> Path:
         c = s.ws.cell(price, 4 + k)
         c.fill = EST_FILL
         c.font = Font(color=BLUE, size=10)
-    s.row("Diluted shares outstanding", [loaded[t].latest("shares_diluted") for t in loaded], "SH")
+    s.row("Diluted shares outstanding", [_line(loaded[t], "shares_diluted") for t in loaded], "SH")
     sh = s.at()
     s.row("Market capitalisation",
           [f'=IFERROR({s.col(k)}{price}*{s.col(k)}{sh},"")' for k in range(n)],
@@ -81,20 +94,11 @@ def build(target: str, peers: list[str], out_dir: Path, years: int = 3) -> Path:
     s.blank()
 
     s.section("Capital structure (as filed)")
-    s.row("Total debt", [
-        Fact(
-            None if all(loaded[t].latest(k2).value is None
-                        for k2 in ("short_term_debt", "long_term_debt"))
-            else sum(loaded[t].latest(k2).value for k2 in ("short_term_debt", "long_term_debt")
-                     if loaded[t].latest(k2).value is not None),
-            next((loaded[t].latest(k2).source for k2 in ("long_term_debt", "short_term_debt")
-                  if loaded[t].latest(k2).source), None),
-        ) for t in loaded
-    ])
+    s.row("Total debt", [_debt(loaded[t]) for t in loaded])
     debt = s.at()
-    s.row("Cash and equivalents", [loaded[t].latest("cash") for t in loaded])
+    s.row("Cash and equivalents", [_line(loaded[t], "cash") for t in loaded])
     cash = s.at()
-    s.row("Short-term investments", [loaded[t].latest("short_term_investments") for t in loaded])
+    s.row("Short-term investments", [_line(loaded[t], "short_term_investments") for t in loaded])
     sti = s.at()
     s.row("Net debt / (net cash)",
           [f'=IFERROR({s.col(k)}{debt}-{s.col(k)}{cash}-{s.col(k)}{sti},"")' for k in range(n)],
@@ -109,17 +113,17 @@ def build(target: str, peers: list[str], out_dir: Path, years: int = 3) -> Path:
     s.section("Operating (latest fiscal year as filed)")
     s.row("Fiscal year end", [loaded[t].fiscal_year_ends for t in loaded], "General",
           italic=True, formula=True)
-    s.row("Period covered", [loaded[t].labels[-1] if loaded[t].labels else "—"
+    s.row("Period covered", [loaded[t].labels[-1] if loaded[t].labels and not loaded[t].why_old() else "—"
                              for t in loaded], "General", italic=True, formula=True)
-    s.row("Revenue", [loaded[t].latest("revenue") for t in loaded])
+    s.row("Revenue", [_line(loaded[t], "revenue") for t in loaded])
     rev = s.at()
-    s.row("Gross profit", [loaded[t].latest("gross_profit") for t in loaded])
+    s.row("Gross profit", [_line(loaded[t], "gross_profit") for t in loaded])
     gp = s.at()
     s.pct_row("% gross margin",
               [f'=IFERROR({s.col(k)}{gp}/{s.col(k)}{rev},"")' for k in range(n)])
-    s.row("Operating income", [loaded[t].latest("operating_income") for t in loaded])
+    s.row("Operating income", [_line(loaded[t], "operating_income") for t in loaded])
     ebit = s.at()
-    s.row("Depreciation and amortisation", [loaded[t].latest("d_and_a") for t in loaded])
+    s.row("Depreciation and amortisation", [_line(loaded[t], "d_and_a") for t in loaded])
     da = s.at()
     s.row("EBITDA",
           [f'=IFERROR({s.col(k)}{ebit}+{s.col(k)}{da},"")' for k in range(n)],
@@ -127,8 +131,8 @@ def build(target: str, peers: list[str], out_dir: Path, years: int = 3) -> Path:
     ebitda = s.at()
     s.pct_row("% EBITDA margin",
               [f'=IFERROR({s.col(k)}{ebitda}/{s.col(k)}{rev},"")' for k in range(n)])
-    s.row("Net income", [loaded[t].latest("net_income") for t in loaded])
-    s.row("Diluted EPS", [loaded[t].latest("eps_diluted") for t in loaded], "S")
+    s.row("Net income", [_line(loaded[t], "net_income") for t in loaded])
+    s.row("Diluted EPS", [_line(loaded[t], "eps_diluted") for t in loaded], "S")
     eps = s.at()
     s.blank()
 
@@ -190,6 +194,12 @@ def build(target: str, peers: list[str], out_dir: Path, years: int = 3) -> Path:
                f"({', '.join(sorted(fyes))}). The multiples above compare different "
                "twelve-month windows. Calendarise to a common year end before using "
                "them, and say in the footnote which filers were adjusted and how.")
+    for t, st in loaded.items():
+        if st.why_old():
+            s.note(f"{t} is left blank. {st.why_old()}")
+    for st in loaded.values():
+        for why in st.held:
+            s.note(why)
     if failed:
         s.note("Not resolved on EDGAR: " + "; ".join(f"{t} ({why})" for t, why in failed))
     s.finish()

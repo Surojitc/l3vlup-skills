@@ -57,8 +57,9 @@ INCOME = {
         "DepreciationAndAmortization",
         "DepreciationAmortizationAndAccretionNet",
         "DepreciationDepletionAndAmortizationPeriodIncreaseDecrease",
+        # Depreciation alone: edgar.with_amortisation adds the amortisation
+        # tagged beside it. Amortisation alone is never D&A.
         "Depreciation",
-        "AmortizationOfIntangibleAssets",
         "CostOfGoodsAndServicesSoldDepreciationAndAmortization",
     ],
     "sbc": ["ShareBasedCompensation", "AllocatedShareBasedCompensationExpense"],

@@ -37,6 +37,32 @@ assert all(f.source for f in st.annual("revenue")), "a revenue year lost its sou
 srcs = {f.source.label for f in st.annual("revenue")}
 assert srcs == {f"FIXA {l} 10-K" for l in st.labels}, f"source labels drifted: {srcs}"
 assert st.annual("d_and_a")[-1].value is not None, "D&A dropped off the axis"
+from lib import edgar, lineitems  # noqa: E402
+
+# --- regression: depreciation alone is not D&A (AbbVie 2025, $m) ------------
+_year = lambda v: {"units": {"USD": [{"start": "2025-01-01", "end": "2025-12-31", "val": v, "form": "10-K",
+                                       "filed": "2026-02-20", "accn": "0000000001-26-000001", "fy": 2025, "fp": "FY"}]}}
+
+
+def _da(**tags):
+    facts = {"facts": {"us-gaap": {k: _year(v) for k, v in tags.items()}}}
+    series = edgar.annual_series(facts, lineitems.INCOME["d_and_a"])
+    return [o.value for o in edgar.with_amortisation(facts, list(series.values()))]
+
+
+assert _da(Depreciation=762, AmortizationOfIntangibleAssets=7377) == [8139], "amortisation tagged apart was left out"
+assert _da(DepreciationDepletionAndAmortization=8139, Depreciation=762, AmortizationOfIntangibleAssets=7377) == [8139], \
+    "a line holding both was added to"
+assert _da(Depreciation=2465) == [2465] and _da(AmortizationOfIntangibleAssets=7377) == [], "one part read as the whole"
+# FormFactor prints one line for both under the depreciation tag.
+_form = {"cik": 1039399, "facts": {"us-gaap": {"Depreciation": _year(38), "AmortizationOfIntangibleAssets": _year(2)}}}
+assert [o.value for o in edgar.with_amortisation(_form, list(edgar.annual_series(_form, lineitems.INCOME["d_and_a"]).values()))] == [38], \
+    "amortisation counted twice"
+# Intuit's tags hold 672 of the 846 its statement prints: no figure, unless one line holds both.
+_short = {"cik": 896878, "facts": {"us-gaap": {"Depreciation": _year(187), "AmortizationOfIntangibleAssets": _year(485)}}}
+assert edgar.with_amortisation(_short, list(edgar.annual_series(_short, lineitems.INCOME["d_and_a"]).values())) == [], \
+    "a sum short of the printed statement was given"
+
 from tests.make_fixture import STALE_TAG, LIVE_TAG  # noqa: E402
 
 # --- regression: an abandoned tag must not win on preference order ----------
@@ -179,3 +205,55 @@ try:
 finally:
     _econ.urllib.request.urlopen = _real
 print("PASS  sync_econ.get backs off, honours Retry-After, never retries a refusal and never waits past the run's budget")
+
+# --- how old, and whose year -------------------------------------------------
+# A comps sheet took each line's own latest year, so Deere's operating income of one
+# year stood beside its D&A of another, and Wells Fargo's 2019 beside today's price.
+import importlib.util as _ilu  # noqa: E402
+from datetime import date as _date  # noqa: E402
+from lib.banker_xlsx import Fact as _Fact  # noqa: E402
+
+_spec = _ilu.spec_from_file_location("comps_build_rules", ROOT / "skills/comps-set-builder/build.py")
+_comps = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_comps)
+
+
+def _st(end, **rows):
+    st = financials.Statements("T", "1", "T", ends=["2024-12-31", end], labels=["FY1", "FY2"])
+    st.rows = {k: [_Fact(v) for v in vs] for k, vs in rows.items()}
+    return st
+
+
+assert _st("2025-07-31").why_old(_date(2026, 12, 28)) is None, "515 days is still the latest year"
+assert "2025-07-31" in _st("2025-07-31").why_old(_date(2026, 12, 29)), "516 days is not"
+_now = _date.today().isoformat()
+half = _st(_now, operating_income=[5, None], d_and_a=[1, 2], long_term_debt=[90, None], short_term_debt=[10, 12])
+assert _comps._line(half, "operating_income").value is None and _comps._line(half, "d_and_a").value == 2, "one year for both lines"
+assert half.latest("operating_income").value == 5, "the earlier year is still on the record"
+assert _comps._debt(half).value is None, "half the debt is not the debt"
+assert _comps._debt(_st(_now, long_term_debt=[90, 80], short_term_debt=[10, 12])).value == 92
+assert _comps._debt(_st(_now, long_term_debt=[90, 80])).value == 80, "a filer that never tagged the other is read as before"
+gone = _st("2019-12-31", revenue=[1, 2], long_term_debt=[3, 4])
+assert _comps._line(gone, "revenue").value is None and _comps._debt(gone).value is None, "an old year is left blank"
+print("PASS  comps: one latest year for every line, nothing from a year long past, and never half the debt")
+
+# ------------------------------------------------------- figures left out
+from lib import withheld as _withheld  # noqa: E402
+
+
+def _series(**lines):
+    return {k: {e: edgar.Observation(tag="x", taxonomy="us-gaap", unit="USD", start=None, end=e, value=v * 1e6, form="10-K", filed="2026-02-20", accession="a", fy=None, fp="FY", frame=None)
+                for e, v in vs.items()} for k, vs in lines.items()}
+
+
+_ABBV = {"revenue": {"2025-12-31": 61160}, "operating_income": {"2025-12-31": 15075}}
+assert list(_withheld.held("1551152", "AbbVie", _series(**_ABBV, d_and_a={"2025-12-31": 762}))) == ["d_and_a"], "depreciation alone is left out"
+assert _withheld.held("1551152", "AbbVie", _series(**_ABBV, d_and_a={"2025-12-31": 8139})) == {}, "the printed figure stands"
+assert list(_withheld.held("1551152", "AbbVie", _series(**_ABBV, d_and_a={"2019-12-31": 464}))) == ["d_and_a"], "an older year does not stand in"
+assert "d_and_a" not in _withheld.held("2488", "AMD", _series(operating_income={"2025-12-27": 3694}, d_and_a={"2025-12-27": 3004})), "a year end rounded to the month end still matches"
+assert list(_withheld.held("1060391", "Republic", _series(revenue={"2025-12-31": 19027}))) == ["revenue"]
+assert _withheld.held("1060391", "Republic", _series(revenue={"2025-12-31": 16591})) == {}
+assert set(_withheld.held("773840", "Honeywell", _series(revenue={"2025-12-31": 37442}))) == set(_withheld.OPERATING), "a restated year takes operating income with it"
+assert _withheld.held("773840", "Honeywell", _series(revenue={"2026-12-31": 1})) == {}, "and only that year"
+assert _withheld.held("320193", "Apple", _series(revenue={"2026-09-26": 1})) == {}
+print("PASS  figures known not to be the printed ones are left out, with the reason")
