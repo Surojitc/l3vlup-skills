@@ -1125,6 +1125,12 @@ def quarter_signature(f: dict) -> list[str]:
     return [f["accession"], *(a["accession"] for a in f.get("extras", []))]
 
 
+def read_signature(f: dict, got: dict | None) -> list[str]:
+    """The accessions a quarter was actually read from: the planned signature less any amendment read_quarter could not fetch."""
+    unread = set((got or {}).get("unread", []))
+    return [a for a in quarter_signature(f) if a not in unread]
+
+
 def read_quarter(entry: dict, f: dict, *, use_cache: bool, stats: dict) -> dict | None:
     """A planned quarter's full table, with its amendments merged and its filer recorded."""
     try:
@@ -1138,12 +1144,22 @@ def read_quarter(entry: dict, f: dict, *, use_cache: bool, stats: dict) -> dict 
         return None
     stats["cached" if got.get("fromCache") else "fetched"] += 1
     amended = []
+    # An amendment EDGAR would not serve is left out of this reading, and
+    # named in `unread`. The quarter is still usable today, but it is not the
+    # quarter quarter_signature() describes: funds_history.py stores the
+    # signature a quarter was read from, and until January 2027 it stored the
+    # planned one, so a NEW HOLDINGS amendment that failed once was never read
+    # again (the signature already listed it). Callers that record a
+    # signature take `unread` out of it (read_signature), so the next run
+    # sees the difference and reads the quarter again.
+    unread = []
     for a in f.get("extras", []):
         try:
             extra = read_filing(a["cik"], a, use_cache=use_cache)
         except Exception as e:
             print(f"    {a['quarter']} {a['accession']} (amendment): {type(e).__name__}: {e}")
             stats["filingErrors"] += 1
+            unread.append(a["accession"])
             continue
         if not extra or not extra.get("holdings"):
             continue
@@ -1152,6 +1168,8 @@ def read_quarter(entry: dict, f: dict, *, use_cache: bool, stats: dict) -> dict 
         amended.append({"accession": a["accession"], "filed": a["filed"], "mode": mode})
     if amended:
         got["amendedBy"] = amended
+    if unread:
+        got["unread"] = unread
     got["cik"] = f["cik"]
     delta = (got.get("checks") or {}).get("valueTotalDeltaPct")
     if delta is not None and abs(delta) > 0.5:
@@ -1170,7 +1188,27 @@ def build_manager(entry: dict, cik: str, sub: dict, quarters: int, *, use_cache:
         print("    no 13F-HR filings on file")
         return None
     chosen = plan_quarters(filings, limit=quarters, use_cache=use_cache, stats=stats)
-    parsed = [got for f in chosen if (got := read_quarter(entry, f, use_cache=use_cache, stats=stats))]
+    # The newest quarter must be read, or the manager is not built this run.
+    # read_quarter answers None both for a filing with no table (the filer's
+    # own empty report, which is the book) and for one EDGAR would not serve
+    # after four attempts. Until January 2027 both were dropped alike, so one
+    # failed download of the latest 13F quietly made the quarter before it
+    # the manager's "latest": an older book, older exits and an older date,
+    # published as current, with a row count that did not move. A read error
+    # on the newest quarter now fails the manager, and main() carries its
+    # last published row instead (carry_failed). An older quarter that fails
+    # costs one history row and the comparison with it, which derive already
+    # handles honestly (a gap is never read as exits).
+    newest = max((f["periodOfReport"] for f in chosen), default=None)
+    parsed = []
+    for f in chosen:
+        errors = stats["filingErrors"]
+        got = read_quarter(entry, f, use_cache=use_cache, stats=stats)
+        if got:
+            parsed.append(got)
+        elif f["periodOfReport"] == newest and stats["filingErrors"] > errors:
+            raise RuntimeError(f"the latest quarter, {f['quarter']} ({f['accession']}), could not be read; "
+                               "the manager is carried from the last published file")
 
     if not parsed:
         return None
@@ -1352,6 +1390,36 @@ def build_manager(entry: dict, cik: str, sub: dict, quarters: int, *, use_cache:
     }
 
 
+def carry_failed(out: list[dict], failed_entries: list[dict], previous: dict | None) -> tuple[list[dict], list[str]]:
+    """
+    The managers this run built, plus each manager it could not read carried
+    from the file as last published. Returns the rows and the carried slugs.
+
+    A whole run replaced the file with whatever it managed to read, so one
+    EDGAR timeout on one manager's submissions index removed that manager from
+    the site until next month, with nothing but a line in the log; a manager
+    is a page, and its URL went dead. The same rule as the filing watch
+    (scripts/sync-filing-watch.mjs): a manager that fails keeps what was
+    published for it, and is named, in the file (`carried`) and in the log.
+    Only a manager still in the universe is carried, so removing one from
+    data/funds.universe.json still removes it, and the publication contract
+    (which now counts managers) asks a person to confirm that loss.
+    """
+    fresh = {m["slug"] for m in out}
+    by_slug = {m.get("slug"): m for m in (previous or {}).get("managers", []) if isinstance(m, dict)}
+    carried = []
+    rows = list(out)
+    for entry in failed_entries:
+        slug = entry.get("id") or slugify(entry.get("name") or "")
+        row = by_slug.get(slug)
+        if not slug or slug in fresh or row is None:
+            continue
+        rows.append(row)
+        carried.append(slug)
+        fresh.add(slug)
+    return rows, carried
+
+
 # ── the wider universe ───────────────────────────────────────────────────────
 
 def all_filers(quarter: str) -> list[dict]:
@@ -1462,6 +1530,7 @@ def main() -> None:
         "totalMismatch": [], "failed": [], "notCurrent": [], "filerChanges": [],
     }
     out: list[dict] = []
+    failed_entries: list[dict] = []
 
     for i, entry in enumerate(managers, 1):
         label = entry.get("name", entry.get("cik", "?"))
@@ -1482,10 +1551,12 @@ def main() -> None:
         except Exception as e:
             print(f"[{i:>3}/{len(managers)}] {label}: {type(e).__name__}: {e}")
             stats["failed"].append(f"{label}: {type(e).__name__}: {e}")
+            failed_entries.append(entry)
             continue
         if not m:
             print(f"[{i:>3}/{len(managers)}] {label}: no readable holdings")
             stats["failed"].append(f"{label}: no readable holdings")
+            failed_entries.append(entry)
             continue
         out.append(m)
         lat = m["latest"]
@@ -1508,6 +1579,15 @@ def main() -> None:
         fresh = {m["slug"] for m in out}
         out = out + [m for m in kept if m["slug"] not in fresh]
         print(f"merged {len(fresh)} rebuilt manager(s) into {len(out)} already in {OUT.name}")
+    carried: list[str] = []
+    if not partial and args.universe == "curated" and OUT.exists():
+        try:
+            previous = json.loads(OUT.read_text())
+        except Exception:
+            previous = None
+        out, carried = carry_failed(out, failed_entries, previous)
+        for slug in carried:
+            print(f"  carried from the published file, not read this run: {slug}")
 
     # Slugs are what the page routes on, so a collision would silently merge two
     # managers into one URL. Disambiguate with the CIK rather than dropping either.
@@ -1531,6 +1611,7 @@ def main() -> None:
             "positions": sum(m["latest"]["positions"] for m in out),
         },
         "managers": sorted(out, key=lambda m: -(m["latest"]["aum"] or 0)),
+        **({"carried": sorted(carried)} if carried else {}),
     }
 
     body = json.dumps(payload, separators=(",", ":")) + "\n"

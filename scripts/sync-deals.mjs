@@ -7,6 +7,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { dropReissues, nothingAnswered } from '../lib/feed-outcomes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = { 'User-Agent': 'L3VLUP-pulse/1.0 (educational digest; contact: suro@l3vlup.com)' };
@@ -74,6 +75,7 @@ function parseRss(xml, source) {
 }
 
 let all = [];
+const outcomes = [];
 for (const feed of FEEDS) {
   process.stdout.write(`Fetching ${feed.source}… `);
   try {
@@ -83,10 +85,20 @@ for (const feed of FEEDS) {
     if (items.length === 0) throw new Error('0 items parsed');
     console.log(`${items.length} items`);
     all.push(...items);
+    outcomes.push({ source: feed.source, ok: true, items: items.length });
   } catch (err) {
     console.log(`FAILED: ${err.message}`);
+    outcomes.push({ source: feed.source, ok: false, items: 0 });
   }
   await new Promise((r) => setTimeout(r, 1000));
+}
+
+// Merging the last copy under today's stamp when no wire answered would
+// republish it as collected today, forever (lib/feed-outcomes.mjs).
+const silent = nothingAnswered(outcomes);
+if (silent) {
+  console.error(`Deal tape: ${silent}.`);
+  process.exit(1);
 }
 
 // Merge with existing so the tape accumulates a rolling window across runs.
@@ -100,13 +112,15 @@ try {
 const EXCLUDE = /class action|law firm|hareholder alert|investor alert|investor rights|investigation of/i;
 const DEAL = /acquisi|acquire|merger|merge[sd]?\b|takeover|take[- ]?over|buy-?out|take[- ]private|divestiture|divests?\b|sale of|to buy|purchase of|stake in|business combination|tender offer|going private|drop down/i;
 
-// Dedupe by link, newest first, keep a week's worth (max 80).
+// Dedupe by link, newest first, keep a week's worth (max 80). Then by
+// release, newest issue kept: a wire's re-issue of the same announcement has
+// a new link (lib/feed-outcomes.mjs).
 const seen = new Set();
-const items = all
+const items = dropReissues(all
   .filter((i) => !EXCLUDE.test(i.title) && DEAL.test(i.title))
   .filter((i) => (seen.has(i.link) ? false : (seen.add(i.link), true)))
   .sort((a, b) => (b.date ?? '') > (a.date ?? '') ? 1 : -1)
-  .sort((a, b) => ((a.date ?? '') < (b.date ?? '') ? 1 : -1))
+  .sort((a, b) => ((a.date ?? '') < (b.date ?? '') ? 1 : -1)))
   .slice(0, 80);
 
 if (items.length === 0) {

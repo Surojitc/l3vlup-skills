@@ -172,23 +172,9 @@ def sofr() -> dict | None:
     }
 
 
-def short_treasuries() -> dict | None:
-    """
-    The short end of the par yield curve. Same endpoint sync-macro.mjs already
-    uses for the 2Y and 10Y, so the whole curve comes from one source.
-    """
-    year = datetime.now(timezone.utc).year
-    url = (f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-           f"daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve"
-           f"&field_tdr_date_value={year}&page&_format=csv")
-    try:
-        text = get(url).decode("utf-8-sig")
-    except Exception as e:
-        print(f"  treasury: {e}")
-        return None
+def parse_bills(text: str) -> dict | None:
+    """The newest row of a par yield curve CSV that carries a bill tenor, or None. Pure."""
     rows = list(csv.DictReader(io.StringIO(text)))
-    if not rows:
-        return None
     # The file is newest-first; take the most recent row that has the tenors.
     wanted = {"1 Mo": "m1", "3 Mo": "m3", "6 Mo": "m6", "1 Yr": "y1"}
     for row in rows:
@@ -206,6 +192,51 @@ def short_treasuries() -> dict | None:
                 "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
             }
             return out
+    return None
+
+
+def short_treasuries(now: datetime | None = None, fetch=None) -> dict | None:
+    """
+    The short end of the par yield curve. Same endpoint sync-macro.mjs already
+    uses for the 2Y and 10Y, so the whole curve comes from one source.
+
+    The Treasury publishes one file per calendar year, and the new year's file
+    has no rows until the first trading day. On 1 January 2027 that file was
+    empty, this returned None, and the economic backdrop was published with
+    `treasuryBills: null` under a fresh stamp: the bills were gone from the
+    site although December's curve was one request away. An empty or
+    unreadable current year now falls back to the year before, whose newest
+    row is the latest curve there is; its `asOf` says how old it is.
+    """
+    fetch = fetch or get
+    year = (now or datetime.now(timezone.utc)).year
+    for y in (year, year - 1):
+        url = (f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+               f"daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve"
+               f"&field_tdr_date_value={y}&page&_format=csv")
+        try:
+            text = fetch(url).decode("utf-8-sig")
+        except Exception as e:
+            print(f"  treasury {y}: {e}")
+            continue
+        got = parse_bills(text)
+        if got:
+            return got
+        print(f"  treasury {y}: no row with a bill tenor yet")
+    return None
+
+
+def carry_bills(fresh: dict | None, previous: dict | None) -> dict | None:
+    """
+    This run's bills, or, when none could be read, the ones already published,
+    marked `carried`. A failed read was written as null, so one bad morning took
+    the bills off the site rather than leaving yesterday's curve (dated) on it.
+    """
+    if fresh:
+        return fresh
+    held = (previous or {}).get("treasuryBills")
+    if isinstance(held, dict) and held.get("asOf"):
+        return {**held, "carried": True}
     return None
 
 
@@ -253,6 +284,13 @@ def tax_rates() -> tuple[dict[str, float], str | None]:
 def main() -> None:
     print("SOFR");            s = sofr()
     print("Treasury bills");  t = short_treasuries()
+    if t is None:
+        try:
+            previous = json.loads(OUT.read_text())
+        except Exception:
+            previous = None
+        t = carry_bills(None, previous)
+        print(f"  no bills read this run; {'carried from ' + t['asOf'] if t else 'none on file to carry'}")
     print("IMF growth");      growth = imf("NGDP_RPCH")
     print("IMF inflation");   infl = imf("PCPIPCH")
     print("Tax rates");       taxes, tax_updated = tax_rates()

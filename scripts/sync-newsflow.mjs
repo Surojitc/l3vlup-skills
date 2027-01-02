@@ -17,6 +17,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { nothingAnswered } from '../lib/feed-outcomes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = { 'User-Agent': 'L3VLUP-newsflow/1.0 (educational digest; contact: suro@l3vlup.com)' };
@@ -145,6 +146,7 @@ function parseRss(xml, source, vertical) {
 }
 
 let all = [];
+const outcomes = [];
 for (const v of VERTICALS) {
   for (const feed of v.feeds) {
     process.stdout.write(`[${v.key}] Fetching ${feed.source}… `);
@@ -156,11 +158,21 @@ for (const v of VERTICALS) {
       console.log(`${items.length} items`);
       const include = feed.include === null ? null : (feed.include ?? v.include);
       all.push(...items.filter((i) => !include || include.test(i.title)));
+      outcomes.push({ source: feed.source, ok: true, items: items.length });
     } catch (err) {
       console.log(`FAILED: ${err.message}`);
+      outcomes.push({ source: feed.source, ok: false, items: 0 });
     }
     await new Promise((r) => setTimeout(r, 1000));
   }
+}
+
+// Every feed silent: the last copy alone, under today's stamp, would read as
+// collected today for up to a week (lib/feed-outcomes.mjs).
+const silent = nothingAnswered(outcomes);
+if (silent) {
+  console.error(`News map: ${silent}.`);
+  process.exit(1);
 }
 
 // Merge with the previous run so the map holds a rolling week even when a

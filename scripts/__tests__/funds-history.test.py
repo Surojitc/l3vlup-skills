@@ -241,6 +241,33 @@ check("budget: a quarter on file left pending keeps its record",
       sorted(q["quarter"] for q in bud_doc["quarters"]) == ["2025Q4", "2026Q1", "2026Q2"] and not bud_doc["complete"],
       sorted(q["quarter"] for q in bud_doc["quarters"]))
 
+# An amendment EDGAR would not serve (January 2027). The quarter is read from
+# the original, and its stored signature must say so; until then the planned
+# signature was stored, the quarter was never stale again, and the amendment
+# was never read.
+def without_amendment(entry, f, *, use_cache, stats):
+    got = _real_read(entry, f, use_cache=use_cache, stats=stats)
+    if got is not None and f["periodOfReport"] == "2025-12-31":
+        got = {**got, "unread": ["O-2025Q4A"]}
+    return got
+
+
+sf.read_quarter = without_amendment
+with redirect_stdout(io.StringIO()):
+    part_doc, _ = fh.build_history(entry, amended_q4, since="2013-06-30", budget=50, existing=doc, use_cache=False, stats=stats)
+sf.read_quarter = _real_read
+part_q4 = next(q for q in part_doc["quarters"] if q["quarter"] == "2025Q4")
+check("unread amendment: the stored signature is what was read, without it",
+      "O-2025Q4A" not in part_q4["signature"] and "O-2025Q4" in part_q4["signature"], part_q4["signature"])
+with redirect_stdout(io.StringIO()):
+    planned_again = sf.plan_quarters([f for f in sf.quarter_filings(amended_q4)], use_cache=False, stats=stats)
+check("unread amendment: so the next run reads that quarter again",
+      "2025-12-31" in fh.plan_work(planned_again, part_doc), fh.plan_work(planned_again, part_doc))
+check("read_signature: the planned accessions less the unread",
+      sf.read_signature({"accession": "A", "extras": [{"accession": "B"}, {"accession": "C"}]}, {"unread": ["B"]}) == ["A", "C"])
+check("read_signature: nothing unread is the planned signature",
+      sf.read_signature({"accession": "A", "extras": [{"accession": "B"}]}, {}) == ["A", "B"])
+
 # submissions(): enough is counted in periods, and with `until`, in reach.
 amended = make_sub([("13F-HR/A", "2026-06-30", "2026-09-01", "A1"), ("13F-HR/A", "2026-06-30", "2026-09-02", "A2"),
                     ("13F-HR", "2026-06-30", "2026-08-14", "A3"), ("13F-HR", "2026-03-31", "2026-05-15", "A4")])

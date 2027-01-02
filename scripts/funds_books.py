@@ -298,6 +298,12 @@ def main(argv: list[str] | None = None) -> int:
         if got is None:
             skipped += 1
             continue
+        if got.get("unread"):
+            # A book is the whole table; without an amendment it is not, and
+            # writing it under the history's signature would say it was.
+            print(f"  {mid} {q}: amendment(s) {', '.join(got['unread'])} could not be read; left for a later run")
+            pending.append(f"{mid} {q}")
+            continue
         body = book_body(mid, got, sig)
         hq = next(x for x in by_id[mid]["quarters"] if x["quarter"] == q)
         if body["positions"] != hq.get("positions") or body["aumK"] != hq.get("aumK"):

@@ -46,6 +46,7 @@ import {
   SITEMAP_PAGES_PER_RUN,
 } from '../../lib/research-index.mjs';
 import { verdictFor } from '../../lib/restricted-hosts.mjs';
+import { PAGE_TRIES, settlePage } from '../../lib/research-index.mjs';
 import { CONTRACTS, contractProblems } from '../publication-contracts.mjs';
 
 let pass = 0;
@@ -301,6 +302,22 @@ if (existsSync(OUT)) {
   for (const s of registry.filter((x) => x.method === 'beehiiv')) check(`${s.id} is a Beehiiv sitemap under /p/ and passes the rules`, registryProblems(s).length === 0 && s.path === '^/p/');
   check('no Substack-hosted feed is read as plain RSS, which lists paid posts', !registry.some((s) => !s.method && /substack\.com\/feed$/.test(s.feed)));
   check('a substack source must name the archive endpoint', registryProblems({ ...subs[0], feed: 'https://www.netinterest.co/feed' }).some((p) => p.includes('/api/v1/archive')));
+}
+
+/* a sitemap page that did not answer is asked again (January 2027) */
+{
+  const seen = new Set();
+  const unresolved = {};
+  check('a 200 settles the page', settlePage({ seen, unresolved, id: 'a', status: 200 }) === 'settled' && seen.has('a'));
+  check('a 404 settles it too: the answer is about the page', settlePage({ seen, unresolved, id: 'b', status: 404 }) === 'settled' && seen.has('b'));
+  check('a timeout is kept to ask again, not marked seen', settlePage({ seen, unresolved, id: 'c', status: 0 }) === 'retry' && !seen.has('c') && unresolved.c === 1);
+  check('so are a 429 and a 503', settlePage({ seen, unresolved, id: 'd', status: 429 }) === 'retry' && settlePage({ seen, unresolved, id: 'e', status: 503 }) === 'retry' && !seen.has('d') && !seen.has('e'));
+  check('an answer on a later run settles it and clears the count', settlePage({ seen, unresolved, id: 'c', status: 200 }) === 'settled' && seen.has('c') && !('c' in unresolved));
+  for (let i = 1; i < PAGE_TRIES; i += 1) settlePage({ seen, unresolved, id: 'f', status: 0 });
+  check(`...and after ${PAGE_TRIES} runs without one it is given up, so it cannot hold a slot for ever`, settlePage({ seen, unresolved, id: 'f', status: 0 }) === 'given-up' && seen.has('f') && !('f' in unresolved));
+  const src = readFileSync(new URL('../sync-research-index.mjs', import.meta.url), 'utf8');
+  const loop = src.slice(src.indexOf('for (const c of sitemapCandidates('), src.indexOf('discovery.seen[source.id] = '));
+  check('the collector no longer marks a page seen before asking for it', !/await sleep\(1000\);\s*seen\.add\(c\.id\);/.test(loop) && loop.includes('settlePage('));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

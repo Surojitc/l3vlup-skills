@@ -302,5 +302,18 @@ eq('on a day the collector was not due, the same file is not-due and the run is 
 const noSince = freshnessReport('open-data', { ...world(feed({ 'data/peers.auto.json': { generatedAt: hoursAgo(385) } })), expected: ['data/peers.auto.json'] }, NOW);
 eq('an expectation with no start time expects nothing', noSince.degraded, false);
 
+// A bare-date stamp (January 2027): the deadline ledger's `updatedAt`.
+{
+  const LEDGER = { path: 'data/deadlines.learned.json', label: 'the deadline ledger', freshness: { cadence: 'daily', required: true, from: 'updatedAt' } };
+  const at = new Date('2027-01-02T13:30:00Z');
+  const read = (committed) => fileFreshness(LEDGER, { updatedAt: '2027-01-01' }, committed, at);
+  eq('a bare date committed that day is aged from the commit: 22h, fresh', [read('2027-01-01T15:29:21+00:00').state, read('2027-01-01T15:29:21+00:00').ageHours], ['fresh', 22]);
+  eq('with no commit time it is aged from midnight, as before: 38h, stale', [read(null).state, read(null).ageHours], ['stale', 38]);
+  eq('a commit on another day proves nothing about the write: midnight, stale', read('2027-01-02T09:00:00Z').state, 'stale');
+  eq('a commit from the day before cannot make it younger than midnight either', read('2026-12-31T23:00:00Z').ageHours, 38);
+  eq('a full timestamp is read as itself, whatever the commit says', fileFreshness({ ...LEDGER }, { updatedAt: '2026-12-31T10:00:00Z' }, '2027-01-02T09:00:00Z', at).ageHours, 52);
+  eq('and a two-day-old bare date is stale however it landed', fileFreshness(LEDGER, { updatedAt: '2026-12-31' }, '2026-12-31T20:00:00Z', at).state, 'stale');
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

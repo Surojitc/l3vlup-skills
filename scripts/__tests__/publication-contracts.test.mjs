@@ -177,7 +177,10 @@ eq('an index that grew is published', fileProblems(decksSpec, decks(280), decks(
 refuses('an index that shrank is refused: it only ever grows', fileProblems(decksSpec, decks(200), decks(277), now), 'only ever grows');
 
 const registrySpec = CONTRACTS['ats-registry'].files.find((f) => f.path === 'lib/sources/ats-registry.json');
-const registry = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`firm-${i}`, { ats: 'greenhouse', token: `t${i}` }]));
+// The registry's real shape: { _comment, firms: [...] }. This fixture was a
+// top-level object of firms, a shape the file stopped having, so these three
+// cases passed while the rules, counting the real file's two keys, could not.
+const registry = (n) => ({ _comment: 'fixture', firms: Array.from({ length: n }, (_, i) => ({ name: `firm-${i}`, ats: 'greenhouse', token: `t${i}` })) });
 eq('discovery adding boards is published', fileProblems(registrySpec, registry(90), registry(85), now).problems, []);
 refuses('discovery losing boards is refused', fileProblems(registrySpec, registry(80), registry(85), now), 'only ever grows');
 refuses('a registry that doubled is refused', fileProblems(registrySpec, registry(200), registry(85), now), 'ceiling');
@@ -750,6 +753,36 @@ check(
   check('a thin first file is refused', fileProblems(spec, closes(400), null, now).problems.length > 0);
   check('so is one that lost a fifth of its symbols', fileProblems(spec, closes(6300), closes(7900), now).problems.length > 0);
   check('and a letter with nothing in it', fileProblems(shard, { generatedAt: '2026-12-27T06:00:00Z', calendar: [], symbols: {} }, null, now).problems.length > 0);
+}
+
+/* a count rule must have something to count (January 2027) */
+{
+  // count() falls back to Object.keys() for an object, so an entry with a
+  // count rule and no `rows` or `keyed` compares the file's top-level keys,
+  // which never change: neverShrinks on the 13F snapshot, the precedent
+  // database, the CUSIP map and the board registry could never fail. Any
+  // entry of that shape is refused here, whatever file it names.
+  const countless = [];
+  for (const [producer, c] of Object.entries(CONTRACTS)) {
+    for (const f of c.files) {
+      if (f.binary || f.shapeOnly || f.rows || f.keyed) continue;
+      if (f.neverShrinks || f.minRatio !== undefined || f.maxRatio !== undefined || f.min !== undefined) countless.push(`${producer}: ${f.path ?? f.pattern}`);
+    }
+  }
+  eq('every entry with a count rule names what it counts', countless, []);
+  const has = (problems, text) => problems.some((p) => p.includes(text));
+  const now = new Date('2027-01-02T12:00:00Z');
+  const spec = (path) => CONTRACTS['open-data'].files.find((f) => f.path === path);
+  const funds = (n) => ({ generatedAt: '2027-01-02T06:00:00Z', quarters: ['2026Q3'], counts: {}, managers: Array.from({ length: n }, (_, i) => ({ slug: `m${i}` })) });
+  check('a 13F snapshot that lost a manager is refused', has(fileProblems(spec('data/funds.auto.json'), funds(94), funds(95), now).problems, 'lost entries, 95 to 94'));
+  eq('one that kept them all passes', fileProblems(spec('data/funds.auto.json'), funds(95), funds(95), now).problems, []);
+  const deals = (n) => ({ generatedAt: '2027-01-02T06:00:00Z', startedFrom: {}, method: {}, counts: {}, transactions: Array.from({ length: n }, (_, i) => ({ id: `t${i}` })) });
+  check('a precedent database that lost a transaction is refused', has(fileProblems(spec('data/precedent-transactions.auto.json'), deals(4496), deals(4497), now).problems, 'lost entries'));
+  const map = (n) => ({ generatedAt: '2027-01-02T06:00:00Z', source: '', periods: [], count: n, tickers: Object.fromEntries(Array.from({ length: n }, (_, i) => [`C${i}`, `T${i}`])), funds: {} });
+  check('a CUSIP map that lost symbols is refused', has(fileProblems(spec('data/cusip-tickers.auto.json'), map(9000), map(19803), now).problems, 'lost entries'));
+  const registry = CONTRACTS['ats-registry'].files.find((f) => f.path === 'lib/sources/ats-registry.json');
+  const firms = (n) => ({ _comment: '', firms: Array.from({ length: n }, (_, i) => ({ name: `f${i}` })) });
+  check('a board registry that lost firms is refused', has(fileProblems(registry, firms(1200), firms(1268), now).problems, 'lost entries'));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

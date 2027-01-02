@@ -14,7 +14,7 @@
  * branch runs and the collection leaves to scripts/check-board-checks.mjs.
  */
 import { readFileSync } from 'node:fs';
-import { DEGRADED_DAY_CODES, STALE_HOURS, boardCheckHealth, coverageVerdict, gateProblems, healthSummary, median } from '../../lib/board-check-health.mjs';
+import { DEGRADED_DAY_CODES, STALE_HOURS, TODAY_DUE_HOUR, boardCheckHealth, coverageVerdict, gateProblems, healthSummary, median, todayDue } from '../../lib/board-check-health.mjs';
 import { resolveThrough } from '../check-board-checks.mjs';
 
 let pass = 0;
@@ -98,6 +98,17 @@ eq('--through rubbish is refused', resolveThrough('soon'), null);
   const december = run([...days8, day('2026-11-09', 50)], { through: '2026-11-12', now: new Date('2026-11-12T20:00:00Z') });
   eq('a collapse, a run of missed days and a stale record together are each reported', [...new Set(codes(december))].sort(), ['coverage-drop', 'missing-day', 'stale']);
   eq('...and together they still stop nothing', gateProblems(december), []);
+}
+
+// Today's file, judged while the day can still be saved (January 2027).
+{
+  const dates = ['2027-01-01', '2026-12-31'];
+  eq(`before ${TODAY_DUE_HOUR}:00 UTC nothing is said about today`, todayDue({ dates, now: new Date('2027-01-02T19:59:00Z') }), null);
+  const late = todayDue({ dates, now: new Date('2027-01-02T22:50:00Z') });
+  eq('at 22:50 with no file for today, today is due, keyed by its date', late && [late.code, late.date], ['today-due', '2027-01-02']);
+  eq('...naming the newest day on main', /newest 2027-01-01/.test(late?.detail ?? ''), true);
+  eq('once today\'s file is on main, nothing is said', todayDue({ dates: [...dates, '2027-01-02'], now: new Date('2027-01-02T22:50:00Z') }), null);
+  eq('no files at all is still a day due', todayDue({ dates: [], now: new Date('2027-01-02T22:50:00Z') })?.code, 'today-due');
 }
 
 // The real record is board-check-record.test.mjs: a branch-only suite, never run before a collection.

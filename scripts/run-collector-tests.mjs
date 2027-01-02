@@ -105,6 +105,7 @@ export const SUITES = [
   'official-closes',
   'fx-rates',
   'calendar-sources',
+  'feed-outcomes',
   'rights-register',
   'collector-tests',
   'precedent-transactions',
@@ -122,6 +123,7 @@ export const SUITES = [
   'funds-explorer',
   'revalidate-13f',
   'erp',
+  'econ',
 ];
 
 /**
