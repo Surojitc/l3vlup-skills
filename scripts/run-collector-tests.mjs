@@ -117,6 +117,7 @@ export const SUITES = [
   'funds-explorer',
   'revalidate-13f',
   'erp',
+  'econ',
 ];
 
 /**
