@@ -77,6 +77,12 @@ dealer = face.Face(date="2012-09-30", unit=1e3, assets=8586e6, rest=[face.Line("
 eq("a broker's financing carries its clients' positions (Knight Capital)", balance.trade_of("6211", dealer), "a broker: its borrowings fund its clients' and its own positions")
 eq("an adviser under the same code with a term loan has a net debt (Greenhill)", balance.trade_of("6211", fund), None)
 eq("a manufacturer with a stake in another is not one", (balance.trade_of("3559", fund, 960e6), balance.trade_of(None, fund, 200e6)), (None, None))
+# Three pages that print no borrowing read as owing some, found on 2 January 2027: PetSmart's 10-Q for November 2014 says it had none.
+kind = lambda label, tag="": face.kind_of(face.Line(label, tag, 1e6))  # noqa: E731
+eq("suppliers and uncashed cheques are not borrowing (PetSmart), nor suppliers under a borrowing tag (O2Micro)", [kind("Accounts payable and bank overdraft"), kind("Accounts payable", "us-gaap:NotesAndLoansPayableCurrent")], ["other", "other"])
+eq("pay owed to employees is not borrowing (Ann)", kind("Current portion of long-term performance compensation"), "other")
+eq("a bank overdraft on its own line is, and so is what falls due of long-term debt", [kind("Bank overdraft"), kind("Current portion of long-term debt")], ["debt", "debt"])
+eq("a line of suppliers and borrowing together is still mixed", kind("Accounts payable and short-term debt"), "mixed")
 f = nd("0000890801", "2010-08-18")
 eq("McAfee, 2010: no page to read and one side tagged, so nothing is said", (f["netDebt"], f["netDebtWhy"]), (None, "the balance sheet at 2010-06-30 could not be read and the tags do not give the whole of the debt"))
 
