@@ -9,21 +9,30 @@ import {
   acquirerType,
   capSize,
   classifyExhibit,
+  completeQuarters,
+  coveredSince,
   detectAdvisers,
   detectAnalyses,
+  estimateTransactions,
   extractCoverTitle,
   findCoverDate,
   findProjectName,
   indexOutcome,
+  keepIds,
   parseFormIndex,
   parseHeader,
   parseIndexPage,
   parseTransactionValue,
+  pendingQuarters,
+  quarterOf,
   rate,
   sectorOf,
+  settleBatch,
   stripHtml,
   subjectOf,
+  takeQuarter,
   uniqueFilings,
+  writeRefusal,
 } from '../../lib/decks.mjs';
 
 let passed = 0;
@@ -464,6 +473,110 @@ test('the subject is the same whichever of its rows the filing was found under',
   // No subject block: the first CIK listed stands, as a single one did.
   assert.equal(subjectOf({ subjects: [], filers: [] }, ['0001554959', '0001495898'], 'Lucose Corp').target.cik, '0001554959');
   assert.equal(subjectOf({ subjects: [], filers: [] }, '0001554959', 'Lucose Corp').target.cik, '0001554959');
+});
+
+// ── The backward fill ───────────────────────────────────────────────────────
+
+const tx = (id, announced, accs) => ({ id, announced, filings: accs.map(([accession, filed]) => ({ accession, filed })) });
+
+test('ID stability: a published transaction keeps its id when an older filing joins its group', () => {
+  const previous = [tx('A2', '2020-01-10', [['A2', '2020-01-10'], ['A3', '2020-03-01']])];
+  const [t] = keepIds([tx('A1', '2019-11-20', [['A1', '2019-11-20'], ['A2', '2020-01-10'], ['A3', '2020-03-01']])], previous);
+  assert.equal(t.id, 'A2');
+  assert.equal(t.formerIds, undefined);
+  assert.equal(t.filings.length, 3);
+});
+
+test('ID stability: two published transactions joined by a backfilled filing keep the earlier id and name the other', () => {
+  const previous = [tx('B5', '2020-06-01', [['B5', '2020-06-01']]), tx('B2', '2020-01-15', [['B2', '2020-01-15']])];
+  const [t] = keepIds([tx('B1', '2019-11-01', [['B1', '2019-11-01'], ['B2', '2020-01-15'], ['B5', '2020-06-01']])], previous);
+  assert.equal(t.id, 'B2');
+  assert.deepEqual(t.formerIds, ['B5']);
+  assert.equal(writeRefusal({ filingsBefore: 2, filingsAfter: 3, previous, transactions: [t] }), null, 'a merged id named in formerIds is not lost');
+});
+
+test('a transaction no published one touches keeps the id grouping gave it', () => {
+  const previous = [tx('C9', '2021-01-01', [['C9', '2021-01-01']])];
+  const out = keepIds([tx('D1', '2015-01-01', [['D1', '2015-01-01']]), tx('C9', '2021-01-01', [['C9', '2021-01-01']])], previous);
+  assert.deepEqual(out.map((t) => t.id), ['D1', 'C9']);
+});
+
+test('rerun idempotence: keeping ids against the file just written changes nothing', () => {
+  const previous = [tx('B5', '2020-06-01', [['B5', '2020-06-01']]), tx('B2', '2020-01-15', [['B2', '2020-01-15']])];
+  const grouped = [tx('B1', '2019-11-01', [['B1', '2019-11-01'], ['B2', '2020-01-15'], ['B5', '2020-06-01']])];
+  const first = keepIds(grouped, previous);
+  const second = keepIds(grouped, first);
+  assert.deepEqual(second, first);
+  assert.deepEqual(keepIds(second, second), second);
+});
+
+test('the quarters still to read run newest first from 2019, and a partial quarter comes round again', () => {
+  const all = pendingQuarters({ sinceYear: 2020, to: 2010 });
+  assert.equal(all.length, 40);
+  assert.deepEqual(all.slice(0, 5), ['2019Q4', '2019Q3', '2019Q2', '2019Q1', '2018Q4']);
+  assert.equal(all.at(-1), '2010Q1');
+  // 2019Q3 was left partial last run: it is not done, so it is read before 2018Q4.
+  assert.deepEqual(pendingQuarters({ sinceYear: 2020, to: 2010, done: ['2019Q4', '2019Q2', '2019Q1'] }).slice(0, 2), ['2019Q3', '2018Q4']);
+  assert.deepEqual(pendingQuarters({ sinceYear: 2020, to: 2019, done: ['2019Q4', '2019Q3', '2019Q2', '2019Q1'] }), []);
+});
+
+test('stale cursor: the page\'s "since" moves only over complete years, never past a gap', () => {
+  assert.equal(coveredSince({ sinceYear: 2020, to: 2010, done: [] }), 2020);
+  assert.equal(coveredSince({ sinceYear: 2020, to: 2010, done: ['2019Q4', '2019Q3', '2019Q2'] }), 2020);
+  assert.equal(coveredSince({ sinceYear: 2020, to: 2010, done: ['2019Q4', '2019Q3', '2019Q2', '2019Q1', '2018Q4'] }), 2019);
+  // 2018 fully read but 2019Q3 partial: still 2020.
+  const gap = ['2019Q4', '2019Q2', '2019Q1', '2018Q4', '2018Q3', '2018Q2', '2018Q1'];
+  assert.equal(coveredSince({ sinceYear: 2020, to: 2010, done: gap }), 2020);
+  assert.equal(quarterOf('2019-11-04'), '2019Q4');
+  assert.equal(quarterOf('2013-02-05'), '2013Q1');
+});
+
+test('partial batch: a quarter with one filing unresolved is published but not done; a patchy one is held with everything older', () => {
+  const batch = [
+    { quarter: '2019Q4', accessions: Array.from({ length: 30 }, (_, i) => `q4-${i}`) },
+    { quarter: '2019Q3', accessions: Array.from({ length: 30 }, (_, i) => `q3-${i}`) },
+    { quarter: '2019Q2', accessions: Array.from({ length: 30 }, (_, i) => `q2-${i}`) },
+    { quarter: '2019Q1', accessions: Array.from({ length: 30 }, (_, i) => `q1-${i}`) },
+  ];
+  const one = settleBatch({ batch, isUnresolved: (a) => a === 'q3-7' });
+  assert.deepEqual(one.kept.map((b) => b.quarter), ['2019Q4', '2019Q3', '2019Q2', '2019Q1']);
+  assert.deepEqual(one.partial.map((b) => b.quarter), ['2019Q3']);
+  assert.deepEqual(completeQuarters([], one.kept, one.partial), ['2019Q4', '2019Q2', '2019Q1']);
+  // Five of 2019Q2's thirty unresolved (over 10%): it and 2019Q1 wait.
+  const patchy = settleBatch({ batch, isUnresolved: (a) => /^q2-[0-4]$/.test(a) });
+  assert.equal(patchy.patchy, '2019Q2');
+  assert.deepEqual(patchy.kept.map((b) => b.quarter), ['2019Q4', '2019Q3']);
+  assert.deepEqual(patchy.dropped.map((b) => b.quarter), ['2019Q2', '2019Q1']);
+  // A quarter made complete on a later run joins the list once.
+  assert.deepEqual(completeQuarters(['2019Q4', '2019Q2', '2019Q1'], [batch[1]], []), ['2019Q4', '2019Q3', '2019Q2', '2019Q1']);
+});
+
+test('the estimate counts distinct schedule 13E-3 filings, not amendments or joint rows', () => {
+  const filings = [
+    { form: 'SC 13E3', accession: '1' }, { form: 'SC 13E3', accession: '1' },
+    { form: 'SC 13E3/A', accession: '2' }, { form: 'DEFM14A', accession: '3' }, { form: 'SC 13E3', accession: '4' },
+  ];
+  assert.equal(estimateTransactions(filings), 2);
+});
+
+test('a quarter joins the batch only under the contract ceiling, and the first one whatever the clock says', () => {
+  const base = { published: 288, ceiling: 1.5, minutes: 10, minutesUsed: 0, budgetMinutes: 40, taken: 0 };
+  // 288 x 1.5 = 432: 432 is allowed, 433 is not.
+  assert.deepEqual(takeQuarter({ ...base, projected: 288, estimate: 144 }), { take: true, stop: null });
+  assert.deepEqual(takeQuarter({ ...base, projected: 288, estimate: 145 }), { take: false, stop: 'ceiling' });
+  assert.deepEqual(takeQuarter({ ...base, projected: 300, estimate: 5, minutesUsed: 35, taken: 3 }), { take: false, stop: 'time' });
+  assert.deepEqual(takeQuarter({ ...base, projected: 288, estimate: 30, minutes: 90, taken: 0 }), { take: true, stop: null });
+  assert.deepEqual(takeQuarter({ ...base, projected: 288, estimate: 200, minutes: 1, taken: 0 }), { take: false, stop: 'ceiling' });
+});
+
+test('no shrink, no lost id, no duplicate id: each refuses the write', () => {
+  const previous = [tx('E1', '2021-01-01', [['E1', '2021-01-01']]), tx('E2', '2022-01-01', [['E2', '2022-01-01']])];
+  assert.match(writeRefusal({ filingsBefore: 10, filingsAfter: 9, previous, transactions: previous }), /shrank/);
+  assert.match(writeRefusal({ filingsBefore: 10, filingsAfter: 10, previous, transactions: [previous[0]] }), /would disappear \(E2\)/);
+  assert.match(writeRefusal({ filingsBefore: 10, filingsAfter: 11, previous, transactions: [...previous, { ...previous[1] }] }), /appear twice/);
+  assert.equal(writeRefusal({ filingsBefore: 10, filingsAfter: 11, previous, transactions: previous }), null);
+  // A full rebuild may shrink and regroup; it still may not publish one id twice.
+  assert.equal(writeRefusal({ filingsBefore: 10, filingsAfter: 4, previous, transactions: [previous[0]], fullRebuild: true }), null);
 });
 
 console.log(`${passed} passed`);
