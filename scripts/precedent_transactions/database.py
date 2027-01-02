@@ -1083,6 +1083,9 @@ def dedupe(rows: dict[str, dict]) -> dict[str, dict]:
                 r.pop(f, None)
         for k in ("dealId", "readings", "offerHistory"):
             r.pop(k, None)
+        # A type taken from a borrowed buyer group is worked out again below.
+        if r.pop("buyerTypeBasis", None):
+            r["buyerType"] = parse.classify_buyer(r.get("acquirer"))
     reject_cashout_siblings(rows)
     ids: dict[str, list[dict]] = {}
     for group in deal_groups(rows):
@@ -1128,6 +1131,13 @@ def dedupe(rows: dict[str, dict]) -> dict[str, dict]:
             if named:
                 primary["acquirer"] = named["acquirer"]
                 filled["acquirer"] = named["id"]
+        # A merger proxy's buyer type is read off the merger vehicle's name; a
+        # buyer group borrowed from the deal's 13E-3 that names a sponsor fund
+        # says more (Dell: Denali Holding Inc. read as strategic, with Silver
+        # Lake Partners in the group). It only ever moves a row to sponsor.
+        if primary.get("dealType") == "public merger" and parse.group_buyer_type(primary.get("buyers")) and primary.get("buyerType") != "Financial sponsor":
+            primary["buyerType"] = "Financial sponsor"
+            primary["buyerTypeBasis"] = "a financial sponsor among the buyer group the deal's Schedule 13E-3 names"
         if filled:
             primary["filledFrom"] = filled
         for r in group:

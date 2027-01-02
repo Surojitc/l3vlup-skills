@@ -113,6 +113,40 @@ def reidentify_orphans(rows: dict[str, dict], txs: list[dict]) -> int:
     return moved
 
 
+def fill_from_index(rows: dict[str, dict], txs: list[dict]) -> int:
+    """
+    The buyer group, the advisers and the filing-fee value from the board-book
+    index, onto a stored 13E-3 row of the same filing that has none of its own.
+    The form index reads pre-2020 statements for their price and premiums but
+    not their filer list, so those rows carry no buyers or advisers; once the
+    board-book index reaches back to the same statement, it has them, read from
+    the same filing's header and exhibits. Only a field the row lacks is
+    filled, only from the index entry whose id is the row's own and whose
+    target is the row's, and `fromDeckIndex` names what came from there. The
+    fee-table value stays dealValue, a cross-check, never an equity value or an
+    enterprise value.
+    """
+    filled = 0
+    for t in txs:
+        r = rows.get(t["id"])
+        if not r or (r.get("source") or "SC 13E3") != "SC 13E3" or target_moved(r, t):
+            continue
+        got: list[str] = []
+        if not r.get("buyers") and t.get("buyers"):
+            r["buyers"] = list(t["buyers"])
+            got.append("buyers")
+        if not r.get("advisers") and t.get("advisers"):
+            r["advisers"] = list(t["advisers"])
+            got.append("advisers")
+        if r.get("dealValue") is None and t.get("transactionValue") is not None:
+            r["dealValue"] = t["transactionValue"]
+            got.append("dealValue")
+        if got:
+            r["fromDeckIndex"] = sorted(set(r.get("fromDeckIndex") or []) | set(got))
+            filled += 1
+    return filled
+
+
 def build(limit: int | None = None, only: str | None = None, full: bool = False) -> dict:
     """Read the deck index, add or refresh rows, write the database and return it."""
     if not database.DECKS.exists():
@@ -146,6 +180,9 @@ def build(limit: int | None = None, only: str | None = None, full: bool = False)
         moved = reidentify_orphans(rows, txs)
         if moved:
             print(f"{moved} rows filed under another deal's subject company re-identified", file=sys.stderr)
+        filled = fill_from_index(rows, txs)
+        if filled:
+            print(f"{filled} rows given their buyer group, advisers or fee-table value from the board-book index", file=sys.stderr)
         filings.reread_stale_premiums(rows, [k for k in owned if k in rows], database.write, minutes=20)
         filings.reread_stale_securities(rows, [k for k in owned if k in rows], database.write, minutes=10)
     for i, tx in enumerate(todo, 1):

@@ -335,3 +335,19 @@ DekaBank and Zürcher Kantonalbank show their vacancies only through the browser
 path their robots.txt excludes. TMF Group and Vistra are readable but almost all their
 roles are payroll, company secretarial and local accounting, which the tracker leaves
 out.
+
+## Batch 9: Swedish employers, and boards that moved (2 January 2027)
+
+The Swedish public employment service's open adverts (CC0, no key) were searched by
+finance occupation: 353 employers, of which 236 were not obviously recruiters, and each
+was read once through the collector's own rules. Recruiters, clinics and restaurants were left out by
+hand, and so were three employers whose adverts apply on a Workday or Oracle board.
+
+- **Eight employers added**, eight roles on the day: Vattenfall, Saab, Toyota
+  Material Handling Europe, HMS Networks, Heimstaden, Anticimex, Alleima, Svea Bank.
+- **"Business Controller" is now read** as the planning and analysis seat it is in Nordic,
+  Dutch and German companies. Project, plant and accounting controllers are not.
+- **Three boards parked after answering 404**: CB Insights (its careers address too), F. Schumacher and Branch Metrics
+  (both moved to Rippling, which is not read).
+- **No early-career role** came from this batch. Of the paused employers searched by name,
+  only Accenture advertised there, with one general call for consultants.
