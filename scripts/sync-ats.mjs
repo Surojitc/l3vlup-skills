@@ -57,7 +57,7 @@ import {
   namesNonTargetFunction,
 } from '../lib/seniority.mjs';
 import { COMPLETE_TIMEOUT_MS, walkCompleteBoard, withRetry } from '../lib/complete-board.mjs';
-import { HttpError, WORKDAY_THROTTLE, createHostLimiter, isChallenge, retryAfterMs, serverOf, workdayShard } from '../lib/host-throttle.mjs';
+import { GREENHOUSE_THROTTLE, HttpError, WORKDAY_THROTTLE, createHostLimiter, isChallenge, retryAfterMs, serverOf, workdayShard } from '../lib/host-throttle.mjs';
 import {
   boardRecord,
   buildCheckFile,
@@ -1634,11 +1634,15 @@ async function getJson(url, init, timeoutMs = TIMEOUT_MS) {
  */
 const WORKDAY_LIMITER = createHostLimiter(WORKDAY_THROTTLE);
 
+/** Greenhouse is one host for every board on it, so its requests share one limiter too. */
+const GREENHOUSE_HOST = 'boards-api.greenhouse.io';
+const GREENHOUSE_LIMITER = createHostLimiter(GREENHOUSE_THROTTLE);
+
 async function fetchGreenhouse(f) {
   // content=true costs a larger payload and buys the posting body, which is
   // where deadlines are actually written — application_deadline is a real
   // Greenhouse field that almost no board populates.
-  const d = await getJson(`https://boards-api.greenhouse.io/v1/boards/${f.token}/jobs?content=true`);
+  const d = await GREENHOUSE_LIMITER.run(GREENHOUSE_HOST, () => getJson(`https://${GREENHOUSE_HOST}/v1/boards/${f.token}/jobs?content=true`));
   return (d.jobs || []).map((j) => ({
     id: String(j.id),
     title: j.title || '',
@@ -2768,6 +2772,12 @@ async function main() {
       `first refusal at request ${st.firstRefusalAt} after ${Math.round((st.firstRefusalAfterMs ?? 0) / 1000)}s` +
       `${st.open ? '; not asked again this run' : ''}`;
     console.log(`::warning title=Workday shard refusing::${line}`);
+  }
+
+  const gh = GREENHOUSE_LIMITER.state(GREENHOUSE_HOST);
+  if (gh.requests) {
+    console.log(`greenhouse: ${gh.requests} request(s), ${gh.answered} answered, ${gh.throttled} refused (429/503)` +
+      (gh.throttled ? `; first refusal at request ${gh.firstRefusalAt} after ${Math.round(gh.firstRefusalAfterMs / 1000)}s; waited ${Math.round(gh.waitedMs / 1000)}s${gh.open ? '; not asked again this run' : ''}` : ''));
   }
 
   if (failedFirms.length) {

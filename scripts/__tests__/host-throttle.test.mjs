@@ -10,7 +10,7 @@
  * run within a bounded wait, leaves other hosts and other errors alone, and
  * that a board refused for a while is still read in full.
  */
-import { HttpError, POLITE_THROTTLE, WORKDAY_THROTTLE, createHostLimiter, isChallenge, retryAfterMs, serverOf, workdayShard } from '../../lib/host-throttle.mjs';
+import { GREENHOUSE_THROTTLE, HttpError, POLITE_THROTTLE, WORKDAY_THROTTLE, createHostLimiter, isChallenge, retryAfterMs, serverOf, workdayShard } from '../../lib/host-throttle.mjs';
 import { paginateWorkday } from '../sync-ats.mjs';
 import { checkVerdict, firmsToCarry, newRequestStats } from '../../lib/board-checks.mjs';
 
@@ -218,6 +218,45 @@ eq('a Workday host keys on its shard', [workdayShard('intel.wd1.myworkdayjobs.co
   eq('a refusing shard costs a whole keyword walk one request', asked, 1);
   eq('...and no retry pause', c.t - t1, 0);
   eq('...and the board fails, so its roles are carried', checkVerdict({ settled: 'fulfilled', stats }).status, 'failed');
+}
+
+// ── Greenhouse: one host, some 680 boards, asked eight at once by the pool ──
+{
+  const c = clock();
+  const L = createHostLimiter({ ...GREENHOUSE_THROTTLE, now: c.now, sleep: c.sleep });
+  const t0 = c.t;
+  let asked = 0;
+  let closedUntil = 0;
+  // Answers 580, then refuses for twenty seconds, as on 2 January 2027.
+  const boards = Array.from({ length: 680 }, (_, i) => i);
+  const got = [];
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    while (boards.length) {
+      const b = boards.shift();
+      await L.run('boards-api.greenhouse.io', async () => {
+        asked += 1;
+        if (asked === 581) closedUntil = c.t + 20000;
+        if (c.t < closedUntil) throw new HttpError(429, null);
+        return b;
+      }).then((v) => got.push(v), () => {});
+    }
+  }));
+  eq('a burst limit late in the run loses no board', got.length, 680);
+  eq('...and the whole read stays under three minutes', c.t - t0 < 180000, true);
+  eq('...with few requests refused', L.state('boards-api.greenhouse.io').throttled <= 8, true);
+
+  const L2 = createHostLimiter({ ...GREENHOUSE_THROTTLE, now: c.now, sleep: c.sleep });
+  let n = 0;
+  const t1 = c.t;
+  for (let i = 0; i < 5; i += 1) await L2.run('g', async () => { n += 1; throw new HttpError(429, null, { challenge: true }); }).catch(() => {});
+  eq('a challenge is not a rate limit: asked once, never again, no wait', [n, c.t - t1], [1, 0]);
+
+  const L3 = createHostLimiter({ ...GREENHOUSE_THROTTLE, now: c.now, sleep: c.sleep });
+  let m = 0;
+  for (let i = 0; i < 40; i += 1) await L3.run('g', async () => { m += 1; throw new HttpError(429, null); }).catch(() => {});
+  eq('a host that keeps refusing is given up on', [L3.state('g').open, m <= GREENHOUSE_THROTTLE.openAfter, L3.state('g').waitedMs <= GREENHOUSE_THROTTLE.budgetMs], [true, true, true]);
+  const missing = await L3.run('h', async () => { throw new HttpError(404); }).catch((e) => e.status);
+  eq('a board that is gone is still a 404, asked once', [missing, L3.state('h').requests], [404, 1]);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
