@@ -6071,7 +6071,9 @@
       "tier": "Research & Ratings",
       "discoveredVia": "https://boards-api.greenhouse.io/v1/boards/cbinsights",
       "discoveredAt": "2026-12-26",
-      "postingsAtDiscovery": 3
+      "postingsAtDiscovery": 3,
+      "parked": true,
+      "parkedReason": "Its Greenhouse board has answered 404 since 29 December 2026 and its own careers address answers 404 too. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Partners Group",
@@ -10024,7 +10026,9 @@
       "discoveredAt": "2026-12-27",
       "postingsAtDiscovery": 5,
       "earlySeats": "business",
-      "experiencedSeats": "finance"
+      "experiencedSeats": "finance",
+      "parked": true,
+      "parkedReason": "Its Greenhouse board answers 404 since 1 January 2027; its careers page now uses Rippling, which is not read. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "BRKZ",
@@ -10574,7 +10578,9 @@
       "discoveredAt": "2026-12-27",
       "postingsAtDiscovery": 54,
       "earlySeats": "business",
-      "experiencedSeats": "finance"
+      "experiencedSeats": "finance",
+      "parked": true,
+      "parkedReason": "Its Greenhouse board has answered 404 since 29 December 2026; its careers page now uses Rippling, which is not read. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "FuseGlobal",
@@ -12652,6 +12658,92 @@
       "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
       "discoveredAt": "2026-12-27",
       "postingsAtDiscovery": 26
+    },
+    {
+      "firm": "Vattenfall",
+      "ats": "jobtech",
+      "token": "5560362138",
+      "tier": "Enterprise Tech",
+      "earlySeats": "business",
+      "experiencedSeats": "finance",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2027-01-02",
+      "postingsAtDiscovery": 65
+    },
+    {
+      "firm": "Saab",
+      "ats": "jobtech",
+      "token": "5560360793",
+      "tier": "Enterprise Tech",
+      "earlySeats": "business",
+      "experiencedSeats": "finance",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2027-01-02",
+      "postingsAtDiscovery": 405
+    },
+    {
+      "firm": "Toyota Material Handling Europe",
+      "ats": "jobtech",
+      "token": "5564919537",
+      "tier": "Enterprise Tech",
+      "earlySeats": "business",
+      "experiencedSeats": "finance",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2027-01-02",
+      "postingsAtDiscovery": 23
+    },
+    {
+      "firm": "HMS Networks",
+      "ats": "jobtech",
+      "token": "5565299251",
+      "tier": "Enterprise Tech",
+      "earlySeats": "business",
+      "experiencedSeats": "finance",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2027-01-02",
+      "postingsAtDiscovery": 2
+    },
+    {
+      "firm": "Heimstaden",
+      "ats": "jobtech",
+      "token": "5566154497",
+      "tier": "Enterprise Tech",
+      "earlySeats": "business",
+      "experiencedSeats": "finance",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2027-01-02",
+      "postingsAtDiscovery": 6
+    },
+    {
+      "firm": "Anticimex",
+      "ats": "jobtech",
+      "token": "5560329285",
+      "tier": "Enterprise Tech",
+      "earlySeats": "business",
+      "experiencedSeats": "finance",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2027-01-02",
+      "postingsAtDiscovery": 9
+    },
+    {
+      "firm": "Alleima",
+      "ats": "jobtech",
+      "token": "5592241433",
+      "tier": "Enterprise Tech",
+      "earlySeats": "business",
+      "experiencedSeats": "finance",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2027-01-02",
+      "postingsAtDiscovery": 16
+    },
+    {
+      "firm": "Svea Bank",
+      "ats": "jobtech",
+      "token": "5561587634",
+      "tier": "Middle Market",
+      "discoveredVia": "https://data.arbetsformedlingen.se/dataservice/jobsearch/",
+      "discoveredAt": "2027-01-02",
+      "postingsAtDiscovery": 5
     }
   ]
 }
