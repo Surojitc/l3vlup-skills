@@ -81,6 +81,11 @@ eq("a manufacturer with a stake in another is not one", (balance.trade_of("3559"
 kind = lambda label, tag="": face.kind_of(face.Line(label, tag, 1e6))  # noqa: E731
 eq("suppliers and uncashed cheques are not borrowing (PetSmart), nor suppliers under a borrowing tag (O2Micro)", [kind("Accounts payable and bank overdraft"), kind("Accounts payable", "us-gaap:NotesAndLoansPayableCurrent")], ["other", "other"])
 eq("pay owed to employees is not borrowing (Ann)", kind("Current portion of long-term performance compensation"), "other")
+D = "us-gaap:OtherLongTermDebtNoncurrent"
+eq("what is left over is not borrowing under a borrowing tag (Vivint, NRC)", [kind("Other long-term obligations", D), kind("Other long-term liabilities", D), kind("Other long-term debt", D), kind("Other long-term liabilities and notes payable", D) != "other"], ["other", "other", "debt", True])
+eq("nor prizes (IGT), licences (CCC), a purchase price, uncashed cheques (Humana) or interest due", [kind(x, D) for x in ("Jackpot liabilities, current portion", "Current portion of long-term licensing agreement—Net", "Other Short Term Acquisition Payable", "Book overdraft", "Accrued mortgage interest", "Interest on related party loan payable")], ["other"] * 6)
+eq("nor what an entity settles from assets held for it (Temple-Inland)", kind("Nonrecourse Financial Liabilities of Special Purpose Entities", D), "other")
+eq("a loan with its interest still is, and so are non-recourse debt and a financial liability by itself (Homeinns)", [kind("Note payable and accrued interest"), kind("Non-recourse debt"), kind("Financial liability, current portion", "us-gaap:ConvertibleNotesPayableCurrent")], ["debt"] * 3)
 eq("a bank overdraft on its own line is, and so is what falls due of long-term debt", [kind("Bank overdraft"), kind("Current portion of long-term debt")], ["debt", "debt"])
 eq("a line of suppliers and borrowing together is still mixed", kind("Accounts payable and short-term debt"), "mixed")
 f = nd("0000890801", "2010-08-18")
