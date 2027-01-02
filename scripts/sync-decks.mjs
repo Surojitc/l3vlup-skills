@@ -138,6 +138,8 @@ const NO_COVER = { coverTitle: null, projectName: null, documentKind: null, prep
 let requests = 0;
 let bytes = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** How long the second pass waits for a burst of refusals to pass before asking again. */
+const SECOND_PASS_PAUSE_MS = Number(process.env.DECKS_SECOND_PASS_PAUSE_MS ?? 45_000);
 
 // The SEC asks for no more than ten requests a second across all callers
 // with the same user agent. Four workers and a short gap keep this near six.
@@ -624,6 +626,32 @@ async function main() {
     }
     return row;
   })).filter(Boolean);
+
+  // A second pass over what failed in this run, one filing at a time after a
+  // pause. EDGAR's refusals come in bursts (the first review run of the
+  // backward fill lost 22 of 664 filings, three of them in its newest quarter,
+  // while the rate was still settling), and a burst that trips the patchy
+  // quarter rule sends the whole batch back to the next run. The second pass
+  // asks each once more when the burst has passed; what still fails stays
+  // unresolved, exactly as before.
+  const failedNow = fresh.filter((f) => unresolved.has(f.accession));
+  if (failedNow.length) {
+    console.log(`Second pass: ${failedNow.length} filings failed; asking each once more after a pause.`);
+    await sleep(SECOND_PASS_PAUSE_MS);
+    let recovered = 0;
+    for (const f of failedNow) {
+      try {
+        const row = await resolve(f);
+        unresolved.delete(f.accession);
+        if (row) outcomes.push(row);
+        recovered += 1;
+      } catch (err) {
+        const before = unresolved.get(f.accession);
+        unresolved.set(f.accession, { ...f, error: err.message, tries: before?.tries ?? 1 });
+      }
+    }
+    console.log(`Second pass: ${recovered} of ${failedNow.length} recovered.`);
+  }
 
   for (const r of outcomes) {
     if (r.skip) skipped.set(r.accession, { accession: r.accession, cik: r.cik, reason: r.reason });
