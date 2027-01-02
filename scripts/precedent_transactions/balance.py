@@ -116,7 +116,7 @@ def net_debt(fl, get, end: str, sic: str | None = None) -> dict:
         debt = x.total
         basis = " + ".join(f"{ln.label} {ln.value / 1e6:,.1f}" for ln, _s in x.debt) or "no borrowing on the balance sheet"
         # What falls due within a year can sit inside accrued liabilities, with only the rest on a line of its own.
-        hidden = next((v for t, v in current if t == "LongTermDebtCurrent" and v > 0), 0.0)
+        hidden = next((v for t, v in current if t in ("LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent") and v > 0), 0.0)
         if x.debt and hidden and not any(s == "current" for _ln, s in x.debt) and all(abs(ln.value - hidden) > x.unit for ln, _s in x.debt) and longer and abs(longer[1] - x.total) <= 2 * x.unit * (len(x.debt) + 1):
             debt += hidden
             basis += f" + current maturities {hidden / 1e6:,.1f}, inside another line"

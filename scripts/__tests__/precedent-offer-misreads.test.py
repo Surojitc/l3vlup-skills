@@ -140,9 +140,10 @@ eq("Medley: the price is the agreed cash, $3.44, not the framework's $3.75", (r[
 eq("Medley: the consideration includes 0.3836 Sierra shares, whose value the proxy states on no day near the agreement: unresolved, never made up", (r["offerImplied"] if "offerImplied" in r else None, r["offerUnresolved"]), (None, "the consideration includes stock and the filing states its value on no day near the agreement, nor parts that add up to it"))
 r = reread("MDLY13E3")
 eq("Medley's 13E-3: its statement states no price, its proxy $3.44, with Sierra's 0.3836 shares", (r["offerPrice"], next(c["exchangeRatio"] for c in r["offerComponents"] if c.get("exchangeRatio"))), (3.44, 0.3836))
-for key, was, why in (("WLB", 15.0, "Party A's proposal"), ("VECO", 10.15, "Axcelis's first, non-binding proposal")):
+for key, was, why, stands in (("WLB", 15.0, "Party A's proposal", ("ok", 20.69)), ("VECO", 10.15, "Axcelis's first, non-binding proposal", ("no-offer", None))):
     r = reread(key)
-    eq(f"{FIX[key]['name']}: ${was:,.2f} is {why}, and every passage stating it is refused: withdrawn, the deal read as the stock deal it is", (r["offerPrice"], r["status"], "a proposal, framework or bid" in r["offerWithdrawn"], r["consideration"]), (None, "no-offer", True, "stock"))
+    eq(f"{FIX[key]['name']}: ${was:,.2f} is {why}, and every passage stating it is refused: withdrawn, the deal read as the stock deal it is", (r["offerPrice"], r["status"], "a proposal, framework or bid" in r["offerWithdrawn"], r["consideration"]), (None, stands[0], True, "stock"))
+    eq(f"{FIX[key]['name']}: it stands only on a value its filing gives the shares near the agreement", r.get("offerImplied"), stands[1])
 r = reread("CHS")
 eq("Chico's: Sycamore's $8.00 offer is the background's; the holders are paid $7.60", (r["offerPrice"], r["offerImplied"]), (7.6, 7.6))
 eq("the vote put to the holders is not a proposal of a price: 'if the merger proposal is approved, you will receive $10.00 in cash'",

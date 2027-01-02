@@ -2472,7 +2472,9 @@ export function updateArchive(previous, records, slugs, day) {
   // left the board (verified, then gone) from one that stopped being
   // verifiable (unconfirmed, then past its window), and never calls the
   // second closed (lib/role-retention.mjs).
-  const KEEP = ['id', 'firm', 'role', 'vertical', 'programmeType', 'tier', 'division', 'location', 'region', 'level', 'applicationUrl', 'recommendedPrepSlug', 'verification', 'lastVerifiedAt'];
+  // `closingDate` for the same reason: a role we stopped being able to check may
+  // still be open, unless its own deadline has passed.
+  const KEEP = ['id', 'firm', 'role', 'vertical', 'programmeType', 'tier', 'division', 'location', 'region', 'level', 'applicationUrl', 'recommendedPrepSlug', 'closingDate', 'verification', 'lastVerifiedAt'];
 
   for (const record of records) {
     const slug = slugs.get(String(record.id));
@@ -3356,6 +3358,7 @@ async function main() {
     const entry = e.slug ? archived[e.slug] : undefined;
     if (entry && !all.some((o) => o.slug === e.slug)) {
       entry.verification = 'expired';
+      if (e.closingDate) entry.closingDate = e.closingDate;
       if (e.lastVerifiedAt) entry.lastVerifiedAt = e.lastVerifiedAt;
     }
   }

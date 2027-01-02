@@ -151,9 +151,9 @@ def _printed(table: str, col: int) -> list[Line]:
 _DEBT_WORDS = (
     r"\bdebts?\b|\bborrowings?\b|\bindebtedness\b|\bcommercial paper\b|\bdebentures?\b|\b(?:term|bank|mortgage) loans?\b|\bloans? payable\b|\bcredit (?:facilit|agreement|line)|\blines? of credit\b|\brevolv"
     r"|\bnotes? (?:and (?:loans?|bonds?|debentures?|mortgages?|other borrowings?) )?payable\b|\b(?:senior|subordinated|convertible|exchangeable|secured|unsecured|promissory|medium-term|long-term|short-term|current|equipment) (?:\w+ ){0,3}notes?\b"
-    r"|\bbonds? payable\b|\bbonds\b|\bmortgages?\b|\bnotes, (?:net|less|current)|^notes?\b|\bbank overdrafts?\b|\bcurrent (?:portion|maturities|installments?) of (?:long-term|the long-term)|\bmaturities of long-term|\bfinancial liabilities, (?:current|non-?current)|^loans?\b|\bterm loan|\bcollateralized financing"
+    r"|\bbonds? payable\b|\bbonds\b|\bmortgages?\b|\bnotes, (?:net|less|current)|^notes?\b|\bbank overdrafts?\b|\b(?:first|second|junior)[- ]lien\b|\bcurrent (?:portion|maturities|installments?) of (?:long-term|the long-term)|\bmaturities of long-term|\bfinancial liabilities, (?:current|non-?current)|^loans?\b|\bterm loan|\bcollateralized financing"
     r"|\blong-?term obligations?\b(?!.*(?:benefit|closure))|^financial obligations?\b|\breceivables? (?:securiti[sz]ation|facility|financing)|\bsecuriti[sz]ation (?:facility|borrowing)"
-    r"|\binterest[- ]bearing (?:loans|liabilities)|\bfinancing obligations?\b|\bsenior notes\b|\bnon-?recourse"
+    r"|\binterest[- ]bearing (?:loans|liabilities)|\bfinancing obligations?\b|\broyalty financing\b|\bsenior notes\b|\bnon-?recourse"
     # Ormat's project loans are lines called only "Full recourse"; Gemini owes "Related party loans"
     r"|^(?:full |limited )?recourse\b|^(?:related|third)[- ]party loans\b|^other notes\b(?!.*(?:accounts|trade|payable))|\bbond liabilities\b|\bsecuriti[sz]ation obligations?\b|^financing arrangements?\b|^(?:equipment|vehicle) financing\b"
 )
@@ -177,7 +177,7 @@ LEASE = re.compile(r"\bleases?\b", re.I)
 DEPOSITS = re.compile(r"\bdeposits\b(?! (?:on|and other|received|from tenants))|customer accounts|due to customers", re.I)
 #: money put aside for less than a year, by the words on a current asset's line: filers tag it two dozen ways
 SET_ASIDE = re.compile(r"\binvestments?\b|\bsecurities\b|\bsecurity\b(?! deposit)|marketable|short-?\s?term (?:\w+ ){0,2}(?:deposits?|funds)|\b(?:time|fixed|term|bank) deposits?\b|certificates? of deposit|treasury (?:bills|bonds|notes)|\bcommercial paper\b|available[- ]for[- ]sale|held[- ]to[- ]maturity", re.I)
-NOT_ASIDE = re.compile(r"^(?:total )?cash\b|cash equivalents|investment income|accrued|deposits? on\b|held for investment|restricted|pledged|collateral|associat|affiliat|joint venture|equity[- ](?:method|account)|unconsolidated|non-?\s?current|long-?\s?term|receivable|segregated|clients?\b|customers?\b|settlement|\bfilm|content|real estate|\bleases?\b|net investment|advances|\btrust\b|\btax|held for sale|repurchase|borrowed|\bloans?\b|derivative|deferred", re.I)
+NOT_ASIDE = re.compile(r"^(?:total )?cash\b|jackpot|cash equivalents|investment income|accrued|deposits? on\b|held for investment|restricted|pledged|collateral|associat|affiliat|joint venture|equity[- ](?:method|account)|unconsolidated|non-?\s?current|long-?\s?term|receivable|segregated|clients?\b|customers?\b|settlement|\bfilm|content|real estate|\bleases?\b|net investment|advances|\btrust\b|\btax|held for sale|repurchase|borrowed|\bloans?\b|derivative|deferred", re.I)
 LOANS_HELD = re.compile(r"\b(?:loans?|finance receivables?|financing receivables?|financing leases?)\b", re.I)
 
 
@@ -185,9 +185,23 @@ def kind_of(ln: Line) -> str:
     """debt | debt+lease | mixed | lease | deposits | other, for one liability line."""
     # What a line is shown net of says nothing about what it is: "Notes payable,
     # net of current maturities and debt issuance costs" (Churchill Downs).
-    label = re.sub(r"\s*[,(]?\s*\b(?:net of|less|including)\b(?=.*(?:issuance|discount|premium|financing costs)).*$", "", ln.label, flags=re.I) or ln.label
+    # Nor does a note in brackets of what the line includes: KapStone's $1,462m
+    # is "Long-term debt (Includes $317,846 ... receivables credit facility)".
+    # Gelesis's notes are "including due to related party" in the same way.
+    bare = re.sub(r"\s*\((?:which )?includ(?:es|ing)\b[^()]*\)|,? including (?:amounts )?due to related part(?:y|ies)\b.*$", "", ln.label, flags=re.I) or ln.label
+    label = re.sub(r"\s*[,(]?\s*\b(?:net of|less|including)\b(?=.*(?:issuance|discount|premium|financing costs)).*$", "", bare, flags=re.I) or bare
     if re.search(r"\bwarehouse\b|\bfloor ?-?plan\b", label, re.I):
         return "other"  # repaid by the loan or the car it funds when that is sold, never the company's own capital
+    if re.search(r"^(?:trade )?accounts payable\b", label, re.I) and not re.search(r"\bdebts?\b|borrowing|\bnotes?\b|\bloans?\b|\bcredit\b|\bcommercial paper\b", label, re.I):
+        return "other"  # suppliers, whatever the tag (O2Micro), and the cheques not yet cashed beside them (PetSmart's "and bank overdraft")
+    if re.search(r"\b(?:compensation|incentives?|bonus(?:es)?)\b", label, re.I) and not re.search(r"\bdebts?\b|borrowing|\bnotes?\b|\bloans?\b", label, re.I):
+        return "other"  # owed to employees: Ann's "Current portion of long-term performance compensation"
+    if re.search(r"^(?:total )?other (?:long-?term|non-?current) (?:liabilities|obligations?)\b(?!.*(?:\bdebts?\b|borrowing|\bnotes?\b|\bloans?\b))", label, re.I):
+        return "other"  # what is left once the borrowing has its own lines, whatever the tag: Vivint's held deferred pay and a fee owed to lenders to its customers
+    if re.search(r"\bjackpots?\b|\blicen[cs](?:e|ing) agreements?\b|\bacquisition payables?\b|\bbook overdrafts?\b|^accrued (?:\w+ ){0,2}interest\b|^interest on\b", label, re.I):
+        return "other"  # prizes owed to players (IGT), software rights, the price of a business, cheques not yet cashed (Humana), and interest due
+    if re.search(r"financial liabilities of special purpose entit", label, re.I):
+        return "other"  # settled from assets held against it: Temple-Inland's $2,140m stood beside $2,474m of them
     if re.search(r"\bperformance bonds?\b|guaranty funds?|margin deposits", label, re.I):
         return "other"  # what a clearing house holds for its members (CME), which does not make it a bank
     if re.search(r"\b(?:debts?|borrowings?|loans|financing) and derivative", label, re.I):
@@ -208,6 +222,8 @@ def kind_of(ln: Line) -> str:
         return "mixed"  # an IFRS filer's whole heading: borrowings, leases and derivatives together (SAP, Unilever, Korea Electric)
     if re.search(r"^(?:commercial paper|short-?term (?:debt|borrowings?)) and .{0,40}repurchase", label, re.I):
         return "debt"  # Apple's name for its short-term funding in 2020
+    if re.search(r"^repurchase and loan agreements\b|^loan and repurchase agreements\b", label, re.I):
+        return "debt"  # how Front Yard Residential borrowed on its houses: $1,621m, and all it owed
     if re.search(r"\breceivables? (?:securiti[sz]ation|facility|financing)|\bnotes? payable\b.{0,20}net (?:of )?(?:debt|discount)", label, re.I):
         return "debt"
     if re.search(r"^other long-?term obligations?\b", label, re.I) and not DEBT_TAG.search(ln.tag):

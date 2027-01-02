@@ -258,5 +258,15 @@ eq("an accepted write with a failed re-read publishes the prior reading", {r["st
 database.set_baseline(None)
 eq("with no baseline (a fresh database), write is unguarded", database.write(copy.deepcopy(cur))["counts"]["transactions"], 100)
 
+# ── a change made and undone within a run is not history ──────────────────
+echo = {"run": "2026-12-01T00:00:00Z", "field": "acquirer", "from": None, "to": "Innoviva, Inc.", "cause": "read again"}
+real = {"run": "2026-11-01T00:00:00Z", "field": "offerPrice", "from": 2.0, "to": 2.2, "cause": "offerReader 1 to 2"}
+row = {"acquirer": None, "offerPrice": 2.2, "revisions": [real, echo, {**echo, "run": "2026-12-02T00:00:00Z"}, {**echo, "run": guard.RUN_AT}]}
+guard.settle({"acquirer": None, "offerPrice": 2.2}, row)
+eq("an acquirer found and cleared again in one run is not written down, and its repeats go", row["revisions"], [real, echo])
+row = {"acquirer": "HP", "revisions": [{**echo, "to": "HP", "run": guard.RUN_AT}]}
+guard.settle({"acquirer": None}, row)
+eq("a change that stands is kept", len(row["revisions"]), 1)
+
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

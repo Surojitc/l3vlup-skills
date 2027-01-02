@@ -284,7 +284,10 @@
       "host": "nvidia.wd5.myworkdayjobs.com",
       "tenant": "nvidia",
       "site": "NVIDIAExternalCareerSite",
-      "tier": "Big Tech"
+      "tier": "Big Tech",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Citi",
@@ -339,7 +342,10 @@
       "tenant": "pjtpartners",
       "shard": "wd1",
       "site": "Careers",
-      "tier": "Elite Boutique"
+      "tier": "Elite Boutique",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Houlihan Lokey",
@@ -347,7 +353,10 @@
       "tenant": "hl",
       "shard": "wd1",
       "site": "Campus",
-      "tier": "Middle Market"
+      "tier": "Middle Market",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Guggenheim Securities",
@@ -358,7 +367,10 @@
       "tier": "Elite Boutique",
       "discoveredVia": "https://www.guggenheimsecurities.com/careers",
       "discoveredAt": "2026-11-27",
-      "postingsAtDiscovery": 4
+      "postingsAtDiscovery": 4,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Lloyds Banking Group",
@@ -366,7 +378,10 @@
       "tenant": "lbg",
       "shard": "wd3",
       "site": "lbg_Careers",
-      "tier": "Middle Market"
+      "tier": "Middle Market",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Bank of America",
@@ -430,7 +445,10 @@
       "host": "blackstone.wd1.myworkdayjobs.com",
       "tenant": "blackstone",
       "site": "Blackstone_Campus_Careers",
-      "tier": "Megafund"
+      "tier": "Megafund",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "FTI Consulting",
@@ -456,7 +474,10 @@
       "host": "vanguard.wd5.myworkdayjobs.com",
       "tenant": "vanguard",
       "site": "vanguard_external",
-      "tier": "Asset Manager"
+      "tier": "Asset Manager",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Berkeley Research Group",
@@ -464,7 +485,10 @@
       "host": "thinkbrg.wd5.myworkdayjobs.com",
       "tenant": "thinkbrg",
       "site": "BRG_External_Career_Site",
-      "tier": "Independent Advisory"
+      "tier": "Independent Advisory",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "ING",
@@ -495,7 +519,10 @@
       "host": "northwesternmutual.wd5.myworkdayjobs.com",
       "tenant": "northwesternmutual",
       "site": "CORPORATE-CAREERS",
-      "tier": "Asset Manager"
+      "tier": "Asset Manager",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Harris Williams",
@@ -503,7 +530,10 @@
       "host": "pnc.wd5.myworkdayjobs.com",
       "tenant": "pnc",
       "site": "HarrisWilliams",
-      "tier": "Middle Market"
+      "tier": "Middle Market",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Santander",
@@ -523,7 +553,10 @@
       "host": "athene.wd5.myworkdayjobs.com",
       "tenant": "athene",
       "site": "Apollo_Careers",
-      "tier": "Megafund"
+      "tier": "Megafund",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "OMERS",
@@ -543,7 +576,10 @@
       "host": "cibc.wd3.myworkdayjobs.com",
       "tenant": "cibc",
       "site": "search",
-      "tier": "Middle Market"
+      "tier": "Middle Market",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Raymond James",
@@ -551,7 +587,10 @@
       "host": "raymondjames.wd1.myworkdayjobs.com",
       "tenant": "raymondjames",
       "site": "RaymondJamesEarlyCareers",
-      "tier": "Middle Market"
+      "tier": "Middle Market",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "PSP Investments",
@@ -559,7 +598,10 @@
       "host": "investpsp.wd3.myworkdayjobs.com",
       "tenant": "investpsp",
       "site": "psp_careers",
-      "tier": "Asset Manager"
+      "tier": "Asset Manager",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Morgan Stanley",
@@ -728,7 +770,10 @@
       "host": "intel.wd1.myworkdayjobs.com",
       "tenant": "intel",
       "site": "External",
-      "tier": "Enterprise Tech"
+      "tier": "Enterprise Tech",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Visa",
@@ -736,7 +781,10 @@
       "host": "visa.wd5.myworkdayjobs.com",
       "tenant": "visa",
       "site": "Visa_Early_Careers",
-      "tier": "Fintech"
+      "tier": "Fintech",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "HSBC",
@@ -776,7 +824,10 @@
       "tier": "Consulting",
       "discoveredVia": "https://www.huronconsultinggroup.com/careers",
       "discoveredAt": "2026-09-19",
-      "postingsAtDiscovery": 260
+      "postingsAtDiscovery": 260,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Accenture",
@@ -787,7 +838,10 @@
       "tier": "Consulting",
       "discoveredVia": "https://www.accenture.com/us-en/careers/jobsearch",
       "discoveredAt": "2026-09-19",
-      "postingsAtDiscovery": 2000
+      "postingsAtDiscovery": 2000,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd103.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Cornerstone Research",
@@ -812,7 +866,10 @@
       "tier": "Consulting",
       "discoveredVia": "https://guidehouse.com/careers",
       "discoveredAt": "2026-09-19",
-      "postingsAtDiscovery": 798
+      "postingsAtDiscovery": 798,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Trinity Life Sciences",
@@ -840,7 +897,10 @@
       "tier": "Other",
       "discoveredVia": "https://www.aig.com/careers",
       "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 434
+      "postingsAtDiscovery": 434,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "BP",
@@ -921,7 +981,10 @@
       "tier": "Fintech",
       "discoveredVia": "https://www.lseg.com/en/careers",
       "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 670
+      "postingsAtDiscovery": 670,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Monzo",
@@ -941,7 +1004,10 @@
       "tier": "Middle Market",
       "discoveredVia": "https://www.mufgemea.com/careers/",
       "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 687
+      "postingsAtDiscovery": 687,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Nasdaq",
@@ -952,7 +1018,10 @@
       "tier": "Fintech",
       "discoveredVia": "https://www.nasdaq.com/about/careers",
       "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 172
+      "postingsAtDiscovery": 172,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Northern Trust",
@@ -963,7 +1032,10 @@
       "tier": "Middle Market",
       "discoveredVia": "https://careers.northerntrust.com/",
       "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 629
+      "postingsAtDiscovery": 629,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "OakNorth",
@@ -1009,7 +1081,10 @@
       "tier": "Other",
       "discoveredVia": "https://jobs.prudential.com/",
       "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 164
+      "postingsAtDiscovery": 164,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "S&P Global",
@@ -1020,7 +1095,10 @@
       "tier": "Research & Ratings",
       "discoveredVia": "https://careers.spglobal.com/",
       "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 303
+      "postingsAtDiscovery": 303,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Scale AI",
@@ -1064,7 +1142,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://www.troweprice.com/en/us/careers",
       "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 133
+      "postingsAtDiscovery": 133,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "TD Bank Group",
@@ -1075,7 +1156,10 @@
       "tier": "Middle Market",
       "discoveredVia": "https://careers.td.com/",
       "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 1759
+      "postingsAtDiscovery": 1759,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Tower Research Capital",
@@ -1101,7 +1185,10 @@
       "tier": "Other",
       "discoveredVia": "https://careers.travelers.com/",
       "discoveredAt": "2026-10-22",
-      "postingsAtDiscovery": 408
+      "postingsAtDiscovery": 408,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "U.S. Bank",
@@ -1266,7 +1353,10 @@
       "tier": "Middle Market",
       "discoveredVia": "https://www.alantra.com/careers/apply/",
       "discoveredAt": "2026-10-24",
-      "postingsAtDiscovery": 51
+      "postingsAtDiscovery": 51,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "AlixPartners",
@@ -1319,7 +1409,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://www.capitalgroup.com/about-us/careers.html",
       "discoveredAt": "2026-10-24",
-      "postingsAtDiscovery": 189
+      "postingsAtDiscovery": 189,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Charles River Associates",
@@ -1473,7 +1566,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://careers.invesco.com/",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 213
+      "postingsAtDiscovery": 213,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "PIMCO",
@@ -1497,7 +1593,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://nb.wd1.myworkdayjobs.com/NBCareers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 92
+      "postingsAtDiscovery": 92,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "AllianceBernstein",
@@ -1508,7 +1607,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://abglobal.wd1.myworkdayjobs.com/abcampuscareers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 25
+      "postingsAtDiscovery": 25,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Barings",
@@ -1519,7 +1621,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://barings.wd1.myworkdayjobs.com/Barings",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 39
+      "postingsAtDiscovery": 39,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Ardian",
@@ -1530,7 +1635,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://ardian.wd103.myworkdayjobs.com/ArdianCareers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 65
+      "postingsAtDiscovery": 65,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd103.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Dimensional",
@@ -1541,7 +1649,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://dimensional.wd5.myworkdayjobs.com/DFA_Careers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 74
+      "postingsAtDiscovery": 74,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "TIAA",
@@ -1564,7 +1675,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://3i.wd103.myworkdayjobs.com/Intern_Career",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 5
+      "postingsAtDiscovery": 5,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd103.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "SEI",
@@ -1575,7 +1689,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://seic.wd1.myworkdayjobs.com/SEI_Global_Services",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 121
+      "postingsAtDiscovery": 121,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Robeco",
@@ -1586,7 +1703,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://robeco.wd3.myworkdayjobs.com/robecoexternalcareers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 11
+      "postingsAtDiscovery": 11,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Fidelity Investments",
@@ -1609,7 +1729,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://ameriprise.wd5.myworkdayjobs.com/Ameriprise",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 219
+      "postingsAtDiscovery": 219,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Lombard Odier",
@@ -1620,7 +1743,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://lombardodier.wd3.myworkdayjobs.com/Lombard_Odier_Careers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 63
+      "postingsAtDiscovery": 63,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Julius Baer",
@@ -1631,7 +1757,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://juliusbaer.wd3.myworkdayjobs.com/External",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 192
+      "postingsAtDiscovery": 192,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "LGT",
@@ -1642,7 +1771,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://lgt.wd3.myworkdayjobs.com/lgtcurrentvacancies",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 56
+      "postingsAtDiscovery": 56,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Brookfield",
@@ -1653,7 +1785,10 @@
       "tier": "Asset Manager",
       "discoveredVia": "https://brookfield.wd5.myworkdayjobs.com/brookfield",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 141
+      "postingsAtDiscovery": 141,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "AIMCo",
@@ -1675,7 +1810,10 @@
       "tier": "Megafund",
       "discoveredVia": "https://carlyle.wd1.myworkdayjobs.com/Carlyle",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 71
+      "postingsAtDiscovery": 71,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Bain Capital",
@@ -1686,7 +1824,10 @@
       "tier": "Megafund",
       "discoveredVia": "https://baincapital.wd1.myworkdayjobs.com/External_Private",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 42
+      "postingsAtDiscovery": 42,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Baird",
@@ -1697,7 +1838,10 @@
       "tier": "Middle Market",
       "discoveredVia": "https://baird.wd1.myworkdayjobs.com/Careers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 144
+      "postingsAtDiscovery": 144,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Cambridge Associates",
@@ -1708,7 +1852,10 @@
       "tier": "Consulting",
       "discoveredVia": "https://cambridgeassociates.wd5.myworkdayjobs.com/Cambridge_Associates",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 46
+      "postingsAtDiscovery": 46,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Lazard",
@@ -1732,7 +1879,10 @@
       "tier": "Other",
       "discoveredVia": "https://www.prudentialplc.com/en/careers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 454
+      "postingsAtDiscovery": 454,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Aviva",
@@ -1743,7 +1893,10 @@
       "tier": "Other",
       "discoveredVia": "https://aviva.wd1.myworkdayjobs.com/External",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 135
+      "postingsAtDiscovery": 135,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "The Hartford",
@@ -1754,7 +1907,10 @@
       "tier": "Other",
       "discoveredVia": "https://thehartford.wd5.myworkdayjobs.com/Careers_External",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 248
+      "postingsAtDiscovery": 248,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Manulife",
@@ -1765,7 +1921,10 @@
       "tier": "Other",
       "discoveredVia": "https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 608
+      "postingsAtDiscovery": 608,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Guardian Life",
@@ -1776,7 +1935,10 @@
       "tier": "Other",
       "discoveredVia": "https://guardianlife.wd5.myworkdayjobs.com/Guardian-Life-Careers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 104
+      "postingsAtDiscovery": 104,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Pacific Life",
@@ -1800,7 +1962,10 @@
       "tier": "Other",
       "discoveredVia": "https://everestre.wd5.myworkdayjobs.com/careers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 56
+      "postingsAtDiscovery": 56,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Sun Life",
@@ -1811,7 +1976,10 @@
       "tier": "Other",
       "discoveredVia": "https://sunlife.wd3.myworkdayjobs.com/Campus",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 13
+      "postingsAtDiscovery": 13,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Unum",
@@ -1822,7 +1990,10 @@
       "tier": "Other",
       "discoveredVia": "https://unum.wd1.myworkdayjobs.com/External",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 82
+      "postingsAtDiscovery": 82,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Nationwide",
@@ -1833,7 +2004,10 @@
       "tier": "Other",
       "discoveredVia": "https://nationwide.wd1.myworkdayjobs.com/Nationwide_Career",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 155
+      "postingsAtDiscovery": 155,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Jackson Financial",
@@ -1844,7 +2018,10 @@
       "tier": "Other",
       "discoveredVia": "https://jackson.wd1.myworkdayjobs.com/Jackson_Careers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 34
+      "postingsAtDiscovery": 34,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Corebridge Financial",
@@ -1855,7 +2032,10 @@
       "tier": "Other",
       "discoveredVia": "https://corebridgefinancial.wd1.myworkdayjobs.com/CorebridgeFinancial",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 151
+      "postingsAtDiscovery": 151,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Allstate",
@@ -1866,7 +2046,10 @@
       "tier": "Other",
       "discoveredVia": "https://allstate.wd5.myworkdayjobs.com/allstate_careers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 435
+      "postingsAtDiscovery": 435,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Transamerica",
@@ -1877,7 +2060,10 @@
       "tier": "Other",
       "discoveredVia": "https://transamerica.wd5.myworkdayjobs.com/US",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 149
+      "postingsAtDiscovery": 149,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "NN Group",
@@ -1888,7 +2074,10 @@
       "tier": "Other",
       "discoveredVia": "https://nngroup.wd3.myworkdayjobs.com/WDExternal",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 170
+      "postingsAtDiscovery": 170,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "HUB International",
@@ -1899,7 +2088,10 @@
       "tier": "Other",
       "discoveredVia": "https://hubinternational.wd1.myworkdayjobs.com/HUBInternational",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 583
+      "postingsAtDiscovery": 583,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Baldwin Group",
@@ -1910,7 +2102,10 @@
       "tier": "Other",
       "discoveredVia": "https://baldwin.wd1.myworkdayjobs.com/Baldwin",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 114
+      "postingsAtDiscovery": 114,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Acrisure",
@@ -1921,7 +2116,10 @@
       "tier": "Other",
       "discoveredVia": "https://acrisure.wd1.myworkdayjobs.com/Acrisure",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 223
+      "postingsAtDiscovery": 223,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "CNA Financial",
@@ -1932,7 +2130,10 @@
       "tier": "Other",
       "discoveredVia": "https://cna.wd1.myworkdayjobs.com/CNA_Careers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 109
+      "postingsAtDiscovery": 109,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Assurant",
@@ -1955,7 +2156,10 @@
       "tier": "Other",
       "discoveredVia": "https://globelife.wd5.myworkdayjobs.com/Globe-Life-Careers",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 22
+      "postingsAtDiscovery": 22,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "USAA",
@@ -1966,7 +2170,10 @@
       "tier": "Other",
       "discoveredVia": "https://usaa.wd1.myworkdayjobs.com/USAAJOBSWD",
       "discoveredAt": "2026-10-30",
-      "postingsAtDiscovery": 232
+      "postingsAtDiscovery": 232,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Ares Management",
@@ -1978,7 +2185,10 @@
       "collect": "complete",
       "discoveredVia": "https://www.ares.com/us/careers",
       "postingsAtDiscovery": 230,
-      "discoveredAt": "2026-11-20"
+      "discoveredAt": "2026-11-20",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Oaktree Capital",
@@ -1990,7 +2200,10 @@
       "collect": "complete",
       "discoveredVia": "https://www.oaktreecapital.com/careers",
       "postingsAtDiscovery": 57,
-      "discoveredAt": "2026-11-20"
+      "discoveredAt": "2026-11-20",
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "General Atlantic",
@@ -2233,7 +2446,10 @@
       "tier": "Megafund",
       "discoveredVia": "https://www.blueowl.com/careers",
       "discoveredAt": "2026-11-25",
-      "postingsAtDiscovery": 51
+      "postingsAtDiscovery": 51,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "HPS Investment Partners",
@@ -2253,7 +2469,10 @@
       "tier": "Megafund",
       "discoveredVia": "https://sixthstreet.com/careers",
       "discoveredAt": "2026-11-25",
-      "postingsAtDiscovery": 17
+      "postingsAtDiscovery": 17,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd1.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "ICG",
@@ -2264,7 +2483,10 @@
       "tier": "Mid-Market",
       "discoveredVia": "https://www.icgam.com/people-and-careers/",
       "discoveredAt": "2026-11-25",
-      "postingsAtDiscovery": 21
+      "postingsAtDiscovery": 21,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Hamilton Lane",
@@ -2326,7 +2548,10 @@
       "tier": "Research & Ratings",
       "discoveredVia": "https://www.morningstar.com/careers",
       "discoveredAt": "2026-11-25",
-      "postingsAtDiscovery": 184
+      "postingsAtDiscovery": 184,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "EQT",
@@ -2375,7 +2600,10 @@
       "tier": "Consulting",
       "discoveredVia": "https://frontiereconomics.wd3.myworkdayjobs.com/Frontier_Economics_Careers",
       "discoveredAt": "2026-11-27",
-      "postingsAtDiscovery": 5
+      "postingsAtDiscovery": 5,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd3.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "Golub Capital",
@@ -2397,7 +2625,10 @@
       "tier": "Systematic",
       "discoveredVia": "https://arrowstreetcapital.wd5.myworkdayjobs.com/Campus_Careers",
       "discoveredAt": "2026-11-27",
-      "postingsAtDiscovery": 6
+      "postingsAtDiscovery": 6,
+      "parked": true,
+      "paused": "2027-01-02",
+      "parkedReason": "Paused pending the employer's permission. The board is on Workday's shared host wd5.myworkdayjobs.com, which answered the last 12 runs that asked it with a challenge (data/workday-shards.json, 1 January 2027); asking again every few days is not a way to read it. Not a statement about the employer or its vacancies."
     },
     {
       "firm": "AlphaSights",

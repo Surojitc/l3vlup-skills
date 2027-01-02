@@ -13,7 +13,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { MAX_PER_DAY, SPACING_MINUTES, STALE_HOURS, watchdogDecision } from '../collection-watchdog.mjs';
+import { FAILING_FROM, MAX_PER_DAY, SPACING_MINUTES, STALE_HOURS, failuresInARow, watchdogDecision } from '../collection-watchdog.mjs';
 
 let pass = 0;
 let fail = 0;
@@ -49,6 +49,15 @@ eq('...nor does a dispatch by a person', act({ feedGeneratedAt: hoursAgo(41), ru
 eq('recovery: once a start has refreshed the feed, nothing more is started', act({ feedGeneratedAt: hoursAgo(1), runs: [...three.slice(0, 2), mine(20, 2, { conclusion: 'success' })] }), 'none');
 eq('the decision says how old the feed is and how many it started today', (({ ageHours, dispatchedToday }) => ({ ageHours, dispatchedToday }))(watchdogDecision({ now, feedGeneratedAt: hoursAgo(41), runs: three.slice(0, 2) })), { ageHours: 41, dispatchedToday: 2 });
 
+// 29 to 31 December 2026: nine failures, green throughout.
+const bad = (id, h, o = {}) => run(id, { created_at: hoursAgo(h), conclusion: 'failure', ...o });
+const said = (input) => (({ action, failing }) => [action, failing])(watchdogDecision({ now, ...input }));
+eq('29 December: two failures running, a start is due, and it turns red as well', said({ feedGeneratedAt: hoursAgo(41), runs: [bad(31, 5), bad(32, 12), run(33)] }), ['dispatch', true]);
+eq('one failure is not a pattern', said({ feedGeneratedAt: hoursAgo(41), runs: [bad(31, 5), run(33)] }), ['dispatch', false]);
+eq('a fresh feed is never red, whatever failed before it', said({ feedGeneratedAt: hoursAgo(1), runs: [bad(31, 5), bad(32, 12)] }), ['none', false]);
+eq('a run in progress does not hide the failures behind it', said({ feedGeneratedAt: hoursAgo(41), runs: [run(30, { status: 'in_progress', conclusion: null, created_at: hoursAgo(0.1) }), bad(31, 5), bad(32, 12)] }), ['wait', true]);
+eq('a cancelled run neither counts nor resets, and order does not matter', failuresInARow([run(33), bad(32, 12), bad(31, 5), bad(34, 2, { conclusion: 'cancelled' })]), FAILING_FROM);
+
 // ── the CLI, from a checkout ─────────────────────────────────────────────
 {
   const dir = mkdtempSync(join(tmpdir(), 'watchdog-'));
@@ -61,9 +70,9 @@ eq('the decision says how old the feed is and how many it started today', (({ ag
     execFileSync(process.execPath, [join(process.cwd(), 'scripts/collection-watchdog.mjs'), '--runs', 'runs.json', '--now', now.toISOString(), '--output', out, ...extra], { cwd: dir, encoding: 'utf8' });
     return readFileSync(out, 'utf8').trim();
   };
-  eq('CLI: a stale feed with nothing running starts a collection', cli(), 'action=dispatch');
+  eq('CLI: a stale feed with nothing running starts a collection', cli(), 'action=dispatch\nfailing=false');
   writeFileSync(join(dir, 'data/board-checks/2026-12-02.json'), '{}');
-  eq('CLI: today\'s board checks on main stop it', cli(), 'action=none');
+  eq('CLI: today\'s board checks on main stop it', cli(), 'action=none\nfailing=false');
 }
 
 // ── the workflow that runs it ────────────────────────────────────────────
@@ -72,6 +81,7 @@ eq('the decision says how old the feed is and how many it started today', (({ ag
   eq('it dispatches only build-samples.yml, only on main', /gh api -X POST "repos\/\$REPO\/actions\/workflows\/build-samples\.yml\/dispatches" -f ref=main/.test(wf), true);
   eq('...only when the decision says dispatch', /if: steps\.decide\.outputs\.action == 'dispatch'/.test(wf), true);
   eq('...and fails the run when it gives up', /if: steps\.decide\.outputs\.action == 'give-up'[\s\S]*?exit 1/.test(wf), true);
+  eq('...and when collections keep failing, after the start step', wf.indexOf('- name: Start the collection') < wf.indexOf("if: steps.decide.outputs.failing == 'true'") && /failing == 'true'[\s\S]*?exit 1/.test(wf), true);
   eq('it reads main, not the commit it was started on', /ref: main/.test(wf), true);
   const build = readFileSync('.github/workflows/build-samples.yml', 'utf8');
   eq('build-samples.yml is one concurrency group that never cancels, so a dispatch only queues', /concurrency:\n {2}group: build-samples\n {2}cancel-in-progress: false/.test(build), true);

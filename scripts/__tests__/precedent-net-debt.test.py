@@ -77,6 +77,18 @@ dealer = face.Face(date="2012-09-30", unit=1e3, assets=8586e6, rest=[face.Line("
 eq("a broker's financing carries its clients' positions (Knight Capital)", balance.trade_of("6211", dealer), "a broker: its borrowings fund its clients' and its own positions")
 eq("an adviser under the same code with a term loan has a net debt (Greenhill)", balance.trade_of("6211", fund), None)
 eq("a manufacturer with a stake in another is not one", (balance.trade_of("3559", fund, 960e6), balance.trade_of(None, fund, 200e6)), (None, None))
+# Three pages that print no borrowing read as owing some, found on 2 January 2027: PetSmart's 10-Q for November 2014 says it had none.
+kind = lambda label, tag="": face.kind_of(face.Line(label, tag, 1e6))  # noqa: E731
+eq("suppliers and uncashed cheques are not borrowing (PetSmart), nor suppliers under a borrowing tag (O2Micro)", [kind("Accounts payable and bank overdraft"), kind("Accounts payable", "us-gaap:NotesAndLoansPayableCurrent")], ["other", "other"])
+eq("pay owed to employees is not borrowing (Ann)", kind("Current portion of long-term performance compensation"), "other")
+D = "us-gaap:OtherLongTermDebtNoncurrent"
+eq("what is left over is not borrowing under a borrowing tag (Vivint, NRC)", [kind("Other long-term obligations", D), kind("Other long-term liabilities", D), kind("Other long-term debt", D), kind("Other long-term liabilities and notes payable", D) != "other"], ["other", "other", "debt", True])
+eq("nor prizes (IGT), licences (CCC), a purchase price, uncashed cheques (Humana) or interest due", [kind(x, D) for x in ("Jackpot liabilities, current portion", "Current portion of long-term licensing agreement—Net", "Other Short Term Acquisition Payable", "Book overdraft", "Accrued mortgage interest", "Interest on related party loan payable")], ["other"] * 6)
+eq("nor what an entity settles from assets held for it (Temple-Inland)", kind("Nonrecourse Financial Liabilities of Special Purpose Entities", D), "other")
+eq("money raised against future royalties is, the long-term part as much as the current (Insmed), and a royalty owed is not", [kind("Current portion of royalty financing agreement"), kind("Royalty financing agreement"), kind("Royalties payable")], ["debt", "debt", "other"])
+eq("a loan with its interest still is, and so are non-recourse debt and a financial liability by itself (Homeinns)", [kind("Note payable and accrued interest"), kind("Non-recourse debt"), kind("Financial liability, current portion", "us-gaap:ConvertibleNotesPayableCurrent")], ["debt"] * 3)
+eq("a bank overdraft on its own line is, and so is what falls due of long-term debt", [kind("Bank overdraft"), kind("Current portion of long-term debt")], ["debt", "debt"])
+eq("a line of suppliers and borrowing together is still mixed", kind("Accounts payable and short-term debt"), "mixed")
 f = nd("0000890801", "2010-08-18")
 eq("McAfee, 2010: no page to read and one side tagged, so nothing is said", (f["netDebt"], f["netDebtWhy"]), (None, "the balance sheet at 2010-06-30 could not be read and the tags do not give the whole of the debt"))
 
@@ -123,6 +135,16 @@ eq("read again: corrected, and the old check of the old figure is gone", (again[
 
 borrower = filings.reread_financials({**stored, "netDebt": 254.0, "filledFrom": {"netDebt": "dg", "premium1Day": "dg"}, "premium1Day": 0.2})
 eq("what the row now reads for itself is no longer called borrowed", borrower["filledFrom"], {"premium1Day": "dg"})
+
+# KapStone's proxy named $1.36bn of net debt beside the $79.1m read, and Neff's buyer $690m beside $219.6m: each a line whose own words hid it.
+from precedent_transactions import face  # noqa: E402
+
+line = lambda label, tag: face.kind_of(face.Line(label, tag, 1.0, None))  # noqa: E731
+eq("a note in brackets does not say what the line is: KapStone's $1,462m", line("Long-term debt (Includes $317,846 at September 30, 2017, associated with the receivables credit facility)", "us-gaap:LongTermNotesAndLoans"), "debt")
+eq("a second lien loan is borrowed: Neff's $458m", line("Second lien loan, net of debt issue costs and original issue discount", "us-gaap:JuniorSubordinatedNotes"), "debt")
+eq("notes owed partly to a related party are notes: Gelesis", line("Convertible promissory notes held at fair value, including due to related party of $17,100", "x:ConvertiblePromissoryNoteHeldAtFairValueIncludingDueToRelatedPartyCurrent"), "debt")
+eq("Front Yard borrows on its houses under repurchase and loan agreements", line("Repurchase and loan agreements", "aamc:SecuredDebtRepurchaseAgreementsAndLoanAgreements"), "debt")
+eq("receivables are still not debt", line("Payable to customers (including receivables collected)", "x:PayableToCustomers"), "other")
 
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

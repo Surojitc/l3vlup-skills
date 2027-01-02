@@ -113,6 +113,11 @@ def reread(key: str) -> dict:
     filings.fetch, filings.to_text, filings.fetch_json = fixture_fetch, (lambda raw: raw), company_facts
     try:
         filings.reread_financials(row)
+        # A price beside shares values a deal only where the filing's words
+        # show it is the whole price (whole.py), read as a run reads it.
+        if row.get("consideration") == "cash and stock" and row.get("offerImplied") is None:
+            docs = FIX[key]["documents"]
+            filings.read_whole_price(row, [d["url"] for d in docs], [d["text"] for d in docs])
     finally:
         filings.fetch, filings.to_text, filings.fetch_json = real
     return database.finalize(row)

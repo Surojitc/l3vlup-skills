@@ -196,6 +196,9 @@ _SHARES_AFTER = re.compile(r"\s*(?:of\s+(?:an?|one)\s+)?(?:(?!per\b|a\b|each\b|f
 #: converted into the right to receive', 'you will receive', the defined
 #: merger consideration
 _PAYS = re.compile(r"converted\s+(?:automatically\s+)?into\s+(?:the\s+right\s+to\s+receive|cash)|\bright\s+to\s+receive\b|\bwill\s+(?:be\s+entitled\s+to\s+)?receive\b|[“\"]\s*(?:Merger|Offer|Per\s+Share)\s+(?:Consideration|Price)\s*[”\"]", re.I)
+#: the same, said only of what is still to be paid, so that a recital of an
+#: earlier deal ('was converted into the right to receive') does not pass for it
+_PAYS_NOW = re.compile(r"\b(?:will|shall|would)\s+(?:\w+\s+){0,5}?(?:be\s+(?:\w+\s+){0,3}?(?:converted|entitled|exchanged|cancell?ed|paid)|receive)\b|[“\"]\s*(?:Merger|Offer|Per\s+Share|Purchase)\s+(?:Consideration|Price)\s*[”\"]|\b(?:Arrangement|Merger|Per\s+Share)\s+Consideration\b", re.I)
 #: a payment in the same words to someone other than the holders of the shares bought
 _NOT_PAID = re.compile(r"contingent|conditional|\bCVRs?\b|option|warrant|restricted|\bRSUs?\b|\bPSUs?\b|award|preferred|redemption|liquidation|\bput\b|dividend|distribution|\bwould\b|\bnotes?\b", re.I)
 #: what the background says of a price before the agreed one, in the words a
@@ -205,7 +208,7 @@ _NOT_PAID = re.compile(r"contingent|conditional|\bCVRs?\b|option|warrant|restric
 #: own, which is also the vote put to the holders ("the merger proposal").
 _EARLIER = re.compile(
     r"\b(?:initial|first|revised|second|third|final|preliminary|written|verbal|oral|original|prior|earlier|competing|alternative|unsolicited|best\s+and\s+final)\s+(?:non-binding\s+)?(?:proposal|offer|bid|indication)s?\b"
-    r"|\brevised\s+(?:transaction\s+)?terms\b|\brescind\w*"
+    r"|\brevised\s+(?:transaction\s+)?terms\b|\brescind\w*|\bProposal\s+#\s?\d"
     r"|\bnon-binding\b|\bindications?\s+of\s+interest\b|\bcounter-?(?:proposal|offer)s?\b|\bframework\b|\bterm\s+sheet\b|\bbids?\b|(?-i:\b(?:Party|Bidder|Company|Sponsor|Bank)\s+[A-Z0-9]\b)",
     re.I,
 )
@@ -223,6 +226,67 @@ _PER_PRINCIPAL = re.compile(r"^[^.;$]{0,40}?\b(?:for\s+each|per|for\s+every)\s+(
 #: purchase price of $5.68 ... (the “Private Placement”)' (Satsuma's 2021
 #: placement, which stood as its 2023 tender offer's price)
 _ISSUANCE = re.compile(r"\bprivate\s+placement|\bregistered\s+direct\b|\b(?:initial\s+|secondary\s+|follow-on\s+|underwritten\s+|unregistered\s+)?public\s+offering\b|\bunregistered\s+offering\b|\bunderwritten\s+offering\b|\bat-the-market\b|\bgross\s+proceeds\b|\brights\s+offering\b|\bsubscription\s+price\b|\bSeries\s+[A-Z0-9][\w-]*\s+(?:Convertible\s+)?Preferred\b", re.I)
+
+
+#: money written with a dollar sign that is not the United States' dollar, and
+#: whose it is. The price is what the holders are paid, so it is read, with its
+#: currency beside it; it is never multiplied out as US dollars. Hutchison
+#: Telecommunications stood at US$2.20 a share and $10.6bn on 'a cancellation
+#: price of HK$2.20', Turquoise Hill at US$43.00 on 'C$43.00 in cash'.
+_CURRENCIES = {"HK": "HKD", "HKD": "HKD", "C": "CAD", "CA": "CAD", "CAD": "CAD", "CDN": "CAD", "A": "AUD", "AU": "AUD", "AUD": "AUD", "NZ": "NZD", "NT": "TWD", "S": "SGD", "R": "BRL", "MX": "MXN", "MXN": "MXN", "CH": "CLP", "PS": "pesos"}
+_CURRENCY = re.compile(r"(?<![\w.])(?:(HK|CAD|CDN|Cdn|CA|C|AU|A|NZ|NT|S|R|MX|Ch)\s?\$|(HKD|CAD|AUD|MXN)\s?\$?|(Ps)\.?\s?\$?)\s?$")
+
+
+def offer_currency(texts: list[str], price: float | None) -> str | None:
+    """The currency the offer is stated in where it is not US dollars: at most of the places the filings print that figure."""
+    if price is None:
+        return None
+    whole, cents = f"{price:,.4f}".split(".")
+    cents = cents.rstrip("0")
+    figure = re.compile(r"(?<![\d,])(?<!\d\.)" + re.escape(whole) + (r"\." + cents + r"0*" if cents else r"(?:\.0+)?") + r"(?![\d,]*\d|\.\d)")
+    seen: Counter = Counter()
+    for t in texts:
+        for m in figure.finditer(t):
+            lead = t[max(0, m.start() - 8):m.start()]
+            c = _CURRENCY.search(lead)
+            if c:
+                seen[_CURRENCIES[c.group(c.lastindex).upper()]] += 1
+            elif re.search(r"\$\s?$", lead):
+                seen["USD"] += 1
+    if not seen:
+        return None
+    top = seen.most_common(1)[0][0]
+    return None if top == "USD" else top
+
+
+#: what the holders of some earlier deal were paid, told as history: 'Upon the
+#: completion of the 2013 Merger, H. J. Heinz Company's shareholders received
+#: $72.50 in cash' (Kraft's 2015 proxy), 'a JAB-led investor group would
+#: acquire Keurig for $92.00 per share ... On February 24, 2016' (Dr Pepper
+#: Snapple's 2018 proxy), 'During March 2003, David H. Murdock, acquired the
+#: (approximately) 76% of Dole's common stock' (Dole, 2012)
+_HISTORY = re.compile(
+    r"\b(?:share|stock|unit)?holders\s+received\b|\b(?:was|were)\s+(?:\w+\s+){0,4}?converted\s+into\s+the\s+right\s+to\s+receive\b"
+    r"|\b(?:was|were)\s+(?:then\s+)?entitled\s+to\s+receive\b|\bacquired\b[^.;]{0,120}\bdid\s+not\s+already\s+own\b"
+    r"|\b(?:In|On|During|Since|Effective)\s+(?:[A-Z][a-z]+\s+)?(?:\d{1,2},\s+)?(?:19|20)\d\d,?\s[^.;]{0,160}?\b(?:acquired|purchased|sold|issued|redeemed|repurchased|completed|granted)\b",
+)
+#: the fee table's own sum of what the buyer pays, which counts the options in
+#: (Natural Resources USA: '18,751,701 shares ... estimated to be acquired by
+#: the filing persons for $0.57 per share in cash')
+_TO_BE_ACQUIRED = re.compile(r"\bto\s+be\s+acquired\s+by\s+the\s+filing\s+persons?\b", re.I)
+
+#: shares or warrants sold, issued or exercised at a price each: '1,153,200
+#: Class 1 warrants to purchase shares ... at a purchase price of $21.6725'
+#: (Bakkt), 'CSC purchased 24,636,553 shares of common stock of Xchanging for a
+#: purchase price of $2.83 per share', 'Gilead purchased an initial amount of
+#: 166,666 shares' (HOOKIPA)
+_COUNTED_SALE = re.compile(
+    r"\bwarrants?\s+to\s+purchase\b|\bwarrants?\b[^.;]{0,120}\bexercisable\b|\bexercise\s+price\b|\bpre-money\b|\boptions?\s+to\s+purchase\s+[\d,]{5,}"
+    r"|\b(?:purchased|sold|issued|acquired|sell)\s+(?:to\s+[^.;]{1,60}?\s+)?(?:an\s+(?:aggregate|initial\s+amount)\s+of\s+|approximately\s+)?[\d,]{5,}\s+(?:\w+\s+){0,4}?(?:shares|units)\b"
+    r"|\b[\d,]{5,}\s+(?:\w+\s+){0,4}?(?:shares|units)\s+(?:\w+\s+){0,5}?(?:was|were)\s+sold\b"
+    r"|\b(?:sale|issuance|issue)\s+of\s+(?:an\s+aggregate\s+of\s+|approximately\s+)?[\d,]{5,}\s+(?:[\w-]+\s+){0,4}?(?:shares|units)\b",
+    re.I,
+)
 
 
 def offer_refusal(text: str, start: int, end: int) -> str | None:
@@ -248,15 +312,27 @@ def offer_refusal(text: str, start: int, end: int) -> str | None:
         return "the issuer buying its own shares (a repurchase or self-tender), not the deal"
     if _EARLIER.search(sentence):
         return "a proposal, framework or bid before the one agreed, not the deal's terms"
+    # From offerReader 8.
+    if re.search(r"[Ss]hares?\s+valued\s+at\s+(?:US\s?)?\$\s?$", text[max(0, start - 40):start]):
+        return "what a payment in shares is counted at, not a price paid for them"
+    if re.match(r"\s*per\s+\$1\.00\s+of\b", text[end:end + 24]):
+        return "a price per dollar of something else (a tax credit), not per share"
     if _ISSUANCE.search(sentence) and not _PAYS.search(sentence):
         return "the company's own sale of shares (a placement or an offering), not a buyer's price for them"
+    # A filing names a merger by its year only to tell it from its own.
+    if re.search(r"\b(?:19|20)\d\d\s+[Mm]erger(?:\s+[Cc]onsideration)?\b", sentence):
+        return "what was paid in an earlier transaction the filing recites, not this deal's price"
+    if _HISTORY.search(sentence) and not _PAYS_NOW.search(sentence):
+        return "what was paid in an earlier transaction the filing recites, not this deal's price"
+    if _COUNTED_SALE.search(sentence) and not _PAYS_NOW.search(sentence) and not _TO_BE_ACQUIRED.search(sentence):
+        return "the price of shares or warrants sold, issued or exercised, not a buyer's price for the company"
     return None
 
 
 #: a holder's example the proxy prices for a block of shares: 'if you own 100
 #: shares of Common Stock, you will receive approximately $7,418.00 in cash'
 #: (Tropicana, $74.18 a share), 'if you own 1,000 shares ... $23.33' (HASCO)
-_HOLDING_EXAMPLE = re.compile(r"\bif\s+you\s+(?:own|hold|held)\s+(\d{1,3}(?:,\d{3})+|\d+)\s+(?:shares|units)\b(?:[^.;]|\.(?=\d)){0,200}?(?:US\s?)?\$?\s?$", re.I)
+_HOLDING_EXAMPLE = re.compile(r"\bif\s+you\s+(?:own|hold|held)\s+(\d{1,3}(?:,\d{3})+|\d+)\s+(?:(?:common|ordinary|Common|Ordinary)\s+)?(?:shares|units)\b(?:[^.;]|\.(?=\d)){0,200}?(?:US\s?)?\$?\s?$", re.I)
 #: whose shares a sentence pays: 'each Appili Share outstanding ... in exchange for (i) $116.75'
 _EACH_PARTY_SHARE = re.compile(r"\b[Ee]ach\s+(?:issued\s+and\s+outstanding\s+|outstanding\s+)?([A-Z][\w&.’'-]*(?:\s+[A-Z][\w&.’'-]*){0,2}?)\s+(?:[Cc]ommon\s+|[Oo]rdinary\s+)?[Ss]hares?\b")
 
@@ -327,6 +403,16 @@ def offer_candidates(text: str, target: str | None = None) -> list[dict]:
                 parties = [x.group(1) for x in _EACH_PARTY_SHARE.finditer(lead_in)]
                 full = _party_company(parties[-1], text, defined) if parties else None
                 if full and not _party_names_target(parties[-1], target) and not same_company(full, target):
+                    refused = f"the price of another company's shares ({full[:60]}), not the target's"
+            # 'a JAB-led investor group would acquire Keurig for $92.00 per
+            # share', in the proxy of Dr Pepper Snapple (offerReader 8).
+            if not refused and target:
+                other = re.search(r"\bacquir(?:e|ed|ing)\s+([A-Z][\w&’'-]+(?:\s+[A-Z][\w&’'-]+){0,3})\s+for\s+(?:US\s?)?\$?\s?$", sentence[:at + (m.start(1) - m.start())])
+                if other and not re.match(r"(?:the\s+)?(?:Company|Shares|Target|Partnership|Trust)\b", other.group(1), re.I) and not _party_names_target(other.group(1), target):
+                    refused = f"the price of another company ({other.group(1)[:60]}), not the target's"
+                over = re.search(r"\bpremium\s+of\b[^;]{0,60}?\b(?:over|to)\s+([A-Z][\w&’'-]+)[’']s\s+(?:last\s+)?(?:closing|unaffected)\b", sentence[at:])
+                full = _party_company(over.group(1), text, defined) if over and not refused else None
+                if full and not _party_names_target(over.group(1), target) and not same_company(full, target):
                     refused = f"the price of another company's shares ({full[:60]}), not the target's"
             # Who is paid, and with what, is said before the figure ("each
             # Vested Company Option ... the excess of $0.91 over", "the right
