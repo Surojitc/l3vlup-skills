@@ -1,5 +1,5 @@
 {
   "note": "The board-book index reaches back from 2019 to `to`, a batch of quarters per run, under the publication contract's 1.5x growth ceiling. `automatic: true` lets the daily and weekly collection runs take the next batch on their own; false leaves it to review-only runs (DECKS_BACKFILL=1). Progress is in data/decks.auto.json under `backfill`. Read by scripts/sync-decks.mjs.",
   "to": 2010,
-  "automatic": false
+  "automatic": true
 }
