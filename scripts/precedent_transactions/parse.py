@@ -3785,6 +3785,17 @@ def classify_buyer(acquirer: str | None) -> str:
     return "Strategic"
 
 
+def group_buyer_type(buyers: list[str] | None) -> str | None:
+    """
+    "Financial sponsor" where any name in a 13E-3 buyer group reads as one,
+    else None. A proxy names only the merger vehicle (Denali Holding Inc. for
+    Dell), which reads as strategic; the same deal's going-private statement
+    lists everyone behind it (Michael S. Dell, Silver Lake Partners III), and
+    one sponsor fund among them makes it a sponsor-backed deal.
+    """
+    return "Financial sponsor" if any(classify_buyer(n) == "Financial sponsor" for n in buyers or []) else None
+
+
 # ── what is not a precedent transaction ──────────────────────────────────────
 
 #: a blank-check shell by name alone, which costs no request to see

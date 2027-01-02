@@ -112,6 +112,12 @@ export const SUITES = [
   'precedent-net-debt',
   'precedent-verified',
   'precedent-whole-price',
+  // The board-book index: its EDGAR parsers and the backward fill to 2010.
+  'decks',
+  // A Python suite: a name with no .test.mjs beside it runs as .test.py.
+  'precedent-subject',
+  'precedent-deck-fill',
+  'precedent-group-buyer',
   // A Python suite: a name with no .test.mjs beside it runs as .test.py.
   'funds-explorer',
   'revalidate-13f',

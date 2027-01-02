@@ -47,6 +47,21 @@
 //   SINCE_YEAR=2018 node scripts/sync-decks.mjs
 //   LIMIT=40 node scripts/sync-decks.mjs        # first 40 fresh filings only
 //   REFRESH_VALUES=1 node scripts/sync-decks.mjs # re-read filings with no stated value
+//   DECKS_BACKFILL=1 node scripts/sync-decks.mjs # also reach back a batch of quarters
+//
+// The backward fill. The forward index starts in 2020; the years before it
+// are read back towards 2010 one batch at a time, newest quarter first. A
+// batch is as many quarters as fit under two limits: the publication
+// contract's growth ceiling (the file may hold at most the published count
+// times its maxRatio, the same guard publication applies) and a reading budget
+// in minutes. Each quarter's completion is recorded in `backfill.done`, apart
+// from `indexedThrough`, which stays the forward cursor. A quarter with a
+// filing EDGAR would not serve is partial, not done: it comes round again
+// first next run, and `since` (what the page says the index runs from) never
+// moves past it. Published transaction ids never change (keepIds). It runs
+// when DECKS_BACKFILL=1 (a review run) or when data/decks-backfill.manual.json
+// says `automatic: true`, which is how a person turns the daily progression on
+// and off with a data change and no code review.
 
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -71,7 +86,16 @@ import {
   stripHtml,
   subjectOf,
   uniqueFilings,
+  completeQuarters,
+  coveredSince,
+  estimateTransactions,
+  keepIds,
+  pendingQuarters,
+  settleBatch,
+  takeQuarter,
+  writeRefusal,
 } from '../lib/decks.mjs';
+import { CONTRACTS } from './publication-contracts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'data', 'decks.auto.json');
@@ -84,6 +108,16 @@ const LIMIT = Number(process.env.LIMIT) || Infinity;
 /** Re-read filings on file that have no stated value, after a parser change. */
 const REFRESH_VALUES = process.env.REFRESH_VALUES === '1';
 const CONCURRENCY = 4;
+const SWITCH = join(ROOT, 'data', 'decks-backfill.manual.json');
+const BACKFILL_MINUTES = Number(process.env.DECKS_BACKFILL_MINUTES) || 40;
+const ONLY_IF_BACKFILL = process.env.DECKS_ONLY_IF_BACKFILL === '1';
+// Measured on the 2010-2013 trial: requests per fresh filing, and requests a
+// minute at the SEC pace below. Used only to size a batch before reading it.
+const REQUESTS_PER_FILING = 4.2;
+const REQUESTS_PER_MINUTE = 85;
+// A quarter with more than this share of its filings unresolved is not
+// published in this batch at all, and nor is anything older than it.
+const MAX_UNRESOLVED_SHARE = 0.1;
 
 /** A (c) exhibit smaller than this is a cover letter or a consent, not a deck. */
 const MIN_DECK_BYTES = 10_000;
@@ -463,23 +497,55 @@ async function reresolveSubjects(filings) {
 // ── Run ─────────────────────────────────────────────────────────────────────
 
 function readExisting() {
-  if (FULL_REBUILD || !existsSync(OUT)) return { filings: [], skipped: [], unresolved: [], indexedThrough: null };
+  const empty = { filings: [], skipped: [], unresolved: [], indexedThrough: null, transactions: [], backfill: null };
+  if (!existsSync(OUT)) return empty;
   try {
     const parsed = JSON.parse(readFileSync(OUT, 'utf8'));
+    // The published transactions are read even for a full rebuild: their ids
+    // are kept whatever else is rebuilt.
+    const transactions = Array.isArray(parsed.transactions) ? parsed.transactions : [];
+    if (FULL_REBUILD) return { ...empty, transactions };
     return {
       filings: Array.isArray(parsed.filings) ? parsed.filings : [],
       skipped: Array.isArray(parsed.skipped) ? parsed.skipped : [],
       unresolved: Array.isArray(parsed.unresolved) ? parsed.unresolved : [],
       indexedThrough: typeof parsed.indexedThrough === 'string' ? parsed.indexedThrough : null,
+      transactions,
+      backfill: parsed.backfill && typeof parsed.backfill === 'object' ? parsed.backfill : null,
     };
   } catch {
     console.warn('Existing index could not be read; rebuilding from scratch.');
-    return { filings: [], skipped: [], unresolved: [], indexedThrough: null };
+    return empty;
   }
+}
+
+/** The switch a person edits: { to, automatic }. Missing means 2010 and off. */
+function readSwitch() {
+  try {
+    const s = JSON.parse(readFileSync(SWITCH, 'utf8'));
+    return { to: Number(s.to) || 2010, automatic: s.automatic === true };
+  } catch {
+    return { to: 2010, automatic: false };
+  }
+}
+
+/** The contract's maxRatio for this file. Without one there is no backward fill. */
+function growthCeiling() {
+  const spec = Object.values(CONTRACTS).flatMap((c) => c.files ?? []).find((f) => f.path === 'data/decks.auto.json');
+  if (!spec?.maxRatio) throw new Error('No maxRatio for data/decks.auto.json in scripts/publication-contracts.mjs; refusing to reach back without one.');
+  return spec.maxRatio;
 }
 
 async function main() {
   const existing = readExisting();
+  const sw = readSwitch();
+  const doneBefore = Array.isArray(existing.backfill?.done) ? existing.backfill.done : [];
+  const pending = pendingQuarters({ sinceYear: SINCE_YEAR, to: sw.to, done: doneBefore });
+  const reaching = (process.env.DECKS_BACKFILL === '1' || sw.automatic) && !FULL_REBUILD && existing.filings.length > 0 && pending.length > 0;
+  if (ONLY_IF_BACKFILL && !reaching) {
+    console.log(pending.length === 0 ? `The backward fill has reached ${sw.to}; nothing to do on this run.` : 'The backward fill is switched off; nothing to do on this run.');
+    return;
+  }
   const known = new Map(existing.filings.map((r) => [r.accession, r]));
   const skipped = new Map(existing.skipped.map((s) => [s.accession, s]));
   const unresolved = new Map(existing.unresolved.map((u) => [u.accession, u]));
@@ -491,6 +557,44 @@ async function main() {
 
   const rows = [];
   for (const [y, q] of quarters) rows.push(...(await filingsIn(y, q)));
+
+  // The backward fill: quarters newest first, while they fit.
+  const published = existing.transactions.length;
+  const ceiling = reaching ? growthCeiling() : null;
+  const batch = []; // { quarter, accessions, estimate }
+  let stoppedBecause = reaching ? 'reached' : null;
+  if (reaching) {
+    const seen = new Set(rows.map((r) => r.accession));
+    let projected = published + estimateTransactions(rows.filter((r) => !known.has(r.accession) && !skipped.has(r.accession)));
+    let minutesUsed = 0;
+    for (const key of pending) {
+      let got;
+      try {
+        got = await filingsIn(Number(key.slice(0, 4)), Number(key.slice(5)));
+      } catch (err) {
+        console.log(`::warning::The backward fill stopped at ${key}: ${err.message}`);
+        stoppedBecause = `index ${key}`;
+        break;
+      }
+      const todo = uniqueFilings(got).filter((f) => !known.has(f.accession) && !skipped.has(f.accession) && !seen.has(f.accession));
+      const estimate = estimateTransactions(todo);
+      const minutes = (todo.length * REQUESTS_PER_FILING) / REQUESTS_PER_MINUTE;
+      const verdict = takeQuarter({ published, ceiling, projected, estimate, minutesUsed, minutes, budgetMinutes: BACKFILL_MINUTES, taken: batch.length });
+      if (!verdict.take) {
+        stoppedBecause = verdict.stop;
+        break;
+      }
+      for (const f of todo) seen.add(f.accession);
+      rows.push(...got);
+      // Every filing the quarter lists, known or not, decides whether it is
+      // complete: a known one is resolved already.
+      batch.push({ quarter: key, accessions: uniqueFilings(got).map((f) => f.accession), estimate });
+      projected += estimate;
+      minutesUsed += minutes;
+    }
+    console.log(`Backward fill: ${batch.length} quarters taken (${batch.map((b) => b.quarter).join(', ') || 'none'}), about ${batch.reduce((n, b) => n + b.estimate, 0)} transactions; stopped: ${stoppedBecause}.`);
+  }
+
   // The filings the last runs could not resolve come first, whatever quarter
   // they were filed in.
   const lists = uniqueFilings([...unresolved.values()].map(({ error, tries, ...f }) => f).concat(rows));
@@ -527,12 +631,62 @@ async function main() {
   }
 
   await reresolveSubjects([...known.values()]);
+
+  // Which quarters of the batch are complete, which are partial, and which
+  // are not published in this run at all.
+  const before = new Set(existing.filings.map((f) => f.accession));
+  const dropQuarter = (b) => {
+    for (const a of b.accessions) {
+      if (!before.has(a)) known.delete(a);
+      unresolved.delete(a);
+    }
+  };
+  const settled = settleBatch({ batch, isUnresolved: (a) => unresolved.has(a), maxShare: MAX_UNRESOLVED_SHARE });
+  const kept = settled.kept;
+  if (settled.patchy) {
+    console.log(`::warning::${settled.patchy} came back with too many filings unresolved; it and everything older are left for the next run.`);
+    settled.dropped.forEach(dropQuarter);
+    stoppedBecause = `unresolved ${settled.patchy}`;
+  }
+  const assemble = () => keepIds(groupTransactions([...known.values()]), existing.transactions);
+  let grouped = assemble();
+  // The estimate was made before reading; the ceiling is checked again on what
+  // was read, oldest quarter out first.
+  while (ceiling && grouped.length > Math.floor(published * ceiling) && kept.length) {
+    const last = kept.pop();
+    console.log(`Over the growth ceiling (${grouped.length} > ${Math.floor(published * ceiling)}); ${last.quarter} is left for the next run.`);
+    dropQuarter(last);
+    stoppedBecause = 'ceiling';
+    grouped = assemble();
+  }
+  const partial = kept.filter((b) => b.accessions.some((a) => unresolved.has(a)));
+  const doneQuarters = completeQuarters(doneBefore, kept, partial);
+
   const filings = [...known.values()].sort((a, b) => (a.filed < b.filed ? 1 : -1));
   await backfillCovers(filings);
-  const transactions = groupTransactions(filings).sort((a, b) => (a.announced < b.announced ? 1 : -1));
+  const transactions = grouped.sort((a, b) => (a.announced < b.announced ? 1 : -1));
   const skipList = [...skipped.values()].sort((a, b) => (a.accession < b.accession ? -1 : 1));
   const unresolvedList = [...unresolved.values()].filter((u) => !known.has(u.accession)).sort((a, b) => (a.accession < b.accession ? -1 : 1));
   const indexedThrough = quarters.length > 0 ? quarterKey(quarters[quarters.length - 1]) : existing.indexedThrough;
+  const since = coveredSince({ sinceYear: SINCE_YEAR, to: sw.to, done: doneQuarters });
+  const backfill = {
+    to: sw.to,
+    automatic: sw.automatic,
+    done: doneQuarters,
+    partial: partial.map((b) => ({ quarter: b.quarter, unresolved: b.accessions.filter((a) => unresolved.has(a)).length })),
+    earliestFiling: filings.length ? filings[filings.length - 1].filed : null,
+    history: [
+      ...(existing.backfill?.history ?? []).slice(-49),
+      ...(reaching ? [{ ranAt: new Date().toISOString(), quarters: kept.map((b) => b.quarter), dropped: batch.filter((b) => !kept.includes(b)).map((b) => b.quarter), published, written: transactions.length, ceiling: Math.floor(published * ceiling), stoppedBecause }] : []),
+    ],
+  };
+
+  // Checked before anything is written: a refusal leaves the file as it was.
+  const refusal = writeRefusal({ filingsBefore: existing.filings.length, filingsAfter: filings.length, previous: existing.transactions, transactions, fullRebuild: FULL_REBUILD });
+  if (refusal) {
+    console.error(`${refusal} Refusing to write.`);
+    process.exit(1);
+  }
 
   const withDecks = transactions.filter((t) => t.hasDecks).length;
   const deckCount = transactions.reduce((n, t) => n + t.decks.length, 0);
@@ -544,7 +698,7 @@ async function main() {
     `${JSON.stringify(
       {
         generatedAt: new Date().toISOString(),
-        since: SINCE_YEAR,
+        since,
         indexedThrough,
         method: {
           source: 'SEC EDGAR: quarterly form index, submission headers, index.json, filing-fee tables, adviser exhibits',
@@ -561,6 +715,7 @@ async function main() {
         filings,
         skipped: skipList,
         unresolved: unresolvedList,
+        backfill,
       },
       null,
       0,
@@ -574,10 +729,8 @@ async function main() {
   if (unresolvedList.length > 0) {
     console.log(`::warning::${unresolvedList.length} filings EDGAR would not serve are kept as unresolved and will be tried again next run: ${unresolvedList.slice(0, 10).map((u) => u.accession).join(', ')}${unresolvedList.length > 10 ? ', …' : ''}`);
   }
-
-  if (filings.length < existing.filings.length) {
-    console.error('The index shrank, which should not happen on an incremental run.');
-    process.exit(1);
+  if (reaching) {
+    console.log(`::notice::Board books reach back: ${kept.length} quarters added (${kept.map((b) => b.quarter).join(', ') || 'none'}), ${partial.length} partial; ${published} -> ${transactions.length} transactions; the index now runs from ${since}. Stopped: ${stoppedBecause}.`);
   }
 }
 

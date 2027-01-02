@@ -278,10 +278,20 @@ jobs:
       # since 2020 (about twelve minutes, roughly 4,000 requests at the SEC's
       # polite rate); after that it reads one quarterly index and a handful of
       # requests per new filing or amendment.
+      #
+      # The board books also reach back from 2019 to 2010, a batch of quarters
+      # a run (scripts/sync-decks.mjs, "The backward fill"). A review-only run
+      # always takes a batch, so each can be read before anything publishes;
+      # a scheduled run takes one only once data/decks-backfill.manual.json
+      # says automatic. A batch is bounded by the publication contract's 1.5x
+      # growth ceiling and a forty-minute reading budget. The step timeout sits
+      # well above that, because a step killed by the job would lose the batch.
       - name: Banker board books
         continue-on-error: true
+        timeout-minutes: 75
         env:
           SEC_USER_AGENT: 'L3VLUP Research (contact: suro@l3vlup.com)'
+          DECKS_BACKFILL: ${{ inputs.review_only == true && '1' || '' }}
         run: node scripts/sync-decks.mjs
 
       # ── monthly: the precedent transactions database ──────────────────────
