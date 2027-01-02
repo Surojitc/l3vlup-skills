@@ -13,7 +13,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { FAILING_FROM, MAX_PER_DAY, SPACING_MINUTES, STALE_HOURS, failuresInARow, watchdogDecision } from '../collection-watchdog.mjs';
+import { DUE_BY_HOUR, FAILING_FROM, MAX_PER_DAY, SPACING_MINUTES, STALE_HOURS, failuresInARow, watchdogDecision } from '../collection-watchdog.mjs';
 
 let pass = 0;
 let fail = 0;
@@ -57,6 +57,28 @@ eq('one failure is not a pattern', said({ feedGeneratedAt: hoursAgo(41), runs: [
 eq('a fresh feed is never red, whatever failed before it', said({ feedGeneratedAt: hoursAgo(1), runs: [bad(31, 5), bad(32, 12)] }), ['none', false]);
 eq('a run in progress does not hide the failures behind it', said({ feedGeneratedAt: hoursAgo(41), runs: [run(30, { status: 'in_progress', conclusion: null, created_at: hoursAgo(0.1) }), bad(31, 5), bad(32, 12)] }), ['wait', true]);
 eq('a cancelled run neither counts nor resets, and order does not matter', failuresInARow([run(33), bad(32, 12), bad(31, 5), bad(34, 2, { conclusion: 'cancelled' })]), FAILING_FROM);
+
+// 2 January 2027: the 1 January feed published at 21:21, so at 13:30 it was 16
+// hours old and the 06:30 schedule had not started. By feed age alone the day
+// would not be restarted until 01:21 on the 3rd, after it was lost.
+{
+  const at = (iso) => new Date(iso);
+  const lastNight = '2027-01-01T21:21:16Z';
+  const yday = (id, iso, o = {}) => run(id, { created_at: iso, ...o });
+  const decide = (iso, input) => watchdogDecision({ now: at(iso), feedGeneratedAt: lastNight, runs: [yday(1, '2027-01-01T21:21:16Z'), yday(2, '2027-01-01T15:16:56Z')], ...input });
+  eq(`a young feed before ${DUE_BY_HOUR}:00 UTC: today's schedules may still start, nothing to do`, decide('2027-01-02T13:30:00Z', {}).action, 'none');
+  eq(`a young feed at ${DUE_BY_HOUR}:00 UTC with no board checks for today: a collection is started`, decide(`2027-01-02T${DUE_BY_HOUR}:05:00Z`, {}).action, 'dispatch');
+  eq('...and says why in terms of the day, not the feed', /past 16:00 UTC and main holds no board checks for 2027-01-02/.test(decide('2027-01-02T17:36:00Z', {}).reason), true);
+  eq('...never once today\'s board checks are on main', decide('2027-01-02T17:36:00Z', { haveToday: true }).action, 'none');
+  eq('...waits for a late schedule that has started', decide('2027-01-02T17:36:00Z', { runs: [yday(3, '2027-01-02T17:20:00Z', { status: 'in_progress', conclusion: null })] }).action, 'wait');
+  // A run that finished today without putting today's board checks on main
+  // (its publication failed, or it stopped early) is no reason to wait.
+  eq('...and restarts a day whose own run finished without publishing it', decide('2027-01-02T20:00:00Z', { runs: [yday(3, '2027-01-02T15:00:00Z', { conclusion: 'success' })] }).action, 'dispatch');
+  const today3 = [mine(11, 0, { created_at: '2027-01-02T16:10:00Z' }), mine(12, 0, { created_at: '2027-01-02T19:00:00Z' }), mine(13, 0, { created_at: '2027-01-02T21:10:00Z' })];
+  eq(`...gives up and turns red after ${MAX_PER_DAY} starts today that did not collect it`, decide('2027-01-02T23:52:00Z', { runs: today3 }).action, 'give-up');
+  eq('...and two of them failing is a failure pattern even with a young feed', decide('2027-01-02T23:52:00Z', { runs: today3 }).failing, true);
+  eq('before the hour, a young feed is never red', decide('2027-01-02T12:00:00Z', { runs: [bad(31, 5), bad(32, 12)] }).failing, false);
+}
 
 // ── the CLI, from a checkout ─────────────────────────────────────────────
 {

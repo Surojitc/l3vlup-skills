@@ -10,8 +10,10 @@ name: Tracker watchdog
 # is a pure function with its own suite (scripts/collection-watchdog.mjs,
 # scripts/__tests__/collection-watchdog.test.mjs):
 #
-#   - nothing, while the feed on main is under 28 hours old or main already
-#     holds today's board checks;
+#   - nothing, once main holds today's board checks, or while the feed on
+#     main is under 28 hours old and it is not yet 16:00 UTC (from then a
+#     day without its board checks is due however young the feed: a young
+#     feed alone once let a whole UTC day go uncollected);
 #   - wait, while a collection is queued or running, or started in the last
 #     150 minutes;
 #   - start one from main, at most three times a UTC day;
