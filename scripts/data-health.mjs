@@ -27,7 +27,10 @@
  * - the Hiring Pulse's board-check record not whole through yesterday: a day
  *   missing, a fingerprint unlabelled, the registry unpublished, the record
  *   stale or a collapse in coverage (lib/board-check-health.mjs). Yesterday,
- *   because this runs before GitHub has always started today's collection.
+ *   because this runs before GitHub has always started today's collection;
+ * - the closing prices the tools fill in from: the newest too many trading
+ *   days old, too few symbols with a recent one, or an index fund missing
+ *   (lib/price-health.mjs).
  *
  * Degraded sources elsewhere are named as warnings. It reads `main` and one
  * public page, and writes only the job summary.
@@ -43,6 +46,7 @@ import { boardCheckHealth, coverageState } from '../lib/board-check-health.mjs';
 import { trackerStatus } from '../lib/run-status.mjs';
 import { feedQualityReport } from '../lib/feed-quality.mjs';
 import { readRecord, resolveThrough } from './check-board-checks.mjs';
+import { priceHealth } from '../lib/price-health.mjs';
 
 const argv = process.argv.slice(2);
 const arg = (name) => {
@@ -198,6 +202,15 @@ for (const g of pulse.gapsExplained) lines.push(`Gap ${g.date} explained by the 
 // 5. The letters funnel, for the record.
 const funnel = letterFunnel(read('data/letters.review-queue.json'), read('data/letters.catalogue-keys.json'));
 lines.push('', `Letters: ${funnel.published} published · ${funnel.queued} in the review queue (${funnel.likely} likely letters) · ${funnel.decided} decided`);
+
+// 6. The closes every tool fills in from: their own age in trading days, and
+// how many symbols have a recent one (lib/price-health.mjs). Section 1 asks
+// only when the file was written.
+{
+  const prices = priceHealth(read('data/official-closes.auto.json'), new Date(Date.now() - 86_400_000).toISOString().slice(0, 10));
+  lines.push('', prices.line);
+  for (const p of prices.problems) fail(p.key, p.message, p.since);
+}
 
 lines.push('');
 for (const f of failures) lines.push(`- 🔴 ${f}`);
