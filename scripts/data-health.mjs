@@ -27,7 +27,9 @@
  * - the Hiring Pulse's board-check record not whole through yesterday: a day
  *   missing, a fingerprint unlabelled, the registry unpublished, the record
  *   stale or a collapse in coverage (lib/board-check-health.mjs). Yesterday,
- *   because this runs before GitHub has always started today's collection.
+ *   because this runs before GitHub has always started today's collection;
+ * - and today's board checks not on main by 20:00 UTC (todayDue), while the
+ *   day can still be collected by hand.
  *
  * Degraded sources elsewhere are named as warnings. It reads `main` and one
  * public page, and writes only the job summary.
@@ -39,7 +41,7 @@ import { CONTRACTS, freshnessReport } from './publication-contracts.mjs';
 import { productionLag, letterFunnel } from '../lib/data-health.mjs';
 import { readdirSync } from 'node:fs';
 import { buildSourceRegistry, sourceAlerts } from '../lib/source-registry.mjs';
-import { boardCheckHealth, coverageState } from '../lib/board-check-health.mjs';
+import { boardCheckHealth, coverageState, todayDue } from '../lib/board-check-health.mjs';
 import { trackerStatus } from '../lib/run-status.mjs';
 import { feedQualityReport } from '../lib/feed-quality.mjs';
 import { readRecord, resolveThrough } from './check-board-checks.mjs';
@@ -121,13 +123,20 @@ if (lag.problem) fail('live-lag:13f', lag.problem, funds?.generatedAt);
 else if (lag.warning) warnings.push(lag.warning);
 
 // 3. The Hiring Pulse's board-check record, as main holds it.
-const pulse = boardCheckHealth({ ...readRecord(process.cwd()), through: resolveThrough('yesterday'), now: new Date() });
+const record = readRecord(process.cwd());
+const pulse = boardCheckHealth({ ...record, through: resolveThrough('yesterday'), now: new Date() });
 lines.push('', `Board checks: newest ${pulse.latest ?? 'none'} (${pulse.ageHours ?? '?'}h)` +
   (pulse.coverage ? ` · ${pulse.coverage.ok} boards read completely, trailing median ${pulse.coverage.median ?? 'n/a'}` : ''));
 for (const p of pulse.problems) {
   // A missing or unreadable day is its own problem, named by its date; the rest are one condition each.
   const day = ['missing-day', 'unreadable-day', 'no-fingerprint'].includes(p.code) ? /\d{4}-\d{2}-\d{2}/.exec(p.detail)?.[0] : null;
   fail(`board-checks:${p.code}${day ? `:${day}` : ''}`, `board checks: ${p.code}: ${p.detail}`);
+}
+// Today, once it is late: the record above is judged through yesterday, so
+// without this a day with no run was first named when it was already lost.
+{
+  const due = todayDue({ dates: record.days.map((d) => d.date), now: new Date() });
+  if (due) fail(`board-checks:${due.code}:${due.date}`, `board checks: ${due.code}: ${due.detail}`);
 }
 // A known condition persisting no worse (degraded coverage): named, not red.
 for (const d of pulse.degraded) warnings.push(`board checks: ${d.code}: ${d.detail}`);

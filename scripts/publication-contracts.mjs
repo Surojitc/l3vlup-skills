@@ -734,7 +734,20 @@ export function fileFreshness(spec, value, committedAt, now = new Date(), expect
   }
 
   const raw = f.from === 'commit' ? committedAt : value?.[f.from];
-  const stamp = raw ? new Date(raw) : null;
+  let stamp = raw ? new Date(raw) : null;
+  // A stamp that is a bare date (the deadline ledger's `updatedAt`, the FX
+  // file's) says "written some time that UTC day", and new Date() reads it as
+  // midnight, up to a day older than the write. With the daily horizon at
+  // 36h, the ledger published at 15:29 on 1 January 2027 read as 38h stale at
+  // 13:30 on the 2nd, when it was 22h old, and failed the data-health check
+  // beside a feed the same run wrote, which was fresh. When the file's last
+  // commit falls on that same date it is when the stamp's write reached
+  // main, no earlier than the stamp allows, so it is used. Any other commit
+  // date leaves midnight as it was: never younger than the stamp can prove.
+  if (stamp && f.from !== 'commit' && typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw) && committedAt) {
+    const landed = new Date(committedAt);
+    if (!Number.isNaN(landed.getTime()) && landed.toISOString().slice(0, 10) === raw) stamp = landed;
+  }
   if (!stamp || Number.isNaN(stamp.getTime())) {
     return { ...base, state: f.required ? 'stale' : 'degraded', note: `no readable ${f.from}` };
   }
