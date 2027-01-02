@@ -212597,11 +212597,11 @@
    "sharesOut": 1424.761,
    "ltmRevenue": 101.1,
    "ltmEbitda": 16.2,
-   "netDebt": -40.8,
+   "netDebt": -50.0,
    "ltmPeriodEnd": "2021-12-31",
    "balanceSheetDate": "2021-12-31",
    "ebitdaBasis": "operating income + D&A (OperatingIncomeLoss + DepreciationAndAmortization)",
-   "netDebtBasis": "Accounts payable 9.2 - CashAndCashEquivalentsAtCarryingValue - Short-term investments (notes 3 and 5)",
+   "netDebtBasis": "no borrowing on the balance sheet - CashAndCashEquivalentsAtCarryingValue - Short-term investments (notes 3 and 5)",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2021-12-31",
@@ -212740,6 +212740,13 @@
      "from": -50.0,
      "to": -40.8,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T12:10:00Z",
+     "field": "netDebt",
+     "from": -40.8,
+     "to": -50.0,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "securitiesSought": {
@@ -212778,10 +212785,10 @@
    },
    "equityValue": 142.5,
    "equityValueBasis": "$0.1 a share x 1,424.761m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 101.7,
-   "evLtmRev": 1.01,
-   "evLtmEbit": 8.55,
-   "evLtmEbitda": 6.28,
+   "ev": 92.5,
+   "evLtmRev": 0.91,
+   "evLtmEbit": 7.77,
+   "evLtmEbitda": 5.71,
    "dealValueRatio": 1.1,
    "doubt": []
   },
@@ -579967,14 +579974,14 @@
    "ltmEbitda": 222.9,
    "ltmEbit": 111.8,
    "ltmEbitEnd": "2015-01-31",
-   "netDebt": -201.9,
+   "netDebt": -207.7,
    "ltmPeriodEnd": "2015-01-31",
    "ltmRevenueEnd": "2015-01-31",
    "ltmEbitdaEnd": "2015-01-31",
    "revenueTag": "us-gaap:SalesRevenueNet",
    "balanceSheetDate": "2015-01-31",
    "ebitdaBasis": "operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Current portion of long-term performance compensation 5.8 - Cash",
+   "netDebtBasis": "no borrowing on the balance sheet - Cash",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2015-02-27",
@@ -580067,6 +580074,13 @@
      "from": -109.8,
      "to": -201.9,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T12:10:00Z",
+     "field": "netDebt",
+     "from": -201.9,
+     "to": -207.7,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmImpairment": null,
@@ -580117,10 +580131,10 @@
    },
    "equityValue": 2148.8,
    "equityValueBasis": "$47 a share, the whole package as the filing values it on 2015-05-15 ($37.34 + 0.68 of the buyer's share at $14.21), x 45.720m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 1946.9,
+   "ev": 1941.1,
    "evLtmRev": 0.77,
-   "evLtmEbit": 17.41,
-   "evLtmEbitda": 8.73,
+   "evLtmEbit": 17.36,
+   "evLtmEbitda": 8.71,
    "doubt": [
     "multiples"
    ]
@@ -595920,11 +595934,11 @@
    "sharesOut": 99.411,
    "ltmRevenue": 7003.1,
    "ltmEbitda": 937.4,
-   "netDebt": 107.7,
+   "netDebt": -173.3,
    "ltmPeriodEnd": "2014-11-02",
    "balanceSheetDate": "2014-11-02",
    "ebitdaBasis": "year to 2014-02-02 + 3Q to 2014-11-02 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Accounts payable and bank overdraft 281.0 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "no borrowing on the balance sheet - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2014-11-14",
@@ -596033,6 +596047,13 @@
      "from": -173.3,
      "to": 107.7,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T12:10:00Z",
+     "field": "netDebt",
+     "from": 107.7,
+     "to": -173.3,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmEbit": 702.3,
@@ -596059,10 +596080,10 @@
    "unaffectedPriceMethod": "stated",
    "equityValue": 8251.1,
    "equityValueBasis": "$83 a share x 99.411m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 8358.8,
-   "evLtmRev": 1.19,
-   "evLtmEbit": 11.9,
-   "evLtmEbitda": 8.92,
+   "ev": 8077.8,
+   "evLtmRev": 1.15,
+   "evLtmEbit": 11.5,
+   "evLtmEbitda": 8.62,
    "doubt": [
     "premiums"
    ]

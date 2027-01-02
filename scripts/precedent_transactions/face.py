@@ -192,6 +192,10 @@ def kind_of(ln: Line) -> str:
     label = re.sub(r"\s*[,(]?\s*\b(?:net of|less|including)\b(?=.*(?:issuance|discount|premium|financing costs)).*$", "", bare, flags=re.I) or bare
     if re.search(r"\bwarehouse\b|\bfloor ?-?plan\b", label, re.I):
         return "other"  # repaid by the loan or the car it funds when that is sold, never the company's own capital
+    if re.search(r"^(?:trade )?accounts payable\b", label, re.I) and not re.search(r"\bdebts?\b|borrowing|\bnotes?\b|\bloans?\b|\bcredit\b|\bcommercial paper\b", label, re.I):
+        return "other"  # suppliers, whatever the tag (O2Micro), and the cheques not yet cashed beside them (PetSmart's "and bank overdraft")
+    if re.search(r"\b(?:compensation|incentives?|bonus(?:es)?)\b", label, re.I) and not re.search(r"\bdebts?\b|borrowing|\bnotes?\b|\bloans?\b", label, re.I):
+        return "other"  # owed to employees: Ann's "Current portion of long-term performance compensation"
     if re.search(r"\bperformance bonds?\b|guaranty funds?|margin deposits", label, re.I):
         return "other"  # what a clearing house holds for its members (CME), which does not make it a bank
     if re.search(r"\b(?:debts?|borrowings?|loans|financing) and derivative", label, re.I):
