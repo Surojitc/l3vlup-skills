@@ -8,7 +8,7 @@
  * collectors' source, to hold each to asking the module before it writes.
  */
 import { readFileSync } from 'node:fs';
-import { carryUndelivered, nothingAnswered } from '../../lib/feed-outcomes.mjs';
+import { carryUndelivered, dropReissues, nothingAnswered, releaseKey } from '../../lib/feed-outcomes.mjs';
 
 let pass = 0;
 let fail = 0;
@@ -56,6 +56,21 @@ eq('an event that does not name its feed cannot be carried', carried.some((e) =>
 eq('every carried event says so', carried.every((e) => e.carried === true), true);
 eq('nothing is carried when every source delivered', carryUndelivered({ previous, outcomes: outcomes.map((o) => ({ ...o, ok: true, items: 3 })), ...window }), []);
 eq('no previous copy carries nothing', carryUndelivered({ previous: null, outcomes, ...window }), []);
+
+// The same release, re-issued under a new link (2 January 2027: 7 of 80 rows).
+{
+  const rows = [
+    { title: 'NEXTCHEM (MAIRE) completes the acquisition of Chart Industries LNG process technologies', link: 'https://www.prnewswire.com/a-302977287.html', date: '2027-01-02T12:28:00Z' },
+    { title: 'NEXTCHEM (MAIRE) completes the acquisition of Chart Industries LNG process technologies', link: 'https://www.prnewswire.com/a-302977286.html', date: '2027-01-02T12:18:00Z' },
+    { title: "ASSA ABLOY's sale of PKI business unit to Vista Equity Partners completed", link: 'https://x/1', date: '2026-12-29T21:31:00Z' },
+    { title: 'ASSA ABLOY’s sale of PKI business unit to Vista Equity Partners completed', link: 'https://x/2', date: '2026-12-29T21:26:00Z' },
+    { title: 'Huhtamaki expands European molded fiber footprint', link: 'https://x/3', date: '2026-12-30T12:23:00Z' },
+  ];
+  const kept = dropReissues(rows);
+  eq('a re-issue under a new link is one row, the first (newest) kept', kept.map((r) => r.link), ['https://www.prnewswire.com/a-302977287.html', 'https://x/1', 'https://x/3']);
+  eq('punctuation and case do not make two releases', releaseKey("ASSA ABLOY's sale") === releaseKey('assa abloy’s SALE'), true);
+  eq('different deals stay apart', dropReissues([{ title: 'A buys B' }, { title: 'A buys C' }]).length, 2);
+}
 
 // Each collector asks before it writes.
 for (const [file, fn] of [['sync-deals.mjs', 'nothingAnswered'], ['sync-newsflow.mjs', 'nothingAnswered'], ['sync-calendar.mjs', 'carryUndelivered']]) {

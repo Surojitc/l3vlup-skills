@@ -7,7 +7,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { nothingAnswered } from '../lib/feed-outcomes.mjs';
+import { dropReissues, nothingAnswered } from '../lib/feed-outcomes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = { 'User-Agent': 'L3VLUP-pulse/1.0 (educational digest; contact: suro@l3vlup.com)' };
@@ -112,13 +112,15 @@ try {
 const EXCLUDE = /class action|law firm|hareholder alert|investor alert|investor rights|investigation of/i;
 const DEAL = /acquisi|acquire|merger|merge[sd]?\b|takeover|take[- ]?over|buy-?out|take[- ]private|divestiture|divests?\b|sale of|to buy|purchase of|stake in|business combination|tender offer|going private|drop down/i;
 
-// Dedupe by link, newest first, keep a week's worth (max 80).
+// Dedupe by link, newest first, keep a week's worth (max 80). Then by
+// release, newest issue kept: a wire's re-issue of the same announcement has
+// a new link (lib/feed-outcomes.mjs).
 const seen = new Set();
-const items = all
+const items = dropReissues(all
   .filter((i) => !EXCLUDE.test(i.title) && DEAL.test(i.title))
   .filter((i) => (seen.has(i.link) ? false : (seen.add(i.link), true)))
   .sort((a, b) => (b.date ?? '') > (a.date ?? '') ? 1 : -1)
-  .sort((a, b) => ((a.date ?? '') < (b.date ?? '') ? 1 : -1))
+  .sort((a, b) => ((a.date ?? '') < (b.date ?? '') ? 1 : -1)))
   .slice(0, 80);
 
 if (items.length === 0) {
