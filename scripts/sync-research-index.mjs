@@ -30,7 +30,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { substackItems, substackShapeOk, bootstrapSeen, itemFromPage, listingItems, sitemapCandidates, sitemapEntries, heldTickers, investorDayItems, investorDaySearchUrl, INVESTOR_DAY_QUERIES, itemsFromFeed, mergeItems, publicSource, registryProblems, robotsAllows, runVerdict } from '../lib/research-index.mjs';
+import { substackItems, substackShapeOk, bootstrapSeen, itemFromPage, listingItems, sitemapCandidates, sitemapEntries, heldTickers, investorDayItems, investorDaySearchUrl, INVESTOR_DAY_QUERIES, itemsFromFeed, mergeItems, publicSource, registryProblems, robotsAllows, runVerdict, settlePage, PAGE_TRIES } from '../lib/research-index.mjs';
 import { verdictFor } from '../lib/restricted-hosts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -174,19 +174,30 @@ for (const source of registry) {
       const seen = known ? new Set(known) : bootstrapSeen(source, entries);
       for (const p of previous.items ?? []) if (p.sourceId === source.id) seen.add(p.id);
       const items = [];
+      // A page that failed for a reason that says nothing about it is asked
+      // again next run, a bounded number of times (settlePage).
+      const unresolved = { ...(discovery.unresolved?.[source.id] ?? {}) };
       for (const c of sitemapCandidates(source, entries, seen)) {
         await sleep(1000);
-        seen.add(c.id);
-        if (!robotsAllows(robotsCache.get(feed.host), new URL(c.url).pathname)) continue;
+        if (!robotsAllows(robotsCache.get(feed.host), new URL(c.url).pathname)) {
+          seen.add(c.id);
+          continue;
+        }
+        let status = 0;
         try {
           const page = await get(c.url);
-          if (page.status !== 200) continue;
-          const item = itemFromPage(source, c.url, page.text, now);
-          if (item) items.push(item);
+          status = page.status;
+          if (page.status === 200) {
+            const item = itemFromPage(source, c.url, page.text, now);
+            if (item) items.push(item);
+          }
         } catch {
-          /* one page costs only itself, and is not asked for again */
+          /* no answer: status 0, asked again next run */
         }
+        if (settlePage({ seen, unresolved, id: c.id, status }) === 'given-up') console.log(`  gave up on ${c.url} after ${PAGE_TRIES} runs without an answer`);
       }
+      discovery.unresolved = { ...(discovery.unresolved ?? {}), [source.id]: unresolved };
+      if (!Object.keys(unresolved).length) delete discovery.unresolved[source.id];
       discovery.seen[source.id] = [...seen].sort();
       discoveryChanged = true;
       answered += 1;
@@ -229,5 +240,8 @@ if (dryRun) {
 const sources = registry.filter((s) => sourceIds.has(s.id)).map(publicSource);
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify({ generatedAt: now.toISOString(), sources, items }, null, 2) + '\n');
-if (discoveryChanged) writeFileSync(DISCOVERY, JSON.stringify({ generatedAt: now.toISOString(), seen: discovery.seen }) + '\n');
+if (discoveryChanged) {
+  const unresolved = Object.keys(discovery.unresolved ?? {}).length ? { unresolved: discovery.unresolved } : {};
+  writeFileSync(DISCOVERY, JSON.stringify({ generatedAt: now.toISOString(), seen: discovery.seen, ...unresolved }) + '\n');
+}
 console.log(`Wrote ${OUT}`);
