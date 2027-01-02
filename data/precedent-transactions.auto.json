@@ -5965,14 +5965,14 @@
    "ltmEbitda": 235.2,
    "ltmEbit": 176.5,
    "ltmEbitEnd": "2026-06-30",
-   "netDebt": 1186.8,
+   "netDebt": 1183.3,
    "ltmPeriodEnd": "2026-06-30",
    "ltmRevenueEnd": "2026-06-30",
    "ltmEbitdaEnd": "2026-06-30",
    "revenueTag": "us-gaap:Revenues",
    "balanceSheetDate": "2026-06-30",
    "ebitdaBasis": "FY2025 + 2Q to 2026-06-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationAndAmortization)",
-   "netDebtBasis": "Current portion of long-term debt 13.0 + Current portion of long-term licensing agreement\u2014Net 3.6 + Note Payable to Minority Investor 26.7 + LONG-TERM DEBT - Net 1,259.3 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Current portion of long-term debt 13.0 + Note Payable to Minority Investor 26.7 + LONG-TERM DEBT - Net 1,259.3 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2026-07-28",
@@ -6034,6 +6034,13 @@
      "from": 1156.5,
      "to": 1186.8,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 1186.8,
+     "to": 1183.3,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "netDebtProof": "the balance sheet as printed",
@@ -6075,10 +6082,10 @@
    },
    "equityValue": 4564.7,
    "equityValueBasis": "$7.75 a share x 588.995m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 5751.5,
+   "ev": 5748.0,
    "evLtmRev": 5.17,
-   "evLtmEbit": 32.59,
-   "evLtmEbitda": 24.45,
+   "evLtmEbit": 32.57,
+   "evLtmEbitda": 24.44,
    "doubt": [
     "premiums"
    ]
@@ -18238,11 +18245,11 @@
    "sharesOut": 9.164,
    "ltmRevenue": 107.5,
    "ltmEbitda": 12.5,
-   "netDebt": 33.2,
+   "netDebt": 32.6,
    "ltmPeriodEnd": "2026-03-31",
    "balanceSheetDate": "2026-03-31",
    "ebitdaBasis": "FY2025 + Q1 2026 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Long-term debt 46.2 + Other long-term liabilities 0.6 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Long-term debt 46.2 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2026-05-08",
@@ -18395,6 +18402,13 @@
      "from": 32.6,
      "to": 33.2,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 33.2,
+     "to": 32.6,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmEbit": 9.1,
@@ -18449,10 +18463,10 @@
    },
    "equityValue": 321.3,
    "equityValueBasis": "$35.06 a share, the whole package as the filing values it on 2026-07-28 ($33 + 0.4735 of the buyer's share at $4.36), x 9.164m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 354.5,
-   "evLtmRev": 3.3,
-   "evLtmEbit": 38.96,
-   "evLtmEbitda": 28.36,
+   "ev": 353.9,
+   "evLtmRev": 3.29,
+   "evLtmEbit": 38.89,
+   "evLtmEbitda": 28.31,
    "doubt": [
     "multiples"
    ]
@@ -64353,10 +64367,10 @@
    "statedSharesBasis": "2,552,429 Shares were issued and outstanding",
    "sharesOut": 2.552,
    "ltmRevenue": 0.0,
-   "netDebt": 18.6,
+   "netDebt": 18.1,
    "ltmPeriodEnd": "2025-09-30",
    "balanceSheetDate": "2025-09-30",
-   "netDebtBasis": "Interest on related party loan payable 0.5 + Loan payable to related party 18.7 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Loan payable to related party 18.7 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2025-11-07",
@@ -64489,6 +64503,13 @@
      "from": 2.41,
      "to": null,
      "cause": "read individually in the filings (data/precedent-verified.curated.json)"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 18.6,
+     "to": 18.1,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "securitiesSought": {
@@ -64563,7 +64584,7 @@
    "vwap30": 1.34,
    "equityValue": 4.4,
    "equityValueBasis": "$1.7111 a share, the whole package as the filings value it, read individually in the filings, x 2.552m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 23.0,
+   "ev": 22.5,
    "dealValueRatio": 1.1,
    "doubt": [],
    "verifiedLeft": {
@@ -204135,11 +204156,11 @@
    "sharesOut": 213.382,
    "ltmRevenue": 1635.6,
    "ltmEbitda": 641.3,
-   "netDebt": 2481.2,
+   "netDebt": 2402.4,
    "ltmPeriodEnd": "2022-09-30",
    "balanceSheetDate": "2022-09-30",
    "ebitdaBasis": "FY2021 + 3Q to 2022-09-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Current portion of notes payable, net 13.5 + Notes payable, net 2,247.6 + Notes payable, net - related party 445.1 + Other long-term obligations 78.8 - CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "netDebtBasis": "Current portion of notes payable, net 13.5 + Notes payable, net 2,247.6 + Notes payable, net - related party 445.1 - CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2022-11-07",
@@ -204204,6 +204225,13 @@
      "from": 2388.9,
      "to": 2481.2,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 2481.2,
+     "to": 2402.4,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "targetReader": 3,
@@ -204329,10 +204357,10 @@
    },
    "equityValue": 2560.6,
    "equityValueBasis": "$12 a share, the cash the holders are paid, and nothing beside it, x 213.382m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 5041.8,
-   "evLtmRev": 3.08,
-   "evLtmEbit": 261.23,
-   "evLtmEbitda": 7.86,
+   "ev": 4963.0,
+   "evLtmRev": 3.03,
+   "evLtmEbit": 257.15,
+   "evLtmEbitda": 7.74,
    "doubt": [
     "multiples"
    ]
@@ -241742,11 +241770,11 @@
    "sharesOut": 100.84,
    "ltmRevenue": 81.0,
    "ltmEbitda": -58.1,
-   "netDebt": 36.6,
+   "netDebt": 36.2,
    "ltmPeriodEnd": "2021-09-30",
    "balanceSheetDate": "2021-09-30",
    "ebitdaBasis": "FY2020 + 3Q to 2021-09-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Long-term debt, net of unamortized discount and debt issuance costs 73.9 + Other long-term liabilities (from variable interest entities $0 and $157, respectively) 0.4 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Long-term debt, net of unamortized discount and debt issuance costs 73.9 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2021-11-10",
@@ -241823,6 +241851,13 @@
      "from": -37.7,
      "to": 36.6,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 36.6,
+     "to": 36.2,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "targetReader": 2,
@@ -241872,8 +241907,8 @@
    "dealId": "0001791091:2022-02-02",
    "equityValue": 302.5,
    "equityValueBasis": "$3 a share x 100.840m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 339.1,
-   "evLtmRev": 4.19,
+   "ev": 338.7,
+   "evLtmRev": 4.18,
    "doubt": []
   },
   {
@@ -359529,11 +359564,11 @@
    "sharesOut": 36.903,
    "ltmRevenue": 389.4,
    "ltmEbitda": 7.3,
-   "netDebt": 342.1,
+   "netDebt": 335.1,
    "ltmPeriodEnd": "2019-03-31",
    "balanceSheetDate": "2019-03-31",
    "ebitdaBasis": "FY2018 + Q1 2019 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationAndAmortization)",
-   "netDebtBasis": "Current portion of term loans 3.4 + Borrowings outstanding under revolving credit agreements 20.0 + Term loans, net of current portion and deferred financing costs 329.6 + Other long-term liabilities 6.9 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Current portion of term loans 3.4 + Borrowings outstanding under revolving credit agreements 20.0 + Term loans, net of current portion and deferred financing costs 329.6 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2019-04-30",
@@ -359772,6 +359807,13 @@
      "from": 315.1,
      "to": 342.1,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 342.1,
+     "to": 335.1,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmEbit": -25.5,
@@ -359826,9 +359868,9 @@
    },
    "equityValue": 453.9,
    "equityValueBasis": "$12.3 a share, the whole package as the filing values it on 2019-06-21 (0.196 of the buyer's share at $62.74), x 36.903m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 796.0,
-   "evLtmRev": 2.04,
-   "evLtmEbitda": 109.04,
+   "ev": 789.0,
+   "evLtmRev": 2.03,
+   "evLtmEbitda": 108.08,
    "doubt": [
     "multiples"
    ]
@@ -394690,11 +394732,11 @@
    "statedSharesBasis": "1,900,761 shares of common stock outstanding",
    "sharesOut": 1.882,
    "ltmEbitda": -2.9,
-   "netDebt": 11.9,
+   "netDebt": 10.5,
    "ltmPeriodEnd": "2017-12-31",
    "balanceSheetDate": "2018-06-30",
    "ebitdaBasis": "FY2017 + 2Q to 2018-06-30 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Current maturities of long-term debt 6.2 + Convertible senior subordinated secured notes, net 4.6 + Other long-term obligations 1.4 - Cash",
+   "netDebtBasis": "Current maturities of long-term debt 6.2 + Convertible senior subordinated secured notes, net 4.6 - Cash",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2018-08-03",
@@ -394829,6 +394871,13 @@
      "from": 6.2,
      "to": 11.9,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 11.9,
+     "to": 10.5,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmRevenue": 60.7,
@@ -394865,8 +394914,8 @@
    "unaffectedPriceMethod": "computed from the offer and the stated premium",
    "equityValue": 20.0,
    "equityValueBasis": "$10.62 a share x 1.882m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 31.9,
-   "evLtmRev": 0.53,
+   "ev": 30.5,
+   "evLtmRev": 0.5,
    "doubt": []
   },
   {
@@ -396369,11 +396418,11 @@
    "sharesOut": 16.848,
    "ltmRevenue": 74.4,
    "ltmEbitda": 4.7,
-   "netDebt": -1.0,
+   "netDebt": -1.6,
    "ltmPeriodEnd": "2018-07-31",
    "balanceSheetDate": "2018-07-31",
    "ebitdaBasis": "FY2018 + Q3 2018 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Long-term debt 6.8 + Other long-term liabilities 0.6 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Long-term debt 6.8 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2018-09-01",
@@ -396510,6 +396559,13 @@
      "from": -1.6,
      "to": -1.0,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": -1.0,
+     "to": -1.6,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmEbit": 2.6,
@@ -396529,10 +396585,10 @@
    "unaffectedPriceMethod": "stated",
    "equityValue": 42.1,
    "equityValueBasis": "$2.5 a share x 16.848m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 41.1,
-   "evLtmRev": 0.55,
-   "evLtmEbit": 15.81,
-   "evLtmEbitda": 8.74,
+   "ev": 40.5,
+   "evLtmRev": 0.54,
+   "evLtmEbit": 15.58,
+   "evLtmEbitda": 8.62,
    "doubt": []
   },
   {
@@ -552788,11 +552844,11 @@
    "sharesOut": 33.526,
    "ltmRevenue": 253.5,
    "ltmEbitda": 17.5,
-   "netDebt": 96.1,
+   "netDebt": 92.2,
    "ltmPeriodEnd": "2014-09-28",
    "balanceSheetDate": "2015-06-28",
    "ebitdaBasis": "FY2014 + 3Q to 2015-06-28 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Current debt, net of discount (Note 6) 6.0 + Long-term debt, net of discount (Note 6) 122.6 + Other long-term liabilities 3.9 - CashAndCashEquivalentsAtCarryingValue - Short-term investments restricted (Note 3)",
+   "netDebtBasis": "Current debt, net of discount (Note 6) 6.0 + Long-term debt, net of discount (Note 6) 122.6 - CashAndCashEquivalentsAtCarryingValue - Short-term investments restricted (Note 3)",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2015-08-03",
@@ -552913,6 +552969,13 @@
      "from": 92.2,
      "to": 96.1,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 96.1,
+     "to": 92.2,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmEbit": -14.9,
@@ -552950,9 +553013,9 @@
    },
    "equityValue": 121.4,
    "equityValueBasis": "$3.62 a share x 33.526m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 217.5,
-   "evLtmRev": 0.86,
-   "evLtmEbitda": 12.43,
+   "ev": 213.6,
+   "evLtmRev": 0.84,
+   "evLtmEbitda": 12.21,
    "doubt": []
   },
   {
@@ -572095,11 +572158,11 @@
    "sharesOut": 149.781,
    "ltmRevenue": 50621.0,
    "ltmEbitda": 2889.0,
-   "netDebt": -5434.0,
+   "netDebt": -5722.0,
    "ltmPeriodEnd": "2015-03-31",
    "balanceSheetDate": "2015-03-31",
    "ebitdaBasis": "FY2014 + Q1 2015 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationAndAmortization)",
-   "netDebtBasis": "Book overdraft 288.0 + Long-term debt 3,824.0 - CashAndCashEquivalentsAtCarryingValue - Investment securities",
+   "netDebtBasis": "Long-term debt 3,824.0 - CashAndCashEquivalentsAtCarryingValue - Investment securities",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2015-03-31",
@@ -572405,6 +572468,13 @@
      "from": -5722.0,
      "to": -5434.0,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": -5434.0,
+     "to": -5722.0,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmEbit": 2431.0,
@@ -572457,10 +572527,10 @@
    },
    "equityValue": 34466.1,
    "equityValueBasis": "$230.11 a share, the whole package as the filing values it on 2015-07-02, x 149.781m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 29032.1,
+   "ev": 28744.1,
    "evLtmRev": 0.57,
-   "evLtmEbit": 11.94,
-   "evLtmEbitda": 10.05,
+   "evLtmEbit": 11.82,
+   "evLtmEbitda": 9.95,
    "doubt": [
     "multiples"
    ]
@@ -573599,11 +573669,11 @@
    "sharesOut": 39.702,
    "ltmRevenue": 49.2,
    "ltmEbitda": 15.7,
-   "netDebt": 150.0,
+   "netDebt": 149.5,
    "ltmPeriodEnd": "2015-03-31",
    "balanceSheetDate": "2015-03-31",
    "ebitdaBasis": "FY2014 + Q1 2015 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Long-term debt, current portion 12.0 + Long-term debt 160.5 + Other long-term liabilities 0.6 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Long-term debt, current portion 12.0 + Long-term debt 160.5 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2015-05-01",
@@ -573702,6 +573772,13 @@
      "from": 161.5,
      "to": 150.0,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 150.0,
+     "to": 149.5,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmEbit": 14.5,
@@ -576221,11 +576298,11 @@
    "statedSharesBasis": "27,832,976 shares of Bio-Reference common stock outstanding",
    "sharesOut": 27.777,
    "ltmEbitda": 115.5,
-   "netDebt": 16.9,
+   "netDebt": 15.0,
    "ltmPeriodEnd": "2015-01-31",
    "balanceSheetDate": "2015-01-31",
    "ebitdaBasis": "FY2014 + Q1 2015 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Other Short Term Acquisition Payable 1.9 + Revolving Note Payable - Bank 33.7 + Current Maturities of Long-Term Debt 0.5 + Long Term Debt - Net of Current Portion 3.0 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Revolving Note Payable - Bank 33.7 + Current Maturities of Long-Term Debt 0.5 + Long Term Debt - Net of Current Portion 3.0 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2015-03-07",
@@ -576425,6 +576502,13 @@
      "from": -18.7,
      "to": 16.9,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 16.9,
+     "to": 15.0,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmRevenue": null,
@@ -576486,9 +576570,9 @@
    },
    "equityValue": 1460.5,
    "equityValueBasis": "$52.58 a share, the whole package as the filing values it on 2015-06-03, x 27.777m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 1477.4,
-   "evLtmEbit": 16.51,
-   "evLtmEbitda": 12.79,
+   "ev": 1475.5,
+   "evLtmEbit": 16.49,
+   "evLtmEbitda": 12.77,
    "doubt": [
     "multiples"
    ]
@@ -620030,11 +620114,11 @@
    "sharesOut": 247.0,
    "ltmRevenue": 2265.4,
    "ltmEbitda": 635.3,
-   "netDebt": 2178.1,
+   "netDebt": 1832.7,
    "ltmPeriodEnd": "2014-03-31",
    "balanceSheetDate": "2014-03-31",
    "ebitdaBasis": "FY2013 + 2Q to 2014-03-31 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Short-term Debt 846.4 + Jackpot liabilities, current portion 121.9 + Long-term debt 1,357.1 + Jackpot liabilities 278.5 - CashAndCashEquivalentsAtCarryingValue - Investment securities + Jackpot annuity investments + Jackpot annuity investments of VIEs",
+   "netDebtBasis": "Short-term Debt 846.4 + Long-term debt 1,357.1 - CashAndCashEquivalentsAtCarryingValue - Investment securities",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2014-05-02",
@@ -620201,6 +620285,13 @@
      "from": 1832.7,
      "to": 2178.1,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 2178.1,
+     "to": 1832.7,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmEbit": 422.1,
@@ -620300,10 +620391,10 @@
    },
    "equityValue": 4507.8,
    "equityValueBasis": "$18.25 a share, the whole package as the filings value it, read individually in the filings, x 247.000m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 6685.9,
-   "evLtmRev": 2.95,
-   "evLtmEbit": 15.84,
-   "evLtmEbitda": 10.52,
+   "ev": 6340.5,
+   "evLtmRev": 2.8,
+   "evLtmEbit": 15.02,
+   "evLtmEbitda": 9.98,
    "doubt": [
     "multiples"
    ]
@@ -621950,11 +622041,11 @@
    "sharesOut": 25.701,
    "ltmRevenue": 27.3,
    "ltmEbitda": 12.8,
-   "netDebt": 34.9,
+   "netDebt": 33.1,
    "ltmPeriodEnd": "2014-03-31",
    "balanceSheetDate": "2014-03-31",
    "ebitdaBasis": "FY2013 + Q1 2014 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Long-term debt, current portion 8.0 + Long-term debt 48.0 + Other long-term liabilities 1.8 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Long-term debt, current portion 8.0 + Long-term debt 48.0 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2014-05-08",
@@ -622020,6 +622111,13 @@
      "from": 41.1,
      "to": 34.9,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 34.9,
+     "to": 33.1,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmEbit": 12.1,
@@ -675711,11 +675809,11 @@
    "sharesOut": 27.6,
    "ltmRevenue": 8.4,
    "ltmEbitda": -18.8,
-   "netDebt": -15.2,
+   "netDebt": -15.3,
    "ltmPeriodEnd": "2012-12-31",
    "balanceSheetDate": "2012-12-31",
    "ebitdaBasis": "operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Other long-term liabilities 0.1 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "no borrowing on the balance sheet - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2013-03-25",
@@ -675792,6 +675890,13 @@
      "from": -15.3,
      "to": -15.2,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": -15.2,
+     "to": -15.3,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "spacEvidence": {
@@ -691463,10 +691568,10 @@
    "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/32776/000119312513018437/d470294ddefm14a.htm",
    "ltmRevenue": 38.5,
-   "netDebt": 186.6,
+   "netDebt": 186.0,
    "ltmPeriodEnd": "2012-09-30",
    "balanceSheetDate": "2012-09-30",
-   "netDebtBasis": "Mortgages payable 219.0 + Accrued mortgage interest 0.6 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Mortgages payable 219.0 - CashAndCashEquivalentsAtCarryingValue",
    "formsUsed": [
     "10-Q for 3Q to 2012-09-30",
     "10-K for FY2011"
@@ -691534,6 +691639,13 @@
      "from": -33.0,
      "to": 186.6,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 186.6,
+     "to": 186.0,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "statedShares": 441.635,
@@ -691571,8 +691683,8 @@
    "dealId": "0000032776:2013-01-22",
    "equityValue": 330.0,
    "equityValueBasis": "$10 a share x 33.000m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 516.6,
-   "evLtmRev": 13.42,
+   "ev": 516.0,
+   "evLtmRev": 13.4,
    "doubt": []
   },
   {
@@ -691611,10 +691723,10 @@
    "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/90794/000119312513018418/d470298ddefm14a.htm",
    "ltmRevenue": 14.2,
-   "netDebt": 86.8,
+   "netDebt": 86.4,
    "ltmPeriodEnd": "2012-09-30",
    "balanceSheetDate": "2012-09-30",
-   "netDebtBasis": "Mortgages payable 89.7 + Accrued mortgage interest 0.4 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Mortgages payable 89.7 - CashAndCashEquivalentsAtCarryingValue",
    "formsUsed": [
     "10-Q for 3Q to 2012-09-30",
     "10-K for FY2011"
@@ -691668,6 +691780,13 @@
      "from": -3.3,
      "to": 86.8,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 86.8,
+     "to": 86.4,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "statedShares": 441.635,
@@ -691752,10 +691871,10 @@
    "status": "ok",
    "primaryDocUrl": "https://www.sec.gov/Archives/edgar/data/100412/000119312513018399/d470302ddefm14a.htm",
    "ltmRevenue": 7.7,
-   "netDebt": 43.1,
+   "netDebt": 42.9,
    "ltmPeriodEnd": "2012-09-30",
    "balanceSheetDate": "2012-09-30",
-   "netDebtBasis": "Mortgages payable 44.2 + Accrued mortgage interest 0.2 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Mortgages payable 44.2 - CashAndCashEquivalentsAtCarryingValue",
    "formsUsed": [
     "10-Q for 3Q to 2012-09-30",
     "10-K for FY2011"
@@ -691816,6 +691935,13 @@
      "from": -1.3,
      "to": 43.1,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 43.1,
+     "to": 42.9,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "statedShares": 441.635,
@@ -701711,9 +701837,9 @@
    "statedSharesBasis": "38,281,836 shares of common stock outstanding",
    "sharesOut": 38.593,
    "ltmEbit": 28.7,
-   "netDebt": 9.6,
+   "netDebt": 8.8,
    "balanceSheetDate": "2012-07-29",
-   "netDebtBasis": "Long-term debt 9.5 + Other long-term liabilities 0.7 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Long-term debt 9.5 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2012-09-03",
@@ -701895,6 +702021,13 @@
      "from": -0.7,
      "to": 9.6,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 9.6,
+     "to": 8.8,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmRevenue": 189.2,
@@ -701940,10 +702073,10 @@
    },
    "equityValue": 598.2,
    "equityValueBasis": "$15.5 a share x 38.593m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 607.8,
+   "ev": 607.0,
    "evLtmRev": 3.21,
-   "evLtmEbit": 21.18,
-   "evLtmEbitda": 16.21,
+   "evLtmEbit": 21.15,
+   "evLtmEbitda": 16.19,
    "doubt": []
   },
   {
@@ -721928,7 +722061,7 @@
    "ltmPeriodEnd": "2012-03-31",
    "balanceSheetDate": "2012-03-31",
    "ebitdaBasis": "FY2011 + Q1 2012 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Short-term borrowings from banks 6.0 + Other long-term liabilities 0.0 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Short-term borrowings from banks 6.0 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2012-05-11",
@@ -722033,6 +722166,13 @@
      "from": -31.8,
      "to": -25.8,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": -25.8,
+     "to": -25.8,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "securitiesSought": {
@@ -753949,11 +754089,11 @@
    "sharesOut": 108.649,
    "ltmRevenue": 3929.0,
    "ltmEbitda": 419.0,
-   "netDebt": 2830.0,
+   "netDebt": 690.0,
    "ltmPeriodEnd": "2011-07-02",
    "balanceSheetDate": "2011-07-02",
    "ebitdaBasis": "year to 2011-01-01 + 2Q to 2011-07-02 YTD \u2212 prior YTD; operating income + D&A (OperatingIncomeLoss + DepreciationDepletionAndAmortization)",
-   "netDebtBasis": "Long-Term Debt 733.0 + Nonrecourse Financial Liabilities of Special Purpose Entities 2,140.0 - CashAndCashEquivalentsAtCarryingValue",
+   "netDebtBasis": "Long-Term Debt 733.0 - CashAndCashEquivalentsAtCarryingValue",
    "sharesBasis": {
     "tag": "dei:EntityCommonStockSharesOutstanding",
     "end": "2011-07-02",
@@ -754087,6 +754227,13 @@
      "from": 690.0,
      "to": 2830.0,
      "cause": "financialsReader 6 to 7"
+    },
+    {
+     "run": "2027-01-02T13:30:00Z",
+     "field": "netDebt",
+     "from": 2830.0,
+     "to": 690.0,
+     "cause": "a line that is not borrowing was read as debt"
     }
    ],
    "ltmEbit": 225.0,
@@ -754133,10 +754280,10 @@
    },
    "equityValue": 3476.8,
    "equityValueBasis": "$32 a share x 108.649m shares (dei:EntityCommonStockSharesOutstanding)",
-   "ev": 6306.8,
-   "evLtmRev": 1.61,
-   "evLtmEbit": 28.03,
-   "evLtmEbitda": 15.05,
+   "ev": 4166.8,
+   "evLtmRev": 1.06,
+   "evLtmEbit": 18.52,
+   "evLtmEbitda": 9.94,
    "doubt": [
     "premiums"
    ]
