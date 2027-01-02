@@ -96,22 +96,6 @@
       "batch": 1
     },
     {
-      "firm": "Blackstone",
-      "vertical": "Private Equity",
-      "region": "Global / UK",
-      "careersUrl": "https://www.blackstone.com/careers/careers-blackstone/",
-      "studentsUrl": "https://www.blackstone.com/careers/students/",
-      "atsFamily": "Workday",
-      "validation": "Tenant validated",
-      "batch": 1,
-      "notes": "Official careers page links directly to validated Workday site",
-      "workday": {
-        "shard": "wd1",
-        "tenant": "blackstone",
-        "site": "Blackstone_Careers"
-      }
-    },
-    {
       "firm": "KKR",
       "vertical": "Private Equity",
       "region": "Global / UK",
@@ -120,32 +104,6 @@
       "atsFamily": "Derive and validate",
       "validation": "Live-open verified",
       "batch": 1
-    },
-    {
-      "firm": "Apollo",
-      "vertical": "Private Credit",
-      "region": "Global / UK",
-      "careersUrl": "https://www.apollo.com/careers",
-      "studentsUrl": "https://www.apollo.com/careers",
-      "atsFamily": "Derive and validate",
-      "validation": "Live-open verified",
-      "batch": 1
-    },
-    {
-      "firm": "Ares Management",
-      "vertical": "Private Credit",
-      "region": "Global / UK",
-      "careersUrl": "https://www.ares.com/us/careers",
-      "studentsUrl": "https://www.ares.com/us/careers/early-careers",
-      "atsFamily": "Workday",
-      "validation": "Tenant validated",
-      "batch": 1,
-      "notes": "Official careers page links directly to validated Workday site",
-      "workday": {
-        "shard": "wd1",
-        "tenant": "aresmgmt",
-        "site": "External"
-      }
     },
     {
       "firm": "Citadel",
@@ -249,31 +207,11 @@
       "batch": 2
     },
     {
-      "firm": "PJT Partners",
-      "vertical": "Investment Bank",
-      "region": "Global / UK",
-      "careersUrl": "https://www.pjtpartners.com/careers",
-      "studentsUrl": "https://www.pjtpartners.com/careers",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
       "firm": "Moelis",
       "vertical": "Investment Bank",
       "region": "Global / UK",
       "careersUrl": "https://www.moelis.com/careers/",
       "studentsUrl": "https://www.moelis.com/careers/",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
-      "firm": "Houlihan Lokey",
-      "vertical": "Investment Bank",
-      "region": "Global / UK",
-      "careersUrl": "https://hl.com/careers/",
-      "studentsUrl": "https://hl.com/careers/",
       "atsFamily": "Derive and validate",
       "validation": "Official-domain seed",
       "batch": 2
@@ -309,16 +247,6 @@
       "batch": 2
     },
     {
-      "firm": "Baird",
-      "vertical": "Investment Bank",
-      "region": "US / UK",
-      "careersUrl": "https://www.rwbaird.com/careers/",
-      "studentsUrl": "https://www.rwbaird.com/careers/",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
       "firm": "RBC",
       "vertical": "Investment Bank",
       "region": "Global / UK",
@@ -344,16 +272,6 @@
       "region": "Global / UK",
       "careersUrl": "https://www.macquarie.com/uk/en/careers.html",
       "studentsUrl": "https://www.macquarie.com/uk/en/careers/early-careers.html",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
-      "firm": "Guggenheim Securities",
-      "vertical": "Investment Bank",
-      "region": "US",
-      "careersUrl": "https://www.guggenheimpartners.com/careers",
-      "studentsUrl": "https://www.guggenheimpartners.com/careers",
       "atsFamily": "Derive and validate",
       "validation": "Official-domain seed",
       "batch": 2
@@ -399,16 +317,6 @@
       "batch": 2
     },
     {
-      "firm": "Lloyds Banking Group",
-      "vertical": "Investment Bank",
-      "region": "UK",
-      "careersUrl": "https://www.lloydsbankinggroup.com/careers.html",
-      "studentsUrl": "https://www.lloydsbankinggroup.com/careers/early-careers.html",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
       "firm": "Standard Chartered",
       "vertical": "Investment Bank",
       "region": "Global / UK",
@@ -444,16 +352,6 @@
       "region": "Global / UK",
       "careersUrl": "https://www.adventinternational.com/careers/",
       "studentsUrl": "https://www.adventinternational.com/careers/",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
-      "firm": "Bain Capital",
-      "vertical": "Private Equity",
-      "region": "Global / UK",
-      "careersUrl": "https://www.baincapital.com/careers",
-      "studentsUrl": "https://www.baincapital.com/careers",
       "atsFamily": "Derive and validate",
       "validation": "Official-domain seed",
       "batch": 2
@@ -559,61 +457,11 @@
       "batch": 2
     },
     {
-      "firm": "Ardian",
-      "vertical": "Private Equity",
-      "region": "Global / UK",
-      "careersUrl": "https://www.ardian.com/careers",
-      "studentsUrl": "https://www.ardian.com/careers",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
       "firm": "Partners Group",
       "vertical": "Private Equity",
       "region": "Global / UK",
       "careersUrl": "https://www.partnersgroup.com/en/careers",
       "studentsUrl": "https://www.partnersgroup.com/en/careers",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
-      "firm": "Brookfield",
-      "vertical": "Private Equity",
-      "region": "Global / UK",
-      "careersUrl": "https://www.brookfield.com/careers",
-      "studentsUrl": "https://www.brookfield.com/careers",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
-      "firm": "Blue Owl Capital",
-      "vertical": "Private Credit",
-      "region": "US / UK",
-      "careersUrl": "https://www.blueowl.com/careers",
-      "studentsUrl": "https://www.blueowl.com/careers",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
-      "firm": "Oaktree Capital",
-      "vertical": "Private Credit",
-      "region": "Global / UK",
-      "careersUrl": "https://www.oaktreecapital.com/careers",
-      "studentsUrl": "https://www.oaktreecapital.com/careers",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
-      "firm": "Sixth Street",
-      "vertical": "Private Credit",
-      "region": "Global / UK",
-      "careersUrl": "https://sixthstreet.com/careers/",
-      "studentsUrl": "https://sixthstreet.com/careers/",
       "atsFamily": "Derive and validate",
       "validation": "Official-domain seed",
       "batch": 2
@@ -865,16 +713,6 @@
       "careersUrl": "https://www.apple.com/careers/uk/",
       "studentsUrl": "https://www.apple.com/careers/uk/students.html",
       "atsFamily": "Proprietary",
-      "validation": "Official-domain seed",
-      "batch": 2
-    },
-    {
-      "firm": "NVIDIA",
-      "vertical": "Technology",
-      "region": "Global / UK",
-      "careersUrl": "https://www.nvidia.com/en-us/about-nvidia/careers/",
-      "studentsUrl": "https://www.nvidia.com/en-us/about-nvidia/careers/university-recruiting/",
-      "atsFamily": "Derive and validate",
       "validation": "Official-domain seed",
       "batch": 2
     },
@@ -1471,16 +1309,6 @@
       "batch": 3
     },
     {
-      "firm": "Visa",
-      "vertical": "Technology",
-      "region": "Global / UK",
-      "careersUrl": "https://corporate.visa.com/en/careers.html",
-      "studentsUrl": "https://corporate.visa.com/en/careers/early-careers.html",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 3
-    },
-    {
       "firm": "GitHub",
       "vertical": "Technology",
       "region": "Global / UK",
@@ -1606,16 +1434,6 @@
       "region": "Global / UK",
       "careersUrl": "https://www.asml.com/en/careers",
       "studentsUrl": "https://www.asml.com/en/careers",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 3
-    },
-    {
-      "firm": "Intel",
-      "vertical": "Technology",
-      "region": "Global / UK",
-      "careersUrl": "https://jobs.intel.com/",
-      "studentsUrl": "https://jobs.intel.com/",
       "atsFamily": "Derive and validate",
       "validation": "Official-domain seed",
       "batch": 3
@@ -1834,41 +1652,11 @@
       "batch": 4
     },
     {
-      "firm": "Huron Consulting Group",
-      "vertical": "Consulting",
-      "region": "US",
-      "careersUrl": "https://www.huronconsultinggroup.com/careers",
-      "studentsUrl": "https://www.huronconsultinggroup.com/careers",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 4
-    },
-    {
-      "firm": "Berkeley Research Group",
-      "vertical": "Consulting",
-      "region": "US / UK",
-      "careersUrl": "https://www.thinkbrg.com/careers/",
-      "studentsUrl": "https://www.thinkbrg.com/careers/",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 4
-    },
-    {
       "firm": "Teneo",
       "vertical": "Consulting",
       "region": "Global / UK",
       "careersUrl": "https://www.teneo.com/careers/",
       "studentsUrl": "https://www.teneo.com/careers/",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 4
-    },
-    {
-      "firm": "Accenture",
-      "vertical": "Consulting",
-      "region": "Global / UK",
-      "careersUrl": "https://www.accenture.com/us-en/careers/jobsearch",
-      "studentsUrl": "https://www.accenture.com/us-en/careers/local/students-graduates",
       "atsFamily": "Derive and validate",
       "validation": "Official-domain seed",
       "batch": 4
@@ -1994,16 +1782,6 @@
       "batch": 4
     },
     {
-      "firm": "Frontier Economics",
-      "vertical": "Consulting",
-      "region": "UK / Europe",
-      "careersUrl": "https://www.frontier-economics.com/uk/en/careers/",
-      "studentsUrl": "https://www.frontier-economics.com/uk/en/careers/",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 4
-    },
-    {
       "firm": "Keystone Strategy",
       "vertical": "Consulting",
       "region": "US",
@@ -2034,17 +1812,6 @@
       "validation": "Official-domain seed",
       "batch": 4,
       "notes": "Pricing"
-    },
-    {
-      "firm": "Guidehouse",
-      "vertical": "Consulting",
-      "region": "US / UK",
-      "careersUrl": "https://guidehouse.com/careers",
-      "studentsUrl": "https://guidehouse.com/careers",
-      "atsFamily": "Derive and validate",
-      "validation": "Official-domain seed",
-      "batch": 4,
-      "notes": "Public sector and regulated industries"
     },
     {
       "firm": "Exponent",
